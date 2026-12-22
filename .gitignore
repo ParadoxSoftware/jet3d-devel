@@ -39,3 +39,4 @@ include/zlib.h
 include/zconf.h
 out
 share/*
+*.suo
