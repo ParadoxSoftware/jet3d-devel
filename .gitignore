@@ -40,3 +40,4 @@ include/zconf.h
 out
 share/*
 *.suo
+.vs/*
