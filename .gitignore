@@ -40,5 +40,5 @@ include/zconf.h
 out
 share/*
 *.suo
-.vs
+.vs/
 .vs/Jet3D
