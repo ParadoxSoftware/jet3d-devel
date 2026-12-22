@@ -37,8 +37,8 @@ include/zzip
 include/msvc
 include/zlib.h
 include/zconf.h
-out
+out/
 share/*
 *.suo
 .vs/
-.vs/Jet3D
+
