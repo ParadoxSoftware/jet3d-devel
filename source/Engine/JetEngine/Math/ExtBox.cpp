@@ -612,101 +612,180 @@ static  jeFloat			JE_EXTBOX_FC_EPSILON = 0.00001f;
 #define _B			dword ptr [edi
 #define _XMOVINGBOX dword ptr [ebx
 
-#define _ASM_TEST_A(_P)																   \
-__asm	fld   _VPATH _P				/* |   vPath->_P								*/ \
-__asm	fmul  t						/* | t*vPath->_P								*/ \
-__asm	fld   _B _MAX _P 			/* | t*vPath->_P | B->Max._P					*/ \
-__asm	fsub  _XMOVINGBOX _MIN _P  	/* | t*vPath->_P | B->Max._P-xMovingBox->Min._P */ \
-__asm   fadd  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
-__asm	fcomp						/* | t*vPath->_P								*/ \
-__asm	fnstsw ax					/*												*/ \
-__asm	test  ah,1h					/*												*/ \
-__asm	je   TestCollision##_P		/* !(xMovingBox->Min._P+t*vPath->_P<=B->Max._P) */ \
-__asm	fcomp st					/*	Clean up stack								*/ \
-__asm	jmp  short NoCollision		/*												*/
+// #define _ASM_TEST_A(_P)																   \
+// __asm	fld   _VPATH _P				/* |   vPath->_P								*/ \
+// __asm	fmul  t						/* | t*vPath->_P								*/ \
+// __asm	fld   _B _MAX _P 			/* | t*vPath->_P | B->Max._P					*/ \
+// __asm	fsub  _XMOVINGBOX _MIN _P  	/* | t*vPath->_P | B->Max._P-xMovingBox->Min._P */ \
+// __asm   fadd  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
+// __asm	fcomp						/* | t*vPath->_P								*/ \
+// __asm	fnstsw ax					/*												*/ \
+// __asm	test  ah,1h					/*												*/ \
+// __asm	je   TestCollision##_P		/* !(xMovingBox->Min._P+t*vPath->_P<=B->Max._P) */ \
+// __asm	fcomp st					/*	Clean up stack								*/ \
+// __asm	jmp  short NoCollision		/*												*/
 
-#define _ASM_TEST_B(_P)																   \
-__asm	fld   _B _MIN _P			/* | t*vPath->_P | B->Min._P					*/ \
-__asm	fsub  _XMOVINGBOX _MAX _P	/* | t*vPath->_P | B->Min._P-xMovingBox->Max._P */ \
-__asm   fsub  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
-__asm	fcompp						/*												*/ \
-__asm	fnstsw ax					/*												*/ \
-__asm	test  ah,41h				/*												*/ \
-__asm	je    NoCollision			/* !(B->Min._P<=t*vPath->_P+xMovingBox->Max._P) */
+// #define _ASM_TEST_B(_P)																   \
+// __asm	fld   _B _MIN _P			/* | t*vPath->_P | B->Min._P					*/ \
+// __asm	fsub  _XMOVINGBOX _MAX _P	/* | t*vPath->_P | B->Min._P-xMovingBox->Max._P */ \
+// __asm   fsub  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
+// __asm	fcompp						/*												*/ \
+// __asm	fnstsw ax					/*												*/ \
+// __asm	test  ah,41h				/*												*/ \
+// __asm	je    NoCollision			/* !(B->Min._P<=t*vPath->_P+xMovingBox->Max._P) */
 
-static __inline jeBoolean jeExtBox_asmCollisionTestX_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// static __inline jeBoolean jeExtBox_asmCollisionTestX_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// {
+// #ifndef JET64
+// 	__asm
+// 	{
+// 		mov   esi,vPath
+// 		mov   edi,B
+// 		mov   ebx,xMovingBox
+// 		_ASM_TEST_A(_Y)
+// TestCollision_Y:
+// 		_ASM_TEST_B(_Y)
+// 		_ASM_TEST_A(_Z)		
+// TestCollision_Z:
+// 		_ASM_TEST_B(_Z)
+// 		mov   eax,1
+// 		jmp short End
+// NoCollision:
+// 		xor   eax,eax
+// End:
+// 	}
+// #else
+// 	return JE_FALSE;
+// #endif
+// }
+
+static inline jeBoolean jeExtBox_CollisionTestX(
+    jeFloat t, 
+    const jeVec3d* vPath, 
+    const jeExtBox* B, 
+    const jeExtBox* xMovingBox)
 {
-#ifndef JET64
-	__asm
-	{
-		mov   esi,vPath
-		mov   edi,B
-		mov   ebx,xMovingBox
-		_ASM_TEST_A(_Y)
-TestCollision_Y:
-		_ASM_TEST_B(_Y)
-		_ASM_TEST_A(_Z)		
-TestCollision_Z:
-		_ASM_TEST_B(_Z)
-		mov   eax,1
-		jmp short End
-NoCollision:
-		xor   eax,eax
-End:
-	}
-#else
-	return JE_FALSE;
-#endif
+    // Test Y-axis overlap at time t
+    jeFloat dY = t * vPath->Y;
+    if ((B->Max.Y - xMovingBox->Min.Y + JE_EXTBOX_FC_EPSILON) < dY) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Y - xMovingBox->Max.Y - JE_EXTBOX_FC_EPSILON) > dY) {
+        return JE_FALSE;
+    }
+
+    // Test Z-axis overlap at time t
+    jeFloat dZ = t * vPath->Z;
+    if ((B->Max.Z - xMovingBox->Min.Z + JE_EXTBOX_FC_EPSILON) < dZ) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Z - xMovingBox->Max.Z - JE_EXTBOX_FC_EPSILON) > dZ) {
+        return JE_FALSE;
+    }
+
+    return JE_TRUE;
 }
 
-static __inline jeBoolean jeExtBox_asmCollisionTestY_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// static __inline jeBoolean jeExtBox_asmCollisionTestY_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// {
+// #ifndef JET64
+// 	_asm
+// 	{
+// 		mov   esi,vPath
+// 		mov   edi,B
+// 		mov   ebx,xMovingBox
+// 		_ASM_TEST_A(_X)
+// TestCollision_X:
+// 		_ASM_TEST_B(_X)
+// 		_ASM_TEST_A(_Z)		
+// TestCollision_Z:
+// 		_ASM_TEST_B(_Z)		
+// 		mov   eax,1
+// 		jmp short End
+// NoCollision:
+// 		xor   eax,eax
+// End:
+// 	}
+// #else
+// 	return JE_FALSE;
+// #endif
+// }
+
+static inline jeBoolean jeExtBox_CollisionTestY(
+    jeFloat t, 
+    const jeVec3d* vPath, 
+    const jeExtBox* B, 
+    const jeExtBox* xMovingBox)
 {
-#ifndef JET64
-	_asm
-	{
-		mov   esi,vPath
-		mov   edi,B
-		mov   ebx,xMovingBox
-		_ASM_TEST_A(_X)
-TestCollision_X:
-		_ASM_TEST_B(_X)
-		_ASM_TEST_A(_Z)		
-TestCollision_Z:
-		_ASM_TEST_B(_Z)		
-		mov   eax,1
-		jmp short End
-NoCollision:
-		xor   eax,eax
-End:
-	}
-#else
-	return JE_FALSE;
-#endif
+    // Test X-axis overlap at time t
+    jeFloat dX = t * vPath->X;
+    if ((B->Max.X - xMovingBox->Min.X + JE_EXTBOX_FC_EPSILON) < dX) {
+        return JE_FALSE;
+    }
+    if ((B->Min.X - xMovingBox->Max.X - JE_EXTBOX_FC_EPSILON) > dX) {
+        return JE_FALSE;
+    }
+
+    // Test Z-axis overlap at time t
+    jeFloat dZ = t * vPath->Z;
+    if ((B->Max.Z - xMovingBox->Min.Z + JE_EXTBOX_FC_EPSILON) < dZ) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Z - xMovingBox->Max.Z - JE_EXTBOX_FC_EPSILON) > dZ) {
+        return JE_FALSE;
+    }
+
+    return JE_TRUE;
 }
 
-static __inline jeBoolean jeExtBox_asmCollisionTestZ_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// static __inline jeBoolean jeExtBox_asmCollisionTestZ_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// {
+// #ifndef JET64
+// 	_asm
+// 	{
+// 		mov   esi,vPath
+// 		mov   edi,B
+// 		mov   ebx,xMovingBox
+// 		_ASM_TEST_A(_X)
+// TestCollision_X:
+// 		_ASM_TEST_B(_X)
+// 		_ASM_TEST_A(_Y)		
+// TestCollision_Y:
+// 		_ASM_TEST_B(_Y)
+// 		mov   eax,1
+// 		jmp short End
+// NoCollision:
+// 		xor   eax,eax
+// End:
+// 	}
+// #else
+// 	return JE_FALSE;
+// #endif
+// }
+
+static inline jeBoolean jeExtBox_asmCollisionTestZ_(
+    jeFloat t, 
+    const jeVec3d* vPath, 
+    const jeExtBox* B, 
+    const jeExtBox* xMovingBox)
 {
-#ifndef JET64
-	_asm
-	{
-		mov   esi,vPath
-		mov   edi,B
-		mov   ebx,xMovingBox
-		_ASM_TEST_A(_X)
-TestCollision_X:
-		_ASM_TEST_B(_X)
-		_ASM_TEST_A(_Y)		
-TestCollision_Y:
-		_ASM_TEST_B(_Y)
-		mov   eax,1
-		jmp short End
-NoCollision:
-		xor   eax,eax
-End:
-	}
-#else
-	return JE_FALSE;
-#endif
+    jeFloat dX = t * vPath->X;
+    if ((B->Max.X - xMovingBox->Min.X + JE_EXTBOX_FC_EPSILON) < dX) {
+        return JE_FALSE;
+    }
+    if ((B->Min.X - xMovingBox->Max.X - JE_EXTBOX_FC_EPSILON) > dX) {
+        return JE_FALSE;
+    }
+
+    jeFloat dY = t * vPath->Y;
+    if ((B->Max.Y - xMovingBox->Min.Y + JE_EXTBOX_FC_EPSILON) < dY) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Y - xMovingBox->Max.Y - JE_EXTBOX_FC_EPSILON) > dY) {
+        return JE_FALSE;
+    }
+
+    return JE_TRUE;
 }
 
 // Added by Icestorm (fast, rewritten version of Incarnadine's one)
@@ -718,394 +797,601 @@ End:
 //     on success, JE_TRUE is returned, and 
 //       if T is non-NULL, T is returned as 0..1 where 0 is a collision at Start, and 1 is a collision at End
 //       if Normal is non-NULL, Normal is the surface normal of the box where the collision occured.
-JETAPI jeBoolean JETCC jeExtBox_Collision(	const jeExtBox *B, const jeExtBox *MovingBox,
-											const jeVec3d *Start, const jeVec3d *End, 
-											jeFloat *T, jeVec3d *Normal )
+// JETAPI jeBoolean JETCC jeExtBox_Collision(	const jeExtBox *B, const jeExtBox *MovingBox,
+// 											const jeVec3d *Start, const jeVec3d *End, 
+// 											jeFloat *T, jeVec3d *Normal )
+// {
+// #ifndef JET64
+// 	jeFloat t;
+// 	jeExtBox xSweepBox,xMovingBox,*xMovingBoxPtr=&xMovingBox;
+// 	jeVec3d vPath,*vPathPtr=&vPath;
+// 	jeBoolean TestB;
+
+// 	assert(B != NULL);
+
+// 	// If there's no moving box, do a ray collision
+// 	if(MovingBox == NULL)
+// 		return jeExtBox_RayCollision(B,Start,End,T,Normal);
+
+// 	// If the boxes already overlap, we have to report no collision
+// 	// to be consistent with the rest of the engine collision calls.
+// 	xMovingBox = *MovingBox;  // Used later as well.
+// 	jeExtBox_Translate(&xMovingBox, Start->X, Start->Y, Start->Z);
+// 	if(jeExtBox_Intersection(B, &xMovingBox, NULL)) return JE_FALSE;	
+
+// 	// Verify the sweepbox intersects this box
+// 	jeExtBox_LinearSweep(MovingBox, Start, End, &xSweepBox);
+// 	if(!jeExtBox_Intersection(B, &xSweepBox, NULL)) return JE_FALSE;
+
+// 	jeVec3d_Subtract(End,Start,&vPath);
+
+// 	// CollisionTest X-Front
+// 	if (vPath.X<0.0f)
+// 	{
+// 		//t=(B->Max.X-xMovingBox.Min.X)/vPath.X;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xMovingBoxPtr
+// 			fld   _B _MAX _X
+// 			fsub  _XMOVINGBOX _MIN _X
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne    NoCollisionX1
+// 			fadd   _VPATH _X
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je   NoCollisionX1
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndX1
+// NoCollisionX1:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndX1:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xMovingBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xMovingBox.Max,&vPath,t,&vPoint2);
+// 			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)		
+// 			if (jeExtBox_asmCollisionTestX_(t, &vPath, B, &xMovingBox) )
+// 			{ 
+// 				if (Normal) jeVec3d_Set(Normal,1.0f,0.0f,0.0f);
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	} 
+// 	// CollisionTest X-Back
+// 	else if (vPath.X>0.0f)
+// 	{
+// 		//t=(B->Min.X-xMovingBox.Max.X)/vPath.X;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xMovingBoxPtr
+// 			fld   _B _MIN _X
+// 			fsub  _XMOVINGBOX _MAX _X
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je    NoCollisionX2
+// 			fadd  _VPATH _X
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionX2
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndX2
+// NoCollisionX2:
+// 			fcompp
+// 			mov   TestB,0
+// CTEndX2:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
+// 			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
+// 			if (jeExtBox_asmCollisionTestX_(t, &vPath, B, &xMovingBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,-1.0f,0.0f,0.0f);
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Y-Front
+// 	if (vPath.Y<0.0f)
+// 	{
+// 		//t=(B->Max.Y-xMovingBox.Min.Y)/vPath.Y;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xMovingBoxPtr
+// 			fld   _B _MAX _Y
+// 			fsub  _XMOVINGBOX _MIN _Y
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne    NoCollisionY1
+// 			fadd  _VPATH _Y
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je   NoCollisionY1
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndY1
+// NoCollisionY1:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndY1:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,bT,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,bT,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
+// 			if (jeExtBox_asmCollisionTestY_(t, &vPath, B, &xMovingBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,+1.0f,0.0f);
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Y-Back
+// 	else if (vPath.Y>0.0f)
+// 	{
+// 		//t=(B->Min.Y-xMovingBox.Max.Y)/vPath.Y;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xMovingBoxPtr
+// 			fld   _B _MIN _Y
+// 			fsub  _XMOVINGBOX _MAX _Y
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je    NoCollisionY2
+// 			fadd   _VPATH _Y
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionY2
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndY2
+// NoCollisionY2:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndY2:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
+// 			if (jeExtBox_asmCollisionTestY_(t, &vPath, B, &xMovingBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,-1.0f,0.0f);
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Z-Front
+// 	if (vPath.Z<0.0f)
+// 	{
+// 		//t=(B->Max.Z-xMovingBox.Min.Z)/vPath.Z;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xMovingBoxPtr
+// 			fld   _B _MAX _Z
+// 			fsub  _XMOVINGBOX _MIN _Z
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne    NoCollisionZ1
+// 			fadd   _VPATH _Z
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je   NoCollisionZ1
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndZ1
+// NoCollisionZ1:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndZ1:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
+// 			if (jeExtBox_asmCollisionTestZ_(t, &vPath, B, &xMovingBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,+1.0f);
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Z-Back
+// 	else if (vPath.Z>0.0f)
+// 	{
+// 		//t=(B->Min.Z-xMovingBox.Max.Z)/vPath.Z;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xMovingBoxPtr
+// 			fld   _B _MIN _Z
+// 			fsub  _XMOVINGBOX _MAX _Z
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je    NoCollisionZ2
+// 			fadd  _VPATH _Z
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionZ2
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndZ2
+// NoCollisionZ2:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndZ2:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
+// 			if (jeExtBox_asmCollisionTestZ_(t, &vPath, B, &xMovingBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,-1.0f);
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// #endif
+
+// 	return JE_FALSE;
+// }
+
+JETAPI jeBoolean JETCC jeExtBox_Collision(
+    const jeExtBox* B, 
+    const jeExtBox* MovingBox,
+    const jeVec3d* Start, 
+    const jeVec3d* End, 
+    jeFloat* T, 
+    jeVec3d* Normal)
 {
-#ifndef JET64
-	jeFloat t;
-	jeExtBox xSweepBox,xMovingBox,*xMovingBoxPtr=&xMovingBox;
-	jeVec3d vPath,*vPathPtr=&vPath;
-	jeBoolean TestB;
+    jeFloat t;
+    jeExtBox xSweepBox, xMovingBox;
+    jeVec3d vPath;
 
-	assert(B != NULL);
+    assert(B != NULL);
 
-	// If there's no moving box, do a ray collision
-	if(MovingBox == NULL)
-		return jeExtBox_RayCollision(B,Start,End,T,Normal);
+    // If there's no moving box, do a ray collision
+    if (MovingBox == NULL)
+        return jeExtBox_RayCollision(B, Start, End, T, Normal);
 
-	// If the boxes already overlap, we have to report no collision
-	// to be consistent with the rest of the engine collision calls.
-	xMovingBox = *MovingBox;  // Used later as well.
-	jeExtBox_Translate(&xMovingBox, Start->X, Start->Y, Start->Z);
-	if(jeExtBox_Intersection(B, &xMovingBox, NULL)) return JE_FALSE;	
+    // If the boxes already overlap, we have to report no collision
+    // to be consistent with the rest of the engine collision calls.
+    xMovingBox = *MovingBox;
+    jeExtBox_Translate(&xMovingBox, Start->X, Start->Y, Start->Z);
+    if (jeExtBox_Intersection(B, &xMovingBox, NULL)) 
+        return JE_FALSE;
 
-	// Verify the sweepbox intersects this box
-	jeExtBox_LinearSweep(MovingBox, Start, End, &xSweepBox);
-	if(!jeExtBox_Intersection(B, &xSweepBox, NULL)) return JE_FALSE;
+    // Verify the sweepbox intersects this box
+    jeExtBox_LinearSweep(MovingBox, Start, End, &xSweepBox);
+    if (!jeExtBox_Intersection(B, &xSweepBox, NULL)) 
+        return JE_FALSE;
 
-	jeVec3d_Subtract(End,Start,&vPath);
+    jeVec3d_Subtract(End, Start, &vPath);
 
-	// CollisionTest X-Front
-	if (vPath.X<0.0f)
-	{
-		//t=(B->Max.X-xMovingBox.Min.X)/vPath.X;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xMovingBoxPtr
-			fld   _B _MAX _X
-			fsub  _XMOVINGBOX _MIN _X
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne    NoCollisionX1
-			fadd   _VPATH _X
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je   NoCollisionX1
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndX1
-NoCollisionX1:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndX1:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xMovingBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xMovingBox.Max,&vPath,t,&vPoint2);
-			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)		
-			if (jeExtBox_asmCollisionTestX_(t, &vPath, B, &xMovingBox) )
-			{ 
-				if (Normal) jeVec3d_Set(Normal,1.0f,0.0f,0.0f);
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	} 
-	// CollisionTest X-Back
-	else if (vPath.X>0.0f)
-	{
-		//t=(B->Min.X-xMovingBox.Max.X)/vPath.X;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xMovingBoxPtr
-			fld   _B _MIN _X
-			fsub  _XMOVINGBOX _MAX _X
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je    NoCollisionX2
-			fadd  _VPATH _X
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionX2
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndX2
-NoCollisionX2:
-			fcompp
-			mov   TestB,0
-CTEndX2:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
-			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
-			if (jeExtBox_asmCollisionTestX_(t, &vPath, B, &xMovingBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,-1.0f,0.0f,0.0f);
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Y-Front
-	if (vPath.Y<0.0f)
-	{
-		//t=(B->Max.Y-xMovingBox.Min.Y)/vPath.Y;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xMovingBoxPtr
-			fld   _B _MAX _Y
-			fsub  _XMOVINGBOX _MIN _Y
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne    NoCollisionY1
-			fadd  _VPATH _Y
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je   NoCollisionY1
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndY1
-NoCollisionY1:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndY1:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,bT,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,bT,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
-			if (jeExtBox_asmCollisionTestY_(t, &vPath, B, &xMovingBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,+1.0f,0.0f);
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Y-Back
-	else if (vPath.Y>0.0f)
-	{
-		//t=(B->Min.Y-xMovingBox.Max.Y)/vPath.Y;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xMovingBoxPtr
-			fld   _B _MIN _Y
-			fsub  _XMOVINGBOX _MAX _Y
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je    NoCollisionY2
-			fadd   _VPATH _Y
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionY2
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndY2
-NoCollisionY2:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndY2:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
-			if (jeExtBox_asmCollisionTestY_(t, &vPath, B, &xMovingBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,-1.0f,0.0f);
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Z-Front
-	if (vPath.Z<0.0f)
-	{
-		//t=(B->Max.Z-xMovingBox.Min.Z)/vPath.Z;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xMovingBoxPtr
-			fld   _B _MAX _Z
-			fsub  _XMOVINGBOX _MIN _Z
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne    NoCollisionZ1
-			fadd   _VPATH _Z
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je   NoCollisionZ1
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndZ1
-NoCollisionZ1:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndZ1:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
-			if (jeExtBox_asmCollisionTestZ_(t, &vPath, B, &xMovingBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,+1.0f);
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Z-Back
-	else if (vPath.Z>0.0f)
-	{
-		//t=(B->Min.Z-xMovingBox.Max.Z)/vPath.Z;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xMovingBoxPtr
-			fld   _B _MIN _Z
-			fsub  _XMOVINGBOX _MAX _Z
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je    NoCollisionZ2
-			fadd  _VPATH _Z
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionZ2
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndZ2
-NoCollisionZ2:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndZ2:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath,t,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
-			if (jeExtBox_asmCollisionTestZ_(t, &vPath, B, &xMovingBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,-1.0f);
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	}
-#endif
+    // CollisionTest X-Front
+    if (vPath.X < 0.0f)
+    {
+        jeFloat dist = B->Max.X - xMovingBox.Min.X;
+        if (dist <= 0.0f && dist >= vPath.X)
+        {
+            t = dist / vPath.X;
+            if (jeExtBox_asmCollisionTestX_(t, &vPath, B, &xMovingBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 1.0f, 0.0f, 0.0f);
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
+    // CollisionTest X-Back
+    else if (vPath.X > 0.0f)
+    {
+        jeFloat dist = B->Min.X - xMovingBox.Max.X;
+        if (dist >= 0.0f && dist <= vPath.X)
+        {
+            t = dist / vPath.X;
+            if (jeExtBox_asmCollisionTestX_(t, &vPath, B, &xMovingBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, -1.0f, 0.0f, 0.0f);
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
 
-	return JE_FALSE;
+    // CollisionTest Y-Front
+    if (vPath.Y < 0.0f)
+    {
+        jeFloat dist = B->Max.Y - xMovingBox.Min.Y;
+        if (dist <= 0.0f && dist >= vPath.Y)
+        {
+            t = dist / vPath.Y;
+            if (jeExtBox_asmCollisionTestY_(t, &vPath, B, &xMovingBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, 1.0f, 0.0f);
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
+    // CollisionTest Y-Back
+    else if (vPath.Y > 0.0f)
+    {
+        jeFloat dist = B->Min.Y - xMovingBox.Max.Y;
+        if (dist >= 0.0f && dist <= vPath.Y)
+        {
+            t = dist / vPath.Y;
+            if (jeExtBox_asmCollisionTestY_(t, &vPath, B, &xMovingBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, -1.0f, 0.0f);
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
+
+    // CollisionTest Z-Front
+    if (vPath.Z < 0.0f)
+    {
+        jeFloat dist = B->Max.Z - xMovingBox.Min.Z;
+        if (dist <= 0.0f && dist >= vPath.Z)
+        {
+            t = dist / vPath.Z;
+            if (jeExtBox_asmCollisionTestZ_(t, &vPath, B, &xMovingBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, 0.0f, 1.0f);
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
+    // CollisionTest Z-Back
+    else if (vPath.Z > 0.0f)
+    {
+        jeFloat dist = B->Min.Z - xMovingBox.Max.Z;
+        if (dist >= 0.0f && dist <= vPath.Z)
+        {
+            t = dist / vPath.Z;
+            if (jeExtBox_asmCollisionTestZ_(t, &vPath, B, &xMovingBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, 0.0f, -1.0f);
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
+
+    return JE_FALSE;
 }
 
-#ifndef JET64
-#define _ASM_TEST2_(_P)																   \
-__asm	fld   _VPATH _P				/* |   vPath->_P								*/ \
-__asm	fmul  t						/* | t*vPath->_P								*/ \
-__asm	fld   _B _MAX _P 			/* | t*vPath->_P | B->Max._P					*/ \
-__asm	fsub  _XMOVINGBOX _MIN _P  	/* | t*vPath->_P | B->Max._P-xMovingBox->Min._P */ \
-__asm   fadd  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
-__asm	fcompp						/*												*/ \
-__asm	fnstsw ax					/*												*/ \
-__asm	test  ah,1h					/*												*/ \
-__asm	jne   NoCollision			/* !(xMovingBox->Min._P+t*vPath->_P<=B->Max._P) */ \
-									/*												*/ \
-__asm	fld   _VPATH2 _P			/* |   vPath2->_P								*/ \
-__asm	fmul  t						/* | t*vPath2->_P								*/ \
-__asm	fld   _B _MIN _P			/* | t*vPath2->_P | B->Min._P					*/ \
-__asm	fsub  _XMOVINGBOX _MAX _P	/* | t*vPath2->_P | B->Min._P-xMovingBox->Max._P*/ \
-__asm   fsub  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
-__asm	fcompp						/*												*/ \
-__asm	fnstsw ax					/*												*/ \
-__asm	test  ah,41h				/*												*/ \
-__asm	je    NoCollision			/* !(B->Min._P<=t*vPath2->_P+xMovingBox->Max._P)*/
-#endif
-#ifndef JET64
-static __inline jeBoolean jeExtBox_asmCollisionTestX2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
-													   const jeExtBox *B, jeExtBox *xMovingBox)
+// #ifndef JET64
+// #define _ASM_TEST2_(_P)																   \
+// __asm	fld   _VPATH _P				/* |   vPath->_P								*/ \
+// __asm	fmul  t						/* | t*vPath->_P								*/ \
+// __asm	fld   _B _MAX _P 			/* | t*vPath->_P | B->Max._P					*/ \
+// __asm	fsub  _XMOVINGBOX _MIN _P  	/* | t*vPath->_P | B->Max._P-xMovingBox->Min._P */ \
+// __asm   fadd  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
+// __asm	fcompp						/*												*/ \
+// __asm	fnstsw ax					/*												*/ \
+// __asm	test  ah,1h					/*												*/ \
+// __asm	jne   NoCollision			/* !(xMovingBox->Min._P+t*vPath->_P<=B->Max._P) */ \
+// 									/*												*/ \
+// __asm	fld   _VPATH2 _P			/* |   vPath2->_P								*/ \
+// __asm	fmul  t						/* | t*vPath2->_P								*/ \
+// __asm	fld   _B _MIN _P			/* | t*vPath2->_P | B->Min._P					*/ \
+// __asm	fsub  _XMOVINGBOX _MAX _P	/* | t*vPath2->_P | B->Min._P-xMovingBox->Max._P*/ \
+// __asm   fsub  JE_EXTBOX_FC_EPSILON  /*   IMPROTANT!!								*/ \
+// __asm	fcompp						/*												*/ \
+// __asm	fnstsw ax					/*												*/ \
+// __asm	test  ah,41h				/*												*/ \
+// __asm	je    NoCollision			/* !(B->Min._P<=t*vPath2->_P+xMovingBox->Max._P)*/
+// #endif
+// #ifndef JET64
+// static inline jeBoolean jeExtBox_asmCollisionTestX2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
+// 													   const jeExtBox *B, jeExtBox *xMovingBox)
+// {
+// 	__asm
+// 	{
+// 		mov   esi,vPath
+// 		mov   edi,B
+// 		mov   ebx,xMovingBox
+// 		mov   ecx,vPath2
+// 		_ASM_TEST2_(_Y)
+// 		_ASM_TEST2_(_Z)
+// 		mov   eax,1
+// 		jmp short End
+// NoCollision:
+// 		xor   eax,eax
+// End:
+// 	}
+// }
+
+// static inline jeBoolean jeExtBox_asmCollisionTestY2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
+// 													   const jeExtBox *B, jeExtBox *xMovingBox)
+// {
+// 	_asm
+// 	{
+// 		mov   esi,vPath
+// 		mov   edi,B
+// 		mov   ebx,xMovingBox
+// 		mov	  ecx,vPath2
+// 		_ASM_TEST2_(_X)
+// 		_ASM_TEST2_(_Z)		
+// 		mov   eax,1
+// 		jmp short End
+// NoCollision:
+// 		xor   eax,eax
+// End:
+// 	}
+// }
+
+// static inline jeBoolean jeExtBox_asmCollisionTestZ2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
+// 													   const jeExtBox *B, jeExtBox *xMovingBox)
+// {
+// 	_asm
+// 	{
+// 		mov   esi,vPath
+// 		mov   edi,B
+// 		mov   ebx,xMovingBox
+// 		mov   ecx,vPath2
+// 		_ASM_TEST2_(_X)
+// 		_ASM_TEST2_(_Y)		
+// 		mov   eax,1
+// 		jmp short End
+// NoCollision:
+// 		xor   eax,eax
+// End:
+// 	}
+// }
+// #endif
+
+static inline jeBoolean jeExtBox_asmCollisionTestX2_(
+    jeFloat t, 
+    const jeVec3d* vPath, 
+    const jeVec3d* vPath2,
+    const jeExtBox* B, 
+    const jeExtBox* xMovingBox)
 {
-	__asm
-	{
-		mov   esi,vPath
-		mov   edi,B
-		mov   ebx,xMovingBox
-		mov   ecx,vPath2
-		_ASM_TEST2_(_Y)
-		_ASM_TEST2_(_Z)
-		mov   eax,1
-		jmp short End
-NoCollision:
-		xor   eax,eax
-End:
-	}
+    // Test Y-axis
+    if ((B->Max.Y - xMovingBox->Min.Y + JE_EXTBOX_FC_EPSILON) < (t * vPath->Y)) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Y - xMovingBox->Max.Y - JE_EXTBOX_FC_EPSILON) > (t * vPath2->Y)) {
+        return JE_FALSE;
+    }
+
+    // Test Z-axis
+    if ((B->Max.Z - xMovingBox->Min.Z + JE_EXTBOX_FC_EPSILON) < (t * vPath->Z)) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Z - xMovingBox->Max.Z - JE_EXTBOX_FC_EPSILON) > (t * vPath2->Z)) {
+        return JE_FALSE;
+    }
+
+    return JE_TRUE;
 }
 
-static __inline jeBoolean jeExtBox_asmCollisionTestY2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
-													   const jeExtBox *B, jeExtBox *xMovingBox)
+static inline jeBoolean jeExtBox_asmCollisionTestY2_(
+    jeFloat t, 
+    const jeVec3d* vPath, 
+    const jeVec3d* vPath2,
+    const jeExtBox* B, 
+    const jeExtBox* xMovingBox)
 {
-	_asm
-	{
-		mov   esi,vPath
-		mov   edi,B
-		mov   ebx,xMovingBox
-		mov	  ecx,vPath2
-		_ASM_TEST2_(_X)
-		_ASM_TEST2_(_Z)		
-		mov   eax,1
-		jmp short End
-NoCollision:
-		xor   eax,eax
-End:
-	}
+    // Test X-axis
+    if ((B->Max.X - xMovingBox->Min.X + JE_EXTBOX_FC_EPSILON) < (t * vPath->X)) {
+        return JE_FALSE;
+    }
+    if ((B->Min.X - xMovingBox->Max.X - JE_EXTBOX_FC_EPSILON) > (t * vPath2->X)) {
+        return JE_FALSE;
+    }
+
+    // Test Z-axis
+    if ((B->Max.Z - xMovingBox->Min.Z + JE_EXTBOX_FC_EPSILON) < (t * vPath->Z)) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Z - xMovingBox->Max.Z - JE_EXTBOX_FC_EPSILON) > (t * vPath2->Z)) {
+        return JE_FALSE;
+    }
+
+    return JE_TRUE;
 }
 
-static __inline jeBoolean jeExtBox_asmCollisionTestZ2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
-													   const jeExtBox *B, jeExtBox *xMovingBox)
+static inline jeBoolean jeExtBox_asmCollisionTestZ2_(
+    jeFloat t, 
+    const jeVec3d* vPath, 
+    const jeVec3d* vPath2,
+    const jeExtBox* B, 
+    const jeExtBox* xMovingBox)
 {
-	_asm
-	{
-		mov   esi,vPath
-		mov   edi,B
-		mov   ebx,xMovingBox
-		mov   ecx,vPath2
-		_ASM_TEST2_(_X)
-		_ASM_TEST2_(_Y)		
-		mov   eax,1
-		jmp short End
-NoCollision:
-		xor   eax,eax
-End:
-	}
+    // Test X-axis
+    if ((B->Max.X - xMovingBox->Min.X + JE_EXTBOX_FC_EPSILON) < (t * vPath->X)) {
+        return JE_FALSE;
+    }
+    if ((B->Min.X - xMovingBox->Max.X - JE_EXTBOX_FC_EPSILON) > (t * vPath2->X)) {
+        return JE_FALSE;
+    }
+
+    // Test Y-axis
+    if ((B->Max.Y - xMovingBox->Min.Y + JE_EXTBOX_FC_EPSILON) < (t * vPath->Y)) {
+        return JE_FALSE;
+    }
+    if ((B->Min.Y - xMovingBox->Max.Y - JE_EXTBOX_FC_EPSILON) > (t * vPath2->Y)) {
+        return JE_FALSE;
+    }
+
+    return JE_TRUE;
 }
-#endif
+
 
 // Added by Icestorm
 // ----------------------------------------
@@ -1116,315 +1402,448 @@ End:
 //       if T is non-NULL, T is returned as 0..1 where 0 is a collision at Start, and 1 is a collision at End
 //       if Normal is non-NULL, Normal is the surfacenormal of the box where the collision occured.
 //       if Point is non-NULL, Point is a point of the surface where the collision occured.
-JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(	const jeExtBox *B, const jeVec3d *Pos,
-													const jeExtBox *StartBox, const jeExtBox *EndBox,
-													jeFloat *T, jeVec3d *Normal, jeVec3d *Point )
+// JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(	const jeExtBox *B, const jeVec3d *Pos,
+// 													const jeExtBox *StartBox, const jeExtBox *EndBox,
+// 													jeFloat *T, jeVec3d *Normal, jeVec3d *Point )
+// {
+// #ifndef JET64
+// 	jeFloat t;
+// 	jeExtBox xStartBox,xChangeBox,*xStartBoxPtr=&xStartBox;
+// 	jeVec3d vPath,vPath2,*vPathPtr=&vPath,*vPathPtr2=&vPath2;
+// 	jeBoolean TestB;
+
+// 	assert(B != NULL);
+// 	assert(StartBox != NULL);
+// 	assert(EndBox != NULL);
+
+// 	// If the boxes already overlap, we have to report no collision
+// 	// to be consistent with the rest of the engine collision calls.
+// 	xStartBox = *StartBox;  // Used later as well.
+// 	jeExtBox_Translate(&xStartBox, Pos->X, Pos->Y, Pos->Z);
+// 	if(jeExtBox_Intersection(B, &xStartBox, NULL)) return JE_FALSE;	
+
+// 	// Verify the sweepbox intersects this box
+// 	jeExtBox_Union(StartBox, EndBox, &xChangeBox);
+// 	if(!jeExtBox_Intersection(B, &xChangeBox, NULL)) return JE_FALSE;
+
+// 	jeVec3d_Subtract(&(EndBox->Min),&(StartBox->Min),&vPath);
+// 	jeVec3d_Subtract(&(EndBox->Max),&(StartBox->Max),&vPath2);
+
+// 	// CollisionTest X-Front
+// 	if (vPath.X<0.0f)
+// 	{
+// 		//t=(B->Max.X-xStartBox.Min.X)/vPath.X;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xStartBoxPtr
+// 			fld   _B _MAX _X
+// 			fsub  _XMOVINGBOX _MIN _X
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionX1
+// 			fadd  _VPATH _X
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je   NoCollisionX1
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndX1
+// NoCollisionX1:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndX1:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
+// 			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)		
+// 			if (jeExtBox_asmCollisionTestX2_(t, &vPath, &vPath2, B, &xStartBox) )
+// 			{ 
+// 				if (Normal) jeVec3d_Set(Normal,1.0f,0.0f,0.0f);
+// 				if (Point) *Point=B->Max;
+// 				if (T) *T=t;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	} 
+// 	// CollisionTest X-Back
+// 	if (vPath2.X>0.0f)
+// 	{
+// 		//t=(B->Min.X-xStartBox.Max.X)/vPath2.X;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr2
+// 			mov   ebx,xStartBoxPtr
+// 			fld   _B _MIN _X
+// 			fsub  _XMOVINGBOX _MAX _X
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je    NoCollisionX2
+// 			fadd  _VPATH _X
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionX2
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndX2
+// NoCollisionX2:
+// 			fcompp
+// 			mov   TestB,0
+// CTEndX2:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
+// 			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
+// 			if (jeExtBox_asmCollisionTestX2_(t, &vPath, &vPath2, B, &xStartBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,-1.0f,0.0f,0.0f);
+// 				if (T) *T=t;
+// 				if (Point) *Point=B->Min;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Y-Front
+// 	if (vPath.Y<0.0f)
+// 	{
+// 		//t=(B->Max.Y-xStartBox.Min.Y)/vPath.Y;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xStartBoxPtr
+// 			fld   _B _MAX _Y
+// 			fsub  _XMOVINGBOX _MIN _Y
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionY1
+// 			fadd  _VPATH _Y
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je   NoCollisionY1
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndY1
+// NoCollisionY1:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndY1:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,bT,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,bT,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
+// 			if (jeExtBox_asmCollisionTestY2_(t, &vPath, &vPath2, B, &xStartBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,+1.0f,0.0f);
+// 				if (T) *T=t;
+// 				if (Point) *Point=B->Max;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Y-Back
+// 	if (vPath2.Y>0.0f)
+// 	{
+// 		//t=(B->Min.Y-xStartBox.Max.Y)/vPath2.Y;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr2
+// 			mov   ebx,xStartBoxPtr
+// 			fld   _B _MIN _Y
+// 			fsub  _XMOVINGBOX _MAX _Y
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je    NoCollisionY2
+// 			fadd  _VPATH _Y
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionY2
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndY2
+// NoCollisionY2:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndY2:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
+// 			if (jeExtBox_asmCollisionTestY2_(t, &vPath, &vPath2, B, &xStartBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,-1.0f,0.0f);
+// 				if (T) *T=t;
+// 				if (Point) *Point=B->Min;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Z-Front
+// 	if (vPath.Z<0.0f)
+// 	{
+// 		//t=(B->Max.Z-xStartBox.Min.Z)/vPath.Z;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr
+// 			mov   ebx,xStartBoxPtr
+// 			fld   _B _MAX _Z
+// 			fsub  _XMOVINGBOX _MIN _Z
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionZ1
+// 			fadd  _VPATH _Z
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je   NoCollisionZ1
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndZ1
+// NoCollisionZ1:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndZ1:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
+// 			if (jeExtBox_asmCollisionTestZ2_(t, &vPath, &vPath2, B, &xStartBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,+1.0f);
+// 				if (T) *T=t;
+// 				if (Point) *Point=B->Max;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// 	// CollisionTest Z-Back
+// 	if (vPath2.Z>0.0f)
+// 	{
+// 		//t=(B->Min.Z-xStartBox.Max.Z)/vPath2.Z;
+// 		//if (t>=0 && t<=1)
+// 		TestB=JE_TRUE;
+// 		__asm 
+// 		{
+// 			mov   edi,B
+// 			mov   esi,vPathPtr2
+// 			mov   ebx,xStartBoxPtr
+// 			fld   _B _MIN _Z
+// 			fsub  _XMOVINGBOX _MAX _Z
+// 			fldz
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,41h
+// 			je    NoCollisionZ2
+// 			fadd  _VPATH _Z
+// 			fcom
+// 			fnstsw ax
+// 			test  ah,1h
+// 			jne   NoCollisionZ2
+// 			fdivp st(1),st
+// 			fstp  t
+// 			jmp   short CTEndZ2
+// NoCollisionZ2:
+// 			fcompp
+// 			xor   eax,eax
+// 			mov   TestB,0
+// CTEndZ2:
+// 		}
+// 		if(TestB)
+// 		{
+// 			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
+// 			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
+// 			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
+// 			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
+// 			if (jeExtBox_asmCollisionTestZ2_(t, &vPath, &vPath2, B, &xStartBox) )
+// 			{
+// 				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,-1.0f);
+// 				if (T) *T=t;
+// 				if (Point) *Point=B->Min;
+// 				return JE_TRUE;
+// 			}
+// 		}
+// 	}
+// #endif
+
+// 	return JE_FALSE;
+// }
+JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
+    const jeExtBox* B, 
+    const jeVec3d* Pos,
+    const jeExtBox* StartBox, 
+    const jeExtBox* EndBox,
+    jeFloat* T, 
+    jeVec3d* Normal, 
+    jeVec3d* Point)
 {
-#ifndef JET64
-	jeFloat t;
-	jeExtBox xStartBox,xChangeBox,*xStartBoxPtr=&xStartBox;
-	jeVec3d vPath,vPath2,*vPathPtr=&vPath,*vPathPtr2=&vPath2;
-	jeBoolean TestB;
+    jeFloat t;
+    jeExtBox xStartBox, xChangeBox;
+    jeVec3d vPath, vPath2;
 
-	assert(B != NULL);
-	assert(StartBox != NULL);
-	assert(EndBox != NULL);
+    assert(B != NULL);
+    assert(StartBox != NULL);
+    assert(EndBox != NULL);
 
-	// If the boxes already overlap, we have to report no collision
-	// to be consistent with the rest of the engine collision calls.
-	xStartBox = *StartBox;  // Used later as well.
-	jeExtBox_Translate(&xStartBox, Pos->X, Pos->Y, Pos->Z);
-	if(jeExtBox_Intersection(B, &xStartBox, NULL)) return JE_FALSE;	
+    // If the boxes already overlap, we have to report no collision
+    // to be consistent with the rest of the engine collision calls.
+    xStartBox = *StartBox;
+    jeExtBox_Translate(&xStartBox, Pos->X, Pos->Y, Pos->Z);
+    if (jeExtBox_Intersection(B, &xStartBox, NULL)) 
+        return JE_FALSE;
 
-	// Verify the sweepbox intersects this box
-	jeExtBox_Union(StartBox, EndBox, &xChangeBox);
-	if(!jeExtBox_Intersection(B, &xChangeBox, NULL)) return JE_FALSE;
+    // Verify the sweepbox intersects this box
+    jeExtBox_Union(StartBox, EndBox, &xChangeBox);
+    if (!jeExtBox_Intersection(B, &xChangeBox, NULL)) 
+        return JE_FALSE;
 
-	jeVec3d_Subtract(&(EndBox->Min),&(StartBox->Min),&vPath);
-	jeVec3d_Subtract(&(EndBox->Max),&(StartBox->Max),&vPath2);
+    jeVec3d_Subtract(&(EndBox->Min), &(StartBox->Min), &vPath);
+    jeVec3d_Subtract(&(EndBox->Max), &(StartBox->Max), &vPath2);
 
-	// CollisionTest X-Front
-	if (vPath.X<0.0f)
-	{
-		//t=(B->Max.X-xStartBox.Min.X)/vPath.X;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xStartBoxPtr
-			fld   _B _MAX _X
-			fsub  _XMOVINGBOX _MIN _X
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionX1
-			fadd  _VPATH _X
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je   NoCollisionX1
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndX1
-NoCollisionX1:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndX1:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
-			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)		
-			if (jeExtBox_asmCollisionTestX2_(t, &vPath, &vPath2, B, &xStartBox) )
-			{ 
-				if (Normal) jeVec3d_Set(Normal,1.0f,0.0f,0.0f);
-				if (Point) *Point=B->Max;
-				if (T) *T=t;
-				return JE_TRUE;
-			}
-		}
-	} 
-	// CollisionTest X-Back
-	if (vPath2.X>0.0f)
-	{
-		//t=(B->Min.X-xStartBox.Max.X)/vPath2.X;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr2
-			mov   ebx,xStartBoxPtr
-			fld   _B _MIN _X
-			fsub  _XMOVINGBOX _MAX _X
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je    NoCollisionX2
-			fadd  _VPATH _X
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionX2
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndX2
-NoCollisionX2:
-			fcompp
-			mov   TestB,0
-CTEndX2:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
-			//if (vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
-			if (jeExtBox_asmCollisionTestX2_(t, &vPath, &vPath2, B, &xStartBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,-1.0f,0.0f,0.0f);
-				if (T) *T=t;
-				if (Point) *Point=B->Min;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Y-Front
-	if (vPath.Y<0.0f)
-	{
-		//t=(B->Max.Y-xStartBox.Min.Y)/vPath.Y;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xStartBoxPtr
-			fld   _B _MAX _Y
-			fsub  _XMOVINGBOX _MIN _Y
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionY1
-			fadd  _VPATH _Y
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je   NoCollisionY1
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndY1
-NoCollisionY1:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndY1:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,bT,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,bT,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
-			if (jeExtBox_asmCollisionTestY2_(t, &vPath, &vPath2, B, &xStartBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,+1.0f,0.0f);
-				if (T) *T=t;
-				if (Point) *Point=B->Max;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Y-Back
-	if (vPath2.Y>0.0f)
-	{
-		//t=(B->Min.Y-xStartBox.Max.Y)/vPath2.Y;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr2
-			mov   ebx,xStartBoxPtr
-			fld   _B _MIN _Y
-			fsub  _XMOVINGBOX _MAX _Y
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je    NoCollisionY2
-			fadd  _VPATH _Y
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionY2
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndY2
-NoCollisionY2:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndY2:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Z<=B->Max.Z && B->Min.Z<=vPoint2.Z)
-			if (jeExtBox_asmCollisionTestY2_(t, &vPath, &vPath2, B, &xStartBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,-1.0f,0.0f);
-				if (T) *T=t;
-				if (Point) *Point=B->Min;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Z-Front
-	if (vPath.Z<0.0f)
-	{
-		//t=(B->Max.Z-xStartBox.Min.Z)/vPath.Z;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr
-			mov   ebx,xStartBoxPtr
-			fld   _B _MAX _Z
-			fsub  _XMOVINGBOX _MIN _Z
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionZ1
-			fadd  _VPATH _Z
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je   NoCollisionZ1
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndZ1
-NoCollisionZ1:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndZ1:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
-			if (jeExtBox_asmCollisionTestZ2_(t, &vPath, &vPath2, B, &xStartBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,+1.0f);
-				if (T) *T=t;
-				if (Point) *Point=B->Max;
-				return JE_TRUE;
-			}
-		}
-	}
-	// CollisionTest Z-Back
-	if (vPath2.Z>0.0f)
-	{
-		//t=(B->Min.Z-xStartBox.Max.Z)/vPath2.Z;
-		//if (t>=0 && t<=1)
-		TestB=JE_TRUE;
-		__asm 
-		{
-			mov   edi,B
-			mov   esi,vPathPtr2
-			mov   ebx,xStartBoxPtr
-			fld   _B _MIN _Z
-			fsub  _XMOVINGBOX _MAX _Z
-			fldz
-			fcom
-			fnstsw ax
-			test  ah,41h
-			je    NoCollisionZ2
-			fadd  _VPATH _Z
-			fcom
-			fnstsw ax
-			test  ah,1h
-			jne   NoCollisionZ2
-			fdivp st(1),st
-			fstp  t
-			jmp   short CTEndZ2
-NoCollisionZ2:
-			fcompp
-			xor   eax,eax
-			mov   TestB,0
-CTEndZ2:
-		}
-		if(TestB)
-		{
-			//jeVec3d_AddScaled(&xStartBox.Min,&vPath,t,&vPoint);
-			//jeVec3d_AddScaled(&xStartBox.Max,&vPath2,t,&vPoint2);
-			//if (vPoint.X<=B->Max.X && B->Min.X<=vPoint2.X &&
-			//	vPoint.Y<=B->Max.Y && B->Min.Y<=vPoint2.Y)
-			if (jeExtBox_asmCollisionTestZ2_(t, &vPath, &vPath2, B, &xStartBox) )
-			{
-				if (Normal) jeVec3d_Set(Normal,0.0f,0.0f,-1.0f);
-				if (T) *T=t;
-				if (Point) *Point=B->Min;
-				return JE_TRUE;
-			}
-		}
-	}
-#endif
+    // CollisionTest X-Front
+    if (vPath.X < 0.0f)
+    {
+        jeFloat dist = B->Max.X - xStartBox.Min.X;
+        if (dist <= 0.0f && dist >= vPath.X)
+        {
+            t = dist / vPath.X;
+            if (jeExtBox_asmCollisionTestX2_(t, &vPath, &vPath2, B, &xStartBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 1.0f, 0.0f, 0.0f);
+                if (Point) *Point = B->Max;
+                if (T) *T = t;
+                return JE_TRUE;
+            }
+        }
+    }
+    // CollisionTest X-Back
+    if (vPath2.X > 0.0f)
+    {
+        jeFloat dist = B->Min.X - xStartBox.Max.X;
+        if (dist >= 0.0f && dist <= vPath2.X)
+        {
+            t = dist / vPath2.X;
+            if (jeExtBox_asmCollisionTestX2_(t, &vPath, &vPath2, B, &xStartBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, -1.0f, 0.0f, 0.0f);
+                if (T) *T = t;
+                if (Point) *Point = B->Min;
+                return JE_TRUE;
+            }
+        }
+    }
 
-	return JE_FALSE;
+    // CollisionTest Y-Front
+    if (vPath.Y < 0.0f)
+    {
+        jeFloat dist = B->Max.Y - xStartBox.Min.Y;
+        if (dist <= 0.0f && dist >= vPath.Y)
+        {
+            t = dist / vPath.Y;
+            if (jeExtBox_asmCollisionTestY2_(t, &vPath, &vPath2, B, &xStartBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, 1.0f, 0.0f);
+                if (T) *T = t;
+                if (Point) *Point = B->Max;
+                return JE_TRUE;
+            }
+        }
+    }
+    // CollisionTest Y-Back
+    if (vPath2.Y > 0.0f)
+    {
+        jeFloat dist = B->Min.Y - xStartBox.Max.Y;
+        if (dist >= 0.0f && dist <= vPath2.Y)
+        {
+            t = dist / vPath2.Y;
+            if (jeExtBox_asmCollisionTestY2_(t, &vPath, &vPath2, B, &xStartBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, -1.0f, 0.0f);
+                if (T) *T = t;
+                if (Point) *Point = B->Min;
+                return JE_TRUE;
+            }
+        }
+    }
+
+    // CollisionTest Z-Front
+    if (vPath.Z < 0.0f)
+    {
+        jeFloat dist = B->Max.Z - xStartBox.Min.Z;
+        if (dist <= 0.0f && dist >= vPath.Z)
+        {
+            t = dist / vPath.Z;
+            if (jeExtBox_asmCollisionTestZ2_(t, &vPath, &vPath2, B, &xStartBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, 0.0f, 1.0f);
+                if (T) *T = t;
+                if (Point) *Point = B->Max;
+                return JE_TRUE;
+            }
+        }
+    }
+    // CollisionTest Z-Back
+    if (vPath2.Z > 0.0f)
+    {
+        jeFloat dist = B->Min.Z - xStartBox.Max.Z;
+        if (dist >= 0.0f && dist <= vPath2.Z)
+        {
+            t = dist / vPath2.Z;
+            if (jeExtBox_asmCollisionTestZ2_(t, &vPath, &vPath2, B, &xStartBox))
+            {
+                if (Normal) jeVec3d_Set(Normal, 0.0f, 0.0f, -1.0f);
+                if (T) *T = t;
+                if (Point) *Point = B->Min;
+                return JE_TRUE;
+            }
+        }
+    }
+
+    return JE_FALSE;
 }

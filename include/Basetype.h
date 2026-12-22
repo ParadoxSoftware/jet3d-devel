@@ -42,11 +42,15 @@
 #define	JETCF	__fastcall
 #define	JETCC	__stdcall
 
-// paradoxnj - We don't care about static libs.  Changed to conventional DLL export
+// Support Linux
+#ifdef WIN32
 #ifdef JETENGINE_EXPORTS
 #define JETAPI					_declspec(dllexport)
 #else
 #define JETAPI					_declspec(dllimport)
+#endif
+#else
+#define JETAPI					extern
 #endif
 
 #define JETLINE __inline //added (cyrius)
