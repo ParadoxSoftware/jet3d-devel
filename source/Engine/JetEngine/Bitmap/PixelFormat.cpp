@@ -23,7 +23,7 @@
 this code only work on Intel-Endian crap.
 
 	{
-	uint32 x = (('A'<<24) + ('B'<<16) + ('C'<<8) + 'D');
+	uint32_t x = (('A'<<24) + ('B'<<16) + ('C'<<8) + 'D');
 
 		assert( memcmp(&x,"DCBA",4) == 0 );
 	}
@@ -50,7 +50,7 @@ extern const jePixelFormat_Operations * jePixelFormat_Operations_Array;
 
 /*}{****************************************************************************************/
 
-JETAPI uint32 JETCC jePixelFormat_ComposePixel(jePixelFormat Format,int R,int G,int B,int A)
+JETAPI uint32_t JETCC jePixelFormat_ComposePixel(jePixelFormat Format,int R,int G,int B,int A)
 {
 const jePixelFormat_Operations * ops;
 	ops = &jePixelFormat_Operations_Array[Format];
@@ -59,7 +59,7 @@ const jePixelFormat_Operations * ops;
 	return ops->ComposePixel(R,G,B,A);
 }
 
-JETAPI void JETCC jePixelFormat_DecomposePixel(jePixelFormat Format,uint32 Pixel,int *R,int *G,int *B,int *A)
+JETAPI void JETCC jePixelFormat_DecomposePixel(jePixelFormat Format,uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 const jePixelFormat_Operations * ops;
 	ops = &jePixelFormat_Operations_Array[Format];
@@ -68,7 +68,7 @@ const jePixelFormat_Operations * ops;
 	ops->DecomposePixel(Pixel,R,G,B,A);
 }
 
-JETAPI uint32 JETCC jePixelFormat_GetPixel(jePixelFormat Format,uint8 **ppData)
+JETAPI uint32_t JETCC jePixelFormat_GetPixel(jePixelFormat Format,uint8_t **ppData)
 {
 const jePixelFormat_Operations * ops;
 	ops = &jePixelFormat_Operations_Array[Format];
@@ -77,7 +77,7 @@ const jePixelFormat_Operations * ops;
 	return ops->GetPixel(ppData);
 }
 
-JETAPI void JETCC jePixelFormat_PutPixel(jePixelFormat Format,uint8 **ppData,uint32 Pixel)
+JETAPI void JETCC jePixelFormat_PutPixel(jePixelFormat Format,uint8_t **ppData,uint32_t Pixel)
 {
 const jePixelFormat_Operations * ops;
 	ops = &jePixelFormat_Operations_Array[Format];
@@ -86,7 +86,7 @@ const jePixelFormat_Operations * ops;
 	ops->PutPixel(ppData,Pixel);
 }
 
-JETAPI void JETCC jePixelFormat_GetColor(jePixelFormat Format,uint8 **ppData,int *R,int *G,int *B,int *A)
+JETAPI void JETCC jePixelFormat_GetColor(jePixelFormat Format,uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 const jePixelFormat_Operations * ops;
 	ops = &jePixelFormat_Operations_Array[Format];
@@ -94,7 +94,7 @@ const jePixelFormat_Operations * ops;
 	assert(ops->GetColor);
 	ops->GetColor(ppData,R,G,B,A);
 }
-JETAPI void JETCC jePixelFormat_PutColor(jePixelFormat Format,uint8 **ppData,int R,int G,int B,int A)
+JETAPI void JETCC jePixelFormat_PutColor(jePixelFormat Format,uint8_t **ppData,int R,int G,int B,int A)
 {
 const jePixelFormat_Operations * ops;
 	ops = &jePixelFormat_Operations_Array[Format];
@@ -105,7 +105,7 @@ const jePixelFormat_Operations * ops;
 
 /*}{****************************************************************************************/
 
-JETAPI uint32 JETCC jePixelFormat_ConvertPixel(jePixelFormat Format,uint32 Pixel,jePixelFormat ToFormat)
+JETAPI uint32_t JETCC jePixelFormat_ConvertPixel(jePixelFormat Format,uint32_t Pixel,jePixelFormat ToFormat)
 {
 int R,G,B,A;
 		jePixelFormat_DecomposePixel(Format,Pixel,&R,&G,&B,&A);
@@ -142,9 +142,9 @@ JETAPI jeBoolean JETCC jePixelFormat_HasAlpha(  jePixelFormat Format )
 return jePixelFormat_Operations_Array[Format].AMask;
 }
 
-static int NumBitsOn(uint32 val)
+static int NumBitsOn(uint32_t val)
 {
-uint32 count = 0;
+uint32_t count = 0;
 	while(val)
 	{
 		count += val&1;
@@ -189,37 +189,37 @@ JETAPI jeBoolean JETCC jePixelFormat_IsValid(jePixelFormat Format)
 
 /*}{****************************************************************************************/
 
-uint32	GetPixel_8bit(uint8 **ppData)
+uint32_t	GetPixel_8bit(uint8_t **ppData)
 {
-uint32 pel;
-	pel = *((uint8 *)(*ppData));
+uint32_t pel;
+	pel = *((uint8_t *)(*ppData));
 	(*ppData) += 1;
 return pel;
 }
 
-void	PutPixel_8bit(uint8 **ppData,uint32 Pixel)
+void	PutPixel_8bit(uint8_t **ppData,uint32_t Pixel)
 {
-	*((uint8 *)(*ppData)) = (uint8)Pixel;
+	*((uint8_t *)(*ppData)) = (uint8_t)Pixel;
 	(*ppData) += 1;
 }
 
-uint32	GetPixel_16bit(uint8 **ppData)
+uint32_t	GetPixel_16bit(uint8_t **ppData)
 {
-uint32 pel;
-	pel = *((uint16 *)(*ppData));
+uint32_t pel;
+	pel = *((uint16_t *)(*ppData));
 	(*ppData) += 2;
 return pel;
 }
 
-void	PutPixel_16bit(uint8 **ppData,uint32 Pixel)
+void	PutPixel_16bit(uint8_t **ppData,uint32_t Pixel)
 {
-	*((uint16 *)(*ppData)) = (uint16)Pixel;
+	*((uint16_t *)(*ppData)) = (uint16_t)Pixel;
 	(*ppData) += 2;
 }
 
-uint32	GetPixel_24bit(uint8 **ppData)
+uint32_t	GetPixel_24bit(uint8_t **ppData)
 {
-uint32 pel;
+uint32_t pel;
 	pel  = (*ppData)[0] <<16;
 	pel += (*ppData)[1] << 8;
 	pel += (*ppData)[2];
@@ -227,25 +227,25 @@ uint32 pel;
 return pel;
 }
 
-void	PutPixel_24bit(uint8 **ppData,uint32 Pixel)
+void	PutPixel_24bit(uint8_t **ppData,uint32_t Pixel)
 {
-	(*ppData)[0] = (uint8)(Pixel>>16);
-	(*ppData)[1] = (uint8)(Pixel>>8);
-	(*ppData)[2] = (uint8)(Pixel);
+	(*ppData)[0] = (uint8_t)(Pixel>>16);
+	(*ppData)[1] = (uint8_t)(Pixel>>8);
+	(*ppData)[2] = (uint8_t)(Pixel);
 	(*ppData) += 3;
 }
 
-uint32	GetPixel_32bit(uint8 **ppData)
+uint32_t	GetPixel_32bit(uint8_t **ppData)
 {
-uint32 pel;
-	pel = *((uint32 *)(*ppData));
+uint32_t pel;
+	pel = *((uint32_t *)(*ppData));
 	(*ppData) += 4;
 return pel;
 }
 
-void	PutPixel_32bit(uint8 **ppData,uint32 Pixel)
+void	PutPixel_32bit(uint8_t **ppData,uint32_t Pixel)
 {
-	*((uint32 *)(*ppData)) = (uint32)Pixel;
+	*((uint32_t *)(*ppData)) = (uint32_t)Pixel;
 	(*ppData) += 4;
 }
 
@@ -254,18 +254,18 @@ void	PutPixel_32bit(uint8 **ppData,uint32 Pixel)
 //#define RGB_to_Gray(R,G,B)	((R + G + B)/3)
 #define RGB_to_Gray(R,G,B)	max(max(R,G),B)
 
-uint32	Compose_8bitGray   (int R,int G,int B,int A)
+uint32_t	Compose_8bitGray   (int R,int G,int B,int A)
 {
-return (uint32)RGB_to_Gray(R,G,B);
+return (uint32_t)RGB_to_Gray(R,G,B);
 }
 
-void	Decompose_8bitGray (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_8bitGray (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*R = *G = *B = (int)Pixel;
 	*A = 255;
 }
 
-void	Get_8bitGray(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_8bitGray(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 int V;
 	V = **ppData;
@@ -273,7 +273,7 @@ int V;
 	*R = *G = *B = V; *A = 255;
 }
 
-void	Put_8bitGray(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_8bitGray(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 int V;
 	V = RGB_to_Gray(R,G,B);
@@ -283,32 +283,32 @@ int V;
 
 /*}{****************************************************************************************/
 
-uint32	Compose_nada   (int R,int G,int B,int A)
+uint32_t	Compose_nada   (int R,int G,int B,int A)
 {
 return 0;
 }
 
-void	Decompose_nada (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_nada (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 }
 
-void	Get_nada(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_nada(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 }
 
-void	Put_nada(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_nada(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 }
 
 /*}{****************************************************************************************/
 
-uint32	Compose_555rgb   (int R,int G,int B,int A)
+uint32_t	Compose_555rgb   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	( ((R>>3)<<10) + ((G>>3)<<5) + ((B>>3)) );
 }
 
-void	Decompose_555rgb (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_555rgb (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*R = ((Pixel & 0x7C00)>>7) + 4;
 	*G = ((Pixel & 0x03E0)>>2) + 4;
@@ -316,10 +316,10 @@ void	Decompose_555rgb (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Get_555rgb(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_555rgb(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint16 Pixel;
-	Pixel = *((uint16 *)*ppData);
+uint16_t Pixel;
+	Pixel = *((uint16_t *)*ppData);
 	(*ppData) += 2;
 	*R = ((Pixel & 0x7C00)>>7) + 4;
 	*G = ((Pixel & 0x03E0)>>2) + 4;
@@ -327,21 +327,21 @@ uint16 Pixel;
 	*A = 255;
 }
 
-void	Put_555rgb(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_555rgb(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint16 Pixel;
+uint16_t Pixel;
 	Pixel = ( ((R>>3)<<10) + ((G>>3)<<5) + ((B>>3)) );
-	*((uint16 *)*ppData) = Pixel;
+	*((uint16_t *)*ppData) = Pixel;
 	(*ppData) += 2;
 }
 
-uint32	Compose_555bgr   (int R,int G,int B,int A)
+uint32_t	Compose_555bgr   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	( ((B>>3)<<10) + ((G>>3)<<5) + ((R>>3)) );
 }
 
-void	Decompose_555bgr (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_555bgr (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*B = ((Pixel & 0x7C00)>>7) + 4;
 	*G = ((Pixel & 0x03E0)>>2) + 4;
@@ -349,10 +349,10 @@ void	Decompose_555bgr (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Get_555bgr(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_555bgr(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint16 Pixel;
-	Pixel = *((uint16 *)*ppData);
+uint16_t Pixel;
+	Pixel = *((uint16_t *)*ppData);
 	(*ppData) += 2;
 	*B = ((Pixel & 0x7C00)>>7) + 4;
 	*G = ((Pixel & 0x03E0)>>2) + 4;
@@ -360,24 +360,24 @@ uint16 Pixel;
 	*A = 255;
 }
 
-void	Put_555bgr(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_555bgr(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint16 Pixel;
+uint16_t Pixel;
 	Pixel = ( ((B>>3)<<10) + ((G>>3)<<5) + ((R>>3)) );
-	*((uint16 *)*ppData) = Pixel;
+	*((uint16_t *)*ppData) = Pixel;
 	(*ppData) += 2;
 }
 
 
 /*}{****************************************************************************************/
 
-uint32	Compose_565rgb   (int R,int G,int B,int A)
+uint32_t	Compose_565rgb   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	( ((R>>3)<<11) + ((G>>2)<<5) + ((B>>3)) );
 }
 
-void	Decompose_565rgb (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_565rgb (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*R = ((Pixel & 0xF800)>>8) + 4;
 	*G = ((Pixel & 0x07E0)>>3) + 2;
@@ -385,10 +385,10 @@ void	Decompose_565rgb (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Get_565rgb(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_565rgb(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint16 Pixel;
-	Pixel = *((uint16 *)*ppData);
+uint16_t Pixel;
+	Pixel = *((uint16_t *)*ppData);
 	(*ppData) += 2;
 	*R = ((Pixel & 0xF800)>>8) + 4;
 	*G = ((Pixel & 0x07E0)>>3) + 2;
@@ -396,21 +396,21 @@ uint16 Pixel;
 	*A = 255;
 }
 
-void	Put_565rgb(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_565rgb(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint16 Pixel;
+uint16_t Pixel;
 	Pixel = ( ((R>>3)<<11) + ((G>>2)<<5) + ((B>>3)) );
-	*((uint16 *)*ppData) = Pixel;
+	*((uint16_t *)*ppData) = Pixel;
 	(*ppData) += 2;
 }
 
-uint32	Compose_565bgr   (int R,int G,int B,int A)
+uint32_t	Compose_565bgr   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	( ((B>>3)<<11) + ((G>>2)<<5) + ((R>>3)) );
 }
 
-void	Decompose_565bgr (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_565bgr (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*B = ((Pixel & 0xF800)>>8) + 4;
 	*G = ((Pixel & 0x07E0)>>3) + 2;
@@ -418,10 +418,10 @@ void	Decompose_565bgr (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Get_565bgr(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_565bgr(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint16 Pixel;
-	Pixel = *((uint16 *)*ppData);
+uint16_t Pixel;
+	Pixel = *((uint16_t *)*ppData);
 	(*ppData) += 2;
 	*B = ((Pixel & 0xF800)>>8) + 4;
 	*G = ((Pixel & 0x07E0)>>3) + 2;
@@ -429,23 +429,23 @@ uint16 Pixel;
 	*A = 255;
 }
 
-void	Put_565bgr(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_565bgr(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint16 Pixel;
+uint16_t Pixel;
 	Pixel = ( ((B>>3)<<11) + ((G>>2)<<5) + ((R>>3)) );
-	*((uint16 *)*ppData) = Pixel;
+	*((uint16_t *)*ppData) = Pixel;
 	(*ppData) += 2;
 }
 
 /*}{****************************************************************************************/
 
-uint32	Compose_4444   (int R,int G,int B,int A)
+uint32_t	Compose_4444   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B && (A&0xFF) == A );
 	return	((A>>4)<<12) + ((R>>4)<<8) + ((G>>4)<<4) + (B>>4);
 }
 
-void	Decompose_4444 (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_4444 (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = ((Pixel & 0xF000)>>8);
 	*R = ((Pixel & 0x0F00)>>4) + 8;
@@ -453,10 +453,10 @@ void	Decompose_4444 (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*B = ((Pixel & 0x000F)<<4) + 8;
 }
 
-void	Get_4444(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_4444(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint16 Pixel;
-	Pixel = *((uint16 *)*ppData);
+uint16_t Pixel;
+	Pixel = *((uint16_t *)*ppData);
 	(*ppData) += 2;
 	*A = ((Pixel & 0xF000)>>8);
 	*R = ((Pixel & 0x0F00)>>4) + 8;
@@ -464,21 +464,21 @@ uint16 Pixel;
 	*B = ((Pixel & 0x000F)<<4) + 8;
 }
 
-void	Put_4444(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_4444(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint16 Pixel;
+uint16_t Pixel;
 	Pixel = ((A>>4)<<12) + ((R>>4)<<8) + ((G>>4)<<4) + (B>>4);
-	*((uint16 *)*ppData) = Pixel;
+	*((uint16_t *)*ppData) = Pixel;
 	(*ppData) += 2;
 }
 
-uint32	Compose_1555   (int R,int G,int B,int A)
+uint32_t	Compose_1555   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B && (A&0xFF) == A );
 	return	((A>>7)<<15) + ((R>>3)<<10) + ((G>>3)<<5) + ((B>>3)) ;
 }
 
-void	Decompose_1555 (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_1555 (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*R = ((Pixel & 0x7C00)>>7) + 4;
 	*G = ((Pixel & 0x03E0)>>2) + 4;
@@ -486,10 +486,10 @@ void	Decompose_1555 (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*A = (Pixel>>15)<<7;
 }
 
-void	Get_1555(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_1555(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint16 Pixel;
-	Pixel = *((uint16 *)*ppData);
+uint16_t Pixel;
+	Pixel = *((uint16_t *)*ppData);
 	(*ppData) += 2;
 	*R = ((Pixel & 0x7C00)>>7) + 4;
 	*G = ((Pixel & 0x03E0)>>2) + 4;
@@ -497,24 +497,24 @@ uint16 Pixel;
 	*A = (Pixel>>15)<<7;
 }
 
-void	Put_1555(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_1555(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint16 Pixel;
+uint16_t Pixel;
 	Pixel = ((A>>7)<<15) + ( ((R>>3)<<10) + ((G>>3)<<5) + ((B>>3)) );
-	*((uint16 *)*ppData) = Pixel;
+	*((uint16_t *)*ppData) = Pixel;
 	(*ppData) += 2;
 }
 
 
 /*}{****************************************************************************************/
 
-uint32	Compose_24rgb   (int R,int G,int B,int A)
+uint32_t	Compose_24rgb   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	(R<<16) + (G<<8) + B;
 }
 
-void	Decompose_24rgb (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_24rgb (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = 255;
 	*R = (Pixel>>16)&0xFF;
@@ -522,9 +522,9 @@ void	Decompose_24rgb (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*B = (Pixel)&0xFF;
 }
 
-void	Get_24rgb(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_24rgb(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint8 * ptr = *ppData;
+uint8_t * ptr = *ppData;
 	*R = ptr[0];
 	*G = ptr[1];
 	*B = ptr[2];
@@ -532,22 +532,22 @@ uint8 * ptr = *ppData;
 	*ppData = ptr + 3;
 }
 
-void	Put_24rgb(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_24rgb(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint8 * ptr = *ppData;
+uint8_t * ptr = *ppData;
 	ptr[0] = R;
 	ptr[1] = G;
 	ptr[2] = B;
 	*ppData = ptr + 3;
 }
 
-uint32	Compose_24bgr   (int R,int G,int B,int A)
+uint32_t	Compose_24bgr   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	(B<<16) + (G<<8) + R;
 }
 
-void	Decompose_24bgr (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_24bgr (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = 255;
 	*B = (Pixel>>16)&0xFF;
@@ -555,9 +555,9 @@ void	Decompose_24bgr (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*R = (Pixel)&0xFF;
 }
 
-void	Get_24bgr(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_24bgr(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
-uint8 * ptr = *ppData;
+uint8_t * ptr = *ppData;
 	*B = ptr[0];
 	*G = ptr[1];
 	*R = ptr[2];
@@ -565,9 +565,9 @@ uint8 * ptr = *ppData;
 	*ppData = ptr + 3;
 }
 
-void	Put_24bgr(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_24bgr(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
-uint8 * ptr = *ppData;
+uint8_t * ptr = *ppData;
 	ptr[0] = B;
 	ptr[1] = G;
 	ptr[2] = R;
@@ -578,13 +578,13 @@ uint8 * ptr = *ppData;
 
 // RGBX in 32 bit is XBGR in bytes !!!
 
-uint32	Compose_32rgbx   (int R,int G,int B,int A)
+uint32_t	Compose_32rgbx   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	(R<<24) + (G<<16) + (B<<8);
 }
 
-void	Decompose_32rgbx (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32rgbx (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = 255;
 	*R = (Pixel>>24)&0xFF;
@@ -592,7 +592,7 @@ void	Decompose_32rgbx (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*B = (Pixel>> 8)&0xFF;
 }
 
-void	Get_32rgbx(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32rgbx(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	(*ppData) += 1;
 	*B = **ppData; (*ppData) += 1;
@@ -601,7 +601,7 @@ void	Get_32rgbx(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Put_32rgbx(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32rgbx(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	(*ppData) += 1;
 	**ppData = B; (*ppData) += 1;
@@ -609,13 +609,13 @@ void	Put_32rgbx(uint8 **ppData,int  R,int  G,int  B,int  A)
 	**ppData = R; (*ppData) += 1;
 }
 
-uint32	Compose_32xrgb   (int R,int G,int B,int A)
+uint32_t	Compose_32xrgb   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	(R<<16) + (G<<8) + (B);
 }
 
-void	Decompose_32xrgb (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32xrgb (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = 255;
 	*R = (Pixel>>16)&0xFF;
@@ -623,7 +623,7 @@ void	Decompose_32xrgb (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*B = (Pixel   )&0xFF;
 }
 
-void	Get_32xrgb(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32xrgb(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	*B = **ppData; (*ppData) += 1;
 	*G = **ppData; (*ppData) += 1;
@@ -632,7 +632,7 @@ void	Get_32xrgb(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Put_32xrgb(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32xrgb(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	**ppData = B; (*ppData) += 1;
 	**ppData = G; (*ppData) += 1;
@@ -640,13 +640,13 @@ void	Put_32xrgb(uint8 **ppData,int  R,int  G,int  B,int  A)
 	(*ppData) += 1;
 }
 
-uint32	Compose_32bgrx   (int R,int G,int B,int A)
+uint32_t	Compose_32bgrx   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	(B<<24) + (G<<16) + (R<<8);
 }
 
-void	Decompose_32bgrx (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32bgrx (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = 255;
 	*B = (Pixel>>24)&0xFF;
@@ -654,7 +654,7 @@ void	Decompose_32bgrx (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*R = (Pixel>> 8)&0xFF;
 }
 
-void	Get_32bgrx(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32bgrx(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	(*ppData) += 1;
 	*R = **ppData; (*ppData) += 1;
@@ -663,7 +663,7 @@ void	Get_32bgrx(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Put_32bgrx(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32bgrx(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	(*ppData) += 1;
 	**ppData = R; (*ppData) += 1;
@@ -671,13 +671,13 @@ void	Put_32bgrx(uint8 **ppData,int  R,int  G,int  B,int  A)
 	**ppData = B; (*ppData) += 1;
 }
 
-uint32	Compose_32xbgr   (int R,int G,int B,int A)
+uint32_t	Compose_32xbgr   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B );
 	return	(B<<16) + (G<<8) + (R);
 }
 
-void	Decompose_32xbgr (uint32 Pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32xbgr (uint32_t Pixel,int *R,int *G,int *B,int *A)
 {
 	*A = 255;
 	*B = (Pixel>>16)&0xFF;
@@ -685,7 +685,7 @@ void	Decompose_32xbgr (uint32 Pixel,int *R,int *G,int *B,int *A)
 	*R = (Pixel   )&0xFF;
 }
 
-void	Get_32xbgr(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32xbgr(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	*R = **ppData; (*ppData) += 1;
 	*G = **ppData; (*ppData) += 1;
@@ -694,7 +694,7 @@ void	Get_32xbgr(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*A = 255;
 }
 
-void	Put_32xbgr(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32xbgr(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	**ppData = R; (*ppData) += 1;
 	**ppData = G; (*ppData) += 1;
@@ -704,13 +704,13 @@ void	Put_32xbgr(uint8 **ppData,int  R,int  G,int  B,int  A)
 
 /*}{****************************************************************************************/
 
-uint32	Compose_32rgba   (int R,int G,int B,int A)
+uint32_t	Compose_32rgba   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B && (A&0xFF) == A );
 	return	(R<<24) + (G<<16) + (B<<8) + A;
 }
 
-void	Decompose_32rgba (uint32 pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32rgba (uint32_t pixel,int *R,int *G,int *B,int *A)
 {
 	*R = (pixel>>24)&0xFF;
 	*G = (pixel>>16)&0xFF;
@@ -718,7 +718,7 @@ void	Decompose_32rgba (uint32 pixel,int *R,int *G,int *B,int *A)
 	*A = (pixel    )&0xFF;
 }
 
-void	Get_32rgba(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32rgba(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	*A = **ppData; (*ppData) += 1;
 	*B = **ppData; (*ppData) += 1;
@@ -726,7 +726,7 @@ void	Get_32rgba(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*R = **ppData; (*ppData) += 1;
 }
 
-void	Put_32rgba(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32rgba(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	**ppData = A; (*ppData) += 1;
 	**ppData = B; (*ppData) += 1;
@@ -734,13 +734,13 @@ void	Put_32rgba(uint8 **ppData,int  R,int  G,int  B,int  A)
 	**ppData = R; (*ppData) += 1;
 }
 
-uint32	Compose_32argb   (int R,int G,int B,int A)
+uint32_t	Compose_32argb   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B && (A&0xFF) == A );
 	return	(A<<24) + (R<<16) + (G<<8) + (B);
 }
 
-void	Decompose_32argb (uint32 pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32argb (uint32_t pixel,int *R,int *G,int *B,int *A)
 {
 	*A = (pixel>>24)&0xFF;
 	*R = (pixel>>16)&0xFF;
@@ -748,7 +748,7 @@ void	Decompose_32argb (uint32 pixel,int *R,int *G,int *B,int *A)
 	*B = (pixel    )&0xFF;
 }
 
-void	Get_32argb(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32argb(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	*B = **ppData; (*ppData) += 1;
 	*G = **ppData; (*ppData) += 1;
@@ -756,7 +756,7 @@ void	Get_32argb(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*A = **ppData; (*ppData) += 1;
 }
 
-void	Put_32argb(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32argb(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	**ppData = B; (*ppData) += 1;
 	**ppData = G; (*ppData) += 1;
@@ -764,13 +764,13 @@ void	Put_32argb(uint8 **ppData,int  R,int  G,int  B,int  A)
 	**ppData = A; (*ppData) += 1;
 }
 
-uint32	Compose_32bgra   (int R,int G,int B,int A)
+uint32_t	Compose_32bgra   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B && (A&0xFF) == A );
 	return	(B<<24) + (G<<16) + (R<<8) + A;
 }
 
-void	Decompose_32bgra (uint32 pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32bgra (uint32_t pixel,int *R,int *G,int *B,int *A)
 {
 	*B = (pixel>>24)&0xFF;
 	*G = (pixel>>16)&0xFF;
@@ -778,7 +778,7 @@ void	Decompose_32bgra (uint32 pixel,int *R,int *G,int *B,int *A)
 	*A = (pixel    )&0xFF;
 }
 
-void	Get_32bgra(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32bgra(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	*A = **ppData; (*ppData) += 1;
 	*R = **ppData; (*ppData) += 1;
@@ -786,7 +786,7 @@ void	Get_32bgra(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*B = **ppData; (*ppData) += 1;
 }
 
-void	Put_32bgra(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32bgra(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	**ppData = A; (*ppData) += 1;
 	**ppData = R; (*ppData) += 1;
@@ -794,13 +794,13 @@ void	Put_32bgra(uint8 **ppData,int  R,int  G,int  B,int  A)
 	**ppData = B; (*ppData) += 1;
 }
 
-uint32	Compose_32abgr   (int R,int G,int B,int A)
+uint32_t	Compose_32abgr   (int R,int G,int B,int A)
 {
 	assert( (R&0xFF) == R && (G&0xFF) == G && (B&0xFF) == B && (A&0xFF) == A );
 	return	(A<<24) + (B<<16) + (G<<8) + (R);
 }
 
-void	Decompose_32abgr (uint32 pixel,int *R,int *G,int *B,int *A)
+void	Decompose_32abgr (uint32_t pixel,int *R,int *G,int *B,int *A)
 {
 	*A = (pixel>>24)&0xFF;
 	*B = (pixel>>16)&0xFF;
@@ -808,7 +808,7 @@ void	Decompose_32abgr (uint32 pixel,int *R,int *G,int *B,int *A)
 	*R = (pixel    )&0xFF;
 }
 
-void	Get_32abgr(uint8 **ppData,int *R,int *G,int *B,int *A)
+void	Get_32abgr(uint8_t **ppData,int *R,int *G,int *B,int *A)
 {
 	*R = **ppData; (*ppData) += 1;
 	*G = **ppData; (*ppData) += 1;
@@ -816,7 +816,7 @@ void	Get_32abgr(uint8 **ppData,int *R,int *G,int *B,int *A)
 	*A = **ppData; (*ppData) += 1;
 }
 
-void	Put_32abgr(uint8 **ppData,int  R,int  G,int  B,int  A)
+void	Put_32abgr(uint8_t **ppData,int  R,int  G,int  B,int  A)
 {
 	**ppData = R; (*ppData) += 1;
 	**ppData = G; (*ppData) += 1;

@@ -53,40 +53,40 @@ protected:
 	} BMI;
 
 	HBITMAP			hDibSec;
-	uint32			Flags;
-	uint8		*	pBits;
+	uint32_t			Flags;
+	uint8_t		*	pBits;
 	Ortho_ViewType	ViewType;
-	jeFloat			ZoomFactor;
-	int32			nPixelSelectThreshold;
-	jeFloat			fWorldSelectThreshold;
-	jeFloat			fWorldHandleSelectThreshold;
+	float			ZoomFactor;
+	int32_t			nPixelSelectThreshold;
+	float			fWorldSelectThreshold;
+	float			fWorldHandleSelectThreshold;
 	//	jeVec3d			Vpn, Vright, Vup ;
-	//	jeFloat			roll, pitch, yaw;
+	//	float			roll, pitch, yaw;
 	jePlane			FrustPlanes[4];
-	jeFloat			FieldOfView;
-	jeFloat			XCenter, YCenter;
-	jeFloat			YScreenScale, XScreenScale;
-	jeFloat			MaxScale;
-	jeFloat			MaxScaleInv;
-	jeFloat			SpeedScale;
+	float			FieldOfView;
+	float			XCenter, YCenter;
+	float			YScreenScale, XScreenScale;
+	float			MaxScale;
+	float			MaxScaleInv;
+	float			SpeedScale;
 	jeExtBox		WorldBounds;
 	long			Width;
 	long			Height;
 
 public:
 	// ACCESSORS
-	jeFloat			GetGridDistance();
+	float			GetGridDistance();
 	long			GetHeight();
 	ORTHO_AXIS		GetHorizontalAxis();
 	const std::string &GetName();
 	ORTHO_AXIS		GetOrthogonalAxis();
-	jeFloat			GetRotationFromView(Point *pMousePt, Point *pAnchor, Point * pSelCenter);
+	float			GetRotationFromView(Point *pMousePt, Point *pAnchor, Point * pSelCenter);
 	ORTHO_AXIS		GetVerticalAxis();
 	Ortho_ViewType	GetViewType();
-	int32			GetViewSelectThreshold();
+	int32_t			GetViewSelectThreshold();
 	long			GetWidth();
-	jeFloat			GetWorldHandleSelectThreshold();
-	jeFloat			GetWorldSelectThreshold();
+	float			GetWorldHandleSelectThreshold();
+	float			GetWorldSelectThreshold();
 
 	// IS
 	jeBoolean		IsViewPointInWorldBox(const int x, const int y, const jeExtBox * pWorldBox);
@@ -96,14 +96,14 @@ public:
 	void			ResetSettings(long vx, long vy);
 	void			ResizeView(long vx, long vy);
 	void			SetAngles(const jeVec3d * pAngles);
-	void			SetAnglesRPY(jeFloat roll, jeFloat pitch, jeFloat yaw);
+	void			SetAnglesRPY(float roll, float pitch, float yaw);
 	void			SetBoxOrthogonalToMax(jeExtBox * pBox);
 	void			SetCameraPos(const jeVec3d * pPos);
 	void			SetSelectThreshold(const int nPixels);
 	void			SetViewType(const Ortho_ViewType vt);
-	void			SetZoom(const jeFloat zf);
+	void			SetZoom(const float zf);
 	void			UpdateWorldBounds();
-	void			ZoomChange(const jeFloat fFactor);
+	void			ZoomChange(const float fFactor);
 
 
 	// COORDINATES AND TRANSLATION

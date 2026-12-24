@@ -55,9 +55,9 @@ static jeMemAllocInfoFileChain	*MainFileChain=NULL;
 static jeMemAllocInfoPtr		*MainPtrArray=NULL;
 static jeMemAllocInfoPtr		*MainLastPtr=NULL;
 static jeMemAllocInfoChain		*LastUsedInfo=NULL;
-static uint32					jMAI_Flags=0;
-static uint32					MainChainNum=0;
-static jeMemAllocInfoPtr*		(*jMAI_pushPtrChain)(uint32 MoveNum)=NULL;
+static uint32_t					jMAI_Flags=0;
+static uint32_t					MainChainNum=0;
+static jeMemAllocInfoPtr*		(*jMAI_pushPtrChain)(uint32_t MoveNum)=NULL;
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -152,7 +152,7 @@ JETAPI void JETCC jeMemAllocInfo_Destroy()
 	}
 }
 
-JETAPI uint32 JETCC jeMemAllocInfo_GetFlags()
+JETAPI uint32_t JETCC jeMemAllocInfo_GetFlags()
 {
 	return jMAI_Flags;
 }
@@ -160,8 +160,8 @@ JETAPI uint32 JETCC jeMemAllocInfo_GetFlags()
 JETAPI void JETCC jeMemAllocInfo_FileReport(const char *FName, const char *DumpFile, jeBoolean FreedMemoryReport)
 {
 	jeMemAllocInfoChain		*InfoChain=NULL;
-	uint32					TotalPointers,CurPtr;
-	uint32					TotalMem,CurMem;
+	uint32_t					TotalPointers,CurPtr;
+	uint32_t					TotalMem,CurMem;
 	FILE					*fp;
 
 	assert(jMAI_Flags&jMAI_CREATED);
@@ -212,7 +212,7 @@ JETAPI void JETCC jeMemAllocInfo_FileReport(const char *FName, const char *DumpF
 //
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-void JETCC jeMemAllocInfo_Alloc(uint32 Size, void *Pointer, const char *FName, int LNr)
+void JETCC jeMemAllocInfo_Alloc(uint32_t Size, void *Pointer, const char *FName, int LNr)
 {
 	jeMemAllocInfoChain		*InfoChain;
 	jeMemAllocInfoDataChain *NewMemChain=NULL;
@@ -260,7 +260,7 @@ void JETCC jeMemAllocInfo_Alloc(uint32 Size, void *Pointer, const char *FName, i
 
 }
 
-void JETCC jeMemAllocInfo_Realloc(uint32 Size, void *Pointer, const char *FName, int LNr)
+void JETCC jeMemAllocInfo_Realloc(uint32_t Size, void *Pointer, const char *FName, int LNr)
 {
 	jeMemAllocInfoDataChain *ReAllocInfo;
 	
@@ -377,7 +377,7 @@ static jeMemAllocInfoChain* jeMemAllocInfo_GetChain(const char *FName, int LNr, 
 {
 	jeMemAllocInfoChain *InfoChain;
 	jeMemAllocInfoPtr	 *ChainPtr;
-	uint32				MoveNum;
+	uint32_t				MoveNum;
 	// Do some qsort/qsearch stuff
 	_asm
 	{
@@ -501,7 +501,7 @@ static void JETCC jeMemAllocInfo_KillDataChain(jeMemAllocInfoDataChain **DataCha
 		if((*DataChain)->CurrentPointer!=NULL)
 		{
 			assert(*(jeMemAllocInfoDataChain**)((*DataChain)->CurrentPointer)==(*DataChain));
-			*(uint32*)((*DataChain)->CurrentPointer)=0; // Kill ref., or bad thing could happen
+			*(uint32_t*)((*DataChain)->CurrentPointer)=0; // Kill ref., or bad thing could happen
 		}
 
 		#ifdef JE_MEMALLOC_USE_NO_JE_RAM
@@ -592,7 +592,7 @@ static void JETCC jeMemAllocInfo_KillBreakPoints(jeMemAllocInfoBreakPoint **BCha
 	}
 }
 
-static void JETCC jeMemAllocInfo_AddBreakpoint(const char *FileName, int LineNr, uint32 CallNr)
+static void JETCC jeMemAllocInfo_AddBreakpoint(const char *FileName, int LineNr, uint32_t CallNr)
 {
 	jeMemAllocInfoBreakPoint *BreakPoint=NULL;
 	char					 *FName;
@@ -626,7 +626,7 @@ static void JETCC jeMemAllocInfo_LoadBreakpoints()
 	char	FileName[255];	// This should be enough
 	char    Dummy[255];		// Same...
 	int		LineNr=-1;
-	uint32  CallNr;
+	uint32_t  CallNr;
 	char*   DummyPtr=NULL;
 
 	Util_GetAppPath(FileName,255);
@@ -652,7 +652,7 @@ static void JETCC jeMemAllocInfo_LoadBreakpoints()
 			DummyPtr=strchr(Dummy, '\n');
 
 		strncpy(FileName, Dummy, DummyPtr-Dummy);
-		*(FileName+(uint32)(DummyPtr-Dummy))='\0';
+		*(FileName+(uint32_t)(DummyPtr-Dummy))='\0';
 
 		if (sscanf(DummyPtr,"( %u )",&LineNr)!=1)
 			LineNr=0;
@@ -737,7 +737,7 @@ static void JETCC jeMemAllocInfo_UpdateBreakPoints(jeMemAllocInfoChain *InfoChai
 	}
 }
 
-static void JETCC jeMemAllocInfo_AddFile(const char *FileName, uint32 Flags)
+static void JETCC jeMemAllocInfo_AddFile(const char *FileName, uint32_t Flags)
 {
 	jeMemAllocInfoFileChain	*FileChain=NULL;
 	char					*FName;
@@ -857,7 +857,7 @@ static void JETCC jeMemAllocInfo_Report(jeBoolean FreedMemoryReport)
 {
 	jeMemAllocInfoChain		*InfoChain;
 	jeMemAllocInfoPtr		*InfoPtr;
-	int32					TotalMem, TotalPointers, CurrPointers, CurrMem, FMem, FPointers;
+	int32_t					TotalMem, TotalPointers, CurrPointers, CurrMem, FMem, FPointers;
 	FILE					*fp;
 	char					AppPath[255],*LastFName;
 	jeBoolean				WasActive;
@@ -954,11 +954,11 @@ static void JETCC jeMemAllocInfo_Report(jeBoolean FreedMemoryReport)
 }
 
 static void JETCC jeMemAllocInfo_InfoReport_(FILE *fp, jeMemAllocInfoChain *InfoChain, jeBoolean ShowFreed,
-											 uint32 *PtrNum, uint32 *PtrMem)
+											 uint32_t *PtrNum, uint32_t *PtrMem)
 {
 	jeMemAllocInfoDataChain *MemInfo;
-	uint32					TotalPointers;
-	uint32					TotalMem;
+	uint32_t					TotalPointers;
+	uint32_t					TotalMem;
 
 	TotalPointers=0;TotalMem=0;
 
@@ -1103,7 +1103,7 @@ static void JETCC jeMemAllocInfo_LoadFileNames()
 	fclose(fp);
 }
 
-static jeMemAllocInfoPtr *jMAI_pushPtrChain_x86(uint32 MoveNum)
+static jeMemAllocInfoPtr *jMAI_pushPtrChain_x86(uint32_t MoveNum)
 {
 	_asm
 	{
@@ -1125,11 +1125,11 @@ static jeMemAllocInfoPtr *jMAI_pushPtrChain_x86(uint32 MoveNum)
 	}
 }
 
-static jeMemAllocInfoPtr* jMAI_pushPtrChain_mmx(uint32 MoveNum)
+static jeMemAllocInfoPtr* jMAI_pushPtrChain_mmx(uint32_t MoveNum)
 {
 
 	// TODO : CORRECT ME!!!!!
-	uint32    SaveErg;
+	uint32_t    SaveErg;
 	jeCPU_EnterMMX();
 	_asm
 	{

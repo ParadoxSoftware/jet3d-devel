@@ -68,8 +68,8 @@ struct KeyBinding sKeyBinding[PREFS_MAX_KEYS]=
 	{"Align Objects to the right"	,kb_EDIT_RIGHT,0},
 
 	{"        --- Edit Rotate---"			,kb_SEPERATOR,0},
-	{"Rotate Objects -90°"		,kb_EDIT_ROTL,0},
-	{"Rotate Objects +90°"		,kb_EDIT_ROTR,0},
+	{"Rotate Objects -90ï¿½"		,kb_EDIT_ROTL,0},
+	{"Rotate Objects +90ï¿½"		,kb_EDIT_ROTR,0},
 
 
 	{"        --- View  ---"		,kb_SEPERATOR,0},	
@@ -96,7 +96,7 @@ CPreferences::CPreferences(CWnd* pParent /*=NULL*/)
 	: CDialog(CPreferences::IDD, pParent)
 {
 	//{{AFX_DATA_INIT(CPreferences)
-		// HINWEIS: Der Klassen-Assistent fügt hier Elementinitialisierung ein
+		// HINWEIS: Der Klassen-Assistent fï¿½gt hier Elementinitialisierung ein
 	//}}AFX_DATA_INIT
 }
 
@@ -105,14 +105,14 @@ void CPreferences::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	//{{AFX_DATA_MAP(CPreferences)
-		// HINWEIS: Der Klassen-Assistent fügt hier DDX- und DDV-Aufrufe ein
+		// HINWEIS: Der Klassen-Assistent fï¿½gt hier DDX- und DDV-Aufrufe ein
 	//}}AFX_DATA_MAP
 }
 
 
 BEGIN_MESSAGE_MAP(CPreferences, CDialog)
 	//{{AFX_MSG_MAP(CPreferences)
-		// HINWEIS: Der Klassen-Assistent fügt hier Zuordnungsmakros für Nachrichten ein
+		// HINWEIS: Der Klassen-Assistent fï¿½gt hier Zuordnungsmakros fï¿½r Nachrichten ein
 		ON_BN_CLICKED (IDC_VIEW_SET_COLOR1,OnSetColor1)
 		ON_BN_CLICKED (IDC_VIEW_SET_COLOR2,OnSetColor2)
 		ON_BN_CLICKED (IDC_VIEW_SET_COLOR3,OnSetColor3)
@@ -163,7 +163,7 @@ BEGIN_MESSAGE_MAP(CPreferences, CDialog)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// Behandlungsroutinen für Nachrichten CPreferences 
+// Behandlungsroutinen fï¿½r Nachrichten CPreferences 
  
 
 BOOL CPreferences::OnInitDialog() 
@@ -653,7 +653,7 @@ void CPreferences::OnSetColor13()		// Settings for Settings_SetCutBrushColor
 
 
 // Draw ColorPreview for one button
-void CPreferences::DrawGridColor(int DlgItem, int32 Color)
+void CPreferences::DrawGridColor(int DlgItem, int32_t Color)
 {
 	CStatic *pColorStatic = (CStatic*) GetDlgItem(DlgItem);
 	
@@ -1037,10 +1037,10 @@ void CPreferences::OnChangeKeyEdit()
 {
 	// TODO: Wenn dies ein RICHEDIT-Steuerelement ist, sendet das Steuerelement diese
 	// Benachrichtigung nicht, bevor Sie nicht die Funktion CDialog::OnInitDialog()
-	// überschreiben und CRichEditCrtl().SetEventMask() aufrufen, wobei
+	// ï¿½berschreiben und CRichEditCrtl().SetEventMask() aufrufen, wobei
 	// eine ODER-Operation mit dem Attribut ENM_CHANGE und der Maske erfolgt.	
 
-	// TODO: Fügen Sie hier Ihren Code für die Benachrichtigungsbehandlungsroutine des Steuerelements hinzu
+	// TODO: Fï¿½gen Sie hier Ihren Code fï¿½r die Benachrichtigungsbehandlungsroutine des Steuerelements hinzu
 
 	char		cStringName[200];
 	static char	UpdateText;
@@ -1083,7 +1083,7 @@ char *CPreferences::TranslateKeyToText(UINT KeyCode,char *sKeyText, int Len)
 
 void CPreferences::OnClickKeys(NMHDR* pNMHDR, LRESULT* pResult) 
 {
-	// TODO: Code für die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfügen
+	// TODO: Code fï¿½r die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfï¿½gen
 	*pResult = 0;
 	CListCtrl *pListCtrl = (CListCtrl *) GetDlgItem(IDC_KEYS);
 	POSITION pos = pListCtrl->GetFirstSelectedItemPosition();
@@ -1106,14 +1106,14 @@ void CPreferences::OnClickKeys(NMHDR* pNMHDR, LRESULT* pResult)
 void CPreferences::OnKeydownKeys(NMHDR* pNMHDR, LRESULT* pResult) 
 {
 	LV_KEYDOWN* pLVKeyDow = (LV_KEYDOWN*)pNMHDR;
-	// TODO: Code für die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfügen
+	// TODO: Code fï¿½r die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfï¿½gen
 	*pResult = 0;
 }
 
 
 void CPreferences::OnKey_Export()
 {
-	// TODO: Code für die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfügen
+	// TODO: Code fï¿½r die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfï¿½gen
 
 	FILE	*Out;
 

@@ -79,9 +79,9 @@ typedef enum jeMaterialSpec_LayerType
 
 typedef struct jeMaterialSpec_Thumbnail
 {
-	uint8  width;
-	uint8  height;
-	uint8* contents;
+	uint8_t  width;
+	uint8_t  height;
+	uint8_t* contents;
 } jeMaterialSpec_Thumbnail;
 
 /*! @typedef jeMaterialSpec
@@ -127,7 +127,7 @@ JETAPI void JETCC jeMaterialSpec_Destroy(jeMaterialSpec **ppMaterialSpec);
 */
 JETAPI jeBoolean JETCC jeMaterialSpec_WriteToFile(jeMaterialSpec* MatSpec, jeVFile *VFile);
 
-/*! @fn jeBoolean jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 layerIndex, int32 Kind, jeMaterialSpec_LayerType layerType, int32 layerMapper, const char* LayerName)
+/*! @fn jeBoolean jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32_t layerIndex, int32_t Kind, jeMaterialSpec_LayerType layerType, int32_t layerMapper, const char* LayerName)
 *   @brief Add a layer from a resource identifier to the current jeMaterialSpec instance
 	@param MatSpec The jeMaterialSpec instance to modify
 	@param layerIndex The layer index 0 based of the jeMaterialSpec to modify
@@ -140,9 +140,9 @@ JETAPI jeBoolean JETCC jeMaterialSpec_WriteToFile(jeMaterialSpec* MatSpec, jeVFi
     @todo check if layerType is not a duplicate of layerIndex
     @see jeResource.h for the Resource type list of possible values
 */
-JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 layerIndex, int32 Kind, jeMaterialSpec_LayerType layerType, int32 layerMapper, const char* LayerName);
+JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32_t layerIndex, int32_t Kind, jeMaterialSpec_LayerType layerType, int32_t layerMapper, const char* LayerName);
 
-/*! @fn jeBoolean jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, int32 layerIndex, jeVFile *File, jeBoolean UseColorKey, uint32 ColorKey)
+/*! @fn jeBoolean jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, int32_t layerIndex, jeVFile *File, jeBoolean UseColorKey, uint32_t ColorKey)
 *   @brief Add a layer from a file to the current jeMaterialSpec instance
 	@param MatSpec The jeMaterialSpec instance to modify
 	@param layerIndex The layer index 0 based of the jeMaterialSpec to modify
@@ -151,9 +151,9 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 la
     @param ColorKey The Color key palette index value
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, int32 layerIndex, jeVFile *File, jeBoolean UseColorKey, uint32 ColorKey);
+JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, int32_t layerIndex, jeVFile *File, jeBoolean UseColorKey, uint32_t ColorKey);
 
-/*! @fn jeBoolean jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec, int32 layerIndex, jeBitmap* Bitmap)
+/*! @fn jeBoolean jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec, int32_t layerIndex, jeBitmap* Bitmap)
 *   @brief Add a layer from a file to the current jeMaterialSpec instance
 	@param MatSpec The jeMaterialSpec instance to modify
 	@param layerIndex The layer index 0 based of the jeMaterialSpec to modify
@@ -161,50 +161,50 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, 
     @param ResName The resource name identifer for the jeBitmap
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec, int32 layerIndex, jeBitmap* Bitmap, const char* ResName);
+JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec, int32_t layerIndex, jeBitmap* Bitmap, const char* ResName);
 
-/*! @fn jeBoolean jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32 layerIndex)
+/*! @fn jeBoolean jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32_t layerIndex)
     @brief Remove the layer identified by its index from the current jeMaterialSpec
 	@param MatSpec The jeMaterialSpec instance to modify
 	@param layerIndex The layer index 0 based of the jeMaterialSpec to remove
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean JETCC jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32 layerIndex);
+JETAPI jeBoolean JETCC jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32_t layerIndex);
 
-/*! @fn jeBoolean jeMaterialSpec_SetLayerTransform(jeMaterialSpec* MatSpec, int32 layerIndex, jeXForm3d* LayerXFrom)
+/*! @fn jeBoolean jeMaterialSpec_SetLayerTransform(jeMaterialSpec* MatSpec, int32_t layerIndex, jeXForm3d* LayerXFrom)
     @brief Change the transform matrix of the layer identified by its index from the current jeMaterialSpec
 	@param MatSpec The jeMaterialSpec instance to modify
 	@param layerIndex The layer index 0 based of the jeMaterialSpec to modify
     @param LayerXFrom The transform matrix to set
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean JETCC jeMaterialSpec_SetLayerTransform(jeMaterialSpec* MatSpec, int32 layerIndex, jeXForm3d* LayerXFrom);
+JETAPI jeBoolean JETCC jeMaterialSpec_SetLayerTransform(jeMaterialSpec* MatSpec, int32_t layerIndex, jeXForm3d* LayerXFrom);
 
 JETAPI jeBoolean JETCC jeMaterialSpec_SetShader(jeMaterialSpec* MatSpec, jeShader* Shader);
 
-JETAPI jeBoolean JETCC jeMaterialSpec_SetColor(jeMaterialSpec* MatSpec, int32 ColorIndex, jeRGBA* Color);
+JETAPI jeBoolean JETCC jeMaterialSpec_SetColor(jeMaterialSpec* MatSpec, int32_t ColorIndex, jeRGBA* Color);
 
 JETAPI jeBoolean JETCC jeMaterialSpec_SetThumbnail(jeMaterialSpec* MatSpec, jeMaterialSpec_Thumbnail* pThumb);
 
-JETAPI uint32 JETCC jeMaterialSpec_GetLayerCount(const jeMaterialSpec* MatSpec);
+JETAPI uint32_t JETCC jeMaterialSpec_GetLayerCount(const jeMaterialSpec* MatSpec);
 
-JETAPI jeTexture* JETCC jeMaterialSpec_GetLayerTexture(const jeMaterialSpec* MatSpec, int32 layerIndex);
+JETAPI jeTexture* JETCC jeMaterialSpec_GetLayerTexture(const jeMaterialSpec* MatSpec, int32_t layerIndex);
 
-JETAPI jeBitmap* JETCC jeMaterialSpec_GetLayerBitmap(const jeMaterialSpec* MatSpec, int32 layerIndex);
+JETAPI jeBitmap* JETCC jeMaterialSpec_GetLayerBitmap(const jeMaterialSpec* MatSpec, int32_t layerIndex);
 
-JETAPI jeXForm3d* JETCC jeMaterialSpec_GetLayerTransform(const jeMaterialSpec* MatSpec, int32 layerIndex);
+JETAPI jeXForm3d* JETCC jeMaterialSpec_GetLayerTransform(const jeMaterialSpec* MatSpec, int32_t layerIndex);
 
 JETAPI jeShader* JETCC jeMaterialSpec_GetShader(const jeMaterialSpec* MatSpec);
 
-JETAPI jeRGBA* JETCC jeMaterialSpec_GetColor(const jeMaterialSpec* MatSpec, int32 colorIndex);
+JETAPI jeRGBA* JETCC jeMaterialSpec_GetColor(const jeMaterialSpec* MatSpec, int32_t colorIndex);
 
-JETAPI uint32 JETCC jeMaterialSpec_GetColors(const jeMaterialSpec* MatSpec, jeRGBA* Diffuse, jeRGBA* Specular, jeRGBA* Ambient, jeRGBA* Emissive);
+JETAPI uint32_t JETCC jeMaterialSpec_GetColors(const jeMaterialSpec* MatSpec, jeRGBA* Diffuse, jeRGBA* Specular, jeRGBA* Ambient, jeRGBA* Emissive);
 
 JETAPI jeMaterialSpec_Thumbnail* JETCC jeMaterialSpec_GetThumbnail(const jeMaterialSpec* MatSpec);
 
-JETAPI uint32 JETCC jeMaterialSpec_Height(const jeMaterialSpec* MatSpec);
+JETAPI uint32_t JETCC jeMaterialSpec_Height(const jeMaterialSpec* MatSpec);
 
-JETAPI uint32 JETCC jeMaterialSpec_Width(const jeMaterialSpec* MatSpec);
+JETAPI uint32_t JETCC jeMaterialSpec_Width(const jeMaterialSpec* MatSpec);
 
 /*!@}*/
 
@@ -278,12 +278,12 @@ typedef struct							jeMaterial_Array	jeMaterial_Array;
 */
 typedef jeArray_Index					jeMaterial_ArrayIndex;
 
-/*! @fn jeMaterial_Array* jeMaterial_ArrayCreate(int32 StartMaterials)
+/*! @fn jeMaterial_Array* jeMaterial_ArrayCreate(int32_t StartMaterials)
 *   @brief Create a material array
 *   @param[in] StartMaterials The count of jeMaterial the array will hold
 *   @return A jeMaterial_Array instance if succeed otherwise NULL
 */
-JETAPI jeMaterial_Array		* JETCC jeMaterial_ArrayCreate(int32 StartMaterials);
+JETAPI jeMaterial_Array		* JETCC jeMaterial_ArrayCreate(int32_t StartMaterials);
 
 /*! @fn jeMaterial_Array* jeMaterial_ArrayCreateFromFile(jeVFile *VFile, jePtrMgr *PtrMgr)
 *   @brief Create a material array from a file

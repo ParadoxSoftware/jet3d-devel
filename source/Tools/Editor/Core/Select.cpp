@@ -55,9 +55,9 @@ typedef	struct tagFindFaceInfo
 	jeVec3d			Back ; //back of test vector. the mouse click pojected far into world space.	
 	Brush		*	pBrush;
 	jeBrush_Face *  pFace;
-	jeFloat			fMinDistance ;
-	uint32			c1;
-	uint32			c2;
+	float			fMinDistance ;
+	uint32_t			c1;
+	uint32_t			c2;
 } FindFaceInfo;
 
 typedef struct tagAddSelectInfo
@@ -75,7 +75,7 @@ typedef struct tagDeselectBrushInfo
 {
 	Level		*	pLevel ;
 	jeExtBox	*	pWorldBounds ;
-	int32			nCount ;
+	int32_t			nCount ;
 	OBJECT_KIND		eKind ;
 } DeselectBrushInfo ;
 
@@ -90,8 +90,8 @@ typedef struct tagVertexPointInfo
 {
 	jeVec3d		WorldPoint ;
 	ORTHO_AXIS	OAxis ;
-	int32		nVertex ;
-	jeFloat		fTolerance ;
+	int32_t		nVertex ;
+	float		fTolerance ;
 } VertexPointInfo ;
 
 
@@ -187,7 +187,7 @@ static jeBoolean Select_ClosestObject( Object * pObject, void * lParam )
 
 jeBoolean Select_PointOverVertexCB( Object * pObject, void * lParam )
 {
-	uint32	nVertex ;
+	uint32_t	nVertex ;
 	VertexPointInfo	* pvpi = (VertexPointInfo*)lParam ;
 	if( Object_GetKind( pObject ) != KIND_BRUSH ) 
 		return( JE_FALSE );
@@ -203,7 +203,7 @@ jeBoolean	Select_ClosestFaceCB( Model * pModel, void * lParam )
 {
 	FindFaceInfo		*	pFindInfo ;
 	jeBrushRayInfo		 	Info;
-	jeFloat					Dist;
+	float					Dist;
 
 
 	assert( pModel != NULL );
@@ -243,7 +243,7 @@ jeBoolean Select_CreateModel( Level * pLevel, const char * pszName )
 	return JE_TRUE ;	 // I'm not even sure why I want to return anything...
 }// Select_CreateModel
 
-jeBoolean	Select_Face(Level * pLevel, const jeCamera * pCamera,  const Point * pViewPt, uint32 *c1, uint32 *c2 ) 
+jeBoolean	Select_Face(Level * pLevel, const jeCamera * pCamera,  const Point * pViewPt, uint32_t *c1, uint32_t *c2 ) 
 {
 	jeVec3d	Vector;
 	jeVec3d	Front;
@@ -459,7 +459,7 @@ static jeBoolean Select_LightInfoCB( Object *pObject, void * pVoid )
 } //Select_LightInfoCB
 
 
-void Select_GetLightInfo( Level * pLevel, LightInfo *LightInfo, int32 *pBlankFieldFlag  )
+void Select_GetLightInfo( Level * pLevel, LightInfo *LightInfo, int32_t *pBlankFieldFlag  )
 {
 	LightInfoCB_Struct LightInfoCBData; 
 
@@ -490,7 +490,7 @@ static jeBoolean Select_SetFaceInfoCB( Object *pObject, void * pVoid )
 	return( JE_TRUE );
 } //Select_FaceInfoCB
 
-void Select_SetFaceInfo( Level * pLevel, jeFaceInfo *pFaceInfo, int32 BlankFieldFlag )
+void Select_SetFaceInfo( Level * pLevel, jeFaceInfo *pFaceInfo, int32_t BlankFieldFlag )
 {
 	FaceInfoCB_Struct FaceInfoCBData; 
 
@@ -517,7 +517,7 @@ static jeBoolean Select_SetLightInfoCB( Object *pObject, void * pVoid )
 	return( JE_TRUE );
 } //Select_FaceInfoCB
 
-void Select_SetLightInfo( Level * pLevel, LightInfo *pLightInfo, int32 BlankFieldFlag  )
+void Select_SetLightInfo( Level * pLevel, LightInfo *pLightInfo, int32_t BlankFieldFlag  )
 {
 
 	LightInfoCB_Struct LightInfoCBData; 
@@ -561,7 +561,7 @@ static jeBoolean Select_DupSelection( Object * pObject, void * lParam )
 
 
 
-static jeBoolean Select_HandleIn( int32 Left, int32 Top, Point * pViewPt )
+static jeBoolean Select_HandleIn( int32_t Left, int32_t Top, Point * pViewPt )
 {
 	Rect	r ;
 
@@ -693,7 +693,7 @@ SELECT_RESULT Select_ClosestThing( Level * pLevel, const Ortho * pOrtho, const P
 		{
 			if( Level_IsSelected( pLevel, findInfo.pObject ) )
 			{
-				uint32 uVertex ;
+				uint32_t uVertex ;
 				if( !bControl_Held )
 				{
 					SelResult = SELECT_RESULT_CHANGED;
@@ -724,7 +724,7 @@ SELECT_RESULT Select_ClosestThing( Level * pLevel, const Ortho * pOrtho, const P
 		if( bSelDone == JE_FALSE )
 		{	// BB or RS mode
 			Group * pGroup;
-			uint32	flags;
+			uint32_t	flags;
 
 
 			flags = Object_GetMiscFlags( findInfo.pObject );
@@ -922,7 +922,7 @@ jeBoolean		Select_Dup ( Level * pLevel )
 typedef struct SelectRectStruct {
 	jeExtBox *pSelBox;
 	jeBoolean bSelEncompeses;
-	int32 Mask;
+	int32_t Mask;
 	Level * pLevel;
 	jeBoolean bSelChanged;
 } SelectRectStruct;
@@ -966,7 +966,7 @@ static jeBoolean Select_RectangleCB( Object *pObject, void * pVoid )
 	return( JE_TRUE );
 }
 
-jeBoolean Select_Rectangle( Level * pLevel, jeExtBox *pSelBox, jeBoolean bSelEncompeses, int32 Mask, jeExtBox *Bounds )
+jeBoolean Select_Rectangle( Level * pLevel, jeExtBox *pSelBox, jeBoolean bSelEncompeses, int32_t Mask, jeExtBox *Bounds )
 {
 	SelectRectStruct SelectRectInfo;
 
@@ -1056,7 +1056,7 @@ SELECT_HANDLE Select_ViewPointHandle( Ortho * pOrtho, Point * pViewPt, jeExtBox 
 {
 	Rect	viewRect ;
 	Rect	handleRect ;
-	int32	nMiddle ;
+	int32_t	nMiddle ;
 
 	assert( pOrtho != NULL ) ;
 	assert( pViewPt != NULL ) ;
@@ -1196,7 +1196,7 @@ jeBoolean		Select_DeselectAllFaces( Level *pLevel )
 
 typedef struct GetName_Struct {
 	const char	* Name;
-	int32		* nNumber;
+	int32_t		* nNumber;
 } GetName_Struct;
 
 jeBoolean Select_GetNameCB( Object *pObject, void * pVoid )
@@ -1228,9 +1228,9 @@ jeBoolean Select_GetNameCB( Object *pObject, void * pVoid )
 //	If the selection has same types but different names return NULL
 //  If the selection has same type with same name return the name but nNumber set to SELECT_INVALID_NNUMBER
 //  If the selctiion has only one thing it returns the name and the nNumber
-const char  *	Select_GetName( Level * pLevel, int32 *nNumber )
+const char  *	Select_GetName( Level * pLevel, int32_t *nNumber )
 {
-	int32 SelType;
+	int32_t SelType;
 	GetName_Struct GetName_Data;
 
 	SelType = Level_GetSelType( pLevel );
@@ -1253,7 +1253,7 @@ typedef struct SetName_Struct {
 jeBoolean Select_SetNameCB( Object *pObject, void * pVoid )
 {
 	SetName_Struct * pSetName_Data = (SetName_Struct *)pVoid;
-	int32 nNumber;
+	int32_t nNumber;
 
 	assert( pObject );
 	assert( pVoid );
@@ -1453,7 +1453,7 @@ SBD_ERROR:
 
 typedef struct tagSelectAllStruct
 {
-	int32       Mask;
+	int32_t       Mask;
 	Level *     pLevel;
 	jeBoolean   bSelChanged;
 } SelectAllStruct;
@@ -1485,7 +1485,7 @@ static jeBoolean Select_AllCB( Object *pObject, void * pVoid )
 	return( JE_TRUE );
 }
 
-jeBoolean Select_All( Level * pLevel, int32 Mask, jeExtBox *Bounds )
+jeBoolean Select_All( Level * pLevel, int32_t Mask, jeExtBox *Bounds )
 {
 	SelectAllStruct SelectAllInfo;
 
@@ -1520,9 +1520,9 @@ jeBoolean Select_KindsSelectedCB(Object *pObject, void * pVoid)
 
 
 // Return mask containing kinds of selected items
-int32 Select_KindsSelected(Level * pLevel)
+int32_t Select_KindsSelected(Level * pLevel)
 {
-	int32 iMask = 0;
+	int32_t iMask = 0;
 
 	Level_EnumSelected(pLevel, (void *)iMask, Select_KindsSelectedCB);
 	return iMask;

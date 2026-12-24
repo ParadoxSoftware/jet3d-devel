@@ -9,20 +9,20 @@
 #include "BaseType.h"
 #include "jeMaterial.h"
 
-class jeVertexBuffer : virtual public jeUnknown
+class jeVertexBuffer
 {
 protected:
 	virtual ~jeVertexBuffer()						{}
 
 public:
 	/*!
-		@fn int16 jeVertexBuffer::AddVertices(jeTLVertex *Pnts, int32 NumPoints)
+		@fn int16_t jeVertexBuffer::AddVertices(jeTLVertex *Pnts, int32_t NumPoints)
 		@brief Adds vertices to the vertex buffer
 		@param[in] Pnts Vertices to add
 		@param[in] NumPoints The number of vertices to add
 		@return The start index in the array
 	*/
-	virtual int16					AddVertices(jeTLVertex *Pnts, int32 NumPoints) = 0;
+	virtual int16_t					AddVertices(jeTLVertex *Pnts, int32_t NumPoints) = 0;
 
 	/*!
 		@fn jeBoolean jeVertexBuffer::SetMaterial(jeMaterial *Material)

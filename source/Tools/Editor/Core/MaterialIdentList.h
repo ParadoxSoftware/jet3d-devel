@@ -33,8 +33,8 @@ typedef struct tabMaterialIdent
 {
 	char MaterialName[JE_MATERIAL_MAX_NAME_SIZE];
 	char BitmapName[JE_MATERIAL_MAX_NAME_SIZE];
-	int32 FileMatIdx;
-	int32 WorldMatIdx;
+	int32_t FileMatIdx;
+	int32_t WorldMatIdx;
 } MaterialIdent;
 
 typedef jeBoolean (*MaterialIdentListCB)( MaterialIdent *pMaterialIdent, void * pVoid );
@@ -50,10 +50,10 @@ void			MaterialIdentList_Destroy( MaterialIdentList **ppList ) ;
 MaterialIdent *		MaterialIdentList_GetFirst( MaterialIdentList * pList, MaterialIdentIterator * Iterator ) ;
 MaterialIdent *		MaterialIdentList_GetNext( MaterialIdentList * pList, MaterialIdentIterator * Iterator ) ;
 
-int32				MaterialIdentList_GetNumItems( MaterialIdentList * pList ) ;
+int32_t				MaterialIdentList_GetNumItems( MaterialIdentList * pList ) ;
 MaterialIdent*		MaterialIdentList_FindByName( MaterialIdentList * pList, const char* Name ) ;
-MaterialIdent*		MaterialIdentList_FindByWorldIndex( MaterialIdentList * pList, int32 WorldIndex ) ;
-MaterialIdent*		MaterialIdentList_FindByFileIndex( MaterialIdentList * pList, int32 FileIndex) ;
+MaterialIdent*		MaterialIdentList_FindByWorldIndex( MaterialIdentList * pList, int32_t WorldIndex ) ;
+MaterialIdent*		MaterialIdentList_FindByFileIndex( MaterialIdentList * pList, int32_t FileIndex) ;
 
 // MODIFIERS
 MaterialIdentIterator	MaterialIdentList_Append( MaterialIdentList * pList, MaterialIdent * pMaterialIdent ) ;
@@ -61,13 +61,13 @@ void				MaterialIdentList_Remove( MaterialIdentList * pList, MaterialIdent * pMa
 
 
 // ENUMERATION
-int32			MaterialIdentList_EnumMaterialIdents( MaterialIdentList * pList, void * pVoid, MaterialIdentListCB Callback ) ;
+int32_t			MaterialIdentList_EnumMaterialIdents( MaterialIdentList * pList, void * pVoid, MaterialIdentListCB Callback ) ;
 
 // CALLBACK
 void			MaterialIdentList_DestroyCB( MaterialIdent * pMaterialIdent ) ;
 
 // ACCESSOR
-int32			MaterialIdentList_GetWorldIndexByFileIndex(MaterialIdentList * pList, int32 FileIndex);
+int32_t			MaterialIdentList_GetWorldIndexByFileIndex(MaterialIdentList * pList, int32_t FileIndex);
 
 #ifdef __cplusplus
 //}

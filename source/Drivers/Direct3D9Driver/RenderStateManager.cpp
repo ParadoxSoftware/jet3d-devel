@@ -224,7 +224,7 @@ void RenderStateManager::EnableTexWrap(DWORD Stage, BOOL Enable)
 	}
 }
 
-BOOL RenderStateManager::SetMaterialType(uint32 type, jeTexture **Layers, int32 NumLayers)
+BOOL RenderStateManager::SetMaterialType(uint32_t type, jeTexture **Layers, int32_t NumLayers)
 {
 	for (DWORD i = 0; i < MAX_TEXTURE_STAGES; i++)
 	{

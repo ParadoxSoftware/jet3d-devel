@@ -352,7 +352,7 @@ jeBoolean JETCC Render(
 	jeActor *Actor = (jeActor *)ActorPtr;
 	
 	jeBody		*Body;
-	jeFloat		floate;
+	float		floate;
 	jeCamera	*Cam2;
 	ActorObj *Object;
 
@@ -627,7 +627,7 @@ jeBoolean JETCC EditDialog (void * Instance,HWND Parent)
 	return( JE_TRUE );
 }
 
-jeBoolean JETCC SendObjMessage(void * Instance, int32 Msg, void * Data)
+jeBoolean JETCC SendObjMessage(void * Instance, int32_t Msg, void * Data)
 {
 	// locals
 	jeActor *Actor;
@@ -741,7 +741,7 @@ void * JETCC CreateFromFile(
 	int				Size;
 	jeBoolean		Result = JE_TRUE;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 
 	OutputDebugString("ActorObject\n");
 
@@ -927,7 +927,7 @@ jeBoolean JETCC WriteToFile(
 	ActorObj	*Object;
 	jeBoolean	Result = JE_TRUE;
 	int			Size;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	// ensure valid data
 	assert( Instance != NULL );

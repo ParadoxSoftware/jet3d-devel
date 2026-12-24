@@ -25,7 +25,7 @@
 
 static size_t vorbis_read_func(void *ptr, size_t size, size_t nmemb, void *datasource)
 {
-	int32					pos, newpos;
+	int32_t					pos, newpos;
 	jeVFile					*File = (jeVFile*)datasource;
 	size_t					bytestoread;
 
@@ -84,7 +84,7 @@ static int vorbis_close_func(void *datasource)
 static long vorbis_tell_func(void *datasource)
 {
 	jeVFile					*File = (jeVFile*)datasource;
-	int32					t;
+	int32_t					t;
 
 	jeVFile_Tell(File, &t);
 	return t;
@@ -134,7 +134,7 @@ jeOGGStream *jeOGGStream_Create(jeVFile *FS, const char *filename)
 	}
 
 	ogg->VorbisInfo = ov_info(&ogg->VorbisFile, -1);
-	ogg->NumSamples = (uint32)ov_pcm_total(&ogg->VorbisFile, -1);
+	ogg->NumSamples = (uint32_t)ov_pcm_total(&ogg->VorbisFile, -1);
 	
 	ogg->Format.wFormatTag = WAVE_FORMAT_PCM;
 	ogg->Format.nChannels = ogg->VorbisInfo->channels;
@@ -166,17 +166,17 @@ void jeOGGStream_Destroy(jeOGGStream **OGG)
 	(*OGG) = NULL;
 }
 
-uint32 jeOGGStream_Read(jeOGGStream *OGG, char *buffer, uint32 size)
+uint32_t jeOGGStream_Read(jeOGGStream *OGG, char *buffer, uint32_t size)
 {
 	char					*pBuffer = buffer;
-	uint32					bytes_read = 0;
+	uint32_t					bytes_read = 0;
 	int						section = 0;
 
 	assert(OGG != NULL);
 
 	while (bytes_read < size && !OGG->IsEOF)
 	{
-		int32				ret;
+		int32_t				ret;
 
 		ret = ov_read(&OGG->VorbisFile, pBuffer, size - bytes_read, 0, 2, 1, &section);
 		if (ret == 0 || section != 0)
@@ -199,7 +199,7 @@ void jeOGGStream_Reset(jeOGGStream *OGG)
 	ov_pcm_seek(&OGG->VorbisFile, 0);
 }
 
-uint32 jeOGGStream_GetSize(jeOGGStream *OGG)
+uint32_t jeOGGStream_GetSize(jeOGGStream *OGG)
 {
 	assert(OGG != NULL);
 

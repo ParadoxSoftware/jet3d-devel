@@ -37,7 +37,7 @@ void Util_QuoteString (const char *s, char *d);
 // Obtain the integer at the end of a string.
 // For example, foo123 will return the value 123 in *pVal
 // pLastChar points to the last non-numeric character (possibly end of string)
-jeBoolean Util_GetEndStringValue( const char *psz, int32 *pVal, int32 *pLastChar) ;
+jeBoolean Util_GetEndStringValue( const char *psz, int32_t *pVal, int32_t *pLastChar) ;
 
 jeBoolean Util_FileExists (const char *Filename);
 

@@ -1,5 +1,3 @@
-#ifndef JE_FILE_LOGGER_H
-#define JE_FILE_LOGGER_H
 /*!
 	@file jeFileLogger.h
 	
@@ -22,6 +20,8 @@
 	The Original Code is Jet3D, released December 12, 1999.                            
 	Copyright (C) 1996-1999 Eclipse Entertainment, L.L.C. All Rights Reserved           
 */
+#ifndef JE_FILE_LOGGER_H
+#define JE_FILE_LOGGER_H
 
 #include <fstream>
 #include <memory>
@@ -29,7 +29,7 @@
 
 namespace jet3d
 {
-	class jeFileLogger : public jeLogger
+	class FileLogger : public Logger
 	{
 	private:
 		std::ofstream _outputFile;
@@ -70,33 +70,33 @@ namespace jet3d
 			flushLog();
 		}
 
-		jeFileLogger() {};
-		jeFileLogger(const jeFileLogger&) = delete;
-		jeFileLogger(jeFileLogger&&) = delete;
-		jeFileLogger& operator=(const jeFileLogger&) = delete;
-		jeFileLogger& operator=(jeFileLogger&&) = delete;
+		FileLogger() {};
+		FileLogger(const FileLogger&) = delete;
+		FileLogger(FileLogger&&) = delete;
+		FileLogger& operator=(const FileLogger&) = delete;
+		FileLogger& operator=(FileLogger&&) = delete;
 
 	public:
-		jeFileLogger(const std::string& name, 
+		FileLogger(const std::string& name, 
 			const std::string& directory, 
 			unsigned short threshold) : jeLogger(name, threshold),
 			_outputFile(name),
 			_directory(directory)
 		{
 			openLog();
-			_logMessage(jeLogger::LogThreshold::LogInfo, "Logging started");
+			_logMessage(LogInfo, "Logging started");
 		}
 
 		~jeFileLogger()
 		{
-			_logMessage(jeLogger::LogThreshold::LogInfo, "Logging ended");
+			_logMessage(LogInfo, "Logging ended");
 			flushLog();
 			closeLog();
 		}
 
 	};
 
-	typedef std::unique_ptr<jeFileLogger>			jeFileLoggerPtr;
+	typedef std::shared_ptr<FileLogger>			FileLoggerPtr;
 }
 
 #endif //JE_FILE_LOGGER_H

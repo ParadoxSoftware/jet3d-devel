@@ -42,11 +42,11 @@ typedef struct THandle_MipData
 	D3DCache_Type			*CacheType;
 	D3DCache_Slot			*Slot;
 
-	uint8					Flags;
-	uint8					Pad[3];
+	uint8_t					Flags;
+	uint8_t					Pad[3];
 
-	uint32					UsedFrame;
-	uint32					KickedFrame;
+	uint32_t					UsedFrame;
+	uint32_t					KickedFrame;
 } THandle_MipData;
 
 // THandle flags
@@ -55,12 +55,12 @@ typedef struct THandle_MipData
 
 typedef struct jeTexture
 {
-	uint8					Active;
-	uint16					Width;
-	uint16					Height;
-	uint16					Stride;
-	uint8					NumMipLevels;
-	uint8					Log;
+	uint8_t					Active;
+	uint16_t					Width;
+	uint16_t					Height;
+	uint16_t					Stride;
+	uint8_t					NumMipLevels;
+	uint8_t					Log;
 	jeRDriver_PixelFormat	PixelFormat;
 
 	THandle_MipData			*MipData;				// A mipdata per miplevel
@@ -83,23 +83,23 @@ jeTexture *FindTextureHandle(void);
 jeBoolean FreeAllTextureHandles(void);
 jeBoolean THandle_Startup(void);
 void THandle_Shutdown(void);
-jeTexture *Create3DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
-jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
-jeTexture *Create2DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
-jeTexture *DRIVERCC THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+jeTexture *Create3DTHandle(jeTexture *THandle, int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+jeTexture *Create2DTHandle(jeTexture *THandle, int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+jeTexture *DRIVERCC THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
 jeTexture *DRIVERCC THandle_CreateFromFile(jeVFile *File);
 jeBoolean DRIVERCC THandle_Destroy(jeTexture *THandle);
-jeBoolean DRIVERCC THandle_Lock(jeTexture *THandle, int32 MipLevel, void **Bits);
-jeBoolean DRIVERCC THandle_UnLock(jeTexture *THandle, int32 MipLevel);
-jeBoolean DRIVERCC THandle_GetInfo(jeTexture *THandle, int32 MipLevel, jeTexture_Info *Info);
+jeBoolean DRIVERCC THandle_Lock(jeTexture *THandle, int32_t MipLevel, void **Bits);
+jeBoolean DRIVERCC THandle_UnLock(jeTexture *THandle, int32_t MipLevel);
+jeBoolean DRIVERCC THandle_GetInfo(jeTexture *THandle, int32_t MipLevel, jeTexture_Info *Info);
 jeBoolean CreateSystemToVideoSurfaces(void);
 void DestroySystemToVideoSurfaces(void);
-jeBoolean THandle_CreateSurfaces(THandle_MipData *MipData, int32 Width, int32 Height, DDSURFACEDESC2 *SurfDesc, jeBoolean ColorKey, int32 Stage , jeBoolean autoResize);
+jeBoolean THandle_CreateSurfaces(THandle_MipData *MipData, int32_t Width, int32_t Height, DDSURFACEDESC2 *SurfDesc, jeBoolean ColorKey, int32_t Stage , jeBoolean autoResize);
 void THandle_DestroySurfaces(THandle_MipData *MipData);
 jeBoolean THandle_CheckCache(void);
 jeBoolean THandle_UpdateCaches(void);
 
-int32 THandle_GetCacheTypeUse(D3DCache_Type *Type);
+int32_t THandle_GetCacheTypeUse(D3DCache_Type *Type);
 void THandle_GetCacheTypeUses(void);
 
 BOOL THandle_EvictAll(void);

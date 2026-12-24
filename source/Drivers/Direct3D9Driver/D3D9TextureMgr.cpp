@@ -93,11 +93,11 @@ jeBoolean D3D9_THandle_Shutdown()
 	return JE_TRUE;
 }
 
-jeTexture* DRIVERCC D3D9_THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
+jeTexture* DRIVERCC D3D9_THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
 {
 	jeTexture					*Handle = NULL;
 	HRESULT						hres;
-	int32						Size; //, i;
+	int32_t						Size; //, i;
 
 	if (LOG_LEVEL > 1)
 		LOG("Function Call:  THandle_Create()");
@@ -116,7 +116,7 @@ jeTexture* DRIVERCC D3D9_THandle_Create(int32 Width, int32 Height, int32 NumMipL
 	Handle->Height = Height;
 	Handle->Locked = JE_FALSE;
 
-	Handle->Log = (uint8)D3D9Render::GetLog(Width, Height);
+	Handle->Log = (uint8_t)D3D9Render::GetLog(Width, Height);
 	Handle->stride = Width ;
 
 	Size = 1 << Handle->Log;
@@ -166,7 +166,7 @@ jeTexture* DRIVERCC D3D9_THandle_Create(int32 Width, int32 Height, int32 NumMipL
 		return NULL;
 	}
 
-	Handle->Log = (uint8)D3D9Render::GetLog(Width, Height);
+	Handle->Log = (uint8_t)D3D9Render::GetLog(Width, Height);
 	Handle->Lightmap=JE_FALSE;
 
 	return Handle;
@@ -174,9 +174,9 @@ jeTexture* DRIVERCC D3D9_THandle_Create(int32 Width, int32 Height, int32 NumMipL
 
 jeTexture *DRIVERCC D3D9_THandle_CreateFromFile(jeVFile *File)
 {
-	uint8					*data = NULL;
+	uint8_t					*data = NULL;
 	jeTexture				*Handle = NULL;
-	int32					size;
+	int32_t					size;
 	D3DXIMAGE_INFO			info;
 	HRESULT					hres;
 //	int						idx;
@@ -197,7 +197,7 @@ jeTexture *DRIVERCC D3D9_THandle_CreateFromFile(jeVFile *File)
 	jeVFile_Size(File, &size);
 
 	// Allocate the data
-	Handle->Data = new uint8[size];
+	Handle->Data = new uint8_t[size];
 	if (!Handle->Data)
 	{
 		LOG("ERROR:  Out of memory!!");
@@ -238,7 +238,7 @@ jeTexture *DRIVERCC D3D9_THandle_CreateFromFile(jeVFile *File)
 
 jeBoolean DRIVERCC D3D9_THandle_Destroy(jeTexture *Handle)
 {
-	int32					id;
+	int32_t					id;
 
 	if (LOG_LEVEL > 1)
 		LOG("Function Call:  THandle_Destroy()");
@@ -265,7 +265,7 @@ jeBoolean DRIVERCC D3D9_THandle_Destroy(jeTexture *Handle)
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC D3D9_THandle_Lock(jeTexture *Handle, int32 MipLevel, void **Bits)
+jeBoolean DRIVERCC D3D9_THandle_Lock(jeTexture *Handle, int32_t MipLevel, void **Bits)
 {
 	HRESULT						hres;
 
@@ -294,7 +294,7 @@ jeBoolean DRIVERCC D3D9_THandle_Lock(jeTexture *Handle, int32 MipLevel, void **B
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC D3D9_THandle_Unlock(jeTexture *Handle, int32 MipLevel)
+jeBoolean DRIVERCC D3D9_THandle_Unlock(jeTexture *Handle, int32_t MipLevel)
 {
 	HRESULT						hres;
 
@@ -319,7 +319,7 @@ jeBoolean DRIVERCC D3D9_THandle_Unlock(jeTexture *Handle, int32 MipLevel)
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC D3D9_THandle_GetInfo(jeTexture *Handle, int32 MipLevel, jeTexture_Info *info)
+jeBoolean DRIVERCC D3D9_THandle_GetInfo(jeTexture *Handle, int32_t MipLevel, jeTexture_Info *info)
 {
 	HRESULT						hres;
 	D3DSURFACE_DESC				desc;

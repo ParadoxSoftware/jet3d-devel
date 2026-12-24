@@ -52,8 +52,8 @@ void jeCPU_ResumeMMX(void);
 #define JE_CPU_HAS_CMPXCHG8B	0x0040
 #define	JE_CPU_HAS_SSE2	        0x0080
 
-extern uint32	jeCPU_Features;			// JE_CPU_HAS bitmasks
-extern uint32	jeCPU_MHZ;
+extern uint32_t	jeCPU_Features;			// JE_CPU_HAS bitmasks
+extern uint32_t	jeCPU_MHZ;
 extern float	jeCPU_SecondsPerClock;	// == 1.0 / HZ
 extern float	jeCPU_PerformanceFreq;	// Number of QueryPerformanceCounter Ticks Per Second
 

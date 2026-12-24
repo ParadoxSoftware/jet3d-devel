@@ -29,7 +29,7 @@
 #define max(a,b) (((a)>(b))?(a):(b))
 #endif
 
-void jeVec2d_Set( jeVec2d * V, jeFloat X, jeFloat Y )
+void jeVec2d_Set( jeVec2d * V, float X, float Y )
 {
 	assert( V ) ;
 
@@ -64,7 +64,7 @@ void jeVec2d_Clear( jeVec2d *V)
 }//jeVec2d_Clear
 
 
-jeFloat jeVec2d_DotProduct(const jeVec2d *V1, const jeVec2d *V2)
+float jeVec2d_DotProduct(const jeVec2d *V1, const jeVec2d *V2)
 {
 	assert ( V1 );
 	assert ( V2 );
@@ -73,7 +73,7 @@ jeFloat jeVec2d_DotProduct(const jeVec2d *V1, const jeVec2d *V2)
 }//jeVec2d_DotProduct
 
 
-jeFloat jeVec2d_DistanceBetween(const jeVec2d *V1, const jeVec2d *V2)	// returns length of V1-V2	
+float jeVec2d_DistanceBetween(const jeVec2d *V1, const jeVec2d *V2)	// returns length of V1-V2	
 {
 	jeVec2d B;
 	
@@ -85,9 +85,9 @@ jeFloat jeVec2d_DistanceBetween(const jeVec2d *V1, const jeVec2d *V2)	// returns
 }// jeVec2d_DistanceBetween
 
 // returns length of V1-V2 Squared
-jeFloat jeVec2d_DistBetweenSquared(const jeVec2d *V1, const jeVec2d *V2)
+float jeVec2d_DistBetweenSquared(const jeVec2d *V1, const jeVec2d *V2)
 {
-	jeFloat f, d;
+	float f, d;
 	
 	assert( V1 );
 	assert( V2 );
@@ -103,7 +103,7 @@ jeFloat jeVec2d_DistBetweenSquared(const jeVec2d *V1, const jeVec2d *V2)
 } // jeVec2d_DistanceBetween
 
 
-jeFloat jeVec2d_Length(const jeVec2d *V1)
+float jeVec2d_Length(const jeVec2d *V1)
 {	
 float Len;
 
@@ -127,10 +127,10 @@ return Len;
 //Vec2d_Length
 
 
-jeFloat jeVec2d_Normalize( jeVec2d *V1 )
+float jeVec2d_Normalize( jeVec2d *V1 )
 {
-	jeFloat	OneOverDist;
-	jeFloat	Dist;
+	float	OneOverDist;
+	float	Dist;
 
 	assert( V1 );
 
@@ -144,7 +144,7 @@ jeFloat jeVec2d_Normalize( jeVec2d *V1 )
 	return Dist;
 }// jeVec2d_Normalize
 
-void jeVec2d_Scale( const jeVec2d *VSrc, jeFloat fScale, jeVec2d *VDst)
+void jeVec2d_Scale( const jeVec2d *VSrc, float fScale, jeVec2d *VDst)
 {
 	assert ( VSrc );
 	assert ( VDst );
@@ -184,10 +184,10 @@ jeVec2d Vec;
 	pDest->Y =   Vec.X;
 }
 
-void	jeVec2d_Rotate( const jeVec2d *pVec, jeFloat Radians, jeVec2d *pDest)
+void	jeVec2d_Rotate( const jeVec2d *pVec, float Radians, jeVec2d *pDest)
 {
 jeVec2d Vec;
-jeFloat c,s;
+float c,s;
 	
 	assert(pVec);
 	Vec = *pVec;
@@ -195,8 +195,8 @@ jeFloat c,s;
 	// rotates clockwise:
 	//	(really? seems true)
 
-	c = jeFloat_Cos(Radians);
-	s = jeFloat_Sin(Radians);
+	c = cosf(Radians);
+	s = sinf(Radians);
 
 	pDest->X = + c * Vec.X + s * Vec.Y;
 	pDest->Y = - s * Vec.X + c * Vec.Y;
@@ -204,7 +204,7 @@ jeFloat c,s;
 
 int		jeVec2d_SideX(const jeVec2d *pSeg1,const jeVec2d *pSeg2,const jeVec2d *pPoint)
 {
-jeFloat minY,maxY,minX,maxX;
+float minY,maxY,minX,maxX;
 	assert( pSeg1 && pSeg2 && pPoint );
 
 	minY = min(pSeg1->Y,pSeg2->Y);
@@ -221,7 +221,7 @@ jeFloat minY,maxY,minX,maxX;
 		return +1;
 
 	{
-	jeFloat testX;
+	float testX;
 
 	// y = mx + b	(with x and y swapped)
 

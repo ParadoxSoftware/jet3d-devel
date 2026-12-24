@@ -47,18 +47,18 @@ JETAPI	jeBoolean		JETCC jeSound_FreeSoundDef(jeSound_System *SoundS, jeSound_Def
 
 JETAPI	jeSound		   * JETCC jeSound_PlaySoundDef(jeSound_System *SoundS, 
 									jeSound_Def *SoundDef, 
-									jeFloat Volume, 
-									jeFloat Pan, 
-									jeFloat Frequency, 
+									float Volume, 
+									float Pan, 
+									float Frequency, 
 									jeBoolean Loop);
 JETAPI	jeBoolean		JETCC jeSound_StopSound(jeSound_System *SoundS, jeSound *Sound);
 JETAPI	jeBoolean		JETCC jeSound_ModifySound(jeSound_System *SoundS, 
 									jeSound *Sound, 
-									jeFloat Volume, 
-									jeFloat Pan, 
-									jeFloat Frequency);
+									float Volume, 
+									float Pan, 
+									float Frequency);
 JETAPI	jeBoolean		JETCC jeSound_SoundIsPlaying(jeSound_System *SoundS, jeSound *Sound);
-JETAPI	jeBoolean		JETCC jeSound_SetMasterVolume( jeSound_System *SoundS, jeFloat Volume );
+JETAPI	jeBoolean		JETCC jeSound_SetMasterVolume( jeSound_System *SoundS, float Volume );
 
 //	added by tom morris May 2005
 JETAPI	int				JETCC jeSound_GetStatus(jeSound_System *pSoundSys, jeSound *pSound);

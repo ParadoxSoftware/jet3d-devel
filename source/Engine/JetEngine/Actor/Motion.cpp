@@ -37,7 +37,7 @@
 
 #pragma warning(disable : 4201)		// we're using nameless structures
 
-#define jePath_TimeType jeFloat
+#define jePath_TimeType float
 
 #define MIN(aa,bb)  (( (aa)>(bb) ) ? (bb) : (aa) )
 #define MAX(aa,bb)  (( (aa)>(bb) ) ? (aa) : (bb) )
@@ -51,7 +51,7 @@ typedef enum { MOTION_NODE_UNDECIDED, MOTION_NODE_BRANCH, MOTION_NODE_LEAF } jeM
 typedef struct jeMotion_Leaf
 {
 	int			PathCount;		
-	int32		NameChecksum;	// checksum based on names and list order
+	int32_t		NameChecksum;	// checksum based on names and list order
 	jeTKEvents *Events;
 	jeStrBlock *NameArray;
 	jePath	  **PathArray;
@@ -60,8 +60,8 @@ typedef struct jeMotion_Leaf
 
 typedef struct jeMotion_Mixer
 {
-	jeFloat   TimeScale;		// multipler for time
-	jeFloat   TimeOffset;		// already scaled.
+	float   TimeScale;		// multipler for time
+	float   TimeOffset;		// already scaled.
 	jePath   *Blend;			// path used to interpolate blending amounts. 
 	jeXForm3d Transform;		// base transform for this motion (if TransformUsed==JE_TRUE)
 	jeBoolean TransformUsed;	// JE_FALSE if there is no base transform.
@@ -387,7 +387,7 @@ JETAPI jeBoolean JETCC jeMotion_AddPath(jeMotion *M,
 
 
 // returns 0 if there is no name information... or if children don't all share the same checksum.
-JETAPI int32 JETCC jeMotion_GetNameChecksum(const jeMotion *M)
+JETAPI int32_t JETCC jeMotion_GetNameChecksum(const jeMotion *M)
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -398,7 +398,7 @@ JETAPI int32 JETCC jeMotion_GetNameChecksum(const jeMotion *M)
 			case (MOTION_NODE_BRANCH):
 				{
 					int i;
-					int32 Checksum,FirstChecksum;
+					int32_t Checksum,FirstChecksum;
 					if (M->Branch.MixerCount<1)
 						return 0;
 					assert( M->Branch.MixerArray[0].Motion );
@@ -516,8 +516,8 @@ JETAPI void JETCC jeMotion_SampleChannels(const jeMotion *M, int PathIndex, jePa
 				
 					for (i=1; i<M->Branch.MixerCount; i++)
 						{
-							jeFloat BlendAmount;
-							jeFloat MixTime;
+							float BlendAmount;
+							float MixTime;
 
 							Mixer = &(M->Branch.MixerArray[i]);
 
@@ -605,8 +605,8 @@ JETAPI jeBoolean JETCC jeMotion_SampleChannelsNamed(const jeMotion *M, const cha
 
 					for (i=0; i<M->Branch.MixerCount; i++)
 						{
-							jeFloat BlendAmount;
-							jeFloat MixTime;
+							float BlendAmount;
+							float MixTime;
 
 							Mixer = &(M->Branch.MixerArray[i]);
 
@@ -749,7 +749,7 @@ JETAPI jeBoolean JETCC jeMotion_GetTimeExtents(const jeMotion *M,jePath_TimeType
 								// the entire idea of extents.  So we'll swap them.
 								if (End < Start)
 								{
-									jeFloat Temp = Start;
+									float Temp = Start;
 									Start = End;
 									End = Temp;
 								}
@@ -877,11 +877,11 @@ static jeBoolean JETCF jeMotion_SearchForSubMotion(const jeMotion *Parent, const
 }
 
 JETAPI jeBoolean JETCC jeMotion_AddSubMotion(jeMotion *ParentMotion, 
-								jeFloat TimeScale, 
-								jeFloat TimeOffset,
+								float TimeScale, 
+								float TimeOffset,
 								jeMotion *SubMotion, 
-								jeFloat StartTime, jeFloat StartMagnitude,
-								jeFloat EndTime,   jeFloat EndMagnitude,
+								float StartTime, float StartMagnitude,
+								float EndTime,   float EndMagnitude,
 								const jeXForm3d *Transform,
 								int *Index)
 
@@ -1040,7 +1040,7 @@ JETAPI jeMotion * JETCC jeMotion_RemoveSubMotion(jeMotion *ParentMotion, int Sub
 	
 
 
-JETAPI jeFloat   JETCC jeMotion_GetTimeOffset( const jeMotion *M,int SubMotionIndex )
+JETAPI float   JETCC jeMotion_GetTimeOffset( const jeMotion *M,int SubMotionIndex )
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1054,7 +1054,7 @@ JETAPI jeFloat   JETCC jeMotion_GetTimeOffset( const jeMotion *M,int SubMotionIn
 	return 0.0f;
 }
 
-JETAPI jeBoolean  JETCC jeMotion_SetTimeOffset( jeMotion *M,int SubMotionIndex,jeFloat TimeOffset )
+JETAPI jeBoolean  JETCC jeMotion_SetTimeOffset( jeMotion *M,int SubMotionIndex,float TimeOffset )
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1068,7 +1068,7 @@ JETAPI jeBoolean  JETCC jeMotion_SetTimeOffset( jeMotion *M,int SubMotionIndex,j
 	return JE_FALSE;
 }
 
-JETAPI jeFloat   JETCC jeMotion_GetTimeScale( const jeMotion *M,int SubMotionIndex )
+JETAPI float   JETCC jeMotion_GetTimeScale( const jeMotion *M,int SubMotionIndex )
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1082,7 +1082,7 @@ JETAPI jeFloat   JETCC jeMotion_GetTimeScale( const jeMotion *M,int SubMotionInd
 	return 1.0f;
 }
 
-JETAPI jeBoolean  JETCC jeMotion_SetTimeScale( jeMotion *M,int SubMotionIndex,jeFloat TimeScale )
+JETAPI jeBoolean  JETCC jeMotion_SetTimeScale( jeMotion *M,int SubMotionIndex,float TimeScale )
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1097,7 +1097,7 @@ JETAPI jeBoolean  JETCC jeMotion_SetTimeScale( jeMotion *M,int SubMotionIndex,je
 	return JE_FALSE;
 }
 
-JETAPI jeFloat    JETCC jeMotion_GetBlendAmount( const jeMotion *M, int SubMotionIndex, jeFloat Time)
+JETAPI float    JETCC jeMotion_GetBlendAmount( const jeMotion *M, int SubMotionIndex, float Time)
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1107,7 +1107,7 @@ JETAPI jeFloat    JETCC jeMotion_GetBlendAmount( const jeMotion *M, int SubMotio
 		{
 			jeQuaternion Dummy;
 			jeVec3d BlendVector;
-			jeFloat BlendAmount;
+			float BlendAmount;
 
 			assert( (SubMotionIndex>=0) && (SubMotionIndex<M->Branch.MixerCount));
 			assert( M->Branch.MixerArray[SubMotionIndex].Blend != NULL );
@@ -1206,7 +1206,7 @@ JETAPI jeBoolean  JETCC jeMotion_SetBaseTransform( jeMotion *M,int SubMotionInde
 
 
 #pragma warning( disable : 4701)	// don't want to set Translation until we are ready
-JETAPI jeBoolean JETCC jeMotion_GetTransform( const jeMotion *M, jeFloat Time, jeXForm3d *Transform)
+JETAPI jeBoolean JETCC jeMotion_GetTransform( const jeMotion *M, float Time, jeXForm3d *Transform)
 {
 	assert( M         != NULL);
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1223,7 +1223,7 @@ JETAPI jeBoolean JETCC jeMotion_GetTransform( const jeMotion *M, jeFloat Time, j
 					jeQuaternion R,Rotation;
 					jeVec3d      T,Translation;
 					jeMotion_Mixer *Mixer;
-					jeFloat MixTime;
+					float MixTime;
 					int i;
 					int MixCount=0;
 
@@ -1235,7 +1235,7 @@ JETAPI jeBoolean JETCC jeMotion_GetTransform( const jeMotion *M, jeFloat Time, j
 
 					for (i=0; i<M->Branch.MixerCount; i++)
 						{
-							jeFloat BlendAmount;
+							float BlendAmount;
 							jeBoolean DoMix=JE_FALSE;
 
 							Mixer = &(M->Branch.MixerArray[i]);
@@ -1311,7 +1311,7 @@ JETAPI jeBoolean JETCC jeMotion_GetTransform( const jeMotion *M, jeFloat Time, j
 //--------------------------------------------------------------------------------------------
 //   Event Support
 
-JETAPI jeBoolean JETCC jeMotion_GetEventExtents(const jeMotion *M,jeFloat *FirstEventTime,jeFloat *LastEventTime)
+JETAPI jeBoolean JETCC jeMotion_GetEventExtents(const jeMotion *M,float *FirstEventTime,float *LastEventTime)
 {
 	assert( M != NULL );
 	assert( jeMotion_IsValid(M) != JE_FALSE );
@@ -1475,8 +1475,8 @@ JETAPI jeBoolean JETCC jeMotion_GetNextEvent(
 typedef struct
 {
 	int PathCount;
-	int32 NameChecksum;
-	uint32 Flags;
+	int32_t NameChecksum;
+	uint32_t Flags;
 } jeMotion_FileLeafHeader;
 
 static jeBoolean JETCF jeMotion_ReadBranch(jeMotion *M, jeVFile *pFile)
@@ -1565,7 +1565,7 @@ static jeBoolean JETCF jeMotion_ReadLeaf(jeMotion *M, jeVFile *pFile)
 
 JETAPI jeMotion* JETCC jeMotion_CreateFromFile(jeVFile* pFile)
 {
-	uint32 u;	
+	uint32_t u;	
 	jeBoolean MaintainNames;
 	int NodeType;
 	int NameLength;
@@ -1745,7 +1745,7 @@ static jeBoolean JETCF jeMotion_WriteBranch(const jeMotion *M, jeVFile *pFile)
 
 JETAPI jeBoolean JETCC jeMotion_WriteToFile(const jeMotion *M,jeVFile *pFile)
 {
-	uint32 u;
+	uint32_t u;
 
 	assert( M != NULL );
 	assert( pFile != NULL );

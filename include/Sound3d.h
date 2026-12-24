@@ -37,11 +37,11 @@ JETAPI	void JETCC jeSound3D_GetConfig(
 			const jeWorld *World, 
 			const jeXForm3d *CameraTransform, 
 			const jeVec3d *SoundPos, 
-			jeFloat Min, 
-			jeFloat Ds,
-			jeFloat *Volume,
-			jeFloat *Pan,
-			jeFloat *Frequency);
+			float Min, 
+			float Ds,
+			float *Volume,
+			float *Pan,
+			float *Frequency);
 
 // JET_PRIVATE_APIS
 

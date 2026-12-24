@@ -41,7 +41,7 @@
 #include "BaseType.h"
 #include "VFile.h"
 
-typedef jeFloat jeTKArray_TimeType;
+typedef float jeTKArray_TimeType;
 
 #define JE_TKA_TIME_TOLERANCE (0.00001f)
 
@@ -114,7 +114,7 @@ int JETCC jeTKArray_ElementSize(
 	const jeTKArray *A);
 	// returns the size of each element in the array
 
-jeBoolean JETCC jeTKArray_SamplesAreTimeLinear(const jeTKArray *Array,jeFloat Tolerance);
+jeBoolean JETCC jeTKArray_SamplesAreTimeLinear(const jeTKArray *Array,float Tolerance);
 	// returns true if the samples are linear in time within a tolerance
 
 #endif

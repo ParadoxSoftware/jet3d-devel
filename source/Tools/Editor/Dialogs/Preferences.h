@@ -19,20 +19,20 @@ public:
 // Dialogfelddaten
 	//{{AFX_DATA(CPreferences)
 	enum { IDD = IDD_PREFERENCES };
-		// HINWEIS: Der Klassen-Assistent fügt hier Datenelemente ein
+		// HINWEIS: Der Klassen-Assistent fï¿½gt hier Datenelemente ein
 	//}}AFX_DATA
 
 
-// Überschreibungen
-	// Vom Klassen-Assistenten generierte virtuelle Funktionsüberschreibungen
+// ï¿½berschreibungen
+	// Vom Klassen-Assistenten generierte virtuelle Funktionsï¿½berschreibungen
 	//{{AFX_VIRTUAL(CPreferences)
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV-Unterstützung
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV-Unterstï¿½tzung
 	//}}AFX_VIRTUAL
 
 // Implementierung
 protected:
-	void DrawGridColor(int DlgItem, int32 Color);
+	void DrawGridColor(int DlgItem, int32_t Color);
 	void MoveOptionObjects();
 	void HideAll();
 	char *TranslateKeyToText(UINT KeyCode,char *sPrefsString, int Len);
@@ -62,7 +62,7 @@ protected:
 
 	// Generierte Nachrichtenzuordnungsfunktionen
 	//{{AFX_MSG(CPreferences)
-		// HINWEIS: Der Klassen-Assistent fügt hier Member-Funktionen ein
+		// HINWEIS: Der Klassen-Assistent fï¿½gt hier Member-Funktionen ein
 		virtual void OnOK();
 		virtual void OnCancel();
 		virtual BOOL OnInitDialog();
@@ -111,6 +111,6 @@ protected:
 };
 
 //{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ fügt unmittelbar vor der vorhergehenden Zeile zusätzliche Deklarationen ein.
+// Microsoft Visual C++ fï¿½gt unmittelbar vor der vorhergehenden Zeile zusï¿½tzliche Deklarationen ein.
 
 #endif // AFX_PREFERENCES_H__B39A5E33_C026_4A0A_9D58_438BE0EA1A72__INCLUDED_

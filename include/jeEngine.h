@@ -64,7 +64,7 @@ enum jeEngine_FrameState
 */
 JETAPI jeBoolean JETCC jeEngine_Initialize(HWND hWnd, std::string AppName, std::string DriverDirectory);
 
-class jeDriver_System : virtual public jeUnknown
+class jeDriver_System
 {
 protected:
 	~jeDriver_System() {}
@@ -77,7 +77,7 @@ public:
 	@class jeEngine jeEngine.h "include\jeEngine.h"
 	@brief The engine core class
 */
-class jeEngine : virtual public jeUnknown
+class jeEngine
 {
 protected:
 	virtual ~jeEngine()							{}
@@ -88,24 +88,24 @@ public:
 
 	virtual jeBoolean					UpdateWindow() = 0;
 
-	virtual jeBoolean					GetFrameState(uint32 *State) = 0;
+	virtual jeBoolean					GetFrameState(uint32_t *State) = 0;
 
-	virtual jeBoolean					SetMatrix(uint32 Type, jeXForm3d *Matrix) = 0;
-	virtual jeBoolean					GetMatrix(uint32 Type, jeXForm3d *Matrix) = 0;
+	virtual jeBoolean					SetMatrix(uint32_t Type, jeXForm3d *Matrix) = 0;
+	virtual jeBoolean					GetMatrix(uint32_t Type, jeXForm3d *Matrix) = 0;
 	virtual jeBoolean					SetCamera(jeCamera *Camera) = 0;
 
 	virtual jeBoolean					BeginFrame(jeCamera *Camera, jeBoolean ClearScreen) = 0;
 	virtual jeBoolean					EndFrame() = 0;
 	virtual jeBoolean					FlushScene() = 0;
 
-	virtual jeBoolean					DrawBitmap(jeTexture *Texture, jeRect *SrcRect, int32 x, int32 y) = 0;
+	virtual jeBoolean					DrawBitmap(jeTexture *Texture, jeRect *SrcRect, int32_t x, int32_t y) = 0;
 
 	virtual jeBoolean					SetGamma(float Gamma) = 0;
 	virtual jeBoolean					GetGamma(float *Gamma) = 0;
 	virtual jeBoolean					UpdateGamma() = 0;
 
 	virtual jeBoolean					Screenshot(std::string filename) = 0;
-	virtual jeBoolean					Printf(jeFont *Font, int32 x, int32 y, uint32 Color, const char *fmt, ...) = 0;
+	virtual jeBoolean					Printf(jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *fmt, ...) = 0;
 
 	virtual jeDriver_System				*GetDriverSystem() = 0;
 
@@ -115,13 +115,13 @@ public:
 	virtual jeBoolean					SetDriverAndMode(jeDriver *Driver, jeDriver_Mode *Mode) = 0;
 	virtual jeBoolean					ShutdownDriver() = 0;
 
-	virtual jeTexture					*CreateTexture(int32 Width, int32 Height, jeBoolean GenerateMipLevels) = 0;
+	virtual jeTexture					*CreateTexture(int32_t Width, int32_t Height, jeBoolean GenerateMipLevels) = 0;
 	virtual jeTexture					*CreateTextureFromFile(jeVFile *File, jeBoolean GenerateMipLevels) = 0;
 
-	virtual jeFont						*CreateFont(int32 Height, int32 Width, uint32 Weight, jeBoolean Italic, std::string FaceName) = 0;
+	virtual jeFont						*CreateFont(int32_t Height, int32_t Width, uint32_t Weight, jeBoolean Italic, std::string FaceName) = 0;
 	
-	virtual jeVertexBuffer				*CreateVertexBuffer(int32 NumVerts) = 0;
-	virtual jeIndexBuffer				*CreateIndexBuffer(int32 NumIndices) = 0;
+	virtual jeVertexBuffer				*CreateVertexBuffer(int32_t NumVerts) = 0;
+	virtual jeIndexBuffer				*CreateIndexBuffer(int32_t NumIndices) = 0;
 
 	virtual jeShader					*CreateShaderFromFile(jeVFile *File) = 0;
 };

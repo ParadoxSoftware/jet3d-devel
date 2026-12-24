@@ -131,7 +131,7 @@ BOOL CFaces::OnInitDialog()
 void CFaces::Update(CJweDoc *pDoc)
 {
 	jeFaceInfo	FaceInfo ;
-	int32		BlankFieldFlag ;
+	int32_t		BlankFieldFlag ;
 	ASSERT( pDoc->IsKindOf( RUNTIME_CLASS(CJweDoc)) ) ;
 
 	pDoc->GetFaceInfo( &FaceInfo, &BlankFieldFlag ) ;
@@ -140,7 +140,7 @@ void CFaces::Update(CJweDoc *pDoc)
 
 }//Update
 
-void CFaces::FillFields(jeFaceInfo *pFaceInfo, int32 BlankFieldFlag)
+void CFaces::FillFields(jeFaceInfo *pFaceInfo, int32_t BlankFieldFlag)
 {
 	ASSERT( pFaceInfo != NULL ) ;
 
@@ -237,49 +237,49 @@ void CFaces::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		switch( pScrollBar->GetDlgCtrlID() )
 		{
 			case FACE_SP_TEXTUREX :
-				FaceInfo.ShiftU = Increment( (jeFloat)atof( m_csfShiftU ), SHIFTU_MIN, SHIFTU_MAX, SHIFTU_INC, nPos ) ;
+				FaceInfo.ShiftU = Increment( (float)atof( m_csfShiftU ), SHIFTU_MIN, SHIFTU_MAX, SHIFTU_INC, nPos ) ;
 				m_csfShiftU.Format( "%5.2f", FaceInfo.ShiftU ) ;
 				TrimString( m_csfShiftU ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
 				pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_SHIFTU ) ;
 				break ;
 			case FACE_SP_TEXTUREY :
-				FaceInfo.ShiftV = Increment( (jeFloat)atof( m_csfShiftV ), SHIFTU_MIN, SHIFTU_MAX, SHIFTU_INC, nPos ) ;
+				FaceInfo.ShiftV = Increment( (float)atof( m_csfShiftV ), SHIFTU_MIN, SHIFTU_MAX, SHIFTU_INC, nPos ) ;
 				m_csfShiftV.Format( "%5.2f", FaceInfo.ShiftV ) ;
 				TrimString( m_csfShiftV ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
 				pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_SHIFTV ) ;
 				break ;
 			case FACE_SP_DRAWSCALEX :
-				FaceInfo.DrawScaleU = Increment( (jeFloat)atof( m_csfDrawScaleU), DRAWSX_MIN, DRAWSX_MAX, DRAWSX_INC, nPos ) ;
+				FaceInfo.DrawScaleU = Increment( (float)atof( m_csfDrawScaleU), DRAWSX_MIN, DRAWSX_MAX, DRAWSX_INC, nPos ) ;
 				m_csfDrawScaleU.Format( "%5.2f", FaceInfo.DrawScaleU ) ;
 				TrimString( m_csfDrawScaleU ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
 				pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_DRAWSCALEU ) ;
 				break ;
 			case FACE_SP_DRAWSCALEY :
-				FaceInfo.DrawScaleV = Increment( (jeFloat)atof( m_csfDrawScaleV), DRAWSX_MIN, DRAWSX_MAX, DRAWSX_INC, nPos ) ;
+				FaceInfo.DrawScaleV = Increment( (float)atof( m_csfDrawScaleV), DRAWSX_MIN, DRAWSX_MAX, DRAWSX_INC, nPos ) ;
 				m_csfDrawScaleV.Format( "%5.2f", FaceInfo.DrawScaleV ) ;
 				TrimString( m_csfDrawScaleV ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
 				pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_DRAWSCALEV ) ;
 				break ;
 			case FACE_SP_LIGHTMAPX :
-				FaceInfo.LMapScaleU = Increment( (jeFloat)atof( m_csfLMapScaleU), LIGHTMX_MIN, LIGHTMX_MAX, LIGHTMX_INC, nPos ) ;
+				FaceInfo.LMapScaleU = Increment( (float)atof( m_csfLMapScaleU), LIGHTMX_MIN, LIGHTMX_MAX, LIGHTMX_INC, nPos ) ;
 				m_csfLMapScaleU.Format( "%5.2f", FaceInfo.LMapScaleU ) ;
 				TrimString( m_csfLMapScaleU ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
 				pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_LMAPSCALEU ) ;
 				break ;
 			case FACE_SP_LIGHTMAPY :
-				FaceInfo.LMapScaleV = Increment( (jeFloat)atof( m_csfLMapScaleV), LIGHTMX_MIN, LIGHTMX_MAX, LIGHTMX_INC, nPos ) ;
+				FaceInfo.LMapScaleV = Increment( (float)atof( m_csfLMapScaleV), LIGHTMX_MIN, LIGHTMX_MAX, LIGHTMX_INC, nPos ) ;
 				m_csfLMapScaleV.Format( "%5.2f", FaceInfo.LMapScaleV ) ;
 				TrimString( m_csfLMapScaleV ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
 				pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_LMAPSCALEV ) ;
 				break ;
 			case FACE_SP_ANGLE :
-				FaceInfo.Rotate = Increment( (jeFloat)atoi( m_csiAngle ), ROTATE_MIN, ROTATE_MAX, ROTATE_INC, nPos ) ;
+				FaceInfo.Rotate = Increment( (float)atoi( m_csiAngle ), ROTATE_MIN, ROTATE_MAX, ROTATE_INC, nPos ) ;
 				m_csiAngle.Format( "%d", (int)FaceInfo.Rotate ) ;
 				TrimString( m_csiAngle ) ;
 				pScrollBar->SendMessage( UDM_SETPOS, 0, 0L ) ;
@@ -295,7 +295,7 @@ void CFaces::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 	}
 }// OnVScroll
 
-jeFloat CFaces::Increment(jeFloat fCur, jeFloat fMin, jeFloat fMax, jeFloat fInc, jeBoolean bDown )
+float CFaces::Increment(float fCur, float fMin, float fMax, float fInc, jeBoolean bDown )
 {
 	if( bDown )
 		fCur -= fInc ;
@@ -318,7 +318,7 @@ void CFaces::OnKillfocusEdTexturex()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.ShiftU = (jeFloat)atof( m_csfShiftU ) ;
+	FaceInfo.ShiftU = (float)atof( m_csfShiftU ) ;
 	m_csfShiftU.Format( "%5.2f", FaceInfo.ShiftU ) ;
 	TrimString( m_csfShiftU ) ;
 	UpdateData( false ) ;
@@ -333,7 +333,7 @@ void CFaces::OnKillfocusEdTexturey()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.ShiftV = (jeFloat)atof( m_csfShiftV ) ;
+	FaceInfo.ShiftV = (float)atof( m_csfShiftV ) ;
 	m_csfShiftV.Format( "%5.2f", FaceInfo.ShiftV ) ;
 	TrimString( m_csfShiftV ) ;
 	UpdateData( false ) ;
@@ -348,7 +348,7 @@ void CFaces::OnKillfocusEdAngle()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.Rotate = UNITS_DEGREES_TO_RADIANS( (jeFloat)atoi( m_csiAngle ) ) ;
+	FaceInfo.Rotate = UNITS_DEGREES_TO_RADIANS( (float)atoi( m_csiAngle ) ) ;
 	pDoc->SetFaceInfo( &FaceInfo, FACE_FIELD_ROTATE ) ;
 }// OnKillfocusEdAngle
 
@@ -359,7 +359,7 @@ void CFaces::OnKillfocusEdDrawscalex()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.DrawScaleU = (jeFloat)atof( m_csfDrawScaleU ) ;
+	FaceInfo.DrawScaleU = (float)atof( m_csfDrawScaleU ) ;
 	m_csfDrawScaleU.Format( "%5.2f", FaceInfo.DrawScaleU ) ;
 	TrimString( m_csfDrawScaleU) ;
 	UpdateData( false ) ;
@@ -374,7 +374,7 @@ void CFaces::OnKillfocusEdDrawscaley()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.DrawScaleV = (jeFloat)atof( m_csfDrawScaleV ) ;
+	FaceInfo.DrawScaleV = (float)atof( m_csfDrawScaleV ) ;
 	m_csfDrawScaleV.Format( "%5.2f", FaceInfo.DrawScaleV ) ;
 	TrimString( m_csfDrawScaleV ) ;
 	UpdateData( false ) ;
@@ -389,7 +389,7 @@ void CFaces::OnKillfocusEdLightmapx()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.LMapScaleU = (jeFloat)atof( m_csfLMapScaleU ) ;
+	FaceInfo.LMapScaleU = (float)atof( m_csfLMapScaleU ) ;
 	m_csfLMapScaleU.Format( "%5.2f", FaceInfo.LMapScaleU ) ;
 	TrimString( m_csfLMapScaleU ) ;
 	UpdateData( false ) ;
@@ -404,7 +404,7 @@ void CFaces::OnKillfocusEdLightmapy()
 	ASSERT( pDoc ) ;
 
 	UpdateData( true ) ;
-	FaceInfo.LMapScaleV = (jeFloat)atof( m_csfLMapScaleV ) ;
+	FaceInfo.LMapScaleV = (float)atof( m_csfLMapScaleV ) ;
 	m_csfLMapScaleV.Format( "%5.2f", FaceInfo.LMapScaleV ) ;
 	TrimString( m_csfLMapScaleV ) ;
 	UpdateData( false ) ;

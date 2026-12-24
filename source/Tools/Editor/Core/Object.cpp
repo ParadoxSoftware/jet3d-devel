@@ -77,7 +77,7 @@ void	Object_AddRef( Object * pObject )
 	pObject->RefCnt++;
 }
 
-char	*	Object_CreateDefaultName( OBJECT_KIND ObjectKind, int32 SubKind )
+char	*	Object_CreateDefaultName( OBJECT_KIND ObjectKind, int32_t SubKind )
 {
 	switch( ObjectKind )
 	{
@@ -134,7 +134,7 @@ char	*	Object_CreateKindName( Object * pObject )
 	}
 	return( NULL );
 }
-jeBoolean Object_Init( Object * pObject,  Group * pGroup, OBJECT_KIND ObjectKind, const char * const pszName, int32 nNumber )
+jeBoolean Object_Init( Object * pObject,  Group * pGroup, OBJECT_KIND ObjectKind, const char * const pszName, int32_t nNumber )
 {
 	pObject->pszName = Util_StrDup( pszName ) ;
 	if( pObject->pszName == NULL )
@@ -151,7 +151,7 @@ jeBoolean Object_Init( Object * pObject,  Group * pGroup, OBJECT_KIND ObjectKind
 	return( JE_TRUE );
 }// Object_Init
 
-Object * Object_Copy( Object * pObject, const int32 nNumber )
+Object * Object_Copy( Object * pObject, const int32_t nNumber )
 {
 	assert( pObject != NULL ) ;
 
@@ -235,7 +235,7 @@ const char * Object_GetName( const Object * pObject )
 	return( pObject->pszName );
 }// Object_GetName
 
-int32 Object_GetNameTag( const Object * pObject  )
+int32_t Object_GetNameTag( const Object * pObject  )
 {
 	assert( pObject != NULL ) ;
 
@@ -375,7 +375,7 @@ jeBoolean Object_GetWorldDrawBounds( Object * pObject, jeExtBox *ObjectBounds)
 	}
 	return JE_FALSE ;
 }
-uint32 Object_GetMiscFlags( const Object * pObject )
+uint32_t Object_GetMiscFlags( const Object * pObject )
 {
 	assert( pObject != NULL ) ;
 
@@ -388,7 +388,7 @@ Group	*  Object_GetGroup( const Object * pObject )
 	return( pObject->pGroup );
 }
 
-uint32	Object_GetGroupTag( const Object * pObject )
+uint32_t	Object_GetGroupTag( const Object * pObject )
 {
 	assert( pObject != NULL ) ;
 	return( pObject->GroupTag );
@@ -402,7 +402,7 @@ jeBoolean Object_IsInLevel( const Object * pObject )
 
 jeBoolean Object_SelectClosest(  Object * pObject, FindInfo	*	pFindInfo )
 {
-	int32 Kind = Object_GetKind( pObject ) ;
+	int32_t Kind = Object_GetKind( pObject ) ;
 	if( Kind & pFindInfo->eSelKind )
 	{
 		switch( Kind )
@@ -435,9 +435,9 @@ jeBoolean Object_SelectClosest(  Object * pObject, FindInfo	*	pFindInfo )
 
 }
 
-int32 Object_GetXFormModFlags( Object * pObject )
+int32_t Object_GetXFormModFlags( Object * pObject )
 {
-	int32 Kind = Object_GetKind( pObject ) ;
+	int32_t Kind = Object_GetKind( pObject ) ;
 	int ModFlag = 0;
 	if( Kind )
 	{
@@ -475,7 +475,7 @@ int32 Object_GetXFormModFlags( Object * pObject )
 }
 jeObject *	Object_GetjeObject( Object * pObject )
 {
-	int32 Kind = Object_GetKind( pObject ) ;
+	int32_t Kind = Object_GetKind( pObject ) ;
 	jeObject * pgeObject = NULL;
 
 	if( Kind )
@@ -506,14 +506,14 @@ jeObject *	Object_GetjeObject( Object * pObject )
 	return pgeObject ;
 }
 
-void Object_ClearMiscFlags( Object * pObject, uint32 nMiscFlags )
+void Object_ClearMiscFlags( Object * pObject, uint32_t nMiscFlags )
 {
 	assert( pObject != NULL ) ;
 	
 	pObject->miscFlags &= ~nMiscFlags ;
 }// Object_ClearMiscFlags
 
-void Object_SetMiscFlags( Object * pObject, uint32 nMiscFlags )
+void Object_SetMiscFlags( Object * pObject, uint32_t nMiscFlags )
 {
 	assert( pObject != NULL ) ;
 	
@@ -555,7 +555,7 @@ jeBoolean Object_Move(  Object * pObject, const jeVec3d * pWorldDistance )
 	return JE_FALSE ;
 }
 
-jeBoolean Object_Rotate( Object * pObject, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter )
+jeBoolean Object_Rotate( Object * pObject, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter )
 {
 	assert( pObject != NULL ) ;
 	assert( pRotationCenter != NULL );
@@ -590,7 +590,7 @@ jeBoolean Object_Rotate( Object * pObject, ORTHO_AXIS RAxis, jeFloat RadianAngle
 }// Object_Rotate
 
 
-jeBoolean	Object_Size( Object * pObject, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+jeBoolean	Object_Size( Object * pObject, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	assert( pObject != NULL ) ;
 	assert( pSelectedBounds != NULL );
@@ -659,7 +659,7 @@ jeBoolean Object_SetTransform( Object * pObject, jeXForm3d * pXForm )
 	return JE_FALSE ;
 }// Object_SetTransform
 
-jeBoolean Object_SetName( Object * pObject, const char * Name, int32 nNumber )
+jeBoolean Object_SetName( Object * pObject, const char * Name, int32_t nNumber )
 {
 	pObject->nNumber = nNumber;
 	if( pObject->pszName )
@@ -694,7 +694,7 @@ void Object_Shear( Object * pObject, const jeVec3d * pWorldDistance, SELECT_HAND
 
 }//Object_Shear
 
-void	Object_SetGroupTag( Object * pObject, uint32 Tag )
+void	Object_SetGroupTag( Object * pObject, uint32_t Tag )
 {
 	assert( pObject );
 
@@ -883,7 +883,7 @@ void Object_SetInLevel( Object *pObject, jeBoolean bInLevel )
 		pObject->miscFlags &= ~OBJECT_INLEVEL;
 }
 
-jeBoolean Object_SendMessage( Object *pObject, int32 message, void * data )
+jeBoolean Object_SendMessage( Object *pObject, int32_t message, void * data )
 {
 	//Later some editor objects might respond to generic messages.
 	if( pObject->ObjectKind != KIND_USEROBJ )

@@ -33,12 +33,12 @@ typedef struct TPage_Block	TPage_Block;
 //
 // TPage_Mgr
 //
-TPage_Mgr		*TPage_MgrCreate(LPDIRECTDRAW7 lpDD, const DDSURFACEDESC2 *SurfaceDesc, int32 NumPages);
+TPage_Mgr		*TPage_MgrCreate(LPDIRECTDRAW7 lpDD, const DDSURFACEDESC2 *SurfaceDesc, int32_t NumPages);
 void			TPage_MgrDestroy(TPage_Mgr **TPageMgr);
 jeBoolean		TPage_MgrHasTPage(TPage_Mgr *Mgr, TPage *Page);
 jeBoolean		TPage_MgrAttachTPage(TPage_Mgr *Mgr, TPage *TPage);
 void			TPage_MgrDetachTPage(TPage_Mgr *Mgr, TPage *TPage);
-TPage_Block		*TPage_MgrFindOptimalBlock(TPage_Mgr *Mgr, uint32 LRU);
+TPage_Block		*TPage_MgrFindOptimalBlock(TPage_Mgr *Mgr, uint32_t LRU);
 
 //
 // TPage
@@ -60,7 +60,7 @@ jeBoolean		TPage_BlockCreateRef(TPage_Block *Block);
 void			TPage_BlockDestroy(TPage_Block **Block);
 LPDIRECTDRAWSURFACE7	TPage_BlockGetSurface(TPage_Block *Block);
 const RECT		*TPage_BlockGetRect(TPage_Block *Block);
-void			TPage_BlockSetLRU(TPage_Block *Block, uint32 LRU);
+void			TPage_BlockSetLRU(TPage_Block *Block, uint32_t LRU);
 void			TPage_BlockSetUserData(TPage_Block *Block, void *UserData);
 void			*TPage_BlockGetUserData(TPage_Block *Block);
 

@@ -45,7 +45,7 @@ typedef struct tagModel
 #endif
 	jeBoolean		bVisible ;
 	jeBoolean		bLocked;
-	uint32			nIndexTag ;		/* Used only during load */
+	uint32_t			nIndexTag ;		/* Used only during load */
 	ModelID			nID ;
 	jeObject	*	pgeObject;
 	ModelInstance		*	pInstance ;
@@ -53,7 +53,7 @@ typedef struct tagModel
 } Model ;
 
 
-Model * Model_Create( Group * pGroup, const char * const pszName, int32 nNumber)
+Model * Model_Create( Group * pGroup, const char * const pszName, int32_t nNumber)
 {
 	Model * pModel ;
 	char *	NameTag;
@@ -288,7 +288,7 @@ void Model_Move( Model * pModel, const jeVec3d * pWorldDistance )
 	Model_SetXForm(pModel, &XF);
 }
 
-void Model_Rotate( Model * pModel, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter )
+void Model_Rotate( Model * pModel, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter )
 {
 	jeXForm3d	XForm ;
 	jeXForm3d	OrgXForm;
@@ -408,7 +408,7 @@ jeBoolean Model_ReattachCB( Model * pModel, void * lParam )
 }// Model_ReattachCB
 
 
-void Model_Size( Model * pModel, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+void Model_Size( Model * pModel, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	return;
 	pModel;
@@ -555,7 +555,7 @@ UOBD_ERROR:
 
 
 // FILE HANDLING
-Model * Model_CreateFromFile( jeVFile * pF, const int32 nVersion, jePtrMgr * pPtrMgr )
+Model * Model_CreateFromFile( jeVFile * pF, const int32_t nVersion, jePtrMgr * pPtrMgr )
 {
 	Model	*	pModel = NULL ;
 	assert( jeVFile_IsValid( pF ) ) ;
@@ -668,7 +668,7 @@ jeBoolean Model_WriteToFile( Model * pModel, Brush_WriteInfo * pWriteInfo )
 
 
 //ENUM
-int32 Model_EnumBrushes( Model * pModel, void * pVoid, BrushListCB Callback )
+int32_t Model_EnumBrushes( Model * pModel, void * pVoid, BrushListCB Callback )
 {
 	assert( pModel );
 	assert( Callback );

@@ -26,7 +26,7 @@
 
 typedef struct
 {
-	jeFloat x[3][4];
+	float x[3][4];
 } Matrix34;
 
 typedef union MatrixXForm {
@@ -38,15 +38,15 @@ typedef union MatrixXForm {
 } MatrixXForm;
 
 typedef struct jeObjectPos {
-	jeFloat		Phi;							// Spin-Angle
-	jeFloat		Psi;							// Slope-Angle
-	jeFloat		Rho;							// Tilt-Angle
-	jeFloat     CPhi;							// Their sin/cos values
-	jeFloat     SPhi;
-	jeFloat     CPsi;
-	jeFloat     SPsi;
-	jeFloat     CRho;
-	jeFloat     SRho;
+	float		Phi;							// Spin-Angle
+	float		Psi;							// Slope-Angle
+	float		Rho;							// Tilt-Angle
+	float     CPhi;							// Their sin/cos values
+	float     SPhi;
+	float     CPsi;
+	float     SPsi;
+	float     CRho;
+	float     SRho;
 	Matrix34	RMatrix;						// Relative rotationmatrix
 	Matrix34	BMatrix; 						// Base     rotationmatrix
 	union { //  Matrix34 & jeVec3d <=> jeXForm3d
@@ -68,13 +68,13 @@ typedef struct jeObjectPos {
 JETAPI void JETCC jeObjectPos_SetIdentity(jeObjectPos *APos);
 // Initialization of APos:  Do nothing
 
-JETAPI void JETCC jeObjectPos_SetTranslation(jeObjectPos *APos, jeFloat X, jeFloat Y, jeFloat Z);
+JETAPI void JETCC jeObjectPos_SetTranslation(jeObjectPos *APos, float X, float Y, float Z);
 // Initialization of APos:  Set up a translation by (X,Y,Z)
 
 JETAPI void JETCC jeObjectPos_SetTranslationByVec(jeObjectPos *APos, jeVec3d *T);
 // Initialization of APos:  Set up a translation by T
 							
-JETAPI void JETCC jeObjectPos_SetRotation(jeObjectPos *APos, jeFloat Phi, jeFloat Psi, jeFloat Rho);
+JETAPI void JETCC jeObjectPos_SetRotation(jeObjectPos *APos, float Phi, float Psi, float Rho);
 // Initialization of APos:  Set up a rotation:
 //							Spin by Phi, slope by Psi, tilt by Rho
 //							Same as RotateZ(Rho), RotateX(Psi), RotateY(Phi)
@@ -99,7 +99,7 @@ void __inline jeObjectPos_SetNewTranslationByVec(jeObjectPos *APos, jeVec3d *V) 
 void __inline jeObjectPos_SetNewTranslationVecFromMatrix(jeObjectPos *APos, jeXForm3d *XForm) { APos->Translation=XForm->Translation; }
 // Get translation of XForm and moveto there
 
-JETAPI void JETCC jeObjectPos_SetNewRotation(jeObjectPos *APos, jeFloat Phi, jeFloat Psi, jeFloat Rho);
+JETAPI void JETCC jeObjectPos_SetNewRotation(jeObjectPos *APos, float Phi, float Psi, float Rho);
 // Rotate to the new angles
 
 JETAPI void JETCC jeObjectPos_SetNewBaseXForm(jeObjectPos *APos, const jeXForm3d *BaseXF);
@@ -113,38 +113,38 @@ JETAPI void JETCC jeObjectPos_SetNewBaseXFormByAxis(jeObjectPos *APos, const jeV
 
 // Transform-Methods
 
-JETAPI void JETCC jeObjectPos_Spin(jeObjectPos *APos, jeFloat DPhi);
+JETAPI void JETCC jeObjectPos_Spin(jeObjectPos *APos, float DPhi);
 // Rotate CounterClockWise around the "up/Y-axis" by DPhi
 // pos. : "rotate right"
 // neg. : "rotate left"
 
-JETAPI void JETCC jeObjectPos_Slope(jeObjectPos *APos, jeFloat DPsi);
+JETAPI void JETCC jeObjectPos_Slope(jeObjectPos *APos, float DPsi);
 // Rotate CCW around the "right/X-axis" by DPsi
 // pos. : "rotate up"
 // neg. : "rotate down"
 
-JETAPI void JETCC jeObjectPos_Tilt(jeObjectPos *APos, jeFloat DRho);
+JETAPI void JETCC jeObjectPos_Tilt(jeObjectPos *APos, float DRho);
 // Rotate CCW around the "back/Z-axis" by DRho
 // pos. : "fall left"
 // neg. : "fall right"
 
-JETAPI void JETCC jeObjectPos_Rotate(jeObjectPos *APos, jeFloat DPhi, jeFloat DPsi, jeFloat DRho);
+JETAPI void JETCC jeObjectPos_Rotate(jeObjectPos *APos, float DPhi, float DPsi, float DRho);
 // Rotate CCW around all axis by DPhi,DPsi,DRho
 
-JETAPI void JETCC jeObjectPos_Translate(jeObjectPos *APos, jeFloat DX, jeFloat DY, jeFloat DZ);
+JETAPI void JETCC jeObjectPos_Translate(jeObjectPos *APos, float DX, float DY, float DZ);
 // Move by (DX,DY,DZ)
 
-JETAPI void JETCC jeObjectPos_Move(jeObjectPos *APos, jeVec3d *Dir, jeFloat Dist);
+JETAPI void JETCC jeObjectPos_Move(jeObjectPos *APos, jeVec3d *Dir, float Dist);
 // Move by scaled Dir vector
 // Normally used for normalized vectors
 
-JETAPI void JETCC jeObjectPos_MoveIn(jeObjectPos *APos, jeFloat Dist);
+JETAPI void JETCC jeObjectPos_MoveIn(jeObjectPos *APos, float Dist);
 // Move forward by Dist
 
-JETAPI void JETCC jeObjectPos_MoveLeft(jeObjectPos *APos, jeFloat Dist);
+JETAPI void JETCC jeObjectPos_MoveLeft(jeObjectPos *APos, float Dist);
 // Move left by Dist
 
-JETAPI void JETCC jeObjectPos_MoveUp(jeObjectPos *APos, jeFloat Dist);
+JETAPI void JETCC jeObjectPos_MoveUp(jeObjectPos *APos, float Dist);
 // Move up by Dist
 
 JETAPI void JETCC jeObjectPos_MoveByDifference(const jeObjectPos *OPos, const jeObjectPos *NPos, jeObjectPos *APos);

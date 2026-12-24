@@ -24,7 +24,7 @@
 #include "jeTexture.h"
 #include "Engine._h"
 
-JETAPI jeTexture * JETCC jeTexture_Create(jeEngine *Engine, int32 Width, int32 Height, int32 MipLevels, jeRDriver_PixelFormat *Format)
+JETAPI jeTexture * JETCC jeTexture_Create(jeEngine *Engine, int32_t Width, int32_t Height, int32_t MipLevels, jeRDriver_PixelFormat *Format)
 {
 	return Engine->DriverInfo.RDriver->THandle_Create(Width, Height, MipLevels, Format);
 }
@@ -39,17 +39,17 @@ JETAPI jeBoolean JETCC jeTexture_Destroy(jeEngine *Engine, jeTexture *Texture)
 	return Engine->DriverInfo.RDriver->THandle_Destroy(Texture);
 }
 
-JETAPI jeBoolean JETCC jeTexture_Lock(jeEngine *Engine, jeTexture *Texture, int32 MipLevel, void **data)
+JETAPI jeBoolean JETCC jeTexture_Lock(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel, void **data)
 {
 	return Engine->DriverInfo.RDriver->THandle_Lock(Texture, MipLevel, data);
 }
 
-JETAPI jeBoolean JETCC jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, int32 MipLevel)
+JETAPI jeBoolean JETCC jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel)
 {
 	return Engine->DriverInfo.RDriver->THandle_UnLock(Texture, MipLevel);
 }
 
-JETAPI jeBoolean JETCC jeTexture_GetInfo(jeEngine *Engine, jeTexture *Texture, int32 MipLevel, jeTexture_Info *TextureInfo)
+JETAPI jeBoolean JETCC jeTexture_GetInfo(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel, jeTexture_Info *TextureInfo)
 {
 	return Engine->DriverInfo.RDriver->THandle_GetInfo(Texture, MipLevel, TextureInfo);
 }

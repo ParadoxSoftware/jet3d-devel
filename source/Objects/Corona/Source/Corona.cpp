@@ -132,14 +132,14 @@ typedef struct Corona
 	char		*ArtName;			// current art name
 	char		*SizeString;		// size string loaded from disk
 	float		LastVisibleRadius;	// last visible radius
-	jeFloat		DistanceToCorona;	// distance from camera to corona
+	float		DistanceToCorona;	// distance from camera to corona
 	jeBoolean	Visible;			// whether or not its visible
 
 	// user adjustable stuff
 	jeXForm3d	Xf;
 	char		*BitmapName;		// name of chosen bitmap
 	char		*AlphaName;			// name of chosen alpha
-	jeFloat		FadeTime;			// how many seconds to spend fading away the corona
+	float		FadeTime;			// how many seconds to spend fading away the corona
     float		MinRadius;			// mix corona radius
     float		MaxRadius;			// max corona radius
 	float		MinRadiusDistance;	// below this distance, corona is capped at MinRadius
@@ -911,9 +911,9 @@ void * JETCC CreateFromFile(
 {
 
 	// locals
-	jeFloat	Ver;
+	float	Ver;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 	Corona		*Object;
 	jeBoolean	Result = JE_TRUE;
 
@@ -1038,7 +1038,7 @@ jeBoolean JETCC WriteToFile(
 
 	// locals
     BYTE Version = CORONA_VERSION_NUMBER;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 	Corona		*Object;
 	jeBoolean	Result = JE_TRUE;
 
@@ -1173,7 +1173,7 @@ jeBoolean JETCC GetPropertyList(
 ///////////////////////////////////////////////////////////////////////////////////////
 jeBoolean JETCC SetProperty(
 	void				*Instance,	// object instance data
-	int32				FieldID,	// id of field to be changed
+	int32_t				FieldID,	// id of field to be changed
 	PROPERTY_FIELD_TYPE	DataType,	// type of data
 	jeProperty_Data		*pData )	// new data
 {
@@ -1543,7 +1543,7 @@ jeBoolean JETCC Frame(
 		{
 
 			// locals
-			jeFloat	Slope;
+			float	Slope;
 
 			// determine radius
 			Slope = ( Object->MaxRadius - Object->MinRadius ) / ( Object->MaxRadiusDistance - Object->MinRadiusDistance );
@@ -1596,7 +1596,7 @@ jeBoolean JETCC Frame(
 ///////////////////////////////////////////////////////////////////////////////////////
 jeBoolean JETCC SendAMessage(
 	void	*Instance,	// object instance data
-	int32	Msg,		// message id
+	int32_t	Msg,		// message id
 	void	*Data )		// message data
 {
 

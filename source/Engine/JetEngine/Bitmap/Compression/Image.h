@@ -32,8 +32,8 @@ typedef struct image
 		/** data[plane][y][x] **/
 		/** data[plane][0] is a pointer to the whole plane **/
 
-	jeBoolean alphaIsBoolean;	// otherwise a full uint8 alpha channel
-	uint8 * alpha;		// plane_size bytes of alpha data , NULL for none
+	jeBoolean alphaIsBoolean;	// otherwise a full uint8_t alpha channel
+	uint8_t * alpha;		// plane_size bytes of alpha data , NULL for none
 } image;
 
 extern image * newImage(int width, int height,int planes);
@@ -43,7 +43,7 @@ extern void freeImage(image *im);
 extern void zeroImage(image *im);
 
 extern image * newImageAlpha(int width, int height,int planes,jeBoolean alphaIsBoolean);
-extern void insertImageAlpha(image *im,uint8 *alpha);
+extern void insertImageAlpha(image *im,uint8_t *alpha);
 
 extern void patchImage(image *fm,image *to,int fmx,int fmy,int w,int h,int tox,int toy);
 

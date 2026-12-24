@@ -28,7 +28,7 @@
 //========================================================================================
 //	Typedefs/#defines
 //========================================================================================
-typedef uint16	jeIndexPoly_NumVertType;		// This must be an unsigned!!!
+typedef uint16_t	jeIndexPoly_NumVertType;		// This must be an unsigned!!!
 
 #define JE_INDEXPOLY_MAX_VERTS	(0xffff)
 

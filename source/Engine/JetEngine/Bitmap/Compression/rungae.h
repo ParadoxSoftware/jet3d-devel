@@ -26,16 +26,16 @@
 typedef int rung_t;
 typedef struct srung srung;
 
-extern const uint32 asmladder;
+extern const uint32_t asmladder;
 
 extern void ARITHCC rungModelInit(rung_t * rung);
 
 extern void ARITHCC rungModelEncBit(arithInfo * ari,jeBoolean bit,rung_t * rung);
 extern jeBoolean ARITHCC rungModelDecBit(arithInfo * ari,rung_t * rung);
 
-//extern void asmSetLadder(uint32 ladder);
-//extern uint32 asmRungModelDecBit(uint32 ari,uint32 rung,uint32 ladder);
+//extern void asmSetLadder(uint32_t ladder);
+//extern uint32_t asmRungModelDecBit(uint32_t ari,uint32_t rung,uint32_t ladder);
 
-//#define rungModelDecBit(a,r) (jeBoolean)asmRungModelDecBit((uint32)(a),(uint32)(r),asmladder)
+//#define rungModelDecBit(a,r) (jeBoolean)asmRungModelDecBit((uint32_t)(a),(uint32_t)(r),asmladder)
 
 #endif // rungc

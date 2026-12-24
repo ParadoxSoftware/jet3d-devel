@@ -142,7 +142,7 @@ Macros need to be updated to handle this case
 #define memclearFast(m,s) memset(m,0,s*4)
 #define FreeMem(m,s)	{ JE_RAM_FREE(m); m = nullptr; }
 
-static int intlog2(uint32 x) // !!! // <> do this in assembly for awesome speed
+static int intlog2(uint32_t x) // !!! // <> do this in assembly for awesome speed
 {
 	float xf;
 	//jeCPU_PauseMMX();
@@ -163,10 +163,10 @@ jeBoolean Huff2_BuildEncodeTable(struct Huff2Info *HI);
 jeBoolean Huff2_BuildDecodeTable(struct Huff2Info *HI);
 jeBoolean Huff2_BuildFastDecodeTable(struct Huff2Info *HI);
 
-void Huff2_EncodeC(struct Huff2Info *HI,uint16 C);
-uint16 Huff2_DecodeC(struct Huff2Info *HI);
-uint16 Huff2_FastDecodeC(struct Huff2Info *HI);
-jeBoolean Huff2_FastDecodeArray(struct Huff2Info *HI,uint8 * Array,long ArrayLen);
+void Huff2_EncodeC(struct Huff2Info *HI,uint16_t C);
+uint16_t Huff2_DecodeC(struct Huff2Info *HI);
+uint16_t Huff2_FastDecodeC(struct Huff2Info *HI);
+jeBoolean Huff2_FastDecodeArray(struct Huff2Info *HI,uint8_t * Array,long ArrayLen);
 
 jeBoolean Huff2_FindDecodeOne(struct Huff2Info *HI);
 
@@ -214,7 +214,7 @@ if ( (HI->NumCodesOfLen = (long *)JE_RAM_ALLOCATE_CLEAR(32*sizeof(long))) == NUL
 	return(NULL);
 	}
 
-if ( (HI->CodePrefixByLen = (uint32 *)JE_RAM_ALLOCATE_CLEAR(32*sizeof(uint32))) == NULL )
+if ( (HI->CodePrefixByLen = (uint32_t *)JE_RAM_ALLOCATE_CLEAR(32*sizeof(uint32_t))) == NULL )
 	{
 	Huff2_CleanUp(HI);
 	return(NULL);
@@ -231,9 +231,9 @@ FreeMem(HI->NodeWork,sizeofpointer*HI->NumSymbols);
 FreeMem(HI->MadeNodeWork,sizeofpointer*HI->NumSymbols*2);
 FreeMem(HI->CodeLenTable,HI->NumSymbols*sizeof(long));
 FreeMem(HI->NumCodesOfLen,32*sizeof(long));
-FreeMem(HI->CodePrefixByLen,32*sizeof(uint32));
+FreeMem(HI->CodePrefixByLen,32*sizeof(uint32_t));
 FreeMem(HI->CodeNodeHunk,sizeof(struct Huff2CodeNode)*2*HI->NumSymbols);
-FreeMem(HI->StackArray,2*(HI->NumSymbols)*sizeof(uint32));
+FreeMem(HI->StackArray,2*(HI->NumSymbols)*sizeof(uint32_t));
 FreeMem(HI->EnDe_codeTable,HI->EnDe_codeTableLen);
 
 if ( HI->SortType == HUFF2_SORT_RADIX )
@@ -576,14 +576,14 @@ if ( HI->NodeBase == NULL )
 	long * CodeLenTable;
 	long * NumCodesOfLen;
 	register struct Huff2CodeNode * CurNode;
-	register uint32 CurCodeLen;
-	register uint32 GotC;
-	register uint32 * StackArray;
+	register uint32_t CurCodeLen;
+	register uint32_t GotC;
+	register uint32_t * StackArray;
 	register long StackI;
 	
 	if ( ! HI->StackArray )
 		{
-		if ( (HI->StackArray = (uint32 *)JE_RAM_ALLOCATE(2*(HI->NumSymbols)*sizeof(uint32))) == NULL )
+		if ( (HI->StackArray = (uint32_t *)JE_RAM_ALLOCATE(2*(HI->NumSymbols)*sizeof(uint32_t))) == NULL )
 			return(0);
 		}
 	
@@ -591,7 +591,7 @@ if ( HI->NodeBase == NULL )
 	CodeLenTable = HI->CodeLenTable; 
 	StackArray = HI->StackArray;
 	
-	StackArray[0] = (uint32) HI->NodeBase;
+	StackArray[0] = (uint32_t) HI->NodeBase;
 	StackArray[1] = 0;
 	StackI = 2;
 	while ( StackI > 0 ) /* $ 15% */
@@ -627,7 +627,7 @@ if ( HI->NodeBase == NULL )
 					GotC = CurNode->Down->Char;
 					if ( GotC == HUFF2_CODE_BRANCH )
 						{
-						StackArray[StackI++] = (uint32) CurNode->Down;
+						StackArray[StackI++] = (uint32_t) CurNode->Down;
 						StackArray[StackI++] = CurCodeLen;
 	
 #ifdef DEBUG
@@ -670,15 +670,15 @@ return(1);
  */
 jeBoolean Huff2_BuildEncodeTable(struct Huff2Info *HI)
 {
-uint32 LastCodePrefix;
-uint32 * CodePrefixByLen;
-uint32 * CharToCodeTable;
+uint32_t LastCodePrefix;
+uint32_t * CodePrefixByLen;
+uint32_t * CharToCodeTable;
 long * CodeLenTable;
 long * NumCodesOfLen;
 long NumSymbols;
 long i;
 long CurCodeLen;
-uint32 CurCode;
+uint32_t CurCode;
 
 if ( HI->GotNumSymbols < 2 ) return(1);
 
@@ -691,16 +691,16 @@ if ( HI->MaxCodeLen > 30 )
 
 if ( HI->EnDe_codeTable )
 	{
-	CharToCodeTable = (uint32 *) HI->EnDe_codeTable;
+	CharToCodeTable = (uint32_t *) HI->EnDe_codeTable;
 	memset((long *)CharToCodeTable, 0, HI->EnDe_codeTableLen);
 	}
 else
 	{
-	if ( (CharToCodeTable = (uint32 *)JE_RAM_ALLOCATE_CLEAR(NumSymbols*sizeof(uint32))) == NULL )
+	if ( (CharToCodeTable = (uint32_t *)JE_RAM_ALLOCATE_CLEAR(NumSymbols*sizeof(uint32_t))) == NULL )
 		return(0);
 
 	HI->EnDe_codeTable = (void *) CharToCodeTable;
-	HI->EnDe_codeTableLen = NumSymbols*sizeof(uint32);
+	HI->EnDe_codeTableLen = NumSymbols*sizeof(uint32_t);
 	}
 
 CodePrefixByLen = HI->CodePrefixByLen;
@@ -735,15 +735,15 @@ return(1);
  */
 jeBoolean Huff2_BuildDecodeTable(struct Huff2Info *HI)
 {
-uint32 BaseCodeByLen[32]; /* I'm lazy! So sue me! */
-uint32 LastCodePrefix;
-uint32 * CodePrefixByLen;
-uint16 * DecodeTable;
+uint32_t BaseCodeByLen[32]; /* I'm lazy! So sue me! */
+uint32_t LastCodePrefix;
+uint32_t * CodePrefixByLen;
+uint16_t * DecodeTable;
 long * CodeLenTable;
 long * NumCodesOfLen;
 long NumSymbols;
 long i,CurCodeLen;
-uint32 CurCode,PackedCode;
+uint32_t CurCode,PackedCode;
 long NumCodesOfLowerLen;
 
 if ( HI->GotNumSymbols < 2 ) return( Huff2_FindDecodeOne(HI) );
@@ -757,13 +757,13 @@ if ( HI->MaxCodeLen > 30 )
 
 if ( HI->EnDe_codeTable )
 	{
-	DecodeTable = (uint16 *) HI->EnDe_codeTable;
+	DecodeTable = (uint16_t *) HI->EnDe_codeTable;
 	memset((long *)DecodeTable,0,HI->EnDe_codeTableLen);
 	}
 else
 	{
-	HI->EnDe_codeTableLen = 2*NumSymbols*sizeof(uint16);
-	if ( (DecodeTable = (uint16 *)JE_RAM_ALLOCATE_CLEAR(HI->EnDe_codeTableLen)) == NULL )
+	HI->EnDe_codeTableLen = 2*NumSymbols*sizeof(uint16_t);
+	if ( (DecodeTable = (uint16_t *)JE_RAM_ALLOCATE_CLEAR(HI->EnDe_codeTableLen)) == NULL )
 		return(0);
 
 	HI->EnDe_codeTable = (void *) DecodeTable;
@@ -827,14 +827,14 @@ return(1);
 jeBoolean Huff2_BuildFastDecodeTable(struct Huff2Info *HI)
 {
 struct FastDecodeItem * FastDecodeTable;
-uint16 * DecodeTable;
+uint16_t * DecodeTable;
 long NumSymbols;
 long Huff2CodeLen;
-uint32 CurCode,StartCode,Huff2Code,CheckCode,ReadCodeMask,PackedCode;
+uint32_t CurCode,StartCode,Huff2Code,CheckCode,ReadCodeMask,PackedCode;
 long DecodeTableLen,FastDecodeTableLen;
 long MinCodeLen,NumBitsUsed;
-uint16 GotChar;
-uint32 * CodePrefixByLen;
+uint16_t GotChar;
+uint32_t * CodePrefixByLen;
 
 if ( HI->GotNumSymbols < 2 ) return( Huff2_FindDecodeOne(HI) );
 
@@ -847,12 +847,12 @@ if ( HI->MaxCodeLen == 0 )
 if ( HI->MaxCodeLen > 30 )
 	return(0);
 
-DecodeTableLen = 2*NumSymbols*sizeof(uint16);
+DecodeTableLen = 2*NumSymbols*sizeof(uint16_t);
 FastDecodeTableLen = 256*sizeof(struct FastDecodeItem);
 
 if ( HI->EnDe_codeTable )
 	{
-	DecodeTable = (uint16 *)HI->EnDe_codeTable;
+	DecodeTable = (uint16_t *)HI->EnDe_codeTable;
 	FastDecodeTable = (struct FastDecodeItem *) ( (char *)HI->EnDe_codeTable + DecodeTableLen );
 	memset((long *)DecodeTable,0,DecodeTableLen);
 	memset((long *)FastDecodeTable,0,FastDecodeTableLen);
@@ -863,7 +863,7 @@ else
 	if ( (HI->EnDe_codeTable = JE_RAM_ALLOCATE_CLEAR(HI->EnDe_codeTableLen)) == NULL )
 		return(0);
 
-	DecodeTable = (uint16 *)HI->EnDe_codeTable;
+	DecodeTable = (uint16_t *)HI->EnDe_codeTable;
 	FastDecodeTable = (struct FastDecodeItem *) ( ((char *)HI->EnDe_codeTable) + DecodeTableLen ); 
 	}
 
@@ -937,15 +937,15 @@ HI->NumCharsWaiting = 0;
 return(1);
 }
 
-void Huff2_EncodeC(struct Huff2Info *HI,uint16 Symbol)
+void Huff2_EncodeC(struct Huff2Info *HI,uint16_t Symbol)
 {
-register uint32 CurCode;
+register uint32_t CurCode;
 register long CurCodeLen;
 register struct LBitIOInfo * BII;
 
 if ( HI->GotNumSymbols < 2 ) return;
 
-CurCode 	 = ((uint32 *)HI->EnDe_codeTable)[Symbol];
+CurCode 	 = ((uint32_t *)HI->EnDe_codeTable)[Symbol];
 CurCodeLen = HI->CodeLenTable[Symbol];
 BII 			 = HI->BII;
 
@@ -963,19 +963,19 @@ LBitIO_WriteBits(BII,CurCode,CurCodeLen);
 
 #define FASTDECODE_PAD 6
 
-jeBoolean Huff2_FastDecodeArray(struct Huff2Info *HI,uint8 * Array,long ArrayLen)
+jeBoolean Huff2_FastDecodeArray(struct Huff2Info *HI,uint8_t * Array,long ArrayLen)
 {
-register uint32 PeekedCode;
+register uint32_t PeekedCode;
 register struct FastDecodeItem * FastDecodeTable;
 long NumCharsMade;
-uint16 * CharsMade;
+uint16_t * CharsMade;
 long NumSymbols;
-uint16 * DecodeTable;
-uint32 * CodePrefixByLen;
-uint32 CurCode,PackedCode;
+uint16_t * DecodeTable;
+uint32_t * CodePrefixByLen;
+uint32_t CurCode,PackedCode;
 long CurCodeLen;
 jeBoolean bit;
-uint8 *CurArrayPtr,*ArrayPtrDone;
+uint8_t *CurArrayPtr,*ArrayPtrDone;
 LocalLBitIO_Variables();
 
 if ( HI->GotNumSymbols < 2 )
@@ -990,8 +990,8 @@ if ( HI->GotNumSymbols < 2 )
 
 LocalLBitIO_GetState(HI->BII);
 NumSymbols = HI->NumSymbols;
-FastDecodeTable = (struct FastDecodeItem *) ( ((char *)HI->EnDe_codeTable) + 2*NumSymbols*sizeof(uint16) );
-DecodeTable = (uint16 *)HI->EnDe_codeTable;
+FastDecodeTable = (struct FastDecodeItem *) ( ((char *)HI->EnDe_codeTable) + 2*NumSymbols*sizeof(uint16_t) );
+DecodeTable = (uint16_t *)HI->EnDe_codeTable;
 CodePrefixByLen = HI->CodePrefixByLen;
 CurArrayPtr = Array;
 ArrayPtrDone = Array + ArrayLen - FASTDECODE_PAD;
@@ -1068,7 +1068,7 @@ return(1);
 
 jeBoolean Huff2_FindDecodeOne(struct Huff2Info *HI)
 {
-uint16 i;
+uint16_t i;
 
 for(i=0;i<HI->NumSymbols;i++)
 	{
@@ -1081,7 +1081,7 @@ for(i=0;i<HI->NumSymbols;i++)
 return(0);
 }
 
-uint16 Huff2_FastDecodeC(struct Huff2Info *HI)
+uint16_t Huff2_FastDecodeC(struct Huff2Info *HI)
 {
 
 if ( HI->GotNumSymbols < 2 ) return(HI->OneChar);
@@ -1097,13 +1097,13 @@ if ( HI->NumCharsWaiting > 0 )
 /* variables not init-ed if there are chars waiting */
  {
 struct FastDecodeItem * FastDecodeTable;
-uint32 PeekedCode;
+uint32_t PeekedCode;
 struct LBitIOInfo * BII;
 long NumSymbols;
 
 NumSymbols = HI->NumSymbols;
 
-FastDecodeTable = (struct FastDecodeItem *) ( ((char *)HI->EnDe_codeTable) + 2*NumSymbols*sizeof(uint16) );
+FastDecodeTable = (struct FastDecodeItem *) ( ((char *)HI->EnDe_codeTable) + 2*NumSymbols*sizeof(uint16_t) );
 BII = HI->BII;
 
 LBitIO_PeekBits(BII,PeekedCode,8);
@@ -1135,13 +1135,13 @@ if ( FastDecodeTable[PeekedCode].NumCharsMade > 0 )
 	}
 else /* use old decode method, can read 9 bits automatically */
 	{
-	uint16 * DecodeTable;
-	uint32 * CodePrefixByLen;
-	uint32 CurCode,PackedCode;
+	uint16_t * DecodeTable;
+	uint32_t * CodePrefixByLen;
+	uint32_t CurCode,PackedCode;
 	long CurCodeLen;
 	jeBoolean bit;
 	
-	DecodeTable = (uint16 *)HI->EnDe_codeTable;
+	DecodeTable = (uint16_t *)HI->EnDe_codeTable;
 	CodePrefixByLen = HI->CodePrefixByLen;
 	
 	CurCodeLen = 8;
@@ -1177,12 +1177,12 @@ else /* use old decode method, can read 9 bits automatically */
 
 }
 
-uint16 Huff2_DecodeC(struct Huff2Info *HI)
+uint16_t Huff2_DecodeC(struct Huff2Info *HI)
 {
-uint16 * DecodeTable;
+uint16_t * DecodeTable;
 long NumSymbols;
-uint32 * CodePrefixByLen;
-uint32 CurCode,PackedCode;
+uint32_t * CodePrefixByLen;
+uint32_t CurCode,PackedCode;
 long CurCodeLen;
 struct LBitIOInfo * BII;
 jeBoolean bit;
@@ -1190,7 +1190,7 @@ jeBoolean bit;
 if ( HI->GotNumSymbols < 2 ) return(HI->OneChar);
 
 NumSymbols = HI->NumSymbols;
-DecodeTable = (uint16 *) HI->EnDe_codeTable;
+DecodeTable = (uint16_t *) HI->EnDe_codeTable;
 CodePrefixByLen = HI->CodePrefixByLen;
 BII = HI->BII;
 
@@ -1324,7 +1324,7 @@ void Huff2_PackCodeLens(struct Huff2Info *HI)
 {
 long MinCodeLen,MaxCodeLen;
 long i,j,GotNumSymbols;
-uint8 RunData[32];
+uint8_t RunData[32];
 long RunLen;
 long CurCodeLen;
 struct LBitIOInfo * BII;
@@ -1506,7 +1506,7 @@ void Huff2_PackCodeLens_Delta(struct Huff2Info *HI,long * LastCodeLens)
 {
 long MinCodeLen,MaxCodeLen;
 long i,j,GotNumSymbols;
-uint8 RunData[512],RunDataLast[512];
+uint8_t RunData[512],RunDataLast[512];
 long RunLen;
 long CurCodeLen;
 struct LBitIOInfo * BII;

@@ -23,13 +23,13 @@
 
 #include "BaseType.h"
 
-extern uint32 CRC32_Array(const uint8 * buf,uint32 buflen);
+extern uint32_t CRC32_Array(const uint8_t * buf,uint32_t buflen);
 
-extern uint32 CRC32_Start(void);
-extern uint32 CRC32_Finish(uint32 crc);
+extern uint32_t CRC32_Start(void);
+extern uint32_t CRC32_Finish(uint32_t crc);
 
-extern uint32 CRC32_AddByte(uint32 crc,uint8 b);
-extern uint32 CRC32_AddWord(uint32 crc,uint16 w);
-extern uint32 CRC32_AddLong(uint32 crc,uint32 w);
+extern uint32_t CRC32_AddByte(uint32_t crc,uint8_t b);
+extern uint32_t CRC32_AddWord(uint32_t crc,uint16_t w);
+extern uint32_t CRC32_AddLong(uint32_t crc,uint32_t w);
 
 #endif /* CRB_CRC32 */

@@ -38,7 +38,7 @@ typedef struct tagLogEntry
 {
 	MSG msg;
 	int time;
-	int32 WndSigniture;
+	int32_t WndSigniture;
 }	LogEntry;
 
 typedef struct tagMsgLog
@@ -132,7 +132,7 @@ BOOL MsgLog_IsLogMsg( MSG* pMsg )
 	return( FALSE );
 }
 
-BOOL MsgLog_Record( MsgLog * pMsgLog, MSG* pMsg, int32 WndSigniture )
+BOOL MsgLog_Record( MsgLog * pMsgLog, MSG* pMsg, int32_t WndSigniture )
 {
 	int Time;
 	char *SigStr;
@@ -237,7 +237,7 @@ static BOOL MsgLog_ReadRecord( FILE * File, LogEntry * pLogEntry )
 	if( sscanf( Buff, "%c%c%c%c", &SigStr[3], &SigStr[2], &SigStr[1], &SigStr[0]) != 4)
 		goto READRECORD_ERR;
 
-	pLogEntry->WndSigniture = *((int32*)&SigStr);
+	pLogEntry->WndSigniture = *((int32_t*)&SigStr);
 
 	return( TRUE );
 READRECORD_ERR:

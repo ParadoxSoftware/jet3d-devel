@@ -49,7 +49,7 @@ typedef struct
 {
 	float		u;
 	float		v;
-	uint32		Color;
+	uint32_t		Color;
 } PCache_TVert;
 
 #define MAX_TEXTURE_STAGES			2				// Up to 2 tmu's (stages)
@@ -73,11 +73,11 @@ typedef struct
 {
 	jeRDriver_Layer		Layers[MAX_TEXTURE_STAGES];
 	void				*LMapCBContext;				// LMapCBContext (Layer 1)
-	uint32				Flags;						// Flags for this poly
-	int32				MipLevel;
-	uint32				SortKey;
-	int32				FirstVert;
-	int32				NumVerts;
+	uint32_t				Flags;						// Flags for this poly
+	int32_t				MipLevel;
+	uint32_t				SortKey;
+	int32_t				FirstVert;
+	int32_t				NumVerts;
 } PCache_Poly;
 
 typedef struct PCache_PolyList
@@ -89,12 +89,12 @@ typedef struct PCache_PolyList
 
 	PCache_Poly		*SortedPolys[PCACHE_MAX_TOTAL_POLYS];
 
-	int32			NumPolys;									// Total number of polys
-	int32			NumVerts;									// Total number of verts
+	int32_t			NumPolys;									// Total number of polys
+	int32_t			NumVerts;									// Total number of verts
 
-	int32			FirstPolyInBatch[MAX_BATCHES];				// First poly in batch
-	int32			NumPolysInBatch[MAX_BATCHES];				// Num polys in each batch
-	int32			NumVertsInBatch[MAX_BATCHES];				// Num polys in each batch
+	int32_t			FirstPolyInBatch[MAX_BATCHES];				// First poly in batch
+	int32_t			NumPolysInBatch[MAX_BATCHES];				// Num polys in each batch
+	int32_t			NumVertsInBatch[MAX_BATCHES];				// Num polys in each batch
 
 	jeBoolean		ZSorted;
 
@@ -115,8 +115,8 @@ typedef enum
 static PCache_PolyList					PolyList;
 static PCache_PolyList					ZSortedPolyList;
 
-static int32							BatchCounter;
-static int32							CurrentBatch;
+static int32_t							BatchCounter;
+static int32_t							CurrentBatch;
 
 #define PREP_VERTS_TEXTURE_PASS			1				// Prep verts as normal
 #define PREP_VERTS_LIGHTMAP_PASS		2				// Prep verts as lightmaps
@@ -135,14 +135,14 @@ static PCache_TextureRopMode	PCache_CurrentTextureRopMode = TEXTURE_ROP_TEXTURE_
 //====================================================================================
 //	Local static functions prototypes
 //====================================================================================
-static void FillLMapSurface(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum);
-static void FillLMapSurface2(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum);
-static void LoadLMapFromSystem(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum);
+static void FillLMapSurface(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum);
+static void FillLMapSurface2(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum);
+static void LoadLMapFromSystem(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum);
 static BOOL IsKeyDown(int KeyCode);
 static jeBoolean SetupMipData(THandle_MipData *MipData);
-static jeBoolean SetupLMap(jeTexture *THandle, int32 Stage, jeRDriver_LMapCBInfo *Info, int32 LNum);
-static jeBoolean SetupTexture(int32 Stage, jeTexture *THandle, int32 MipLevel);
-static jeBoolean PrepPolyVerts(PCache_PolyList *PolyList, PCache_Poly *pPoly, int32 PrepMode, int32 Stage1, int32 Stage2);
+static jeBoolean SetupLMap(jeTexture *THandle, int32_t Stage, jeRDriver_LMapCBInfo *Info, int32_t LNum);
+static jeBoolean SetupTexture(int32_t Stage, jeTexture *THandle, int32_t MipLevel);
+static jeBoolean PrepPolyVerts(PCache_PolyList *PolyList, PCache_Poly *pPoly, int32_t PrepMode, int32_t Stage1, int32_t Stage2);
 static int PolyComp1(const void *a, const void *b);
 static int PolyComp2(const void *a, const void *b);
 static void SortBatch(PCache_PolyList *PolyList);
@@ -154,7 +154,7 @@ static jeBoolean RenderTexturePoly(PCache_PolyList *PolyList, PCache_Poly *pPoly
 static jeBoolean RenderLightmapPoly(PCache_PolyList *PolyList, PCache_Poly *pPoly);
 static jeBoolean RenderSimultaneousPoly(PCache_PolyList *PolyList, PCache_Poly *pPoly);
 static void SetTextureRopMode(PCache_TextureRopMode Mode);
-static int32 ChooseMipLevel(jeTLVertex *Verts,int32 NumVerts,int32 Width,int32 Height,int32 NumMipLevels);
+static int32_t ChooseMipLevel(jeTLVertex *Verts,int32_t NumVerts,int32_t Width,int32_t Height,int32_t NumMipLevels);
 
 //====================================================================================
 // EndScene calls FlushPolys for us
@@ -188,14 +188,14 @@ void PCache_InitStaticsAndGlobals(void)
 //====================================================================================
 //	PCache_InsertGouraudPoly
 //====================================================================================
-jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32 NumVerts, uint32 Flags)
+jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32_t NumVerts, uint32_t Flags)
 {
 	PCache_Poly			*pCachePoly;
 	jeTLVertex			*pVerts;
 	PCache_Vert			*pD3DVerts;
-	int32				i, SAlpha;
+	int32_t				i, SAlpha;
 	PCache_PolyList		*pPolyList;
-	uint32				SortKey;
+	uint32_t				SortKey;
 
 	assert(Verts);
 	assert(NumVerts >= 3);
@@ -214,7 +214,7 @@ jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32 NumVerts, uint32 Fla
 
 		CenterZ /= NumVerts;
 		
-		SortKey = (uint32)(CenterZ*(1<<15));
+		SortKey = (uint32_t)(CenterZ*(1<<15));
 
 		pPolyList = &ZSortedPolyList;
 	}
@@ -254,7 +254,7 @@ jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32 NumVerts, uint32 Fla
 	pCachePoly->MipLevel = -1;
 
 	// Precompute the alpha value...
-	SAlpha = ((int32)Verts->a)<<24;
+	SAlpha = ((int32_t)Verts->a)<<24;
 
 	// Get a pointer to the original polys verts
 	pVerts = Verts;
@@ -274,7 +274,7 @@ jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32 NumVerts, uint32 Fla
 		pD3DVerts->z = (1.0f - ZRecip);		// ZBUFFER
 		pD3DVerts->rhw = ZRecip;
 
-		pD3DVerts->color = SAlpha | ((int32)pVerts->r<<16) | ((int32)pVerts->g<<8) | (int32)pVerts->b;
+		pD3DVerts->color = SAlpha | ((int32_t)pVerts->r<<16) | ((int32_t)pVerts->g<<8) | (int32_t)pVerts->b;
 
 		pVerts++;
 		pD3DVerts++;
@@ -292,18 +292,18 @@ jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32 NumVerts, uint32 Fla
 //====================================================================================
 //	PCache_InsertWorldPoly
 //====================================================================================
-jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags)
+jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32_t NumVerts, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags)
 {
-	int32			Mip;
+	int32_t			Mip;
 	float			ZRecip, DrawScaleU, DrawScaleV;
 	PCache_Poly		*pCachePoly;
 	jeTLVertex		*pVerts;
 	PCache_TVert	*pTVerts;
 	PCache_Vert		*pD3DVerts;
-	int32			i;
-	uint32			Alpha;
+	int32_t			i;
+	uint32_t			Alpha;
 	PCache_PolyList	*pPolyList;
-	uint32			SortKey;
+	uint32_t			SortKey;
 
 	assert(Verts);
 	assert(NumVerts >= 3);
@@ -330,13 +330,13 @@ jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_La
 
 		CenterZ /= NumVerts;
 		
-		SortKey = (uint32)(CenterZ*(1<<15));
+		SortKey = (uint32_t)(CenterZ*(1<<15));
 
 		pPolyList = &ZSortedPolyList;
 	}
 	else
 	{
-		SortKey = ((uint32)Layers->THandle<<2) + Mip;
+		SortKey = ((uint32_t)Layers->THandle<<2) + Mip;
 
 	#ifdef ALTERNATE_SORTKEY
 		if ( Scene_CurrentFrame & 1 ) // @@ reverse order every other frame
@@ -387,9 +387,9 @@ jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_La
 
 	// Setup alpha
 	if (Flags & JE_RENDER_FLAG_ALPHA)
-		Alpha = (uint32)pVerts->a<<24;
+		Alpha = (uint32_t)pVerts->a<<24;
 	else
-		Alpha = (uint32)(255<<24);
+		Alpha = (uint32_t)(255<<24);
 
 	for (i=0; i< NumVerts; i++)
 	{
@@ -406,7 +406,7 @@ jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_La
 		pTVerts->u = pVerts->u;
 		pTVerts->v = pVerts->v;
 
-		pTVerts->Color = Alpha | ((uint32)pVerts->r<<16) | ((uint32)pVerts->g<<8) | (uint32)pVerts->b;
+		pTVerts->Color = Alpha | ((uint32_t)pVerts->r<<16) | ((uint32_t)pVerts->g<<8) | (uint32_t)pVerts->b;
 
 		pTVerts++;
 		pVerts++;	 
@@ -429,17 +429,17 @@ jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_La
 //====================================================================================
 //	PCache_InsertMiscPoly
 //====================================================================================
-jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32_t NumVerts, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 {
-	int32				Mip;
+	int32_t				Mip;
 	float				ZRecip, u, v, ScaleU, ScaleV, InvScale;
 	PCache_Poly			*pCachePoly;
 	jeTLVertex			*pVerts;
 	PCache_Vert			*pD3DVerts;
-	int32				i, SAlpha;
+	int32_t				i, SAlpha;
 	jeTexture	*THandle;
 	PCache_PolyList		*pPolyList;
-	uint32				SortKey;
+	uint32_t				SortKey;
 
 	assert(Verts);
 	assert(NumVerts >= 3);
@@ -469,13 +469,13 @@ jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Lay
 
 		CenterZ /= NumVerts;
 		
-		SortKey = (uint32)(CenterZ*(1<<15));
+		SortKey = (uint32_t)(CenterZ*(1<<15));
 
 		pPolyList = &ZSortedPolyList;
 	}
 	else
 	{
-		SortKey = ((uint32)THandle<<2) + Mip;
+		SortKey = ((uint32_t)THandle<<2) + Mip;
 
 	#ifdef ALTERNATE_SORTKEY
 		if ( Scene_CurrentFrame & 1 ) // @@ reverse order every other frame
@@ -517,7 +517,7 @@ jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Lay
 	ScaleV = (float)THandle->Height * InvScale;
 
 	// Precompute the alpha value...
-	SAlpha = ((int32)Verts->a)<<24;
+	SAlpha = ((int32_t)Verts->a)<<24;
 
 	// Get a pointer to the original polys verts
 	pVerts = Verts;
@@ -541,7 +541,7 @@ jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Lay
 		pD3DVerts->uv[0].u = u;
 		pD3DVerts->uv[0].v = v;
 
-		pD3DVerts->color = SAlpha | ((int32)pVerts->r<<16) | ((int32)pVerts->g<<8) | (int32)pVerts->b;
+		pD3DVerts->color = SAlpha | ((int32_t)pVerts->r<<16) | ((int32_t)pVerts->g<<8) | (int32_t)pVerts->b;
 
 		pVerts++;
 		pD3DVerts++;
@@ -682,13 +682,13 @@ void PCache_Reset(void)
 //=====================================================================================
 //	FillLMapSurface
 //=====================================================================================
-static void FillLMapSurface(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum)
+static void FillLMapSurface(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum)
 {
 	U16					*pTempBits;
-	int32				w, h, Width, Height, Size;
+	int32_t				w, h, Width, Height, Size;
 	U8					*pBitPtr;
 	RGB_LUT				*Lut;
-	int32				Extra;
+	int32_t				Extra;
 
 	pBitPtr = (U8*)Info->RGBLight[LNum];
 
@@ -726,17 +726,17 @@ static void FillLMapSurface(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int3
 //=====================================================================================
 //	FillLMapSurface
 //=====================================================================================
-static void FillLMapSurface2(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum)
+static void FillLMapSurface2(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum)
 {
 	U16					*pTempBits;
-	int32				w, h, Width, Height, Stride;
+	int32_t				w, h, Width, Height, Stride;
 	U8					*pBitPtr;
 	RGB_LUT				*Lut;
 	HRESULT				Result;
 	const RECT			*pRect;
     DDSURFACEDESC2		SurfDesc;
 	LPDIRECTDRAWSURFACE7	Surface;
-	int32				Extra;
+	int32_t				Extra;
 
 	pBitPtr = (U8*)Info->RGBLight[LNum];
 
@@ -787,10 +787,10 @@ static void FillLMapSurface2(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int
 //=====================================================================================
 //	LoadLMapFromSystem
 //=====================================================================================
-static void LoadLMapFromSystem(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum)
+static void LoadLMapFromSystem(jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum)
 {
 	U16					*pTempBits;
-	int32				w, h, Width, Height, Size, Extra;
+	int32_t				w, h, Width, Height, Size, Extra;
 	U8					*pBitPtr;
 	LPDIRECTDRAWSURFACE7 Surface;
 	RGB_LUT				*Lut;
@@ -849,7 +849,7 @@ static BOOL IsKeyDown(int KeyCode)
 	return FALSE;
 }
 
-extern uint32 Scene_CurrentFrame;
+extern uint32_t Scene_CurrentFrame;
 
 //=====================================================================================
 //	SetupMipData
@@ -882,7 +882,7 @@ static jeBoolean SetupMipData(THandle_MipData *MipData)
 //=====================================================================================
 //	SetupLMap
 //=====================================================================================
-static jeBoolean SetupLMap(jeTexture *THandle, int32 Stage, jeRDriver_LMapCBInfo *Info, int32 LNum)
+static jeBoolean SetupLMap(jeTexture *THandle, int32_t Stage, jeRDriver_LMapCBInfo *Info, int32_t LNum)
 {
 #ifdef D3D_MANAGE_TEXTURES
 	#ifdef USE_TPAGES
@@ -1006,7 +1006,7 @@ static jeBoolean SetupLMap(jeTexture *THandle, int32 Stage, jeRDriver_LMapCBInfo
 //=====================================================================================
 //	SetupTexture
 //=====================================================================================
-static jeBoolean SetupTexture(int32 Stage, jeTexture *THandle, int32 MipLevel)
+static jeBoolean SetupTexture(int32_t Stage, jeTexture *THandle, int32_t MipLevel)
 {
 #ifdef D3D_MANAGE_TEXTURES
 	D3DSetTexture(Stage, THandle->MipData[MipLevel].Surface);
@@ -1060,13 +1060,13 @@ static jeBoolean SetupTexture(int32 Stage, jeTexture *THandle, int32 MipLevel)
 //====================================================================================
 //	PrepPolyVerts
 //====================================================================================
-static jeBoolean PrepPolyVerts(PCache_PolyList *PolyList, PCache_Poly *pPoly, int32 PrepMode, int32 Stage1, int32 Stage2)
+static jeBoolean PrepPolyVerts(PCache_PolyList *PolyList, PCache_Poly *pPoly, int32_t PrepMode, int32_t Stage1, int32_t Stage2)
 {
 	float			InvScale, u, v;
 	PCache_TVert	*pTVerts;
 	PCache_Vert		*pVerts;
 	float			ShiftU, ShiftV, ScaleU, ScaleV;
-	int32			j;
+	int32_t			j;
 
 	switch (PrepMode)
 	{
@@ -1205,7 +1205,7 @@ static jeBoolean PrepPolyVerts(PCache_PolyList *PolyList, PCache_Poly *pPoly, in
 //====================================================================================
 static int PolyComp(const void *a, const void *b)
 {
-	int32			Id1, Id2;
+	int32_t			Id1, Id2;
 
 #if 0
 	// Push all the lightmaps to the front of the list 
@@ -1234,7 +1234,7 @@ static int PolyComp(const void *a, const void *b)
 static void SortBatch(PCache_PolyList *PolyList)
 {
 	PCache_Poly	*pPoly;
-	int32		i, NumPolys;
+	int32_t		i, NumPolys;
 
 	NumPolys = PolyList->NumPolysInBatch[CurrentBatch];
 
@@ -1256,7 +1256,7 @@ static void SortBatch(PCache_PolyList *PolyList)
 static jeBoolean FlushBatchSerialPass(PCache_PolyList *PolyList)
 {
 	PCache_Poly		*pPoly, *LightmapPolys[PCACHE_MAX_POLYS];
-	int32			i, NumLightmapPolys, NumPolys;
+	int32_t			i, NumLightmapPolys, NumPolys;
 
 	NumPolys = PolyList->NumPolysInBatch[CurrentBatch];
 
@@ -1315,7 +1315,7 @@ static jeBoolean FlushBatchSerialPass(PCache_PolyList *PolyList)
 static jeBoolean FlushZSortedBatchSerialPass(PCache_PolyList *PolyList)
 {
 	PCache_Poly		*pPoly;
-	int32			i, NumPolys;
+	int32_t			i, NumPolys;
 
 	NumPolys = PolyList->NumPolysInBatch[CurrentBatch];
 
@@ -1365,7 +1365,7 @@ static jeBoolean FlushZSortedBatchSerialPass(PCache_PolyList *PolyList)
 static jeBoolean FlushBatchSimultaneousPass(PCache_PolyList *PolyList)
 {
 	PCache_Poly		*pPoly;
-	int32			i, NumPolys;
+	int32_t			i, NumPolys;
 
 	NumPolys = PolyList->NumPolysInBatch[CurrentBatch];
 
@@ -1759,9 +1759,9 @@ static void SetTextureRopMode(PCache_TextureRopMode Mode)
 //====================================================================================
 //	ChooseMipLevel
 //====================================================================================
-static int32 ChooseMipLevel(jeTLVertex *Verts,int32 NumVerts,int32 Width,int32 Height,int32 NumMipLevels)
+static int32_t ChooseMipLevel(jeTLVertex *Verts,int32_t NumVerts,int32_t Width,int32_t Height,int32_t NumMipLevels)
 {
-	int32		Mip;
+	int32_t		Mip;
 	float		du, dv, dx, dy, MipScale;
 	jeTLVertex	*pVert0, *pVert1;
 

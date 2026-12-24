@@ -47,22 +47,22 @@ void jePolyMgr_Destroy(jePolyMgr **Mgr);
 void jePolyMgr_SetDriver(jePolyMgr *Mgr, DRV_Driver *Driver);
 void jePolyMgr_RenderGouraudPoly(	jePolyMgr			*Mgr, 
 									const jeTLVertex	*Verts, 
-									int32				NumVerts, 
-									uint32				Flags);
+									int32_t				NumVerts, 
+									uint32_t				Flags);
 void jePolyMgr_RenderMiscPoly(	jePolyMgr				*Mgr, 
 								const jeTLVertex		*Verts, 
-								int32					NumVerts, 
+								int32_t					NumVerts, 
 								jeRDriver_Layer			*Layers,
-								int32					NumLayers,
-								uint32					Flags);
+								int32_t					NumLayers,
+								uint32_t					Flags);
 
 void jePolyMgr_RenderWorldPoly(	jePolyMgr				*Mgr, 
 								const jeTLVertex		*Verts, 
-								int32					NumVerts, 
+								int32_t					NumVerts, 
 								jeRDriver_Layer			*Layers,
-								int32					NumLayers,
+								int32_t					NumLayers,
 								void					*LMapCBContext,
-								uint32					Flags);
+								uint32_t					Flags);
 void jePolyMgr_FlushBatch(jePolyMgr *Mgr);
 
 #endif

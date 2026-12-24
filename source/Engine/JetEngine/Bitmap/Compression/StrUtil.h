@@ -49,7 +49,7 @@ char * nexttok(char *str); // modifies str!
 char * find_numeric(char *str);
 char * skipwhitespace(char * str);
 
-void strcommas(char *str,uint32 num);
+void strcommas(char *str,uint32_t num);
 
 char * strichr(const char *str,short c);
 char * stristr(const char *bigstr,const char *substr);

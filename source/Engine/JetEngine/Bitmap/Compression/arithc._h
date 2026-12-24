@@ -38,8 +38,8 @@
 
 #define PRECISION_BITS	9		// coding is done to this accuracy (in terms of range>>PRECISION_BITS)
 
-#define MinRange 		((uint32)1<<SHIFT_BITS)
-#define One   			((uint32)1<<CODE_BITS)
+#define MinRange 		((uint32_t)1<<SHIFT_BITS)
+#define One   			((uint32_t)1<<CODE_BITS)
 #define CumProbMax  	(MinRange>>PRECISION_BITS)
 #define CODE_MASK		(One - 1)
 

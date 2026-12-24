@@ -70,21 +70,21 @@ there's something wacked out about these format names :
 
 #define JE_PIXELFORMAT_8BIT_PAL JE_PIXELFORMAT_8BIT
 
-typedef uint32	(*jePixelFormat_Composer   )(int R,int G,int B,int A);
-typedef void	(*jePixelFormat_Decomposer )(uint32 Pixel,int *R,int *G,int *B,int *A);
+typedef uint32_t	(*jePixelFormat_Composer   )(int R,int G,int B,int A);
+typedef void	(*jePixelFormat_Decomposer )(uint32_t Pixel,int *R,int *G,int *B,int *A);
 
-typedef void	(*jePixelFormat_ColorGetter)(uint8 **ppData,int *R,int *G,int *B,int *A);
-typedef void	(*jePixelFormat_ColorPutter)(uint8 **ppData,int  R,int  G,int  B,int  A);
+typedef void	(*jePixelFormat_ColorGetter)(uint8_t **ppData,int *R,int *G,int *B,int *A);
+typedef void	(*jePixelFormat_ColorPutter)(uint8_t **ppData,int  R,int  G,int  B,int  A);
 
-typedef uint32	(*jePixelFormat_PixelGetter)(uint8 **ppData);
-typedef void	(*jePixelFormat_PixelPutter)(uint8 **ppData,uint32 Pixel);
+typedef uint32_t	(*jePixelFormat_PixelGetter)(uint8_t **ppData);
+typedef void	(*jePixelFormat_PixelPutter)(uint8_t **ppData,uint32_t Pixel);
 
 typedef struct jePixelFormat_Operations
 {
-	uint32	RMask;
-	uint32	GMask;
-	uint32	BMask;
-	uint32	AMask;
+	uint32_t	RMask;
+	uint32_t	GMask;
+	uint32_t	BMask;
+	uint32_t	AMask;
 
 	int		RShift;
 	int		GShift;
@@ -124,17 +124,17 @@ JETAPI const char * JETCC jePixelFormat_Description(	jePixelFormat Format );
 JETAPI jeBoolean	JETCC jePixelFormat_IsRaw(			jePixelFormat Format );
 									// 'Raw' means pixels can be made with the Compose operations
 
-JETAPI uint32		JETCC jePixelFormat_ComposePixel(	jePixelFormat Format,int R,int G,int B,int A);
-JETAPI void			JETCC jePixelFormat_DecomposePixel(	jePixelFormat Format,uint32 Pixel,int *R,int *G,int *B,int *A);
+JETAPI uint32_t		JETCC jePixelFormat_ComposePixel(	jePixelFormat Format,int R,int G,int B,int A);
+JETAPI void			JETCC jePixelFormat_DecomposePixel(	jePixelFormat Format,uint32_t Pixel,int *R,int *G,int *B,int *A);
 			
 															// these four functions move ppData to the next pixel
 
-JETAPI void			JETCC jePixelFormat_GetColor(jePixelFormat Format,uint8 **ppData,int *R,int *G,int *B,int *A);
-JETAPI void			JETCC jePixelFormat_PutColor(jePixelFormat Format,uint8 **ppData,int R,int G,int B,int A);
+JETAPI void			JETCC jePixelFormat_GetColor(jePixelFormat Format,uint8_t **ppData,int *R,int *G,int *B,int *A);
+JETAPI void			JETCC jePixelFormat_PutColor(jePixelFormat Format,uint8_t **ppData,int R,int G,int B,int A);
 
-JETAPI uint32		JETCC jePixelFormat_GetPixel(jePixelFormat Format,uint8 **ppData);
-JETAPI void			JETCC jePixelFormat_PutPixel(jePixelFormat Format,uint8 **ppData,uint32 Pixel);
+JETAPI uint32_t		JETCC jePixelFormat_GetPixel(jePixelFormat Format,uint8_t **ppData);
+JETAPI void			JETCC jePixelFormat_PutPixel(jePixelFormat Format,uint8_t **ppData,uint32_t Pixel);
 	
-JETAPI uint32		JETCC jePixelFormat_ConvertPixel(jePixelFormat Format,uint32 Pixel,jePixelFormat ToFormat);
+JETAPI uint32_t		JETCC jePixelFormat_ConvertPixel(jePixelFormat Format,uint32_t Pixel,jePixelFormat ToFormat);
 
 #endif

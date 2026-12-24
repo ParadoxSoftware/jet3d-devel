@@ -25,7 +25,7 @@
 
 #include "DList.h"
 
-static DList_NodeP DList_InitArray( int32 itemN, int32 dataSize )
+static DList_NodeP DList_InitArray( int32_t itemN, int32_t dataSize )
 {
 	DList_NodeP NodeArray, Node;
 	int i;
@@ -44,7 +44,7 @@ static DList_NodeP DList_InitArray( int32 itemN, int32 dataSize )
 	return( NodeArray );
 }
 
-DListP DList_Create( int32 itemN, int32 dataSize )
+DListP DList_Create( int32_t itemN, int32_t dataSize )
 {
 	DListP DList;
 
@@ -67,7 +67,7 @@ DListP DList_Create( int32 itemN, int32 dataSize )
 	
 
 //Returns if any nodes have  been added to the list
-int32 DList_NodeN( DListP List )
+int32_t DList_NodeN( DListP List )
 {
 	return( List->NodeN );
 }
@@ -416,7 +416,7 @@ void DList_Destroy( DListP *List, DList_DestroyCB CallBack, void* Context )
 
 #ifdef SELF_TEST
 #include <stdio.h>
-int32 SearchCB( void* NodeData, void* CompData )
+int32_t SearchCB( void* NodeData, void* CompData )
 {
 	int *i, *j;
 

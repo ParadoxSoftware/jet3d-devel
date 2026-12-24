@@ -94,7 +94,7 @@ jeBoolean jeBSPNode_AreaCreateRef(jeBSPNode_Area *Area)
 	assert(Area);
 	assert(Area->RefCount >= 0);		// 0 because this could be the first ref
 
-	if (Area->RefCount >= (~(uint32)(0)))	// Good God!  Help them if they need more than this...
+	if (Area->RefCount >= (~(uint32_t)(0)))	// Good God!  Help them if they need more than this...
 		return JE_FALSE;
 
 	Area->RefCount++;
@@ -158,10 +158,10 @@ void jeBSPNode_AreaDestroy(jeBSPNode_Area **pArea)
 //=======================================================================================
 //	jeBSPNode_AreaVisFlood
 //=======================================================================================
-jeBoolean jeBSPNode_AreaVisFlood_r(jeBSPNode_Area *Area, const jeVec3d *Pos, const jeFrustum *Frustum, uint32 RecursionBit, jeBSPNode_Area *FromArea)
+jeBoolean jeBSPNode_AreaVisFlood_r(jeBSPNode_Area *Area, const jeVec3d *Pos, const jeFrustum *Frustum, uint32_t RecursionBit, jeBSPNode_Area *FromArea)
 {
 	jeBSPNode_AreaPortal	*pPortal;
-	int32					i;
+	int32_t					i;
 	jeFrustum_ClipInfo		ClipInfo;
 	jeVec3d					Work1[MAX_PORTAL_VERTS];		// Add padding
 	jeVec3d					Work2[MAX_PORTAL_VERTS];
@@ -262,11 +262,11 @@ void jeBSPNode_AreaAddObject(jeBSPNode_Area *Area,jeVisObject *VO)
 	}
 	else
 	{
-		if ( List_Find(Area->VisObjectList,(uint32)VO) )
+		if ( List_Find(Area->VisObjectList,(uint32_t)VO) )
 			return; // already have it !
 	}
 
-	jeVisObject_AddArea(VO,(uint32)Area);
+	jeVisObject_AddArea(VO,(uint32_t)Area);
 
 	#ifdef _DEBUG
 	{
@@ -274,13 +274,13 @@ void jeBSPNode_AreaAddObject(jeBSPNode_Area *Area,jeVisObject *VO)
 
 		l1 = List_Length(Area->VisObjectList);
 
-		List_AddTail(Area->VisObjectList,(uint32)VO);
+		List_AddTail(Area->VisObjectList,(uint32_t)VO);
 
 		l2 = List_Length(Area->VisObjectList);
 		assert( l2 == (l1 + 1) );
 	}
 	#else
-		List_AddTail(Area->VisObjectList,(uint32)VO);
+		List_AddTail(Area->VisObjectList,(uint32_t)VO);
 	#endif
 }
 
@@ -301,12 +301,12 @@ List * VONode;
 		l1 = List_Length(Area->VisObjectList);
 		assert( l1 > 0 );
 
-		VONode = List_Find(Area->VisObjectList,(uint32)VO);
+		VONode = List_Find(Area->VisObjectList,(uint32_t)VO);
 	
 		if ( ! VONode )
 			return JE_FALSE;
 
-		assert(List_NodeData(VONode) == (uint32)VO);
+		assert(List_NodeData(VONode) == (uint32_t)VO);
 
 		List_DeleteNode(VONode);
 
@@ -314,7 +314,7 @@ List * VONode;
 		assert( l2 == (l1 - 1) );
 	}
 	#else
-		VONode = List_Find(Area->VisObjectList,(uint32)VO);
+		VONode = List_Find(Area->VisObjectList,(uint32_t)VO);
 
 		if ( ! VONode )
 			return JE_FALSE;
@@ -353,9 +353,9 @@ jeBoolean jeBSPNode_AreaMakeDrawFaces(jeBSPNode_Area *Area)
 		for(f=0;f<pLeaf->NumDrawFaces;f++)
 		{
 			pFace = pLeaf->DrawFaces[f];
-			if ( ! Hash_Get(DrawFaceHash,(uint32)pFace,NULL) )
+			if ( ! Hash_Get(DrawFaceHash,(uint32_t)pFace,NULL) )
 			{
-				Hash_Add(DrawFaceHash,(uint32)pFace,(uint32)pFace);
+				Hash_Add(DrawFaceHash,(uint32_t)pFace,(uint32_t)pFace);
 				Area->NumDrawFaces ++;
 			}
 		}
@@ -390,14 +390,14 @@ jeBoolean jeBSPNode_AreaMakeDrawFaces(jeBSPNode_Area *Area)
 //=======================================================================================
 //	jeBSPNode_AreaVisFlood
 //=======================================================================================
-jeBoolean jeBSPNode_AreaRenderFlood_r(jeBSPNode_Area *Area, jeBSP *BSP, const jeCamera *Camera, const jeFrustum *Frustum, uint32 RecursionBit, jeBSPNode_Area *FromArea)
+jeBoolean jeBSPNode_AreaRenderFlood_r(jeBSPNode_Area *Area, jeBSP *BSP, const jeCamera *Camera, const jeFrustum *Frustum, uint32_t RecursionBit, jeBSPNode_Area *FromArea)
 {
 	jeBSPNode_AreaPortal	*pPortal;
-	int32					i;
+	int32_t					i;
 	jeFrustum_ClipInfo		ClipInfo;
 	jeVec3d					Work1[MAX_PORTAL_VERTS];		// Add padding
 	jeVec3d					Work2[MAX_PORTAL_VERTS];
-	uint32					ClipFlags;
+	uint32_t					ClipFlags;
 	jeBSPNode_SceneInfo		SceneInfo;
 
 	assert(0);		// This stuff is not ready for prime time...

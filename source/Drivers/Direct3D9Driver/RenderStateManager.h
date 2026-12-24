@@ -72,7 +72,7 @@ public:
 	void										EnableLighting(BOOL Enable);
 
 	void										EnableTexWrap(DWORD Stage, BOOL Enable);
-	BOOL										SetMaterialType(DWORD type, jeTexture **Layers, int32 NumLayers);
+	BOOL										SetMaterialType(DWORD type, jeTexture **Layers, int32_t NumLayers);
 };
 
 #endif

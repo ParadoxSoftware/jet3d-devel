@@ -78,7 +78,7 @@ typedef	struct	ThreadPool
 typedef	struct	jeThreadQueue_Job
 {
 //	HANDLE				ThreadHandle;
-	uint32				Signature;
+	uint32_t				Signature;
 	jeThreadQueue_JobStatus	Status;
 	int					RefCount;
 //	jeAsyncStatus		Status;
@@ -87,7 +87,7 @@ typedef	struct	jeThreadQueue_Job
 	jeThreadQueue_JobFunction	Function;
 	void *				Context;
 	jeErrorLog *		ErrorLog;
-//	uint32				StackLimit;
+//	uint32_t				StackLimit;
 
 	jeThreadQueue_Job *	Next;
 	jeThreadQueue_Job *	Prev;
@@ -504,7 +504,7 @@ JETAPI jeThreadQueue_Job *	JETCC jeThreadQueue_JobCreate(
 	jeThreadQueue_JobFunction		Function,
 	void *		Context,
 	jeErrorLog *ErrorLog,
-	uint32		StackLimit)
+	uint32_t		StackLimit)
 {
 	jeThreadQueue_Job *	Job;
 
@@ -730,14 +730,14 @@ return JE_TRUE;
 
 /* }{ **** jeThreadQueue Semaphore ******/
 
-#define SEMAPHORE_SIGNATURE		((uint32)0xFEEDBABE)
+#define SEMAPHORE_SIGNATURE		((uint32_t)0xFEEDBABE)
 
 struct jeThreadQueue_Semaphore
 {
-	uint32				Signature1;
-	uint32				LockCount;
+	uint32_t				Signature1;
+	uint32_t				LockCount;
 	CRITICAL_SECTION	CS;
-	uint32				Signature2;
+	uint32_t				Signature2;
 };
 
 static MemPool * SemaphorePool = NULL;

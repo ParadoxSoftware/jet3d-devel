@@ -31,7 +31,7 @@ static char THIS_FILE[] = __FILE__;
 #endif
 
 
-jeBoolean HasValidError( int32 CurErrorN )
+jeBoolean HasValidError( int32_t CurErrorN )
 {
 	jeErrorLog_ErrorClassType Error = JE_ERR_INTERNAL_RESOURCE;
 	const char *UserString;

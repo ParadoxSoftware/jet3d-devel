@@ -55,14 +55,14 @@ enum {
 typedef struct LightInfo {
 	jeVec3d Pos; 
 	jeVec3d Color; 
-	jeFloat Radius; 
-	jeFloat Brightness; 
-	uint32  Flags;
+	float Radius; 
+	float Brightness; 
+	uint32_t  Flags;
 } LightInfo;
 
 typedef struct LightInfoCB_Struct {
 	LightInfo *LightInfo;
-	int32		FieldFlag;
+	int32_t		FieldFlag;
 } LightInfoCB_Struct;
 
 //#ifdef __cplusplus
@@ -70,23 +70,23 @@ typedef struct LightInfoCB_Struct {
 //#endif
 
 // CREATORS
-Light *				Light_Create( const char * const pszName, Group * pGroup, int32 nNumber, jeWorld * pWorld) ;
-Light *				Light_Copy( Light *	pLight, int32 nNumber );
+Light *				Light_Create( const char * const pszName, Group * pGroup, int32_t nNumber, jeWorld * pWorld) ;
+Light *				Light_Copy( Light *	pLight, int32_t nNumber );
 void				Light_Destroy( Light ** ppLight ) ;
-Light *				Light_FromTemplate( char * pszName, Group * pGroup, Light *	pLight, int32 nNumber, jeBoolean bUpdate );
+Light *				Light_FromTemplate( char * pszName, Group * pGroup, Light *	pLight, int32_t nNumber, jeBoolean bUpdate );
 char  *				Light_CreateDefaultName( void );
 Light *				Light_CreateTemplate(  jeWorld * pWorld );
 
 // MODIFIERS
 jeBoolean			Light_Move( Light * pLight, const jeVec3d * pWorldDistance ) ;
-void				Light_SetIndexTag( Light * pLight, const uint32 nIndex ) ;
+void				Light_SetIndexTag( Light * pLight, const uint32_t nIndex ) ;
 void				Light_SetModified( Light * pLight ) ;
-void				Light_Snap( Light * pLight, jeFloat fSnapSize ) ;
+void				Light_Snap( Light * pLight, float fSnapSize ) ;
 jeBoolean			Light_SetXForm( Light * pLight, const jeXForm3d * XForm );
 void				Light_UpdateBounds( Light * pLight ) ;
-jeBoolean			Light_Size( Light * pLight, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
-jeBoolean			Light_SetInfo( Light * pLight, LightInfo *pLightInfo, int32 BlankFieldFlag );
-void				Light_SetIndexTag( Light * pLight, const uint32 nIndex ) ;
+jeBoolean			Light_Size( Light * pLight, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+jeBoolean			Light_SetInfo( Light * pLight, LightInfo *pLightInfo, int32_t BlankFieldFlag );
+void				Light_SetIndexTag( Light * pLight, const uint32_t nIndex ) ;
 void				Light_RemoveFromWorld( Light * pLight );
 void				Light_AddToWorld( Light * pLight );
 jeBoolean			Light_UpdateData( Light * pLight );
@@ -100,7 +100,7 @@ void				Light_Update( Light * pLight, int Update_Type );
 void				Light_GetXForm( const Light * pLight, jeXForm3d * XForm );
 const jeExtBox *	Light_GetWorldAxialBounds( const Light * pLight ) ;
 void Light_GetWorldDrawBounds( const Light * pLight, jeExtBox *DrawBounds );
-void				Light_GetInfo( const Light * pLight, LightInfo *pLightInfo, int32 *BlankFieldFlag );
+void				Light_GetInfo( const Light * pLight, LightInfo *pLightInfo, int32_t *BlankFieldFlag );
 jeBoolean			Light_SelectClosest( Light * pLight, FindInfo	*	pFindInfo );
 
 // IS
@@ -111,7 +111,7 @@ Light * Light_CreateFromFile( jeVFile * pF, jeWorld * pWorld, jePtrMgr * pPtrMgr
 jeBoolean Light_WriteToFile( Light * pLight, jeVFile * pF, jePtrMgr * pPtrMgr );
 
 //PRESENTATION
-void Light_RenderOrtho( const Ortho * pOrtho, Light *pLight, int32 hDC, jeBoolean bColorOveride );
+void Light_RenderOrtho( const Ortho * pOrtho, Light *pLight, int32_t hDC, jeBoolean bColorOveride );
 
 // CALLBACK
 jeBoolean Light_ReattachCB( Light * pLight, void* lParam );

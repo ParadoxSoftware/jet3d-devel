@@ -40,7 +40,7 @@ typedef struct jeCamera	jeCamera;
 //	Create/Destroy
 //
 
-JETAPI jeCamera *	JETCC jeCamera_Create(jeFloat FovRadians, const jeRect *Rect);
+JETAPI jeCamera *	JETCC jeCamera_Create(float FovRadians, const jeRect *Rect);
 JETAPI void			JETCC jeCamera_Destroy(jeCamera **pCamera);
 
 //-----------------------------------------------------
@@ -62,39 +62,39 @@ JETAPI jeBoolean	JETCC jeCamera_PopXForm( jeCamera *Camera);
 JETAPI void		JETCC jeCamera_GetClippingRect(const jeCamera *Camera, jeRect *Rect);
 
 // Added by Jeff 02/09/05:  Returns Camera's FOV and Rect
-JETAPI void     JETCC jeCamera_GetAttributes(jeCamera *Camera, jeFloat *FovRadians, jeRect *Rect);
+JETAPI void     JETCC jeCamera_GetAttributes(jeCamera *Camera, float *FovRadians, jeRect *Rect);
 
-JETAPI void		JETCC jeCamera_SetAttributes(jeCamera *Camera, jeFloat FovRadians, const jeRect *Rect);
-JETAPI void		JETCC jeCamera_SetZScale(jeCamera *Camera, jeFloat ZScale);
-JETAPI jeFloat	JETCC jeCamera_GetZScale(const jeCamera *Camera);
+JETAPI void		JETCC jeCamera_SetAttributes(jeCamera *Camera, float FovRadians, const jeRect *Rect);
+JETAPI void		JETCC jeCamera_SetZScale(jeCamera *Camera, float ZScale);
+JETAPI float	JETCC jeCamera_GetZScale(const jeCamera *Camera);
 
 // BEGIN - Far clip plane - paradoxnj 2/9/2005
-JETAPI void		JETCC jeCamera_SetFarClipPlane(jeCamera *Camera, jeBoolean Enable, jeFloat ZFar);
-JETAPI void		JETCC jeCamera_GetFarClipPlane(const jeCamera *Camera, jeBoolean *Enable, jeFloat *ZFar);
+JETAPI void		JETCC jeCamera_SetFarClipPlane(jeCamera *Camera, jeBoolean Enable, float ZFar);
+JETAPI void		JETCC jeCamera_GetFarClipPlane(const jeCamera *Camera, jeBoolean *Enable, float *ZFar);
 // END - Far clip plane - paradoxnj 2/9/2005
 
 //-----------------------------------------------------
 //	Transform/Project :
 //
 JETAPI void JETCC jeCamera_ScreenPointToWorld(	const jeCamera	*Camera,
-														int32			 ScreenX,
-														int32			 ScreenY,
+														int32_t			 ScreenX,
+														int32_t			 ScreenY,
 														jeVec3d			*Vector);
 JETAPI void JETCC jeCamera_Project(	const jeCamera	*Camera, 
 											const jeVec3d	*PointInCameraSpace, 
 											jeVec3d			*ProjectedPoint);
 JETAPI void JETCC jeCamera_ProjectArray(const jeCamera	*Camera, 
 												const jeVec3d	*FmPoints, 
-												int32			FmStride,
+												int32_t			FmStride,
 												jeVec3d			*ToPoints, 
-												int32			ToStride, 
-												int32			Count);
+												int32_t			ToStride, 
+												int32_t			Count);
 JETAPI void JETCC jeCamera_ProjectAndClampArray(const jeCamera	*Camera, 
 												const jeVec3d	*FmPoints, 
-												int32			FmStride,
+												int32_t			FmStride,
 												jeVec3d			*ToPoints, 
-												int32			ToStride, 
-												int32			Count);
+												int32_t			ToStride, 
+												int32_t			Count);
 JETAPI void JETCC jeCamera_ProjectZ(const jeCamera	*Camera, 
 											const jeVec3d	*PointInCameraSpace, 
 											jeVec3d			*ProjectedPoint);
@@ -109,22 +109,22 @@ JETAPI void JETCC jeCamera_Transform(	const jeCamera	*Camera,
 JETAPI void JETCC jeCamera_TransformVecArray(	const jeCamera	*Camera, 
 														const jeVec3d	*WorldSpacePointPtr, 
 														jeVec3d			*CameraSpacePointPtr,
-														int32			Count);
+														int32_t			Count);
 
 JETAPI void JETCC jeCamera_TransformAndProjectVecArray(	const jeCamera *Camera, 
 																const jeVec3d *WorldSpacePointPtr, 
 																jeVec3d *ProjectedSpacePointPtr,
-																int32 Count);
+																int32_t Count);
 JETAPI void JETCC jeCamera_TransformAndProjectArray(const jeCamera	*Camera, 
 															const jeVec3d	*WorldSpacePointPtr, 
-															int32			WorldStride,
+															int32_t			WorldStride,
 															jeVec3d			*ProjectedSpacePointPtr, 
-															int32			ProjectedStride,
-															int32			Count);
+															int32_t			ProjectedStride,
+															int32_t			Count);
 JETAPI void JETCC jeCamera_TransformAndProjectLArray(	const jeCamera		*Camera, 
 																const jeLVertex	*WorldSpacePointPtr, 
 																jeTLVertex			*ProjectedSpacePointPtr,
-																int32				Count);
+																int32_t				Count);
 JETAPI void JETCC jeCamera_TransformAndProject(	const	jeCamera *Camera,
 														const	jeVec3d *Point, 
 														jeVec3d	*ProjectedPoint);
@@ -134,22 +134,22 @@ JETAPI void JETCC jeCamera_TransformAndProjectL(const jeCamera *Camera,
 
 JETAPI void JETCC jeCamera_TransformAndProjectAndClampArray(const jeCamera	*Camera, 
 															const jeVec3d	*WorldSpacePointPtr, 
-															int32			WorldStride,
+															int32_t			WorldStride,
 															jeVec3d			*ProjectedSpacePointPtr, 
-															int32			ProjectedStride,
-															int32			Count);
+															int32_t			ProjectedStride,
+															int32_t			Count);
 JETAPI void JETCC jeCamera_TransformLArray(	const jeCamera	*Camera, 
 																	const jeLVertex		*WorldSpacePointPtr, 
 																	jeLVertex			*CameraSpacePointPtr,
-																	int32				Count);
+																	int32_t				Count);
 JETAPI void JETCC jeCamera_ProjectAndClampLArray(	const jeCamera		*Camera, 
 															const jeLVertex		*CameraSpacePointPtr, 
 															jeTLVertex			*ProjectedSpacePointPtr,
-															int32				Count);
+															int32_t				Count);
 JETAPI void JETCC jeCamera_TransformAndProjectAndClampLArray(	const jeCamera		*Camera, 
 																const jeLVertex	*WorldSpacePointPtr, 
 																jeTLVertex			*ProjectedSpacePointPtr,
-																int32				Count);
+																int32_t				Count);
 JETAPI void JETCC jeCamera_TransformAndProjectAndClamp(	const	jeCamera *Camera,
 														const	jeVec3d *Point, 
 														jeVec3d	*ProjectedPoint);

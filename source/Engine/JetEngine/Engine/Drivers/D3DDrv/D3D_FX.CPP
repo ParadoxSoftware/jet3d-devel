@@ -48,7 +48,7 @@ void D3DFx_InitStaticsAndGlobals(void)
 
 //======================================================================================================
 //======================================================================================================
-void D3DSetTexture(int32 Stage, LPDIRECTDRAWSURFACE7 Texture)
+void D3DSetTexture(int32_t Stage, LPDIRECTDRAWSURFACE7 Texture)
 {
 	if (Texture == OldTexture[Stage])
 		return;
@@ -75,7 +75,7 @@ void D3DBilinearFilter(D3DTEXTUREFILTER Min, D3DTEXTUREFILTER Mag)
 //======================================================================================================
 //	D3DTexturedPoly
 //======================================================================================================
-void D3DTexturedPoly(void *Pnts, int32 NumPoints)
+void D3DTexturedPoly(void *Pnts, int32_t NumPoints)
 {
 	D3DInfo.lpD3DDevice->DrawPrimitive(	D3DPT_TRIANGLEFAN, 
 										D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX2, 

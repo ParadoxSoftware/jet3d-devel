@@ -46,7 +46,7 @@ jeBoolean jeTexVec_Compare(const jeTexVec *Tex1, const jeTexVec *Tex2)
 //=======================================================================================
 //	jeTexVec_ArrayCreate
 //=======================================================================================
-jeTexVec_Array *jeTexVec_ArrayCreate(int32 StartVecs)
+jeTexVec_Array *jeTexVec_ArrayCreate(int32_t StartVecs)
 {
 	return (jeTexVec_Array*)jeGArray_Create(StartVecs, sizeof(jeTexVec));
 }
@@ -89,7 +89,7 @@ jeTexVec_ArrayIndex jeTexVec_ArrayShareTexVec(jeTexVec_Array *Array, const jeTex
 {
 	jeTexVec			*pTexVec;
 	jeGArray_RefType	*pRef;
-	int32				i;
+	int32_t				i;
 
 	pTexVec = (jeTexVec*)jeGArray_GetElements((jeGArray*)Array);
 	pRef = jeGArray_GetRefCounts((jeGArray*)Array);

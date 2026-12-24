@@ -185,18 +185,18 @@ char * Util_StrDup( const char * const psz )
 
 }// Util_StrDup
 
-jeBoolean Util_Polyline( int32 hDC, Point * pPoints, int32 nPoints )
+jeBoolean Util_Polyline( int32_t hDC, Point * pPoints, int32_t nPoints )
 {
 	return Polyline( (HDC)hDC, (POINT*)pPoints, nPoints ) ;
 }// Util_Polyline
 
-jeFloat Util_PointToLineDistanceSquared( const Point * pL1, const Point * pL2, const Point * pPoint )
+float Util_PointToLineDistanceSquared( const Point * pL1, const Point * pL2, const Point * pPoint )
 {
-	int32	xkj, ykj ;
-	jeFloat	t ;
-	jeFloat	xfac, yfac ;
-	int32	denom ;
-	int32	dx, dy ;
+	int32_t	xkj, ykj ;
+	float	t ;
+	float	xfac, yfac ;
+	int32_t	denom ;
+	int32_t	dx, dy ;
 
 	assert(pL1 != NULL);
 	assert(pL2 != NULL);
@@ -212,12 +212,12 @@ jeFloat Util_PointToLineDistanceSquared( const Point * pL1, const Point * pL2, c
 
 	denom = (dx * dx) + (dy * dy) ;
 
-	if( IsFloatZero( (jeFloat)denom ) )
+	if( IsFloatZero( (float)denom ) )
 	{
-		return (jeFloat)(xkj*xkj) + (ykj*ykj) ;
+		return (float)(xkj*xkj) + (ykj*ykj) ;
 	}
 
-	t = (- ((jeFloat)((xkj * dx) + (ykj * dy))) / (jeFloat)denom) ;
+	t = (- ((float)((xkj * dx) + (ykj * dy))) / (float)denom) ;
 	t = min( max(t, 0.0f), 1.0f ) ;
 
 	xfac = xkj + ( t * dx ) ;
@@ -226,13 +226,13 @@ jeFloat Util_PointToLineDistanceSquared( const Point * pL1, const Point * pL2, c
 	return (xfac*xfac) + (yfac*yfac) ;
 }/* Util_PointToLineDistanceSquared */
 
-jeFloat	Util_PointDistanceSquared( const Point * pL1, const Point * pL2 )
+float	Util_PointDistanceSquared( const Point * pL1, const Point * pL2 )
 {
-	int32 dX, dY;
+	int32_t dX, dY;
 
 	dX = pL1->X - pL2->X;
 	dY = pL1->Y - pL2->Y;
-	return( (jeFloat)(dX*dX+dY*dY) );
+	return( (float)(dX*dX+dY*dY) );
 }
 
 // This routine exists because insane "validity" checking in Jet3D ruins ExtBox
@@ -319,7 +319,7 @@ void Util_geExtBox_InitFromTwoPoints( jeExtBox * B, const jeVec3d * p1, const je
 	}
 }// Util_geExtBox_InitFromTwoPoints
 
-jeFloat Util_geExtBox_GetExtent( const jeExtBox *B, int32 nElement )
+float Util_geExtBox_GetExtent( const jeExtBox *B, int32_t nElement )
 {
 	assert( B != NULL ) ;
 	assert( nElement < 3 ) ;
@@ -401,21 +401,21 @@ void Util_ExtBox_TransformJ( const jeExtBox *B, const jeXForm3d *XForm, jeExtBox
 		jeExtBox_ExtendToEnclose(Result, &Verts[i]);
 }
 
-int32 Util_Time()
+int32_t Util_Time()
 {
 	return( timeGetTime() );
 }
 
-jeFloat Util_log2( jeFloat f )
+float Util_log2( float f )
 {
-	return (jeFloat)(log (f)/log (2.0f));
+	return (float)(log (f)/log (2.0f));
 }// log2
 
-jeFloat Util_NearestLowerPowerOf2( const jeFloat fVal )
+float Util_NearestLowerPowerOf2( const float fVal )
 {
 	// This would likely be faster if you count the bits
 	// and then loop multiplying by 2 for each bit
-	return (jeFloat)pow (2.0, (int)(Util_log2(fVal) ));
+	return (float)pow (2.0, (int)(Util_log2(fVal) ));
 }// Util_NearestLowerPowerOf2
 
 
@@ -461,9 +461,9 @@ void Util_NewExtension(char * pszString, const char * pszNewExt)
 	strcat( pszString, pszNewExt ) ;
 }// Util_NewExtension
 
-jeBoolean Util_geVFile_ReadString( jeVFile * pFile, char * pszBuffer, const int32 nMaxChars )
+jeBoolean Util_geVFile_ReadString( jeVFile * pFile, char * pszBuffer, const int32_t nMaxChars )
 {
-	int32		i ;
+	int32_t		i ;
 	assert( jeVFile_IsValid( pFile ) ) ;
 	assert( pszBuffer != NULL ) ;
 	assert( nMaxChars >= 1 ) ;

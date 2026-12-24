@@ -718,7 +718,7 @@ jeBoolean	JETCC Collision(const void * Instance, const jeExtBox *Box, const jeVe
 {
 	jeExtBox BBox;
 	jeVec3d  Normal;
-	jeFloat		T;
+	float		T;
 	
 	GetExtBox(Instance,&BBox);
 	if (Impact)
@@ -774,7 +774,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 {
 	BoxObj * pBoxObj;
 	BYTE Version;
-    uint32 Tag;
+    uint32_t Tag;
 
 	pBoxObj = JE_RAM_ALLOCATE_STRUCT( BoxObj );
 	if( pBoxObj == NULL )
@@ -836,7 +836,7 @@ jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrM
 {
 	BoxObj *pBoxObj = (BoxObj*)Instance;
 	BYTE Version = BOXOBJ_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	assert( Instance );
 
@@ -883,7 +883,7 @@ jeBoolean	JETCC GetPropertyList(void * Instance, jeProperty_List **List)
 	return( JE_TRUE );
 }
 
-jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC SetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	BoxObj *pBoxObj = (BoxObj*)Instance;
 
@@ -943,7 +943,7 @@ jeBoolean JETCC EditDialog (void * Instance,HWND Parent)
 	return( JE_TRUE );
 }
 
-jeBoolean JETCC SendMsg(void * Instance, int32 Msg, void * Data)
+jeBoolean JETCC SendMsg(void * Instance, int32_t Msg, void * Data)
 {
 	BoxObj *pBoxObj = (BoxObj*)Instance;
 

@@ -394,7 +394,7 @@ jeBoolean BlitData_Raw(void)
 int x,y;
 char *SrcPtr,*DstPtr;
 int R,G,B,A;
-uint32 ColorKey,Pixel;
+uint32_t ColorKey,Pixel;
 
 	if ( ! SrcOps || ! DstOps )
 		return JE_FALSE;
@@ -421,7 +421,7 @@ uint32 ColorKey,Pixel;
 		{
 			for(x=SizeX;x--;)
 			{
-				SrcGetColor((uint8 **)&SrcPtr,&R,&G,&B,&A);
+				SrcGetColor((uint8_t **)&SrcPtr,&R,&G,&B,&A);
 				if ( A < ALPHA_TO_TRANSPARENCY_THRESHOLD )
 				{
 					Pixel = ColorKey;
@@ -434,7 +434,7 @@ uint32 ColorKey,Pixel;
 						Pixel ^= 1;
 					}
 				}
-				DstPutPixel((uint8**)&DstPtr,Pixel);
+				DstPutPixel((uint8_t**)&DstPtr,Pixel);
 			}
 			SrcPtr += SrcXtraBytes;
 			DstPtr += DstXtraBytes;
@@ -444,7 +444,7 @@ uint32 ColorKey,Pixel;
 	}
 	else if ( SrcInfo->HasColorKey && DstInfo->HasColorKey )
 	{
-	uint32 DstColorKey;
+	uint32_t DstColorKey;
 
 		ColorKey = SrcInfo->ColorKey;
 		DstColorKey = DstInfo->ColorKey;
@@ -453,10 +453,10 @@ uint32 ColorKey,Pixel;
 		{
 			for(x=SizeX;x--;)
 			{
-				Pixel = SrcGetPixel((uint8**)&SrcPtr);
+				Pixel = SrcGetPixel((uint8_t**)&SrcPtr);
 				if ( Pixel == ColorKey )
 				{
-					DstPutPixel((uint8**)&DstPtr,DstColorKey);
+					DstPutPixel((uint8_t**)&DstPtr,DstColorKey);
 				}
 				else
 				{
@@ -464,7 +464,7 @@ uint32 ColorKey,Pixel;
 					Pixel = DstComposePixel(R,G,B,A);
 					if ( Pixel == DstColorKey )
 						Pixel ^= 1;
-					DstPutPixel((uint8**)&DstPtr,Pixel);
+					DstPutPixel((uint8_t**)&DstPtr,Pixel);
 				}
 			}
 			SrcPtr += SrcXtraBytes;
@@ -481,13 +481,13 @@ uint32 ColorKey,Pixel;
 		{
 			for(x=SizeX;x--;)
 			{
-				SrcGetColor((uint8**)&SrcPtr,&R,&G,&B,&A);
+				SrcGetColor((uint8_t**)&SrcPtr,&R,&G,&B,&A);
 				Pixel = DstComposePixel(R,G,B,A);
 				if ( Pixel == ColorKey )
 				{
 					Pixel ^= 1;
 				}
-				DstPutPixel((uint8**)&DstPtr,Pixel);
+				DstPutPixel((uint8_t**)&DstPtr,Pixel);
 			}
 			SrcPtr += SrcXtraBytes;
 			DstPtr += DstXtraBytes;
@@ -505,15 +505,15 @@ uint32 ColorKey,Pixel;
 		{
 			for(x=SizeX;x--;)
 			{
-				Pixel = SrcGetPixel((uint8**)&SrcPtr);
+				Pixel = SrcGetPixel((uint8_t**)&SrcPtr);
 				if ( Pixel == ColorKey )
 				{
-					DstPutColor((uint8**)&DstPtr,0,0,0,0);
+					DstPutColor((uint8_t**)&DstPtr,0,0,0,0);
 				}
 				else
 				{
 					SrcDecomposePixel(Pixel,&R,&G,&B,&A);
-					DstPutColor((uint8**)&DstPtr,R,G,B,A);
+					DstPutColor((uint8_t**)&DstPtr,R,G,B,A);
 				}
 			}
 			SrcPtr += SrcXtraBytes;
@@ -528,8 +528,8 @@ uint32 ColorKey,Pixel;
 		{
 			for(x=SizeX;x--;)
 			{
-				SrcGetColor((uint8**)&SrcPtr,&R,&G,&B,&A);
-				DstPutColor((uint8**)&DstPtr,R,G,B,A);
+				SrcGetColor((uint8_t**)&SrcPtr,&R,&G,&B,&A);
+				DstPutColor((uint8_t**)&DstPtr,R,G,B,A);
 			}
 			SrcPtr += SrcXtraBytes;
 			DstPtr += DstXtraBytes;
@@ -545,11 +545,11 @@ jeBoolean BlitData_FromSeparateAlpha(void)
 {
 jeBitmap_Info AlphaInfo;
 void * AlphaData;
-uint8 *SrcPtr,*DstPtr,*AlphaPtr;
+uint8_t *SrcPtr,*DstPtr,*AlphaPtr;
 int x,y,R,G,B,A;
-uint32 ColorKey,Pixel;
+uint32_t ColorKey,Pixel;
 int AlphaXtra;
-uint32 DstColorKey = 0;
+uint32_t DstColorKey = 0;
 
 	/*******
 	**
@@ -563,8 +563,8 @@ uint32 DstColorKey = 0;
 
 	#pragma message("Bitmap_BlitData: inconsistent handling of separates with color keys!")
 
-	SrcPtr = (uint8 *)SrcData;
-	DstPtr = (uint8 *)DstData;
+	SrcPtr = (uint8_t *)SrcData;
+	DstPtr = (uint8_t *)DstData;
 
 	if ( ! jeBitmap_GetInfo(SrcBmp->Alpha,&AlphaInfo,NULL) )
 		return JE_FALSE;
@@ -578,7 +578,7 @@ uint32 DstColorKey = 0;
 	if ( ! AlphaData )
 		return JE_FALSE;
 
-	AlphaPtr = (uint8 *)AlphaData;
+	AlphaPtr = (uint8_t *)AlphaData;
 	AlphaXtra = AlphaInfo.Stride - SizeX;
 
 	if ( jePixelFormat_HasPalette(SrcFormat) )
@@ -588,17 +588,17 @@ uint32 DstColorKey = 0;
 		
 			assert(DstInfo->HasColorKey);
 			
-			DstColorKey = (uint32)DstInfo->ColorKey;
+			DstColorKey = (uint32_t)DstInfo->ColorKey;
 			for(y=SizeY;y--;)
 			{
 				for(x=SizeX;x--;)
 				{
-					Pixel = (uint32)*SrcPtr++;
+					Pixel = (uint32_t)*SrcPtr++;
 					A = *AlphaPtr++;
 					if ( A < ALPHA_TO_TRANSPARENCY_THRESHOLD )
-						*DstPtr++ = (uint8)DstColorKey;
+						*DstPtr++ = (uint8_t)DstColorKey;
 					else
-						*DstPtr++ = (uint8)Pixel;
+						*DstPtr++ = (uint8_t)Pixel;
 				}
 				SrcPtr += SrcXtra;
 				DstPtr += DstXtraBytes;
@@ -608,7 +608,7 @@ uint32 DstColorKey = 0;
 		}
 		else if ( SrcFormat == JE_PIXELFORMAT_8BIT )
 		{
-		uint8 *PalPtr,PalData[768];
+		uint8_t *PalPtr,PalData[768];
 		int pal;
 
 			if ( ! jeBitmap_Palette_GetData(SrcPal,PalData,JE_PIXELFORMAT_24BIT_RGB,256) )
@@ -618,7 +618,7 @@ uint32 DstColorKey = 0;
 
 			if ( ! jePixelFormat_HasAlpha(DstFormat) && DstInfo->HasColorKey )
 			{
-//			uint32 Pixel,DstColorKey;
+//			uint32_t Pixel,DstColorKey;
 				// source is palettized
 				// dest has color key and no alpha
 				DstColorKey = DstInfo->ColorKey;
@@ -651,7 +651,7 @@ uint32 DstColorKey = 0;
 			}
 			else if ( DstInfo->HasColorKey )
 			{
-			//uint32 Pixel,DstColorKey;
+			//uint32_t Pixel,DstColorKey;
 				// source is palettized
 				// dest has alpha and color key
 				DstColorKey = DstInfo->ColorKey;
@@ -745,7 +745,7 @@ uint32 DstColorKey = 0;
 
 			if ( SrcInfo->HasColorKey && DstInfo->HasColorKey )
 			{
-			uint32 DstColorKey;
+			uint32_t DstColorKey;
 
 				ColorKey	= SrcInfo->ColorKey;
 				DstColorKey	= DstInfo->ColorKey;
@@ -857,7 +857,7 @@ uint32 DstColorKey = 0;
 		}
 		else
 		{
-		uint32 DstColorKey;
+		uint32_t DstColorKey;
 
 			ColorKey	= SrcInfo->ColorKey;
 			DstColorKey	= DstInfo->ColorKey;
@@ -902,9 +902,9 @@ jeBoolean BlitData_ToSeparateAlpha(void)
 {
 jeBitmap_Info AlphaInfo;
 void * AlphaData;
-uint8 *SrcPtr,*DstPtr,*AlphaPtr;
+uint8_t *SrcPtr,*DstPtr,*AlphaPtr;
 int x,y,R,G,B,A;
-uint32 ColorKey,Pixel;
+uint32_t ColorKey,Pixel;
 int AlphaXtra;
 
 	/*******
@@ -917,8 +917,8 @@ int AlphaXtra;
 	**
 	 ******/
 
-	SrcPtr = (uint8 *)SrcData;
-	DstPtr = (uint8 *)DstData;
+	SrcPtr = (uint8_t *)SrcData;
+	DstPtr = (uint8_t *)DstData;
 
 	if ( ! jeBitmap_GetInfo(DstBmp->Alpha,&AlphaInfo,NULL) )
 		return JE_FALSE;
@@ -932,7 +932,7 @@ int AlphaXtra;
 	if ( ! AlphaData )
 		return JE_FALSE;
 
-	AlphaPtr = (uint8 *)AlphaData;
+	AlphaPtr = (uint8_t *)AlphaData;
 	AlphaXtra = AlphaInfo.Stride - SizeX;
 
 	if ( jePixelFormat_HasPalette(DstFormat) )
@@ -958,7 +958,7 @@ int AlphaXtra;
 		}
 		else if ( SrcInfo->HasColorKey && DstInfo->HasColorKey )
 		{
-		uint32 DstColorKey;
+		uint32_t DstColorKey;
 
 			ColorKey = SrcInfo->ColorKey;
 			DstColorKey = DstInfo->ColorKey;
@@ -1055,9 +1055,9 @@ int AlphaXtra;
 			}
 		}
 
-		assert( AlphaPtr	== (((uint8 *)AlphaData) + AlphaInfo.Stride * SizeY) );
-		assert( SrcPtr		== (((uint8 *)SrcData) + SrcRowBytes * SizeY ) );
-		assert( DstPtr		== (((uint8 *)DstData) + DstRowBytes * SizeY ) );
+		assert( AlphaPtr	== (((uint8_t *)AlphaData) + AlphaInfo.Stride * SizeY) );
+		assert( SrcPtr		== (((uint8_t *)SrcData) + SrcRowBytes * SizeY ) );
+		assert( DstPtr		== (((uint8_t *)DstData) + DstRowBytes * SizeY ) );
 
 	return JE_TRUE;
 	}
@@ -1099,7 +1099,7 @@ jePixelFormat Format;
 	else // same format, different color key
 	{
 	int x,y;
-	uint32 Pixel,DstColorKey;
+	uint32_t Pixel,DstColorKey;
 
 		//this is common
 
@@ -1108,7 +1108,7 @@ jePixelFormat Format;
 		
 		if ( SrcInfo->HasColorKey )
 		{
-		uint32 SrcColorKey ;
+		uint32_t SrcColorKey ;
 
 			SrcColorKey = SrcInfo->ColorKey;
 
@@ -1122,9 +1122,9 @@ jePixelFormat Format;
 					return JE_FALSE;
 				case 1:
 				{
-				uint8 *pSrc,*pDst;
-					pSrc = (uint8 *)SrcPtr;
-					pDst = (uint8 *)DstPtr;
+				uint8_t *pSrc,*pDst;
+					pSrc = (uint8_t *)SrcPtr;
+					pDst = (uint8_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1135,7 +1135,7 @@ jePixelFormat Format;
 								Pixel = DstColorKey;
 							else if ( Pixel == DstColorKey )
 								Pixel = SrcColorKey;
-							*pDst++ = (uint8)Pixel;
+							*pDst++ = (uint8_t)Pixel;
 						}
 						pSrc += SrcXtra;
 						pDst += DstXtra;
@@ -1144,9 +1144,9 @@ jePixelFormat Format;
 				}
 				case 2:
 				{
-				uint16 *pSrc,*pDst;
-					pSrc = (uint16 *)SrcPtr;
-					pDst = (uint16 *)DstPtr;
+				uint16_t *pSrc,*pDst;
+					pSrc = (uint16_t *)SrcPtr;
+					pDst = (uint16_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1157,7 +1157,7 @@ jePixelFormat Format;
 								Pixel = DstColorKey;
 							else if ( Pixel == DstColorKey )
 								Pixel = SrcColorKey;
-							*pDst++ = (uint16)Pixel;
+							*pDst++ = (uint16_t)Pixel;
 						}
 						pSrc += SrcXtra;
 						pDst += DstXtra;
@@ -1166,9 +1166,9 @@ jePixelFormat Format;
 				}
 				case 3:
 				{
-				uint8 *pSrc,*pDst;
-					pSrc = (uint8 *)SrcPtr;
-					pDst = (uint8 *)DstPtr;
+				uint8_t *pSrc,*pDst;
+					pSrc = (uint8_t *)SrcPtr;
+					pDst = (uint8_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1179,9 +1179,9 @@ jePixelFormat Format;
 								Pixel = DstColorKey;
 							else if ( Pixel == DstColorKey )
 								Pixel = SrcColorKey;
-							pDst[0] = (uint8)(Pixel>>16);
-							pDst[1] = (uint8)((Pixel>>8)&0xFF);
-							pDst[2] = (uint8)(Pixel&0xFF);
+							pDst[0] = (uint8_t)(Pixel>>16);
+							pDst[1] = (uint8_t)((Pixel>>8)&0xFF);
+							pDst[2] = (uint8_t)(Pixel&0xFF);
 							pSrc += 3;
 							pDst += 3;
 						}
@@ -1192,9 +1192,9 @@ jePixelFormat Format;
 				}
 				case 4:
 				{
-				uint32 *pSrc,*pDst;
-					pSrc = (uint32 *)SrcPtr;
-					pDst = (uint32 *)DstPtr;
+				uint32_t *pSrc,*pDst;
+					pSrc = (uint32_t *)SrcPtr;
+					pDst = (uint32_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1227,9 +1227,9 @@ jePixelFormat Format;
 					return JE_FALSE;
 				case 1:
 				{
-				uint8 *pSrc,*pDst;
-					pSrc = (uint8 *)SrcPtr;
-					pDst = (uint8 *)DstPtr;
+				uint8_t *pSrc,*pDst;
+					pSrc = (uint8_t *)SrcPtr;
+					pDst = (uint8_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1238,7 +1238,7 @@ jePixelFormat Format;
 							Pixel = *pSrc++;
 							if ( Pixel == DstColorKey )
 								Pixel ^= 1;
-							*pDst++ = (uint8)Pixel;
+							*pDst++ = (uint8_t)Pixel;
 						}
 						pSrc += SrcXtra;
 						pDst += DstXtra;
@@ -1247,9 +1247,9 @@ jePixelFormat Format;
 				}
 				case 2:
 				{
-				uint16 *pSrc,*pDst;
-					pSrc = (uint16 *)SrcPtr;
-					pDst = (uint16 *)DstPtr;
+				uint16_t *pSrc,*pDst;
+					pSrc = (uint16_t *)SrcPtr;
+					pDst = (uint16_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1258,7 +1258,7 @@ jePixelFormat Format;
 							Pixel = *pSrc++;
 							if ( Pixel == DstColorKey )
 								Pixel ^= 1;
-							*pDst++ = (uint16)Pixel;
+							*pDst++ = (uint16_t)Pixel;
 						}
 						pSrc += SrcXtra;
 						pDst += DstXtra;
@@ -1267,9 +1267,9 @@ jePixelFormat Format;
 				}
 				case 3:
 				{
-				uint8 *pSrc,*pDst;
-					pSrc = (uint8 *)SrcPtr;
-					pDst = (uint8 *)DstPtr;
+				uint8_t *pSrc,*pDst;
+					pSrc = (uint8_t *)SrcPtr;
+					pDst = (uint8_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1278,9 +1278,9 @@ jePixelFormat Format;
 							Pixel = (pSrc[0]<<16) + (pSrc[1]<<8) + pSrc[2];
 							if ( Pixel == DstColorKey )
 								Pixel ^= 1;
-							pDst[0] = (uint8)(Pixel>>16);
-							pDst[1] = (uint8)((Pixel>>8)&0xFF);
-							pDst[2] = (uint8)(Pixel&0xFF);
+							pDst[0] = (uint8_t)(Pixel>>16);
+							pDst[1] = (uint8_t)((Pixel>>8)&0xFF);
+							pDst[2] = (uint8_t)(Pixel&0xFF);
 							pSrc += 3;
 							pDst += 3;
 						}
@@ -1291,9 +1291,9 @@ jePixelFormat Format;
 				}
 				case 4:
 				{
-				uint32 *pSrc,*pDst;
-					pSrc = (uint32 *)SrcPtr;
-					pDst = (uint32 *)DstPtr;
+				uint32_t *pSrc,*pDst;
+					pSrc = (uint32_t *)SrcPtr;
+					pDst = (uint32_t *)DstPtr;
 
 					for(y=SizeY;y--;)
 					{
@@ -1325,7 +1325,7 @@ jeBoolean BlitData_DePalettize(void)
 	// pal -> unpal : easy
 	if ( SrcFormat == JE_PIXELFORMAT_8BIT )
 	{
-	uint8 * SrcPtr;
+	uint8_t * SrcPtr;
 	//jeBitmap_Palette * DstPal;
 	int x,y,pal;
 //	const jePixelFormat_Operations *SrcOps,*DstOps;
@@ -1372,7 +1372,7 @@ jeBoolean BlitData_DePalettize(void)
 		if ( DstInfo->HasColorKey ) // everything in Jet3D has colorkey!
 		{
 		//int pal;
-		uint32 Pixel;
+		uint32_t Pixel;
 			for(pal=0;pal<DstPal->Size;pal++)
 			{
 				//{} all this GetEntry/SetEntry is awfully slow
@@ -1398,7 +1398,7 @@ jeBoolean BlitData_DePalettize(void)
 		{
 		//int pal,R,G,B,A;
 		int R, G, B, A;
-		uint32 Pixel;
+		uint32_t Pixel;
 
 			// if Src format has alpha & Dst format doesn't, turn it into color key
 
@@ -1418,7 +1418,7 @@ jeBoolean BlitData_DePalettize(void)
 			}
 		}
 
-		SrcPtr = (uint8 *)SrcData;
+		SrcPtr = (uint8_t *)SrcData;
 
 		// Pal -> UnPal loops : very common & very fast
 
@@ -1431,9 +1431,9 @@ jeBoolean BlitData_DePalettize(void)
 			}
 			case 1:
 			{
-			uint8 *DstPtr,*PalData;
-				PalData = (uint8 *)DstPal->Data;
-				DstPtr  = (uint8 *)DstData;
+			uint8_t *DstPtr,*PalData;
+				PalData = (uint8_t *)DstPal->Data;
+				DstPtr  = (uint8_t *)DstData;
 				for(y=SizeY;y--;)
 				{
 
@@ -1489,10 +1489,10 @@ jeBoolean BlitData_DePalettize(void)
 			}
 			case 2:
 			{
-			uint16 *DstPtr,*PalData;
+			uint16_t *DstPtr,*PalData;
 
-				PalData = (uint16 *)DstPal->Data;
-				DstPtr  = (uint16 *)DstData;
+				PalData = (uint16_t *)DstPal->Data;
+				DstPtr  = (uint16_t *)DstData;
 
 			#ifdef DO_TIMER
 			{
@@ -1519,8 +1519,8 @@ jeBoolean BlitData_DePalettize(void)
 					#if 1 // {
 					if ( (SizeX&1) == 0 )
 					{
-						assert( (((uint32)PalData)&3) == 0 );
-						assert( (((uint32)DstPtr )&3) == 0 );
+						assert( (((uint32_t)PalData)&3) == 0 );
+						assert( (((uint32_t)DstPtr )&3) == 0 );
 
 						// pair two pixels so we can output in dwords
 						
@@ -1676,9 +1676,9 @@ jeBoolean BlitData_DePalettize(void)
 			}
 			case 3:
 			{
-			uint8 *DstPtr,*PalData;
-				PalData = (uint8 *)DstPal->Data;
-				DstPtr  = (uint8 *)DstData;
+			uint8_t *DstPtr,*PalData;
+				PalData = (uint8_t *)DstPal->Data;
+				DstPtr  = (uint8_t *)DstData;
 
 //				pushTSC();
 
@@ -1687,7 +1687,7 @@ jeBoolean BlitData_DePalettize(void)
 
 					#ifdef DONT_USE_ASM
 					{
-					uint8 *PalPtr;
+					uint8_t *PalPtr;
 
 						for(x=SizeX;x--;)
 						{
@@ -1751,9 +1751,9 @@ jeBoolean BlitData_DePalettize(void)
 			}
 			case 4:
 			{
-			uint32 *DstPtr,*PalData;
-				PalData = (uint32 *)DstPal->Data;
-				DstPtr  = (uint32 *)DstData;
+			uint32_t *DstPtr,*PalData;
+				PalData = (uint32_t *)DstPal->Data;
+				DstPtr  = (uint32_t *)DstData;
 				for(y=SizeY;y--;)
 				{
 					#ifdef DONT_USE_ASM
@@ -1766,8 +1766,8 @@ jeBoolean BlitData_DePalettize(void)
 
 					#else
 
-					assert( (((uint32)PalData)&3) == 0);
-					assert( (((uint32)DstPtr)&3) == 0);
+					assert( (((uint32_t)PalData)&3) == 0);
+					assert( (((uint32_t)DstPtr)&3) == 0);
 
 					__asm
 					{

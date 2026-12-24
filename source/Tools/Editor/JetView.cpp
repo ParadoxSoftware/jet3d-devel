@@ -48,7 +48,7 @@ static	jeDriver		*FullscreenDriver = NULL;
 static	jeDriver_Mode	*FullscreenMode = NULL;
 static	jeDriver		*WindowDriver = NULL;
 static	jeDriver_Mode	*WindowMode = NULL;
-static	jeFloat			Fullscreen_Framerate=0;
+static	float			Fullscreen_Framerate=0;
 
 /////////////////////////////////////////////////////////////////////////////
 // CJetView
@@ -365,7 +365,7 @@ void CJetView::ShowMenu( CPoint point)
 
 	if( jeEngine_GetDeviceCaps( this->m_pEngine, &DeviceCaps) )
 	{
-		uint32		DefaultRenderFlags;
+		uint32_t		DefaultRenderFlags;
 
 		jeEngine_GetDefaultRenderFlags(this->m_pEngine, &DefaultRenderFlags);
 
@@ -425,7 +425,7 @@ void CJetView::MoveCameraUpDown(long Delta)
 
 	Doc = GetDocument();
 
-	jeVec3d_Set( &Offset, 0.0f, (jeFloat)Delta, 0.0f );
+	jeVec3d_Set( &Offset, 0.0f, (float)Delta, 0.0f );
 	Doc->TranslateCurCam(  &Offset );
 }
 
@@ -436,7 +436,7 @@ void CJetView::MoveCameraLeftRight(long Delta)
 
 	Doc = GetDocument();
 
-	jeVec3d_Set( &Offset, (jeFloat)-Delta, 0.0f,0.0f );
+	jeVec3d_Set( &Offset, (float)-Delta, 0.0f,0.0f );
 	Doc->TranslateCurCam(  &Offset );
 
 }
@@ -448,7 +448,7 @@ void CJetView::MoveCameraInOut(long Delta)
 
 	Doc = GetDocument();
 
-	jeVec3d_Set( &Offset, 0.0f, 0.0f,(jeFloat)-Delta );
+	jeVec3d_Set( &Offset, 0.0f, 0.0f,(float)-Delta );
 	Doc->TranslateCurCam(  &Offset );
 }
 
@@ -460,7 +460,7 @@ void CJetView::RotateCameraLeftRight(long Delta)
 
 	Doc = GetDocument();
 
-	Doc->RotCurCamY( (jeFloat)Delta/ 150.0f );
+	Doc->RotCurCamY( (float)Delta/ 150.0f );
 
 }
 
@@ -470,7 +470,7 @@ void CJetView::RotateCameraUpDown(long Delta)
 
 	Doc = GetDocument();
 
-	Doc->RotCurCamX( (jeFloat)Delta/ 150.0f );
+	Doc->RotCurCamX( (float)Delta/ 150.0f );
 	
 }
 
@@ -633,7 +633,7 @@ void CJetView::OnDraw(CDC* pDC)
 	pDC->SetBkMode( nOldMode ) ;
 	JE_RAM_FREE( pszViewName );
 */
-    int32 mkfaces = 0, mgfaces = 0, subfaces = 0, drawfaces = 0;
+    int32_t mkfaces = 0, mgfaces = 0, subfaces = 0, drawfaces = 0;
     CMainFrame* pMainFrame = (CMainFrame*) AfxGetMainWnd();
 	jeEngine_GetBSPDebugInfo(m_pEngine, &mkfaces, &mgfaces, &subfaces, &drawfaces);
     pMainFrame->Set3DViewStats(jeEngine_GetFPS(m_pEngine), drawfaces);
@@ -952,10 +952,10 @@ void FullscreenProcess(
 	Wireframe = JE_FALSE;
 	LastTime = (float)Util_Time() * 0.001f;
 	TimeDelta = 0;
-	int32 mkfaces = 0; // make faces
-	int32 mgfaces = 0; // merge faces
-	int32 subfaces = 0; // subdivide faces
-	int32 drawfaces = 0; // draw faces
+	int32_t mkfaces = 0; // make faces
+	int32_t mgfaces = 0; // merge faces
+	int32_t subfaces = 0; // subdivide faces
+	int32_t drawfaces = 0; // draw faces
 	while ( FullScreen == JE_TRUE )
 	{
 		// get time delta
@@ -1276,7 +1276,7 @@ jeBoolean CJetView::FullscreenView()
 	WNDCLASS		wc;
 	jeDriver		*LastDriver;
 	jeDriver_Mode	*LastMode;
-	int32			Width, Height;
+	int32_t			Width, Height;
 
 	// get fullscreen settings if none have been picked
 	if ( ( FullscreenDriver == NULL ) || ( FullscreenMode == NULL ) )  //Added JH
@@ -1382,7 +1382,7 @@ jeBoolean CJetView::UpdateWindow()
 
 void CJetView::OnBilinear() 
 {
-	uint32		DefaultRenderFlags;
+	uint32_t		DefaultRenderFlags;
 
 	if( jeEngine_GetDefaultRenderFlags( this->m_pEngine, &DefaultRenderFlags) )
 	{

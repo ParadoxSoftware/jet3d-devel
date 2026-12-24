@@ -44,7 +44,7 @@ void			BrushList_Destroy( BrushList **ppList, BrushList_DestroyCallback DestroyF
 // ACCESSORS
 Brush *			BrushList_GetFirst( BrushList * pList, BrushIterator * pInterator ) ;
 Brush *			BrushList_GetNext( BrushList * pList, BrushIterator * pInterator ) ;
-int32			BrushList_GetNumItems( const BrushList * pList ) ;
+int32_t			BrushList_GetNumItems( const BrushList * pList ) ;
 BrushIterator	BrushList_Find( BrushList * pList, Brush * pBrush ) ;
 Brush *			BrushList_FindByGeBrush( BrushList * pList, BrushIterator *Interator, jeBrush * pgeBrush );
 void			BrushList_GetWorldBounds( BrushList * pList, jeExtBox * pWorldBounds ) ;
@@ -55,13 +55,13 @@ void			BrushList_GetWorldBounds( BrushList * pList, jeExtBox * pWorldBounds ) ;
 // MODIFIERS
 BrushIterator		BrushList_Append( BrushList * pList, Brush * pBrush ) ;
 jeBoolean			BrushList_AppendNoDup( BrushList * pList, Brush * pBrush ) ;
-void				BrushList_ClearMiscFlags( BrushList * pList, const uint32 nFlags ) ;
+void				BrushList_ClearMiscFlags( BrushList * pList, const uint32_t nFlags ) ;
 //					Remove does not _Destroy the brush
 void				BrushList_Remove( BrushList * pList, Brush * pBrush ) ;
-void				BrushList_SetMiscFlags( BrushList * pList, const uint32 nFlags ) ;
+void				BrushList_SetMiscFlags( BrushList * pList, const uint32_t nFlags ) ;
 
 // ENUMERATION
-int32				BrushList_EnumBrushes( BrushList * pList, void * pVoid, BrushListCB Callback ) ;
+int32_t				BrushList_EnumBrushes( BrushList * pList, void * pVoid, BrushListCB Callback ) ;
 
 // FILE HANDLING
 jeBoolean			BrushList_WriteToFile( BrushList * pList, Brush_WriteInfo * pWriteInfo ) ;

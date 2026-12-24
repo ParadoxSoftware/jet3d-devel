@@ -49,7 +49,7 @@ jeBoolean BitmapUtil_LockBitmap(
 	jeBitmap		*Bmp,			// bitmap to lock
 	jePixelFormat	PixelFormat,	// pixel format to use
 	jeBitmap		**LockedBitmap,	// where to store locked bitmap pointer
-	uint8			**Bits,			// where to store bits pointer
+	uint8_t			**Bits,			// where to store bits pointer
 	jeBitmap_Info	*BmpInfo );		// where to store bitmap info
 
 //	Unlock a bitmap.

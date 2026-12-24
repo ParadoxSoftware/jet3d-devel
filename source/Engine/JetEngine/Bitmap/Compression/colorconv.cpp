@@ -162,7 +162,7 @@ void conv_HSV_to_RGB(int H,int S,int V,int *R,int *G,int *B)
 
 	while ( H < 0 ) H += H_RANGE; while( H >= H_RANGE ) H -= H_RANGE;
 	f = H * (1.0/H_SCALE);
-	H = jeFloat_ToInt(f);
+	H = JE_FLOAT_TO_INT(f);
 	f -= H;		// f now in [0,1]
 
 	t = (V*S)>>SAT_SHIFT;

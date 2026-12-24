@@ -37,7 +37,7 @@
 #include "Dcommon.h" // Neccesary as we use several of the driver thandle functions
 
 //jeTexture * jeBitmap_CreateTHandle(DRV_Driver *Driver,int Width,int Height,int NumMipLevels,
-//			jePixelFormat SeekFormat1,jePixelFormat SeekFormat2,jeBoolean SeekCK,jeBoolean SeekAlpha,jeBoolean SeekSeparates,uint32 DriverFlags);
+//			jePixelFormat SeekFormat1,jePixelFormat SeekFormat2,jeBoolean SeekCK,jeBoolean SeekAlpha,jeBoolean SeekSeparates,uint32_t DriverFlags);
 
 jePixelFormat bestSupportedLightmapPixelFormat = JE_PIXELFORMAT_NO_DATA;
 
@@ -50,19 +50,19 @@ jePixelFormat bestSupportedLightmapPixelFormat = JE_PIXELFORMAT_NO_DATA;
 
 #define LIGHTMAP_CACHE_POINTS
 
-jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, const jeBSPNode *RootNode, jeVec3d *Points, jeFloat ShiftU, jeFloat ShiftV);
+jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, const jeBSPNode *RootNode, jeVec3d *Points, float ShiftU, float ShiftV);
 
 //=======================================================================================
 //	jeBSPNode_LightmapCreate
 //=======================================================================================
-jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts, int32 NumVerts, const jePlane *Plane, const jeTexVec *TexVec, jeBSPNode *RootNode, jeFloat ShiftU, jeFloat ShiftV)
+jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts, int32_t NumVerts, const jePlane *Plane, const jeTexVec *TexVec, jeBSPNode *RootNode, float ShiftU, float ShiftV)
 {
-	int32				i;
+	int32_t				i;
 	const jeVec3d		*pVecs[2];
-	jeFloat				Mins[2], Maxs[2];
-	jeFloat				Width, Height, DistScale;
+	float				Mins[2], Maxs[2];
+	float				Width, Height, DistScale;
 	jeVec3d				*pTex2WorldVecs[2], TexNormal;
-	jeFloat				Len, Dist;
+	float				Len, Dist;
 	jeBSPNode_Lightmap	*Lightmap;
 	jePlane				WorldSpacePlane;
 
@@ -90,8 +90,8 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 	// Get the mins/maxs of the u,v's to obtain the width/height of the lightmap
 	for (i=0; i<NumVerts; i++, TVerts++)
 	{
-		int32		j;
-		jeFloat		Val[2];
+		int32_t		j;
+		float		Val[2];
 
 		Val[0] = TVerts->u;
 		Val[1] = TVerts->v;
@@ -116,8 +116,8 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 	// Snap the uv rect to a LGRID_SIZExLGRID_SIZE aligned grid
 	for (i=0; i<2; i++)
 	{
-		Mins[i] = (jeFloat)floor(Mins[i]/LGRID_SIZE);
-		Maxs[i] = (jeFloat)ceil(Maxs[i]/LGRID_SIZE);
+		Mins[i] = (float)floor(Mins[i]/LGRID_SIZE);
+		Maxs[i] = (float)ceil(Maxs[i]/LGRID_SIZE);
 	}
 
 	// Get the upper left hand corner of the lightmap (in texel space)
@@ -131,8 +131,8 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 	assert(Width > 0 && Width <= MAX_LIGHTMAP_WH);
 	assert(Height > 0 && Height <= MAX_LIGHTMAP_WH);
 
-	Lightmap->Width = (uint16)Width;
-	Lightmap->Height = (uint16)Height;
+	Lightmap->Width = (uint16_t)Width;
+	Lightmap->Height = (uint16_t)Height;
 
 	// Get the texture normal from the texture vecs
 	jeVec3d_CrossProduct(pVecs[0], pVecs[1], &TexNormal);
@@ -166,7 +166,7 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 
 	for (i=0 ; i<3 ; i++)
 	{
-		jeFloat		Val;
+		float		Val;
 
 		Val = -pVecs[0]->Z * jeVec3d_GetElement(pTex2WorldVecs[0], i)-pVecs[1]->Z * jeVec3d_GetElement(pTex2WorldVecs[1], i);
 		jeVec3d_SetElement(&Lightmap->TexOrigin, i, Val);
@@ -179,7 +179,7 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 	// Create the lightmap THandle 
 	if (BSP->Driver)
 	{
-		int32					Width, Height;
+		int32_t					Width, Height;
 		jeRDriver_PixelFormat	PixelFormat;
 		
 		Width = Lightmap->Width;
@@ -208,15 +208,15 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 
 	// Setup lightmap scale values for dynamic lights
 	{
-		jeFloat		Len;
+		float		Len;
 
 		Len = jeVec3d_Length(&TexVec->VecU);
-		Lightmap->XStep = (int32)((16.0f/Len) * (1<<10));
-		Lightmap->XScale = (int32)((1.0f/Len) * (1<<10));
+		Lightmap->XStep = (int32_t)((16.0f/Len) * (1<<10));
+		Lightmap->XScale = (int32_t)((1.0f/Len) * (1<<10));
 
 		Len = jeVec3d_Length(&TexVec->VecV);
-		Lightmap->YStep = (int32)((16.0f/Len) * (1<<10));
-		Lightmap->YScale = (int32)((1.0f/Len) * (1<<10));
+		Lightmap->YStep = (int32_t)((16.0f/Len) * (1<<10));
+		Lightmap->YScale = (int32_t)((1.0f/Len) * (1<<10));
 	}
 
 	return Lightmap;
@@ -239,7 +239,7 @@ jeBSPNode_Lightmap *jeBSPNode_LightmapCreate(jeBSP *BSP, const jeTexVert *TVerts
 //=======================================================================================
 void jeBSPNode_LightmapDestroy(jeBSPNode_Lightmap **Lightmap, jeBSP *BSP)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(Lightmap);
 	assert(*Lightmap);
@@ -269,13 +269,13 @@ void jeBSPNode_LightmapDestroy(jeBSPNode_Lightmap **Lightmap, jeBSP *BSP)
 //	Takes an array of allocated points (of size Lightmap->Width*Lightmap->Height),
 //	and fills the array with texture space verts projected onto the face of the lightmap
 //=======================================================================================
-jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, const jeBSPNode *RootNode, jeVec3d *Points, jeFloat ShiftU, jeFloat ShiftV)
+jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, const jeBSPNode *RootNode, jeVec3d *Points, float ShiftU, float ShiftV)
 {
-	jeFloat			MidU, MidV, StartU, StartV;
-	int32			u, v, NumPoints;
+	float			MidU, MidV, StartU, StartV;
+	int32_t			u, v, NumPoints;
 	jeVec3d			*pPoint, FaceMid;
 	const jeVec3d	*pTex2WorldVecU, *pTex2WorldVecV, *pTexOrigin;
-	uint8			InSolid[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH], *pInSolid;
+	uint8_t			InSolid[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH], *pInSolid;
 
 	assert(Lightmap);
 	assert(Points);
@@ -308,7 +308,7 @@ jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP
 	{
 		for (u=0; u < Lightmap->Width; u++, pPoint++, pInSolid++)
 		{
-			jeFloat			CurU, CurV;
+			float			CurU, CurV;
 			jeBSPNode_Leaf	*Leaf;
 
 			CurU = StartU + u * LGRID_SIZE;
@@ -342,8 +342,8 @@ jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP
 	for (v=0; v< NumPoints; v++, pPoint++, pInSolid++)
 	{
 		jeVec3d			*pPoint2, *pBestPoint;
-		jeFloat			Dist, BestDist;
-		uint8			*pInSolid2;
+		float			Dist, BestDist;
+		uint8_t			*pInSolid2;
 
 		if (!(*pInSolid))
 			continue;
@@ -386,16 +386,16 @@ jeBoolean jeBSPNode_LightmapFillPoints(const jeBSPNode_Lightmap *Lightmap, jeBSP
 //	Fills a lightmap with data from the list of lights supplied.
 //	If lightmap already has light, it is destroyed, and recreated...
 //=======================================================================================
-jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, const jePlane *Plane, jeBSPNode *RootNode, const jeVec3d *Pos, jeFloat Radius, const jeChain *LightArray, jeBoolean DoubleSided)
+jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, const jePlane *Plane, jeBSPNode *RootNode, const jeVec3d *Pos, float Radius, const jeChain *LightArray, jeBoolean DoubleSided)
 {
-	int32				i, p, NumPoints;
+	int32_t				i, p, NumPoints;
 #ifdef LIGHTMAP_CACHE_POINTS
 	jeVec3d				*Points, *pPoint;		// 5k
 #else
 	jeVec3d				Points[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH], *pPoint;	// 5k
 #endif
 	jeVec3d				RGB[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH], *pRGB;		// 5k 
-	uint8				*pLData;
+	uint8_t				*pLData;
 	jeChain_Link		*Link;
 
 	assert(Lightmap);
@@ -420,9 +420,9 @@ jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, 
 	{
 		jeLight			*pLight;
 		jeVec3d			Color;
-		jeFloat			LRadius, Brightness;
+		float			LRadius, Brightness;
 		jeVec3d			LPos;
-		uint32			Flags;
+		uint32_t			Flags;
 
 		pLight = (jeLight*)jeChain_LinkGetLinkData(Link);
 
@@ -449,7 +449,7 @@ jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, 
 		for (p=0; p< NumPoints; p++, pPoint++, pRGB++)
 		{
 			jeVec3d		Vect;
-			jeFloat		Dist, Angle, Val;
+			float		Dist, Angle, Val;
 
 			jeVec3d_Subtract(&LPos, pPoint, &Vect);
 			Dist = jeVec3d_Normalize(&Vect);
@@ -459,7 +459,7 @@ jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, 
 			if (Angle <= 0.0f)							
 			{
 				if (DoubleSided)
-					Angle = (jeFloat)fabs(Angle);
+					Angle = (float)fabs(Angle);
 				else
 					continue;
 			}
@@ -480,7 +480,7 @@ jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, 
 	// If space for the lightdata has not been allocated, allocate it now
 	if (!Lightmap->RGBData[0])	 
 	{
-		Lightmap->RGBData[0] = JE_RAM_ALLOCATE_ARRAY(uint8, NumPoints*3);
+		Lightmap->RGBData[0] = JE_RAM_ALLOCATE_ARRAY(uint8_t, NumPoints*3);
 		if (!Lightmap->RGBData[0])
 			return JE_FALSE;
 	}
@@ -492,13 +492,13 @@ jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, 
 	for (p=0; p< NumPoints; p++, pRGB++)
 	{
 	#if 0
-		jeFloat		Max, Max2;
+		float		Max, Max2;
 
 		// Clamp light to a min of 1.0f, and find max
 		Max = 0.0f;
 		for (i=0; i<3; i++)
 		{
-			jeFloat		Val;
+			float		Val;
 
 			Val = jeVec3d_GetElement(pRGB, i);
 			if (Val < 1.0f)
@@ -511,15 +511,15 @@ jeBoolean jeBSPNode_LightmapCalcLight(jeBSPNode_Lightmap *Lightmap, jeBSP *BSP, 
 			
 		// Copy work RGB into real lightmap, clamping to MaxLight
 		for (i=0; i<3; i++, pLData++)
-			*pLData = (uint8)(jeVec3d_GetElement(pRGB, i)*Max2/Max);
+			*pLData = (uint8_t)(jeVec3d_GetElement(pRGB, i)*Max2/Max);
 	#else
 		for (i=0; i<3; i++, pLData++)
 		{
-			jeFloat	Val;
+			float	Val;
 			
 			Val = min(jeVec3d_GetElement(pRGB, i), MaxLight);
 
-			*pLData = (uint8)Val;
+			*pLData = (uint8_t)Val;
 		}
 	#endif
 	}
@@ -544,7 +544,7 @@ jeBoolean jeBSPNode_LightUpdate_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode *RootNo
 
 	if ((Node->Flags & NODE_UPDATELIGHTS) || UpdateAll)
 	{
-		int32				i;
+		int32_t				i;
 
 		for (i=0; i< Node->NumDrawFaces; i++)
 		{
@@ -631,7 +631,7 @@ jeBoolean jeBSPNode_LightPatch_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode *RootNod
 	}
 
 	{
-		int32				i;
+		int32_t				i;
 
 		for (i=0; i< Node->NumDrawFaces; i++)
 		{
@@ -715,10 +715,10 @@ jeBoolean jeBSPNode_LightPatch_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode *RootNod
 //=======================================================================================
 //	jeBSPNode_LightUpdateFromPoint_r
 //=======================================================================================
-jeBoolean jeBSPNode_LightUpdateFromPoint_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode *RootNode, const jeVec3d *Pos, jeFloat Radius)
+jeBoolean jeBSPNode_LightUpdateFromPoint_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode *RootNode, const jeVec3d *Pos, float Radius)
 {
-	jeFloat			Dist;
-	int32			i;
+	float			Dist;
+	int32_t			i;
 	const jePlane	*pPlane;
 
 	assert(Node);
@@ -810,10 +810,10 @@ jeBoolean jeBSPNode_LightUpdateFromPoint_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNod
 	return JE_TRUE;
 }
 //jeTexture * jeBitmap_CreateTHandle(DRV_Driver *Driver,int Width,int Height,int NumMipLevels,
-//			jePixelFormat SeekFormat1,jePixelFormat SeekFormat2,jeBoolean SeekCK,jeBoolean SeekAlpha,jeBoolean SeekSeparates,uint32 DriverFlags);
+//			jePixelFormat SeekFormat1,jePixelFormat SeekFormat2,jeBoolean SeekCK,jeBoolean SeekAlpha,jeBoolean SeekSeparates,uint32_t DriverFlags);
 
-jeTexture * jeBitmap_CreateTHandle(DRV_Driver *Driver, int32 Width, int32 Height, int32 NumMipLevels,
-	jePixelFormat SeekFormat1, jePixelFormat SeekFormat2, jeBoolean SeekCK, jeBoolean SeekAlpha, jeBoolean SeekSeparates, uint32 DriverFlags);
+jeTexture * jeBitmap_CreateTHandle(DRV_Driver *Driver, int32_t Width, int32_t Height, int32_t NumMipLevels,
+	jePixelFormat SeekFormat1, jePixelFormat SeekFormat2, jeBoolean SeekCK, jeBoolean SeekAlpha, jeBoolean SeekSeparates, uint32_t DriverFlags);
 
 // Added by chrisjp.. this should speed up level loading a good bit..
 void DetermineSupportedLightmapFormat(jePixelFormat goalFormat, DRV_Driver *Driver)

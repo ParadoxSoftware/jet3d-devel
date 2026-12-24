@@ -48,7 +48,7 @@ MaterialIdent *		MaterialIdentList_GetNext( MaterialIdentList * pList, MaterialI
 	return (MaterialIdent*)List_GetNext( pList, Iterator ) ;
 }
 
-int32				MaterialIdentList_GetNumItems( MaterialIdentList * pList )
+int32_t				MaterialIdentList_GetNumItems( MaterialIdentList * pList )
 {
 	return List_GetNumItems( pList ) ;
 }
@@ -69,7 +69,7 @@ MaterialIdent*		MaterialIdentList_FindByName( MaterialIdentList * pList, const c
 	return pResult;
 }
 
-MaterialIdent*		MaterialIdentList_FindByWorldIndex( MaterialIdentList * pList, int32 WorldIndex )
+MaterialIdent*		MaterialIdentList_FindByWorldIndex( MaterialIdentList * pList, int32_t WorldIndex )
 {
 	MaterialIdent* pResult;
 	MaterialIdentIterator it;
@@ -85,7 +85,7 @@ MaterialIdent*		MaterialIdentList_FindByWorldIndex( MaterialIdentList * pList, i
 	return pResult;
 }
 
-MaterialIdent* MaterialIdentList_FindByFileIndex( MaterialIdentList * pList, int32 FileIndex)
+MaterialIdent* MaterialIdentList_FindByFileIndex( MaterialIdentList * pList, int32_t FileIndex)
 {
 	MaterialIdent* pResult;
 	MaterialIdentIterator it;
@@ -101,7 +101,7 @@ MaterialIdent* MaterialIdentList_FindByFileIndex( MaterialIdentList * pList, int
 	return pResult;
 }
 
-int32 MaterialIdentList_GetWorldIndexByFileIndex(MaterialIdentList * pList, int32 FileIndex)
+int32_t MaterialIdentList_GetWorldIndexByFileIndex(MaterialIdentList * pList, int32_t FileIndex)
 {
 	MaterialIdent* pResult;
 
@@ -140,7 +140,7 @@ void MaterialIdentList_Remove( MaterialIdentList * pList, MaterialIdent * pMater
 	}
 }
 
-int32 MaterialIdentList_EnumMaterialIdents( MaterialIdentList * pList, void * pVoid, MaterialIdentListCB Callback )
+int32_t MaterialIdentList_EnumMaterialIdents( MaterialIdentList * pList, void * pVoid, MaterialIdentListCB Callback )
 {
 	return List_ForEach( pList, (List_ForEachCallback)Callback, pVoid ) ;
 }

@@ -26,13 +26,13 @@
 #ifndef US_TYPEDEFS
 #define US_TYPEDEFS
 
-	typedef uint8	U8;
-	typedef uint16	U16;
-	typedef uint32	U32;
+	typedef uint8_t	U8;
+	typedef uint16_t	U16;
+	typedef uint32_t	U32;
 	typedef char	C8;
-	typedef int8	S8;
-	typedef int16	S16;
-	typedef int32	S32;
+	typedef int8_t	S8;
+	typedef int16_t	S16;
+	typedef int32_t	S32;
 #endif
 
 #endif

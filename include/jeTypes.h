@@ -45,15 +45,15 @@
 // Device Caps for the current driver
 typedef struct
 {
-	uint32			SuggestedDefaultRenderFlags;	// What the driver suggest the DefaultRenderFlags should be
-	uint32			CanChangeRenderFlags;			// RenderFlags that you can change
+	uint32_t			SuggestedDefaultRenderFlags;	// What the driver suggest the DefaultRenderFlags should be
+	uint32_t			CanChangeRenderFlags;			// RenderFlags that you can change
 	// Other Device related stuff should go here (
 } jeDeviceCaps;
 
 typedef struct
 {
-	jeFloat	u, v;
-	jeFloat	r, g, b, a;
+	float	u, v;
+	float	r, g, b, a;
 } jeUVRGBA;
 
 typedef struct
@@ -68,16 +68,16 @@ typedef struct
 
 typedef struct
 {
-	int32	Left;
-	int32	Right;
-	int32	Top;
-	int32	Bottom;
+	int32_t	Left;
+	int32_t	Right;
+	int32_t	Top;
+	int32_t	Bottom;
 } jeRect;
 
 typedef struct
 {
-	jeFloat MinX,MaxX;
-	jeFloat MinY,MaxY;
+	float MinX,MaxX;
+	float MinY,MaxY;
 } jeFloatRect;
 
 // Lit vertex
@@ -119,7 +119,7 @@ typedef struct jeHWVertex
 {
 	jeVec3d					Pos;
 	jeVec3d					Normal;
-	uint32					Diffuse;
+	uint32_t					Diffuse;
 	float					u, v;
 	float					lu, lv;
 } jeHWVertex;

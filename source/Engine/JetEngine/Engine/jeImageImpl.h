@@ -32,21 +32,21 @@ public:
 	virtual ~jeImageImpl();
 
 protected:
-	uint32 m_iRefCount;
+	uint32_t m_iRefCount;
 	jeTexture *m_pTexture;
 
-	uint8 *m_pData;
-	int32 m_Width;
-	int32 m_Height;
-	int32 m_ByteDepth;
-	int32 m_ImageSize;
+	uint8_t *m_pData;
+	int32_t m_Width;
+	int32_t m_Height;
+	int32_t m_ByteDepth;
+	int32_t m_ImageSize;
 
 	std::string m_strFileName;
 	std::string m_strType;
 
 public:
-	uint32 AddRef();
-	uint32 Release();
+	uint32_t AddRef();
+	uint32_t Release();
 
 	const std::string &getType() { return m_strType; }
 	const std::string &getName() { return m_strFileName; }
@@ -54,16 +54,16 @@ public:
 	bool isDirty();
 	bool isLoaded();
 
-	jeBoolean Create(int32 Width, int32 Height, int32 BPP);
+	jeBoolean Create(int32_t Width, int32_t Height, int32_t BPP);
 	void Destroy();
 
-	const int32 GetWidth() const;
-	const int32 GetHeight() const;
-	const int32 GetBPP() const;
-	const int32 GetImageSize() const;
+	const int32_t GetWidth() const;
+	const int32_t GetHeight() const;
+	const int32_t GetBPP() const;
+	const int32_t GetImageSize() const;
 	
-	void SetBits(uint8 *pBits);
-	uint8 * GetBits();
+	void SetBits(uint8_t *pBits);
+	uint8_t * GetBits();
 	
 	void SetTextureHandle(jeTexture *Texture);
 	jeTexture * GetTextureHandle();
@@ -78,26 +78,26 @@ public:
 protected:
 	typedef struct _BitmapFileHeader
 	{
-		uint16 bfType;
-		uint32 bfSize;
-		uint16 bfReserved1;
-		uint16 bfReserved2;
-		uint32 bfOffBits;
+		uint16_t bfType;
+		uint32_t bfSize;
+		uint16_t bfReserved1;
+		uint16_t bfReserved2;
+		uint32_t bfOffBits;
 	} BitmapFileHeader;
 
 	typedef struct _BitmapInfoHeader
 	{
-		uint32 biSize;
-		int32 biWidth;
-		int32 biHeight;
-		uint16 biPlanes;
-		uint16 biBitCount;
-		uint32 biCompression;
-		uint32 biSizeImage;
-		int32 biXPelsPerMeter;
-		int32 biYPelsPerMeter;
-		uint32 biClrUsed;
-		uint32 biClrImportant;
+		uint32_t biSize;
+		int32_t biWidth;
+		int32_t biHeight;
+		uint16_t biPlanes;
+		uint16_t biBitCount;
+		uint32_t biCompression;
+		uint32_t biSizeImage;
+		int32_t biXPelsPerMeter;
+		int32_t biYPelsPerMeter;
+		uint32_t biClrUsed;
+		uint32_t biClrImportant;
 	} BitmapInfoHeader;
 
 	std::string m_strFileExtension;

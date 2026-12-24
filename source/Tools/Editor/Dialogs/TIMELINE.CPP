@@ -216,7 +216,7 @@ static void			Callback_GetIndividualTime(TimeEdit *TE, int TimeLineNdx, float *T
 static jeBoolean TimeEdit_IsCutLeft(Channel *cp, int ndx);
 static jeBoolean TimeEdit_IsCutRight(Channel *cp, int ndx);
 
-HWND TimeEdit_CreateWindow(HWND hwndParent, int32 Width, int32 Height);
+HWND TimeEdit_CreateWindow(HWND hwndParent, int32_t Width, int32_t Height);
 jeBoolean TimeEdit_GetValidTimeDataFromProperties(TimeEdit* TE, jeProperty_List *List, int StartNdx, TimeData *TD);
 TimeEdit *TimeEdit_CreateTimeEditData(HWND hWnd);
 
@@ -259,7 +259,7 @@ void TimeEdit_DrawRect (HDC hdc,int left, int top, int right, int bottom,DWORD C
 static char THIS_FILE[] = __FILE__;
 #endif
 
-// Bääääää, Globals JH
+// Bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½, Globals JH
 HFONT hBigFont;
 HFONT hSmallFont;
 HFONT hMedFont;
@@ -460,7 +460,7 @@ jeBoolean	CTimeLine::UpdateTimeDelta(float TimeDelta )
 
 	for (TimeLineNdx = 0; TimeLineNdx < m_TE->TimeLineCount; TimeLineNdx++)
 	{
-		jeFloat Len = m_TE->TimeLineList[TimeLineNdx].TimeEnd- m_TE->TimeLineList[TimeLineNdx].TimeStart;
+		float Len = m_TE->TimeLineList[TimeLineNdx].TimeEnd- m_TE->TimeLineList[TimeLineNdx].TimeStart;
 		Callback_GetIndividualTime(m_TE, TimeLineNdx, &Time);
 		m_TE->TimeLineList[TimeLineNdx].CurrTime = Time;
 
@@ -2360,7 +2360,7 @@ static jeBoolean TimeEdit_AddEventTime(TimeEdit* TE, float Time)
 static jeBoolean TimeEdit_AddEvent(TimeEdit* TE, int MouseX, int MouseY)
 {
 	Channel *cp;
-	jeFloat Time;
+	float Time;
 	int i;
 
 	assert(TE);
@@ -3227,7 +3227,7 @@ static jeBoolean TimeEdit_Paint(TimeEdit *TE)
 				  else 
 					{
 					  fract	= modf (ThisTime+RangeAdd+0.0001,&integer);
-					  sprintf(str,"%d:%02d:%02d:%04d",(int32)(integer/3600),(int32)(integer/60)%60,(int32)integer%60,(int32)(fract*1000));
+					  sprintf(str,"%d:%02d:%02d:%04d",(int32_t)(integer/3600),(int32_t)(integer/60)%60,(int32_t)integer%60,(int32_t)(fract*1000));
 					}
 
 				  TimeEdit_DrawLine (memhdc,PosX,TE->PositionY+ TIMELINE_TICK_YOFF+3,
@@ -3747,7 +3747,7 @@ Error:
 }
 
 
-HWND TimeEdit_CreateWindow(HWND hwndParent, int32 Width, int32 Height)
+HWND TimeEdit_CreateWindow(HWND hwndParent, int32_t Width, int32_t Height)
 {
 	WNDCLASS		wc;
 	HWND			hWnd=0;

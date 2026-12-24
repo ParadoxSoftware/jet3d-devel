@@ -32,7 +32,7 @@ extern "C" {
 MsgLog * MsgLog_Create();
 void MsgLog_Destroy( MsgLog **hMsgLog );
 BOOL MsgLog_StartRecord( MsgLog * pMsgLog, char * Name );
-BOOL MsgLog_Record( MsgLog * pMsgLog, MSG* pMsg, int32 WndSigniture );
+BOOL MsgLog_Record( MsgLog * pMsgLog, MSG* pMsg, int32_t WndSigniture );
 void MsgLog_EndRecord( MsgLog * pMsgLog );
 BOOL MsgLog_IsLogMsg( MSG* pMsg );
 BOOL MsgLog_IsRecording(MsgLog * pMsgLog);

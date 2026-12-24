@@ -47,7 +47,7 @@ void		QuadTree_LightTexture(  QuadTree *QT,jeLight ** Lights,int NumLights,jeBoo
 
 void		QuadTree_ShowStats(const QuadTree *QT);
 
-void		QuadTree_SetParameters(QuadTree * QT,uint32 BaseDepth,uint32 MaxQuads,float MinError);
+void		QuadTree_SetParameters(QuadTree * QT,uint32_t BaseDepth,uint32_t MaxQuads,float MinError);
 
 jeBoolean	QuadTree_IsValid(const QuadTree *QT);
 
@@ -55,7 +55,7 @@ void		QuadTree_GetExtBox(const QuadTree * QT,jeExtBox * Box);
 
 jeBoolean	QuadTree_IntersectRay(QuadTree *QT,jeVec3d *pStart,jeVec3d *pDirection);
 
-jeBoolean	QuadTree_IntersectThickRay(const QuadTree * QT,const jeVec3d * From,const jeVec3d * To,jeFloat Radius,jeVec3d * pImpact);
+jeBoolean	QuadTree_IntersectThickRay(const QuadTree * QT,const jeVec3d * From,const jeVec3d * To,float Radius,jeVec3d * pImpact);
 
 void		QuadTree_ResetAllVertexLighting(QuadTree * QT);
 

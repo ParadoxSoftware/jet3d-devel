@@ -34,10 +34,10 @@ typedef jeBoolean JETCC jePortal_RenderFunc(jePortal *Portal, const jePlane *Pla
 
 typedef struct jePortal
 {
-	int32				RefCount;
+	int32_t				RefCount;
 
 	jeXForm3d			XForm;
-	int32				Recursion;
+	int32_t				Recursion;
 	jePortal_RenderFunc	*RenderFunc;
 } jePortal;
 

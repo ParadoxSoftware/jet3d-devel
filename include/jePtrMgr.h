@@ -85,7 +85,7 @@ JETAPI jeBoolean	JETCC jePtrMgr_ReadPtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *
 */
 JETAPI jeBoolean	JETCC jePtrMgr_PushPtr(jePtrMgr *PtrMgr, void *Ptr);
 
-/*! @fn jeBoolean jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *Ptr, uint32 *Count)
+/*! @fn jeBoolean jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *Ptr, uint32_t *Count)
 	@brief Write the ptr header and returns the current ref count of the ptr in the stack (0 == not in stack yet).
 	
 	@param[in] PtrMgr The jePtrMgr instance used to parse
@@ -94,7 +94,7 @@ JETAPI jeBoolean	JETCC jePtrMgr_PushPtr(jePtrMgr *PtrMgr, void *Ptr);
 	@param[out] Count The number of time we have seen this pointer
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean	JETCC jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *Ptr, uint32 *Count);
+JETAPI jeBoolean	JETCC jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *Ptr, uint32_t *Count);
 
 /*! @fn void jePtrMgr_PopPtr(jePtrMgr *PtrMgr, void *Ptr)
 	@brief Pops the last pushed ptr off the stack (Must specify the pointer for internal error checking).
@@ -105,23 +105,23 @@ JETAPI jeBoolean	JETCC jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void 
 */
 JETAPI void			JETCC jePtrMgr_PopPtr(jePtrMgr *PtrMgr, void *Ptr);
 
-/*! @fn jeBoolean jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32 *PtrCount)
+/*! @fn jeBoolean jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32_t *PtrCount)
 	@brief Pops the last pushed ptr off the stack (Must specify the pointer for internal error checking).
 	
 	@param[in] PtrMgr The jePtrMgr instance used to parse
 	@param[out] PtrCount The number of pointer in the ptr stack
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean	JETCC jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32 *PtrCount);
+JETAPI jeBoolean	JETCC jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32_t *PtrCount);
 
-/*! @fn jeBoolean jePtrMgr_GetPtrRefs(const jePtrMgr *PtrMgr, int32 *PtrRefs)
+/*! @fn jeBoolean jePtrMgr_GetPtrRefs(const jePtrMgr *PtrMgr, int32_t *PtrRefs)
 	@brief Pops the last pushed ptr off the stack (Must specify the pointer for internal error checking).
 	
 	@param[in] PtrMgr The jePtrMgr instance used to parse
 	@param[out] PtrRefs The total number of pointer references (count of each pointer) in the ptr stack
 	@return JE_TRUE if succeed, JE_FALSE otherwise
 */
-JETAPI jeBoolean	JETCC jePtrMgr_GetPtrRefs(const jePtrMgr *PtrMgr, int32 *PtrRefs);
+JETAPI jeBoolean	JETCC jePtrMgr_GetPtrRefs(const jePtrMgr *PtrMgr, int32_t *PtrRefs);
 
 /*! @fn jeResourceMgr* jePtrMgr_GetResourceMgr(const jePtrMgr *PtrMgr)
 	@brief Current jeResourceMgr accessor
@@ -190,7 +190,7 @@ jeActor *jeActor_CreateFromFile(jeVFile *VFile, jePtrMgr *PtrMgr)
 @code
 jeBoolean jeActor_WriteToFile(const jeActor *Actor, jeVFile *VFile, jePtrMgr *PtrMgr)
 {
-	uint32		Count;
+	uint32_t		Count;
 
 	if (PtrMgr)
 	{

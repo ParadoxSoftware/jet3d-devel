@@ -59,7 +59,7 @@ typedef	jeBoolean  (JETCC *jeVFile_CloseFN)(void *Handle);
 
 typedef	jeBoolean  (JETCC *jeVFile_GetSFN)(void *Handle, void *Buff, int MaxSize);
 typedef	jeBoolean  (JETCC *jeVFile_BytesAvailableFN)(void *Handle, long *Count);
-typedef	jeBoolean  (JETCC *jeVFile_ReadFN)(void *Handle, void *Buff, uint32 Count);
+typedef	jeBoolean  (JETCC *jeVFile_ReadFN)(void *Handle, void *Buff, uint32_t Count);
 typedef	jeBoolean  (JETCC *jeVFile_WriteFN)(void *Handle, const void *Buff, int Count);
 typedef	jeBoolean  (JETCC *jeVFile_SeekFN)(void *Handle, int Where, jeVFile_Whence Whence);
 typedef	jeBoolean  (JETCC *jeVFile_EOFFN)(const void *Handle);

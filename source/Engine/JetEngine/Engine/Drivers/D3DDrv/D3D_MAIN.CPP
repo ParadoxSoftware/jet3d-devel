@@ -59,7 +59,7 @@ typedef struct
 
 typedef struct
 {
-	int32			NumDrivers;
+	int32_t			NumDrivers;
 	D3DMain_DDEnum	*Drivers;
 } D3DMain_DDEnumInfo;
 
@@ -149,7 +149,7 @@ static DWORD BPPToDDBD(int bpp)
 //	Does all what is needed to get an app ready to go at a specified with height
 //	NOTE - It only makes 16 bit modes availible
 //================================================================================
-BOOL D3DMain_InitD3D(HWND hWnd, const char *DriverName, int32 Width, int32 Height)
+BOOL D3DMain_InitD3D(HWND hWnd, const char *DriverName, int32_t Width, int32_t Height)
 {
 	SYSTEMTIME		Time;
 
@@ -1185,7 +1185,7 @@ static unsigned int MyRGB(DWORD R, DWORD G, DWORD B, D3D_PixelMask *PixelMask)
 //==========================================================================================
 BOOL D3DMain_GetSurfaceFormats(void)
 {
-	int32		i;
+	int32_t		i;
 
     D3DMain_Log("--- D3DMain_GetSurfaceFormats ---\n");
 	
@@ -1474,8 +1474,8 @@ BOOL D3DMain_GetTextureMemory(void)
 //==========================================================================================
 void Main_BuildRGBGammaTables(float Gamma)
 {
-	int32				i, Val;
-	int32				GammaTable[256];
+	int32_t				i, Val;
+	int32_t				GammaTable[256];
 	D3D_PixelMask	PixelMask;
 	DWORD			R_Left, G_Left, B_Left, A_Left;
 	DWORD			R_Right, G_Right, B_Right, A_Right;
@@ -1499,7 +1499,7 @@ void Main_BuildRGBGammaTables(float Gamma)
 				if (RGB > 255.0f)
 					RGB = 255.0f;
 
-				GammaTable[i] = (int32)RGB;
+				GammaTable[i] = (int32_t)RGB;
 				//GammaTable[i] = min(255, i<<1);
 			}
 		}
@@ -1521,7 +1521,7 @@ void Main_BuildRGBGammaTables(float Gamma)
 		if (RGB > 255.0f)
 			RGB = 255.0f;
 
-		GammaTable[i] = (int32)RGB;
+		GammaTable[i] = (int32_t)RGB;
 	}
 
 	GetSurfacePixelMask(&D3DInfo.ddTexFormat, &PixelMask);
@@ -1540,10 +1540,10 @@ void Main_BuildRGBGammaTables(float Gamma)
 
 		Val = GammaTable[i];
 
-		D3DInfo.Lut1.R[i] = (((uint32)Val >> R_Right) << R_Left) & PixelMask.R_Mask;
-		D3DInfo.Lut1.G[i] = (((uint32)Val >> G_Right) << G_Left) & PixelMask.G_Mask;
-		D3DInfo.Lut1.B[i] = (((uint32)Val >> B_Right) << B_Left) & PixelMask.B_Mask;
-		D3DInfo.Lut1.A[i] = (((uint32)  i >> A_Right) << A_Left) & PixelMask.A_Mask;
+		D3DInfo.Lut1.R[i] = (((uint32_t)Val >> R_Right) << R_Left) & PixelMask.R_Mask;
+		D3DInfo.Lut1.G[i] = (((uint32_t)Val >> G_Right) << G_Left) & PixelMask.G_Mask;
+		D3DInfo.Lut1.B[i] = (((uint32_t)Val >> B_Right) << B_Left) & PixelMask.B_Mask;
+		D3DInfo.Lut1.A[i] = (((uint32_t)  i >> A_Right) << A_Left) & PixelMask.A_Mask;
 	}
 	GetSurfacePixelMask(&D3DInfo.ddFourBitAlphaSurfFormat, &PixelMask);
 	for (i=0; i< 256; i++)
@@ -1561,10 +1561,10 @@ void Main_BuildRGBGammaTables(float Gamma)
 
 		Val = GammaTable[i];
 
-		D3DInfo.Lut2.R[i] = (((uint32)Val >> R_Right) << R_Left) & PixelMask.R_Mask;
-		D3DInfo.Lut2.G[i] = (((uint32)Val >> G_Right) << G_Left) & PixelMask.G_Mask;
-		D3DInfo.Lut2.B[i] = (((uint32)Val >> B_Right) << B_Left) & PixelMask.B_Mask;
-		D3DInfo.Lut2.A[i] = (((uint32)  i >> A_Right) << A_Left) & PixelMask.A_Mask;
+		D3DInfo.Lut2.R[i] = (((uint32_t)Val >> R_Right) << R_Left) & PixelMask.R_Mask;
+		D3DInfo.Lut2.G[i] = (((uint32_t)Val >> G_Right) << G_Left) & PixelMask.G_Mask;
+		D3DInfo.Lut2.B[i] = (((uint32_t)Val >> B_Right) << B_Left) & PixelMask.B_Mask;
+		D3DInfo.Lut2.A[i] = (((uint32_t)  i >> A_Right) << A_Left) & PixelMask.A_Mask;
 	}
 	GetSurfacePixelMask(&D3DInfo.ddOneBitAlphaSurfFormat, &PixelMask);
 	for (i=0; i< 256; i++)
@@ -1582,10 +1582,10 @@ void Main_BuildRGBGammaTables(float Gamma)
 
 		Val = GammaTable[i];
 
-		D3DInfo.Lut3.R[i] = (((uint32)Val >> R_Right) << R_Left) & PixelMask.R_Mask;
-		D3DInfo.Lut3.G[i] = (((uint32)Val >> G_Right) << G_Left) & PixelMask.G_Mask;
-		D3DInfo.Lut3.B[i] = (((uint32)Val >> B_Right) << B_Left) & PixelMask.B_Mask;
-		D3DInfo.Lut3.A[i] = (((uint32)  i >> A_Right) << A_Left) & PixelMask.A_Mask;
+		D3DInfo.Lut3.R[i] = (((uint32_t)Val >> R_Right) << R_Left) & PixelMask.R_Mask;
+		D3DInfo.Lut3.G[i] = (((uint32_t)Val >> G_Right) << G_Left) & PixelMask.G_Mask;
+		D3DInfo.Lut3.B[i] = (((uint32_t)Val >> B_Right) << B_Left) & PixelMask.B_Mask;
+		D3DInfo.Lut3.A[i] = (((uint32_t)  i >> A_Right) << A_Left) & PixelMask.A_Mask;
 	}
 }
 
@@ -1839,7 +1839,7 @@ static BOOL D3DMain_SetDisplayMode(HWND hWnd, int w, int h, int bpp, BOOL FullSc
 //================================================================================
 static BOOL D3DMain_PickDevice(void)
 {
-	int32	i;
+	int32_t	i;
 	DWORD	Depths;
 
 	D3DMain_Log("--- D3DMain_PickDevice ---\n");
@@ -2432,7 +2432,7 @@ BOOL FAR PASCAL EnumDriversCB2(GUID FAR *lpGUID, LPSTR lpDriverDesc, LPSTR lpDri
 BOOL DRIVERCC EnumSubDrivers2(DRV_ENUM_DRV_CB *Cb, void *Context)
 {
 	HRESULT				hr;
-	int32				i;
+	int32_t				i;
 	D3DMain_DDEnumInfo	Info;
 
 	_unlink(D3DMAIN_LOG_FILENAME);
@@ -2494,10 +2494,10 @@ BOOL DRIVERCC EnumSubDrivers2(DRV_ENUM_DRV_CB *Cb, void *Context)
 //========================================================================================================
 //	EnumModes2
 //========================================================================================================
-BOOL DRIVERCC EnumModes2(int32 Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context)
+BOOL DRIVERCC EnumModes2(int32_t Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context)
 {
 	HRESULT				hr;
-	int32				i, Width, Height, Bpp;
+	int32_t				i, Width, Height, Bpp;
 	char				ModeName[MAX_DRIVER_NAME];
 	D3DMain_DDEnumInfo	Info;
 	
@@ -2660,7 +2660,7 @@ static jeBoolean CreateDDFromDriver(D3DMain_DDEnum *pDriver)
 //========================================================================================================
 static jeBoolean CreateDDFromName(const char *DriverName, const D3DMain_DDEnumInfo *Info)
 {
-	int32			i;
+	int32_t			i;
 
 	for (i=0; i < Info->NumDrivers; i++)
 	{
@@ -2682,10 +2682,10 @@ static jeBoolean CreateDDFromName(const char *DriverName, const D3DMain_DDEnumIn
 //	Log2
 //	Return the log of a size
 //=====================================================================================
-uint32 Log2(uint32 P2)
+uint32_t Log2(uint32_t P2)
 {
-	uint32		p = 0;
-	int32		i = 0;
+	uint32_t		p = 0;
+	int32_t		i = 0;
 	
 	for (i = P2; i > 0; i>>=1)
 		p++;
@@ -2697,7 +2697,7 @@ uint32 Log2(uint32 P2)
 //	SnapToPower2
 //	Snaps a number to a power of 2
 //=====================================================================================
-int32 SnapToPower2(int32 Width)
+int32_t SnapToPower2(int32_t Width)
 {
 		 if (Width <= 1) return 1;
 	else if (Width <= 2) return 2;
@@ -2718,9 +2718,9 @@ int32 SnapToPower2(int32 Width)
 //=====================================================================================
 //	Return the max log of a (power of 2) width and height
 //=====================================================================================
-int32 GetLog(int32 Width, int32 Height)
+int32_t GetLog(int32_t Width, int32_t Height)
 {
-	int32	LWidth = SnapToPower2(max(Width, Height));
+	int32_t	LWidth = SnapToPower2(max(Width, Height));
 	
 	return Log2(LWidth);
 }
@@ -2757,7 +2757,7 @@ void Draw_Text(char *text, int x,int y,
 } // end Draw_Text
 
 // BEGIN - Render state access - paradoxnj 12/25/2005
-jeBoolean DRIVERCC D3DMain_SetRenderState(uint32 state, uint32 value)
+jeBoolean DRIVERCC D3DMain_SetRenderState(uint32_t state, uint32_t value)
 {
 	HRESULT								hres;
 	DWORD								val;

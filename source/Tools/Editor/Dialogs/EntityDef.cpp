@@ -190,7 +190,7 @@ void CEntityDef::OnDrawItem(int nIDCtl, LPDRAWITEMSTRUCT lpDrawItemStruct)
 	HBRUSH			hOldBrush ;
 	jeSymbol	*	pField ;
 	jeSymbol_Type	Type ;
-	jeFloat			fValue ;
+	float			fValue ;
 	jeVec3d			Vec ;
 	int				nValue ;
 	JE_RGBA			Color ;
@@ -499,7 +499,7 @@ void CEntityDef::OnBnAddfield()
 void CEntityDef::SetFields(jeSymbol *pField)
 {
 	jeSymbol_Type	Type ;
-	jeFloat			fValue ;
+	float			fValue ;
 	jeVec3d			Vec ;
 	int				nValue ;
 	JE_RGBA			Color ;

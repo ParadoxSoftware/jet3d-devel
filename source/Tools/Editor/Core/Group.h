@@ -36,7 +36,7 @@
 #endif
 
 typedef struct tagGroup Group ;
-typedef int32 GroupID ;
+typedef int32_t GroupID ;
 
 #define GROUP_MAXNAMELENGTH (31) 
 #define GROUP_NEXTID		(-1)
@@ -48,12 +48,12 @@ void			Group_Destroy( Group ** ppGroup ) ;
 // ACCESSORS
 const char	*	Group_GetName( const Group * pGroup ) ;
 ObjectList *	Group_GetObjectList( const Group * pGroup );
-const uint32	Group_GetColor( const Group * pGroup ) ;
+const uint32_t	Group_GetColor( const Group * pGroup ) ;
 //Goes up the links and returns the highest level parent
 Group*			Group_GetParent( const Group * pGroup );
 jeBoolean		Group_IsLocked( const Group * pGroup ) ;
 Group *			Group_FindLockedParent( Group * pGroup  );
-uint32		 	Group_GetIndexTag( Group * pGroup ) ;
+uint32_t		 	Group_GetIndexTag( Group * pGroup ) ;
 
 // IS
 jeBoolean		Group_IsVisible( const Group * pGroup ) ;
@@ -67,7 +67,7 @@ void            Group_Show( Group * pGroup, jeBoolean Visible );
 
 jeBoolean		Group_AddObject( Group * pGroup, Object * pObject );
 void			Group_SetLocked( Group * pGroup, jeBoolean bLocked );
-void			Group_SetIndexTag( Group * pGroup, const uint32 nIndex ) ;
+void			Group_SetIndexTag( Group * pGroup, const uint32_t nIndex ) ;
 
 //FILE
 jeBoolean Group_WriteToFile( const Group * pGroup, jeVFile * pF );

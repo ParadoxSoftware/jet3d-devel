@@ -36,17 +36,17 @@
 #include "arithc.h"
 #include "lbitio.h"
 
-void cu_putEscaping_byte(uint32 val,uint8 **stream);	/** escape of 0xFF **/
-uint32  cu_getEscaping_byte(uint8 **stream);	/** stream is moved ahead **/
+void cu_putEscaping_byte(uint32_t val,uint8_t **stream);	/** escape of 0xFF **/
+uint32_t  cu_getEscaping_byte(uint8_t **stream);	/** stream is moved ahead **/
 
-void cu_putEscaping_ari(uint32 val,arithInfo *stream,uint32 escape);	/** escape of (1<<escape_bits) **/
-uint32  cu_getEscaping_ari(arithInfo *stream,uint32 escape);
+void cu_putEscaping_ari(uint32_t val,arithInfo *stream,uint32_t escape);	/** escape of (1<<escape_bits) **/
+uint32_t  cu_getEscaping_ari(arithInfo *stream,uint32_t escape);
 
-void cu_putExpanding_ari(uint32 val,arithInfo *stream,uint32 init_max,uint32 step_max);
-uint32  cu_getExpanding_ari(arithInfo *stream,uint32 init_max,uint32 step_max);
+void cu_putExpanding_ari(uint32_t val,arithInfo *stream,uint32_t init_max,uint32_t step_max);
+uint32_t  cu_getExpanding_ari(arithInfo *stream,uint32_t init_max,uint32_t step_max);
 
-void cu_putMulting_ari(uint32 val,arithInfo *stream,uint32 init_max,uint32 step_mult);
-uint32  cu_getMulting_ari(arithInfo *stream,uint32 init_max,uint32 step_mult);
+void cu_putMulting_ari(uint32_t val,arithInfo *stream,uint32_t init_max,uint32_t step_mult);
+uint32_t  cu_getMulting_ari(arithInfo *stream,uint32_t init_max,uint32_t step_mult);
 
 void cu_putExpandingSigned_ari(int val,arithInfo *stream,int init_max,int step_max);
 int  cu_getExpandingSigned_ari(arithInfo *stream,int init_max,int step_max);

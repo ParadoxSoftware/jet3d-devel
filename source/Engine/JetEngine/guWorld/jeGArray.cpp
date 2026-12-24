@@ -40,14 +40,14 @@
 //=======================================================================================
 typedef struct jeGArray
 {
-	uint16				RefCount;
+	uint16_t				RefCount;
 
 	jeGArray_Index		ActiveElements;		// Total active elements
 	jeGArray_Index		MaxElements;		// Element array size (in elements)
-	uint16				ElementSize;
+	uint16_t				ElementSize;
 	jeGArray_Index		LastIndex;			//
 	
-	uint8				*Elements;
+	uint8_t				*Elements;
 	jeGArray_RefType	*RefCounts;
 
 #ifdef _DEBUG
@@ -61,7 +61,7 @@ static jeBoolean jeGArray_Extend(jeGArray *Array);
 //=======================================================================================
 //	jeGArray_Create
 //=======================================================================================
-jeGArray *jeGArray_Create(int32 StartElements, int32 ElementSize)
+jeGArray *jeGArray_Create(int32_t StartElements, int32_t ElementSize)
 {
 	jeGArray	*Array;
 
@@ -80,7 +80,7 @@ jeGArray *jeGArray_Create(int32 StartElements, int32 ElementSize)
 	ZeroMem(Array);
 
 	// Now, create the elements
-	Array->Elements = JE_RAM_ALLOCATE_ARRAY(uint8, StartElements*ElementSize);
+	Array->Elements = JE_RAM_ALLOCATE_ARRAY(uint8_t, StartElements*ElementSize);
 
 	if (!Array->Elements)
 	{
@@ -133,8 +133,8 @@ jeGArray *jeGArray_Create(int32 StartElements, int32 ElementSize)
 }
 
 #define MAKEFOURCC(ch0, ch1, ch2, ch3)                              \
-		((uint32)(uint8)(ch0) | ((uint32)(uint8)(ch1) << 8) |   \
-		((uint32)(uint8)(ch2) << 16) | ((uint32)(uint8)(ch3) << 24 ))
+		((uint32_t)(uint8_t)(ch0) | ((uint32_t)(uint8_t)(ch1) << 8) |   \
+		((uint32_t)(uint8_t)(ch2) << 16) | ((uint32_t)(uint8_t)(ch3) << 24 ))
 
 #define JE_GARRAY_TAG			MAKEFOURCC('G', 'E', 'G', 'A')		// 'GE' 'G'eneric 'A'rray
 #define JE_GARRAY_VERSION		0
@@ -144,8 +144,8 @@ jeGArray *jeGArray_Create(int32 StartElements, int32 ElementSize)
 //=======================================================================================
 jeGArray *jeGArray_CreateFromFile(jeVFile *VFile, jeGArray_IOFunc *IOFunc, void *IOFuncContext, jePtrMgr *PtrMgr)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 	jeGArray	*Array;
 
 	assert(VFile);
@@ -202,7 +202,7 @@ jeGArray *jeGArray_CreateFromFile(jeVFile *VFile, jeGArray_IOFunc *IOFunc, void 
 		return NULL;
 
 	// Allocate arrays
-	Array->Elements = JE_RAM_ALLOCATE_ARRAY(uint8, Array->MaxElements*Array->ElementSize);
+	Array->Elements = JE_RAM_ALLOCATE_ARRAY(uint8_t, Array->MaxElements*Array->ElementSize);
 
 	if (!Array->Elements)
 	{
@@ -227,7 +227,7 @@ jeGArray *jeGArray_CreateFromFile(jeVFile *VFile, jeGArray_IOFunc *IOFunc, void 
 	// Load element array
 	if (IOFunc)
 	{
-		int32		i;
+		int32_t		i;
 
 		for (i=0; i< Array->MaxElements; i++)
 		{
@@ -286,15 +286,15 @@ jeGArray *jeGArray_CreateFromFile(jeVFile *VFile, jeGArray_IOFunc *IOFunc, void 
 //=======================================================================================
 jeBoolean jeGArray_WriteToFile(const jeGArray *Array, jeVFile *VFile, jeGArray_IOFunc *IOFunc, void *IOFuncContext, jePtrMgr *PtrMgr)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(Array);
 	assert(VFile);
 
 	if (PtrMgr)
 	{
-		uint32		Count;
+		uint32_t		Count;
 
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void*)Array, &Count))
 			return JE_FALSE;
@@ -334,7 +334,7 @@ jeBoolean jeGArray_WriteToFile(const jeGArray *Array, jeVFile *VFile, jeGArray_I
 	// Write out element array
 	if (IOFunc)
 	{
-		int32		i;
+		int32_t		i;
 
 		for (i=0; i< Array->MaxElements; i++)
 		{
@@ -398,7 +398,7 @@ void jeGArray_Destroy(jeGArray **Array)
 
 			#ifdef _DEBUG		
 			{
-				int32		i;
+				int32_t		i;
 	
 				for (i=0; i< (*Array)->MaxElements; i++)
 				{
@@ -445,7 +445,7 @@ jeBoolean jeGArray_IsValid(const jeGArray *Array)
 //=======================================================================================
 static jeBoolean jeGArray_Extend(jeGArray *Array)
 {
-	int32				NewSize;
+	int32_t				NewSize;
 	jeGArray_RefType	*Refs;
 
 	NewSize = Array->MaxElements<<1;
@@ -460,7 +460,7 @@ static jeBoolean jeGArray_Extend(jeGArray *Array)
 			return JE_FALSE;			// Out of index space
 	}
 	
-	Array->Elements = (uint8 *)JE_RAM_REALLOC(Array->Elements, NewSize*Array->ElementSize);
+	Array->Elements = (uint8_t *)JE_RAM_REALLOC(Array->Elements, NewSize*Array->ElementSize);
 
 	if (!Array->Elements)
 		return JE_FALSE;
@@ -488,7 +488,7 @@ static jeBoolean jeGArray_Extend(jeGArray *Array)
 //=======================================================================================
 jeGArray_Index jeGArray_AddElement(jeGArray *Array, const jeGArray_Element *Element)
 {
-	int32	i2;
+	int32_t	i2;
 
 	assert(jeGArray_IsValid(Array) == JE_TRUE);
 	assert(Element);
@@ -565,11 +565,11 @@ void jeGArray_RemoveElement(jeGArray *Array, jeGArray_Index *Index)
 //=======================================================================================
 //	jeGArray_GetSize
 //=======================================================================================
-int32 jeGArray_GetSize(const jeGArray *Array)
+int32_t jeGArray_GetSize(const jeGArray *Array)
 {
 	assert(jeGArray_IsValid(Array) == JE_TRUE);
 
-	return (int32)Array->MaxElements;
+	return (int32_t)Array->MaxElements;
 }
 
 //=======================================================================================

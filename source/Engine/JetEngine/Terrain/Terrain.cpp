@@ -144,7 +144,7 @@ jeBitmap * Lock;
 jeBitmap_Palette * Pal;
 int y,s,w,h;
 jeBitmap_Info Info;
-uint8 * bptr;
+uint8_t * bptr;
 
 	Pal = jeBitmap_Palette_Create(JE_PIXELFORMAT_24BIT_RGB,256);
 	assert(Pal);
@@ -160,7 +160,7 @@ uint8 * bptr;
 	w = Info.Width;
 	h = Info.Height;
 	
-	bptr = (uint8 *)jeBitmap_GetBits(Lock);
+	bptr = (uint8_t *)jeBitmap_GetBits(Lock);
 	assert(bptr);
 
 	for(y=0;y<h;y++)
@@ -377,7 +377,7 @@ int w,h;
 
 	{
 	int x,y,w,h,s;
-	uint8 * bptr;
+	uint8_t * bptr;
 	float * HMptr,ScaleZ;
 
 		if ( ! jeBitmap_LockForRead(Bmp,&Lock,0,0,JE_PIXELFORMAT_8BIT_GRAY,JE_FALSE,0) )
@@ -403,7 +403,7 @@ int w,h;
 		if ( (T->HM = (float *)JE_RAM_ALLOCATE(T->HMWidth*T->HMHeight*sizeof(float))) == NULL )
 			goto fail;
 		
-		bptr = (uint8 *)jeBitmap_GetBits(Lock);
+		bptr = (uint8_t *)jeBitmap_GetBits(Lock);
 		assert(bptr);
 		HMptr = T->HM;
 		ScaleZ = T->CubeSize.Z;
@@ -551,7 +551,7 @@ of course then we have to recreate the heightmap plane from the QT
 
 #define DISABLE_PTRMGR
 
-static const uint32 jeTerrain_Tag = 0x6E725447; // GTrn
+static const uint32_t jeTerrain_Tag = 0x6E725447; // GTrn
 
 JETAPI jeBoolean JETCC jeTerrain_WriteToFile(const void *Terrain, jeVFile * File, jePtrMgr *PtrMgr)
 {
@@ -561,7 +561,7 @@ JETAPI jeBoolean JETCC jeTerrain_WriteToFile(const void *Terrain, jeVFile * File
 	{
 	jeXForm3d XF;
 	jeVec3d Size;
-	uint32 MaxQuads,TexDim;
+	uint32_t MaxQuads,TexDim;
 	float MinError;
 
 		jeTerrain_GetXForm(T,&XF);
@@ -609,7 +609,7 @@ int texN;
 	{
 	jeXForm3d XF;
 	jeVec3d Size;
-	uint32 MaxQuads,TexDim;
+	uint32_t MaxQuads,TexDim;
 	float MinError;
 
 		jeTerrain_GetXForm(T,&XF);
@@ -666,15 +666,15 @@ return JE_TRUE;
 
 	// The new code to save terrain objects..
 	int texN;
-	uint8 Version = 1;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint8_t Version = 1;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	assert( jeTerrain_IsValid(T) );
 
 	{
 		jeXForm3d XF;
 		jeVec3d Size;
-		uint32 MaxQuads,TexDim;
+		uint32_t MaxQuads,TexDim;
 		float MinError;
 
 		jeTerrain_GetXForm(T,&XF);
@@ -697,8 +697,8 @@ return JE_TRUE;
 		return JE_FALSE;
 	}
 
-	jeVFile_Write(File, &Tag, sizeof(uint32));
-	jeVFile_Write(File, &Version, sizeof(uint8));
+	jeVFile_Write(File, &Tag, sizeof(uint32_t));
+	jeVFile_Write(File, &Version, sizeof(uint8_t));
 
 	for(texN=0;texN<(T->TexDim * T->TexDim);texN++)
 	{
@@ -754,7 +754,7 @@ jeTerrain *T;
 	{
 	jeXForm3d XF;
 	jeVec3d Size;
-	uint32 MaxQuads,TexDim;
+	uint32_t MaxQuads,TexDim;
 	float MinError;
 
 		jeVFile_ReadEntity(File, &XF );
@@ -831,9 +831,9 @@ int tx,ty;
 	{
 	jeXForm3d XF;
 	jeVec3d Size;
-	uint32 MaxQuads,TexDim;
+	uint32_t MaxQuads,TexDim;
 	float MinError;
-	uint32 Tag;
+	uint32_t Tag;
 
 		jeVFile_ReadEntity(SubFile, &Tag);
 
@@ -921,8 +921,8 @@ return T;
 
 	jeBitmap * Heightmap;
 	int tx,ty;
-	uint8 Version;
-	uint32 Tag;
+	uint8_t Version;
+	uint32_t Tag;
 
 	T = (jeTerrain *)jeTerrain_Create();
 	if ( ! T )
@@ -940,7 +940,7 @@ return T;
 	{
 		jeXForm3d XF;
 		jeVec3d Size;
-		uint32 MaxQuads,TexDim;
+		uint32_t MaxQuads,TexDim;
 		float MinError;
 
 		jeVFile_ReadEntity(File, &Tag);
@@ -1106,7 +1106,7 @@ static void jeTerrain_MakeTerrainSpaceFrustum(jeTerrain * T,const jeCamera * Cam
 /*}{****************** Z at XY stuff ************************************/
 // !!! ALL OF THIS _Get stuff is in terrain space !!
 
-static void jeTerrain_GetZBox(const jeTerrain *T,jeFloat X,jeFloat Y,jeFloat * CornerZs, jeFloat * pfx,jeFloat * pfy)
+static void jeTerrain_GetZBox(const jeTerrain *T,float X,float Y,float * CornerZs, float * pfx,float * pfy)
 {
 float baseX,baseY;
 int sx,sy;
@@ -1134,7 +1134,7 @@ float * HMptr;
 return;
 }
 
-JETAPI jeFloat JETCC jeTerrain_GetHeightAtWorldSpaceVec(const jeTerrain *Terrain,const jeVec3d *pV)
+JETAPI float JETCC jeTerrain_GetHeightAtWorldSpaceVec(const jeTerrain *Terrain,const jeVec3d *pV)
 {
 jeVec3d V;
 	jeXForm3d_Transform(&(Terrain->XFWorldToTerrain),pV,&V);
@@ -1151,11 +1151,11 @@ jeVec3d V;
 	jeXForm3d_Rotate(&(Terrain->XFTerrainToWorld),pN,pN);
 }
 
-JETAPI jeFloat JETCC jeTerrain_GetHeightAtXY(const jeTerrain *Terrain,jeFloat X,jeFloat Y)
+JETAPI float JETCC jeTerrain_GetHeightAtXY(const jeTerrain *Terrain,float X,float Y)
 {
-jeFloat fx,fy;
-jeFloat CornerZs[4]; //SW,SE,NE,NW
-jeFloat z;
+float fx,fy;
+float CornerZs[4]; //SW,SE,NE,NW
+float z;
 
 	assert( jeTerrain_IsValid(Terrain) );
 
@@ -1167,10 +1167,10 @@ jeFloat z;
 return z;
 }
 
-static jeBoolean 	jeTerrain_GetNormalAtXY_Raw(const jeTerrain *Terrain,jeFloat X,jeFloat Y,
-										jeVec3d *pNormal,jeFloat *pfx,jeFloat *pfy)
+static jeBoolean 	jeTerrain_GetNormalAtXY_Raw(const jeTerrain *Terrain,float X,float Y,
+										jeVec3d *pNormal,float *pfx,float *pfy)
 {
-jeFloat CornerZs[4]; //SW,SE,NE,NW
+float CornerZs[4]; //SW,SE,NE,NW
 jeVec3d Seg1,Seg2;
 
 	jeTerrain_GetZBox(Terrain,X,Y, CornerZs, pfx,pfy);
@@ -1192,15 +1192,15 @@ jeVec3d Seg1,Seg2;
 	return JE_TRUE;
 }
 
-JETAPI void JETCC jeTerrain_GetNormalAtXY_Rough(const jeTerrain *Terrain,jeFloat X,jeFloat Y,jeVec3d *pNormal)
+JETAPI void JETCC jeTerrain_GetNormalAtXY_Rough(const jeTerrain *Terrain,float X,float Y,jeVec3d *pNormal)
 {
-jeFloat fx,fy;
+float fx,fy;
 	jeTerrain_GetNormalAtXY_Raw(Terrain,X,Y,pNormal,&fx,&fy);
 }
 
-JETAPI void JETCC jeTerrain_GetNormalAtXY(const jeTerrain *Terrain,jeFloat X,jeFloat Y,jeVec3d *pNormal)
+JETAPI void JETCC jeTerrain_GetNormalAtXY(const jeTerrain *Terrain,float X,float Y,jeVec3d *pNormal)
 {
-jeFloat fx,fy,mulx,muly,stepx,stepy;
+float fx,fy,mulx,muly,stepx,stepy;
 jeVec3d NormalX,NormalY;
 
 	assert( jeTerrain_IsValid(Terrain) );
@@ -1239,7 +1239,7 @@ jeVec3d NormalX,NormalY;
 
 /*}{******************************************************/
 
-jeBoolean jeExtBox_SphereCollision(jeExtBox *pBox,jeVec3d *pPos,jeFloat Radius)
+jeBoolean jeExtBox_SphereCollision(jeExtBox *pBox,jeVec3d *pPos,float Radius)
 {
 	if(( pPos->X >= (pBox->Min.X - Radius) && pPos->X <= (pBox->Max.X + Radius) )
 	&& ( pPos->Y >= (pBox->Min.Y - Radius) && pPos->Y <= (pBox->Max.Y + Radius) )
@@ -1268,8 +1268,8 @@ jeExtBox TerrainBox;
 	{
 	jeLight * Light;
 	jeVec3d Pos,Color;
-	jeFloat Radius,Brightness;
-	uint32 Flags;
+	float Radius,Brightness;
+	uint32_t Flags;
 	jeTerrain_Light * TLight;
 
 		if ( T->NumDynamicLights >= TERRAIN_MAX_NUM_LIGHTS )
@@ -1420,8 +1420,8 @@ jeExtBox TerrainBox;
 	{
 	jeLight * Light;
 	jeVec3d Pos,Color;
-	jeFloat Radius,Brightness;
-	uint32 Flags;
+	float Radius,Brightness;
+	uint32_t Flags;
 
 		if ( NumLights >= TERRAIN_MAX_NUM_LIGHTS )
 			break; 
@@ -1487,8 +1487,8 @@ jeExtBox TerrainBox;
 	{
 	jeLight * Light;
 	jeVec3d Pos,Color;
-	jeFloat Radius,Brightness;
-	uint32 Flags;
+	float Radius,Brightness;
+	uint32_t Flags;
 
 		if ( NumLights >= TERRAIN_MAX_NUM_LIGHTS )
 			break; 
@@ -1548,8 +1548,8 @@ JETAPI jeBoolean JETCC jeTerrain_SetLightsOnVerts(jeTerrain *T, jeLight **SrcLig
 	{
 		jeLight * Light;
 		jeVec3d Pos,Color;
-		jeFloat Radius,Brightness;
-		uint32 Flags;
+		float Radius,Brightness;
+		uint32_t Flags;
 
 		Light = SrcLights[i];
 
@@ -1584,7 +1584,7 @@ JETAPI jeBoolean JETCC jeTerrain_SetLightsOnVerts(jeTerrain *T, jeLight **SrcLig
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeTerrain_GetTextureAtXY(const jeTerrain *T,jeFloat X,jeFloat Y,const jeBitmap ** pBmp,int *pTX,int *pTY)
+JETAPI jeBoolean JETCC jeTerrain_GetTextureAtXY(const jeTerrain *T,float X,float Y,const jeBitmap ** pBmp,int *pTX,int *pTY)
 {
 	int tx,ty;
 
@@ -1899,7 +1899,7 @@ JETAPI jeBoolean JETCC jeTerrain_ObjectRender(const void *Terrain,const jeWorld 
 
 /*}{******************************************************/
 
-JETAPI jeBoolean JETCC jeTerrain_SetParameters(jeTerrain *T,uint32 MaxQuads,float MinError)
+JETAPI jeBoolean JETCC jeTerrain_SetParameters(jeTerrain *T,uint32_t MaxQuads,float MinError)
 {
 	assert( jeTerrain_IsValid(T) );
 	T->MaxQuads = MaxQuads;
@@ -2020,11 +2020,11 @@ JETAPI jeBoolean JETCC jeTerrain_IntersectsRay(const jeTerrain *T,jeVec3d *pStar
 }
 
 JETAPI jeBoolean JETCC jeTerrain_SphereCollision(const jeTerrain *T,
-													const jeVec3d *pFrom, const jeVec3d *pTo, jeFloat Radius,
+													const jeVec3d *pFrom, const jeVec3d *pTo, float Radius,
 													jeVec3d *Impact, jePlane *Plane)
 {
    jeVec3d From,To;
-   jeFloat FromZ,ToZ,MinRadius;
+   float FromZ,ToZ,MinRadius;
    jeExtBox QTBox;
 
 	assert( jeTerrain_IsValid(T) );
@@ -2079,7 +2079,7 @@ JETAPI jeBoolean JETCC jeTerrain_BoxCollision(const void *Terrain, const jeExtBo
 													const jeVec3d *Front, const jeVec3d *Back, 
 													jeVec3d *Impact, jePlane *Plane)
 {
-   jeFloat Radius;
+   float Radius;
    jeVec3d LocalImpact;	// Added by Icestorm: Impact&Plane CAN be NULL
    jePlane LocalPlane;
    const jeTerrain* T = (jeTerrain *)Terrain;
@@ -2388,7 +2388,7 @@ jeBoolean	JETCC jeTerrain_GetPropertyListCopy(void * T, jeProperty_List **ppList
    return JE_TRUE;
 }
 
-jeBoolean	JETCC jeTerrain_GetProperty(void * T, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC jeTerrain_GetProperty(void * T, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
    jeProperty_List *pList;
    jeProperty * pP;
@@ -2406,7 +2406,7 @@ jeBoolean	JETCC jeTerrain_GetProperty(void * T, int32 FieldID, PROPERTY_FIELD_TY
    return JE_TRUE;
 }
 
-jeBoolean	JETCC jeTerrain_SetProperty(void * T, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC jeTerrain_SetProperty(void * T, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	jeTerrain							*Ter = (jeTerrain*)T;
 
@@ -2584,7 +2584,7 @@ static void jeTerrain_Select(jeTerrain * T,jeVec3d *pWorldVec)
 	T->HasSelection = JE_TRUE;
 }
 
-static jeBoolean	JETCC jeTerrain_SendMessage	(void * T, int32 Msg, void * Data)
+static jeBoolean	JETCC jeTerrain_SendMessage	(void * T, int32_t Msg, void * Data)
 {
 	jeTerrain							*Ter = (jeTerrain*)T;
 

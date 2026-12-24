@@ -50,11 +50,11 @@ typedef struct
 	int			TypeID;				// RESERVED, this MUST be the first item in the struct
 	jeSound		*Sound;				// RESERVED, pointer to the active sound
 	jeBoolean	Paused;				// RESERVED, whether or not the sound is paused
-	jeFloat		LastVolume;			// RESERVED, its volume the last time it was modified
-	jeFloat		LastPan;			// RESERVED, its pan the last time it was modified
+	float		LastVolume;			// RESERVED, its volume the last time it was modified
+	float		LastPan;			// RESERVED, its pan the last time it was modified
 	jeSound_Def	*SoundDef;			// sound def to play from
 	jeVec3d		Pos;				// location of the sound
-	jeFloat		Min;				// min distance whithin which sound is at max volume
+	float		Min;				// min distance whithin which sound is at max volume
 	jeBoolean	Loop;				// whether or not to loop it
 	jeBoolean	LastLoop;			// its loop last time it was modified -- added by tom morris May 2005
 	jeBoolean	IgnoreObstructions;	// if obstructions should be ignored when compting sound data

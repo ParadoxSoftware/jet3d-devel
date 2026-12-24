@@ -98,7 +98,7 @@ JETAPI void JETCC jeActor_SetAlpha(jeActor *A, float Alpha)
 //	[MacroArt::End]
 
 	// returns number of actors that are currently created.
-JETAPI int32 JETCC jeActor_GetCount(void)
+JETAPI int32_t JETCC jeActor_GetCount(void)
 {
 	return jeActor_Count;
 }
@@ -543,7 +543,7 @@ jeVFile *jeActor_DefGetFileContext(const jeActor_Def *A)
 
 
 
-JETAPI jeBoolean JETCC jeActor_AddMotion(jeActor_Def *Ad, jeMotion *NewMotion, int32 *Index)
+JETAPI jeBoolean JETCC jeActor_AddMotion(jeActor_Def *Ad, jeMotion *NewMotion, int32_t *Index)
 {
 	jeMotion **NewMArray;
 	assert( jeActor_DefIsValid(Ad) != JE_FALSE );
@@ -581,7 +581,7 @@ JETAPI void JETCC jeActor_ClearPose(jeActor *A, const jeXForm3d *Transform)
 }
 
 JETAPI void JETCC jeActor_SetPose(jeActor *A, const jeMotion *M, 
-								jeFloat Time, const jeXForm3d *Transform)
+								float Time, const jeXForm3d *Transform)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE );
 	assert( M != NULL );
@@ -594,9 +594,9 @@ JETAPI void JETCC jeActor_SetPose(jeActor *A, const jeMotion *M,
 }
 
 JETAPI void JETCC jeActor_BlendPose(jeActor *A, const jeMotion *M, 
-								jeFloat Time,  
+								float Time,  
 								const jeXForm3d *Transform,
-								jeFloat BlendAmount)
+								float BlendAmount)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE );
 	assert( M != NULL );
@@ -610,14 +610,14 @@ JETAPI void JETCC jeActor_BlendPose(jeActor *A, const jeMotion *M,
 }
 
 
-JETAPI int32 JETCC jeActor_GetMotionCount(const jeActor_Def *Ad)
+JETAPI int32_t JETCC jeActor_GetMotionCount(const jeActor_Def *Ad)
 {
 	assert( jeActor_DefIsValid(Ad) != JE_FALSE );
 	return Ad->MotionCount;
 }
 	
 
-JETAPI jeMotion *JETCC jeActor_GetMotionByIndex(const jeActor_Def *Ad, int32 Index )
+JETAPI jeMotion *JETCC jeActor_GetMotionByIndex(const jeActor_Def *Ad, int32_t Index )
 {
 	assert( jeActor_DefIsValid(Ad) != JE_FALSE );
 	assert( Index >= 0 );
@@ -646,7 +646,7 @@ JETAPI jeMotion *JETCC jeActor_GetMotionByName(const jeActor_Def *Ad, const char
 	return NULL;
 }
 
-JETAPI const char *JETCC jeActor_GetMotionName(const jeActor_Def *Ad, int32 Index )
+JETAPI const char *JETCC jeActor_GetMotionName(const jeActor_Def *Ad, int32_t Index )
 {
 	assert( jeActor_DefIsValid(Ad) != JE_FALSE );
 	assert( Index >= 0 );
@@ -690,8 +690,8 @@ JETAPI jeBoolean JETCC jeActor_DefHasBoneNamed(const jeActor_Def *Ad, const char
 
 static jeActor_Def * JETCF jeActor_DefCreateHeader(jeVFile *pFile, jeBoolean *HasBody)
 {
-	uint32 u;
-	uint32 version;
+	uint32_t u;
+	uint32_t version;
 	jeActor_Def *Ad;
 
 	assert( pFile != NULL );
@@ -724,7 +724,7 @@ static jeActor_Def * JETCF jeActor_DefCreateHeader(jeVFile *pFile, jeBoolean *Ha
 
 static jeBoolean JETCF jeActor_DefWriteHeader(const jeActor_Def *Ad, jeVFile *pFile)
 {
-	uint32 u = 0;
+	uint32_t u = 0;
 	jeBoolean Flag = JE_FALSE;
 	
 	assert( jeActor_DefIsValid(Ad) != JE_FALSE );
@@ -1468,7 +1468,7 @@ JETAPI jeBoolean JETCC jeActor_SetBoneAttachment(jeActor *A,
 static jeBoolean JETCF jeActor_IsAnimationCueDead(jeActor *A, int Index)
 {
 	jeBoolean Kill= JE_FALSE;
-	jeFloat BlendAmount;
+	float BlendAmount;
 	jeMotion *M;
 	assert( jeActor_IsValid(A) != JE_FALSE);
 	assert( (Index>=0) && (Index<jeMotion_GetSubMotionCount(A->CueMotion)));
@@ -1480,7 +1480,7 @@ static jeBoolean JETCF jeActor_IsAnimationCueDead(jeActor *A, int Index)
 		{
 			int KeyCount;
 			jePath *P; 
-			jeFloat KeyTime;
+			float KeyTime;
 
 			P = jeMotion_GetBlendPath(M,Index);
 			assert( P != NULL );
@@ -1488,7 +1488,7 @@ static jeBoolean JETCF jeActor_IsAnimationCueDead(jeActor *A, int Index)
 			if (KeyCount>0)
 				{
 					jeXForm3d Dummy;
-					jeFloat TimeOffset = -jeMotion_GetTimeOffset( M, Index);
+					float TimeOffset = -jeMotion_GetTimeOffset( M, Index);
 					jePath_GetKeyframe( P, KeyCount-1, JE_PATH_TRANSLATION_CHANNEL, &KeyTime, &Dummy );
 	
 					if ( KeyTime <= TimeOffset )
@@ -1555,11 +1555,11 @@ JETAPI jeBoolean JETCC jeActor_AnimationRemoveLastCue( jeActor *A )
 
 JETAPI jeBoolean JETCC jeActor_AnimationCue( jeActor *A, 
 								jeMotion *Motion,
-								jeFloat TimeScaleFactor,
-								jeFloat TimeIntoMotion,
-								jeFloat BlendTime, 
-								jeFloat BlendFromAmount, 
-								jeFloat BlendToAmount,
+								float TimeScaleFactor,
+								float TimeIntoMotion,
+								float BlendTime, 
+								float BlendFromAmount, 
+								float BlendToAmount,
 								const jeXForm3d *MotionTransform)
 {
 	int Index;
@@ -1591,7 +1591,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationCue( jeActor *A,
 }
 
 
-JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime )
+JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, float DeltaTime )
 {
 	int i,Coverage,Count;
 	jeMotion *M;
@@ -1608,7 +1608,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime )
 
 	for (i=Count-1; i>=0; i--)	
 		{
-			jeFloat TimeOffset = jeMotion_GetTimeOffset( M, i );
+			float TimeOffset = jeMotion_GetTimeOffset( M, i );
 			TimeOffset = TimeOffset - DeltaTime;
 			jeMotion_SetTimeOffset( M, i, TimeOffset);
 
@@ -1619,7 +1619,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime )
 			else
 				{
 					jeBoolean SetWithBlending= JE_TRUE;
-					jeFloat BlendAmount;
+					float BlendAmount;
 					
 					SubM = jeMotion_GetSubMotion(M,i);
 					assert( SubM != NULL );
@@ -1645,7 +1645,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime )
 }
 
 
-JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat DeltaTime, const char *BoneName )
+JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, float DeltaTime, const char *BoneName )
 {
 	int i,Coverage,Count;
 	jeMotion *M;
@@ -1690,7 +1690,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat De
 
 	for (i=Count-1; i>=0; i--)	
 		{
-			jeFloat TimeOffset = jeMotion_GetTimeOffset( M, i );
+			float TimeOffset = jeMotion_GetTimeOffset( M, i );
 			TimeOffset = TimeOffset - DeltaTime;
 			jeMotion_SetTimeOffset( M, i, TimeOffset);
 
@@ -1701,7 +1701,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat De
 			else
 				{
 					jeBoolean SetWithBlending= JE_TRUE;
-					jeFloat BlendAmount;
+					float BlendAmount;
 					
 					SubM = jeMotion_GetSubMotion(M,i);
 					assert( SubM != NULL );
@@ -1728,7 +1728,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat De
 
 
 		
-JETAPI jeBoolean JETCC jeActor_AnimationTestStep(jeActor *A, jeFloat DeltaTime)
+JETAPI jeBoolean JETCC jeActor_AnimationTestStep(jeActor *A, float DeltaTime)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE);
 	assert( DeltaTime >= 0.0f );
@@ -1738,7 +1738,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationTestStep(jeActor *A, jeFloat DeltaTime)
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeActor_AnimationTestStepBoneOptimized(jeActor *A, jeFloat DeltaTime, const char *BoneName)
+JETAPI jeBoolean JETCC jeActor_AnimationTestStepBoneOptimized(jeActor *A, float DeltaTime, const char *BoneName)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE);
 	assert( DeltaTime >= 0.0f );
@@ -1783,7 +1783,7 @@ JETAPI jeBoolean JETCC jeActor_GetAnimationEvent(
 	// animation step time delta.
 	// if the return value is JE_FALSE, there are no more events, and ppEventString will be Empty
 {
-	jeFloat Time;
+	float Time;
 	assert( jeActor_IsValid(A) != JE_FALSE);
 
 	return jeMotion_GetNextEvent(A->CueMotion, &Time, ppEventString );
@@ -1792,19 +1792,19 @@ JETAPI jeBoolean JETCC jeActor_GetAnimationEvent(
 JETAPI jeBoolean JETCC jeActor_GetLightingOptions(const jeActor *Actor,
 	jeBoolean *UseFillLight,
 	jeVec3d *FillLightNormal,
-	jeFloat *FillLightRed,				
-	jeFloat *FillLightGreen,				
-	jeFloat *FillLightBlue,				
-	jeFloat *AmbientLightRed,			
-	jeFloat *AmbientLightGreen,			
-	jeFloat *AmbientLightBlue,			
+	float *FillLightRed,				
+	float *FillLightGreen,				
+	float *FillLightBlue,				
+	float *AmbientLightRed,			
+	float *AmbientLightGreen,			
+	float *AmbientLightBlue,			
 	jeBoolean *UseAmbientLightFromFloor,
-	int32 *MaximumDynamicLightsToUse,
-	int32 *MaximumStaticLightsToUse,		
+	int32_t *MaximumDynamicLightsToUse,
+	int32_t *MaximumStaticLightsToUse,		
 	const char **LightReferenceBoneName,
 	jeBoolean *PerBoneLighting)
 {
-	int32 BoneIndex;
+	int32_t BoneIndex;
 	assert( jeActor_IsValid(Actor)!=JE_FALSE );
 
 	assert( UseFillLight != NULL );
@@ -1857,15 +1857,15 @@ JETAPI jeBoolean JETCC jeActor_GetLightingOptions(const jeActor *Actor,
 JETAPI jeBoolean JETCC jeActor_SetLightingOptions(jeActor *A,
 	jeBoolean UseFillLight,
 	const jeVec3d *FillLightNormal,
-	jeFloat FillLightRed,				// 0 .. 255
-	jeFloat FillLightGreen,				// 0 .. 255
-	jeFloat FillLightBlue,				// 0 .. 255
-	jeFloat AmbientLightRed,			// 0 .. 255
-	jeFloat AmbientLightGreen,			// 0 .. 255
-	jeFloat AmbientLightBlue,			// 0 .. 255
+	float FillLightRed,				// 0 .. 255
+	float FillLightGreen,				// 0 .. 255
+	float FillLightBlue,				// 0 .. 255
+	float AmbientLightRed,			// 0 .. 255
+	float AmbientLightGreen,			// 0 .. 255
+	float AmbientLightBlue,			// 0 .. 255
 	jeBoolean AmbientLightFromFloor,
-	int32 MaximumDynamicLightsToUse,		// 0 for none
-	int32 MaximumStaticLightsToUse, // 0 for none
+	int32_t MaximumDynamicLightsToUse,		// 0 for none
+	int32_t MaximumStaticLightsToUse, // 0 for none
 	const char *LightReferenceBoneName,
 	jeBoolean PerBoneLighting	)
 {
@@ -1907,7 +1907,7 @@ JETAPI jeBoolean JETCC jeActor_SetLightingOptions(jeActor *A,
 	return JE_TRUE;
 }
 
-JETAPI void JETCC jeActor_SetScale(jeActor *A, jeFloat ScaleX,jeFloat ScaleY,jeFloat ScaleZ)
+JETAPI void JETCC jeActor_SetScale(jeActor *A, float ScaleX,float ScaleY,float ScaleZ)
 {
 	jeVec3d S;
 	assert( A != NULL );
@@ -1922,7 +1922,7 @@ JETAPI void JETCC jeActor_SetScale(jeActor *A, jeFloat ScaleX,jeFloat ScaleY,jeF
 
 JETAPI jeBoolean JETCC jeActor_SetShadow(jeActor *A, 
 		jeBoolean DoShadow, 
-		jeFloat Radius,
+		float Radius,
 		const jeMaterialSpec *ShadowMap,
 		const char *BoneName)
 {
@@ -2129,7 +2129,7 @@ JETAPI void JETCC jeActor_ForceStaticRelighting(jeActor* pActor)
 }
 
 
-JETAPI int32 JETCC jeActor_GetMaterialCount(const jeActor *A)
+JETAPI int32_t JETCC jeActor_GetMaterialCount(const jeActor *A)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE );
 	assert( A->Puppet != NULL );
@@ -2137,8 +2137,8 @@ JETAPI int32 JETCC jeActor_GetMaterialCount(const jeActor *A)
 	return jePuppet_GetMaterialCount( A->Puppet );
 }
 
-JETAPI jeBoolean JETCC jeActor_GetMaterial(const jeActor *A, int32 MaterialIndex,
-										jeMaterialSpec **Bitmap, jeFloat *Red, jeFloat *Green, jeFloat *Blue, jeUVMapper* pMapper)
+JETAPI jeBoolean JETCC jeActor_GetMaterial(const jeActor *A, int32_t MaterialIndex,
+										jeMaterialSpec **Bitmap, float *Red, float *Green, float *Blue, jeUVMapper* pMapper)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE );
 	assert( A->Puppet != NULL );
@@ -2147,8 +2147,8 @@ JETAPI jeBoolean JETCC jeActor_GetMaterial(const jeActor *A, int32 MaterialIndex
 }
 
 
-JETAPI jeBoolean JETCC jeActor_SetMaterial(jeActor *A, int32 MaterialIndex,
-										jeMaterialSpec *Bitmap,  jeFloat Red,  jeFloat Green,  jeFloat Blue, jeUVMapper Mapper)
+JETAPI jeBoolean JETCC jeActor_SetMaterial(jeActor *A, int32_t MaterialIndex,
+										jeMaterialSpec *Bitmap,  float Red,  float Green,  float Blue, jeUVMapper Mapper)
 {
 	assert( jeActor_IsValid(A) != JE_FALSE );
 	assert( A->Puppet != NULL );
@@ -2159,7 +2159,7 @@ JETAPI jeBoolean JETCC jeActor_SetMaterial(jeActor *A, int32 MaterialIndex,
 ///////////////////////////////////////////////////////////////////////////////////////
 // exposed geometry APIs
 
-JETAPI jeBoolean JETCC jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeActor* pActor, int32 boneIndex, int32 aSize,
+JETAPI jeBoolean JETCC jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeActor* pActor, int32_t boneIndex, int32_t aSize,
 	jeVec3d* pVerts)
 {
 	int i;
@@ -2178,7 +2178,7 @@ JETAPI jeBoolean JETCC jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeA
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeActor_GetNamedBoneWorldSpaceVertexLocations(const jeActor* pActor, const char* pBoneName, int32 aSize,
+JETAPI jeBoolean JETCC jeActor_GetNamedBoneWorldSpaceVertexLocations(const jeActor* pActor, const char* pBoneName, int32_t aSize,
 	jeVec3d* pVerts)
 {
 	int i;
@@ -2214,7 +2214,7 @@ JETAPI jeBoolean JETCC jeActor_Collision( jeActor	*Actor, const jeWorld* World, 
 		const jeVec3d *Front, const jeVec3d *Back, jeCollisionInfo *CollisionInfo)
 {
 	jeExtBox ActorBox, BoneBox, xSweepBox;
-	jeFloat T, BestT;
+	float T, BestT;
 	jeVec3d Normal, BestNormal, Correction;
 	char *BoneName = NULL, *BestBoneName = NULL;	
 
@@ -2339,7 +2339,7 @@ JETAPI jeBoolean JETCC jeActor_ChangeBoxCollision( jeActor	*Actor, const jeWorld
 	const jeExtBox	*BackBox, jeChangeBoxCollisionInfo *CollisionInfo)
 {
 	jeExtBox ActorBox, BoneBox, xChangeBox;
-	jeFloat T, BestT;
+	float T, BestT;
 	jeVec3d Normal, BestNormal, Impact, BestImpact;
 	char *BoneName = NULL, *BestBoneName = NULL;	
 
@@ -2651,9 +2651,9 @@ JETAPI jeBoolean JETCC jeActor_MoveCollision(	jeActor *Actor,
 	jeVec3d vActorBoxPos;
 	jeXForm3d ActorTransform;	
 	jeCollisionInfo WorldCollisionInfo;
-	jeFloat BestDist = LARGE_NUMBER, Dist;	
+	float BestDist = LARGE_NUMBER, Dist;	
 	jeBoolean Hit = JE_FALSE;
-	int32 iContents;
+	int32_t iContents;
 	jeObject *Obj;
 
 	// Get the name of the first collision bone (if there is one)
@@ -2736,7 +2736,7 @@ JETAPI jeBoolean JETCC jeActor_MoveCollision(	jeActor *Actor,
 static void MoveBoxForPlaneOut(const jeVec3d *Pos, const jeExtBox *Box, const jePlane *Plane, jeVec3d *MoveVec)
 {
 	jeVec3d		Normal;
-	jeFloat		Dist;
+	float		Dist;
 
 	Normal = Plane->Normal;
 	Dist=0.0f;
@@ -2781,9 +2781,9 @@ JETAPI jeBoolean JETCC jeActor_RotateCollision(jeActor *Actor,
 	jeXForm3d ActorTransform, OldTransform;	
 	jeCollisionInfo WorldCollisionInfo;
 	jeChangeBoxCollisionInfo WorldChangeBoxCollisionInfo;
-	jeFloat Dist;	
+	float Dist;	
 	jeBoolean Hit = JE_FALSE;
-	int32 iContents;
+	int32_t iContents;
 	jeObject *Obj;
 
 	// Get the name of the first collision bone (if there is one)
@@ -2958,7 +2958,7 @@ JETAPI jeBoolean JETCC jeActor_RotateCollision(jeActor *Actor,
 //========================================================================================
 JETAPI jeBoolean JETCC jeActor_AnimationCollision(jeActor *Actor,
 											const jeWorld *World,											
-											const jeFloat DeltaTime, 
+											const float DeltaTime, 
 											jeCollisionInfo *CollisionInfo)
 {
 	char *BoneName;
@@ -2967,9 +2967,9 @@ JETAPI jeBoolean JETCC jeActor_AnimationCollision(jeActor *Actor,
 	jeXForm3d OldTransform;	
 	jeCollisionInfo WorldCollisionInfo;
 	jeChangeBoxCollisionInfo WorldChangeBoxCollisionInfo;
-	jeFloat Dist;	
+	float Dist;	
 	jeBoolean Hit = JE_FALSE;
-	int32 iContents;
+	int32_t iContents;
 	jeObject *Obj;
 
 	// Get the name of the first collision bone (if there is one)
@@ -3132,12 +3132,12 @@ JETAPI jeBoolean JETCC jeActor_AnimationCollision(jeActor *Actor,
 //   COLLIDE_SOLID - This actor can collide with other objects and have other objects collide with it.
 //   COLLIDE_INVISIBLE - This actor can collide with other objects, but other objects can not collide with it.
 // Actors are initialized with a COLLIDE_SOLID state.
-JETAPI void JETCC jeActor_SetCollisionFlags(jeActor* Actor, const uint32 Flags)
+JETAPI void JETCC jeActor_SetCollisionFlags(jeActor* Actor, const uint32_t Flags)
 {
 	Actor->CollisionFlags = Flags;
 }
 
-JETAPI uint32 JETCC jeActor_GetCollisionFlags(const jeActor* Actor)
+JETAPI uint32_t JETCC jeActor_GetCollisionFlags(const jeActor* Actor)
 {
 	return Actor->CollisionFlags;
 }

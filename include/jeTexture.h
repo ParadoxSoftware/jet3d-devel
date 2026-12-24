@@ -40,7 +40,7 @@ typedef struct jeTexture					jeTexture;
 //typedef struct jeRDriver_PixelFormat		jeRDriver_PixelFormat;
 
 /*!
-	@fn jeTexture *jeTexture_Create(jeEngine *Engine, int32 Width, int32 Height, int32 MipLevels, jeRDriver_PixelFormat *Format)
+	@fn jeTexture *jeTexture_Create(jeEngine *Engine, int32_t Width, int32_t Height, int32_t MipLevels, jeRDriver_PixelFormat *Format)
 	@brief Creates a hardware texture
 	@param[in] Engine The engine to create from
 	@param[in] Width The width of the texture
@@ -49,7 +49,7 @@ typedef struct jeTexture					jeTexture;
 	@param[in] Format The pixel format to use
 	@return The new texture
 */
-JETAPI jeTexture * JETCC jeTexture_Create(jeEngine *Engine, int32 Width, int32 Height, int32 MipLevels, jeRDriver_PixelFormat *Format);
+JETAPI jeTexture * JETCC jeTexture_Create(jeEngine *Engine, int32_t Width, int32_t Height, int32_t MipLevels, jeRDriver_PixelFormat *Format);
 
 /*!
 	@fn jeTexture *jeTexture_CreateFromFile(jeEngine *Engine, jeVFile *File)
@@ -72,7 +72,7 @@ JETAPI jeTexture * JETCC jeTexture_CreateFromFile(jeEngine *Engine, jeVFile *Fil
 JETAPI jeBoolean JETCC jeTexture_Destroy(jeEngine *Engine, jeTexture *Texture);
 
 /*!
-	@fn jeBoolean jeTexture_Lock(jeEngine *Engine, jeTexture *Texture, int32 MipLevel, void **data)
+	@fn jeBoolean jeTexture_Lock(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel, void **data)
 	@brief Locks a texture for writing
 	@param[in] Engine The engine that holds the driver
 	@param[in] Texture The texture to lock
@@ -80,20 +80,20 @@ JETAPI jeBoolean JETCC jeTexture_Destroy(jeEngine *Engine, jeTexture *Texture);
 	@param[out] data The bitmap data
 	@return JE_TRUE on success, JE_FALSE on failure
 */
-JETAPI jeBoolean JETCC jeTexture_Lock(jeEngine *Engine, jeTexture *Texture, int32 MipLevel, void **data);
+JETAPI jeBoolean JETCC jeTexture_Lock(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel, void **data);
 
 /*!
-	@fn jeBoolean jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, int32 MipLevel)
+	@fn jeBoolean jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel)
 	@brief Unlocks a texture
 	@param[in] Engine The engine that holds the driver
 	@param[in] Texture The texture to unlock
 	@param[in] MipLevel The mip level to unlock
 	@return JE_TRUE on success, JE_FALSE on failure
 */
-JETAPI jeBoolean JETCC jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, int32 MipLevel);
+JETAPI jeBoolean JETCC jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel);
 
 /*!
-	@fn jeBoolean jeTexture_GetInfo(jeEngine *Engine, jeTexture *Texture, int32 MipLevel, jeTexture_Info *TextureInfo)
+	@fn jeBoolean jeTexture_GetInfo(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel, jeTexture_Info *TextureInfo)
 	@brief Gets a texture's information
 	@param[in] Engine The engine that holds the driver
 	@param[in] Texture The texture to query
@@ -101,7 +101,7 @@ JETAPI jeBoolean JETCC jeTexture_Unlock(jeEngine *Engine, jeTexture *Texture, in
 	@param[out] TextureInfo The texture's information
 	@return JE_TRUE on success, JE_FALSE on failure
 */
-JETAPI jeBoolean JETCC jeTexture_GetInfo(jeEngine *Engine, jeTexture *Texture, int32 MipLevel, jeTexture_Info *TextureInfo);
+JETAPI jeBoolean JETCC jeTexture_GetInfo(jeEngine *Engine, jeTexture *Texture, int32_t MipLevel, jeTexture_Info *TextureInfo);
 
 // End of header
 #ifdef __cplusplus

@@ -50,42 +50,42 @@ int			Util_GetAppPath( char *Buf, int BufSize );
 float		Util_GetTime();
 
 // GDI THIN WRAPS
-jeBoolean	Util_Polyline( int32 hDC, Point * pPoints, int32 nPoints ) ;
+jeBoolean	Util_Polyline( int32_t hDC, Point * pPoints, int32_t nPoints ) ;
 
 // MATH AND SUCH
 void		Util_ExtBox_Union( const jeExtBox *B1, const jeExtBox *B2, jeExtBox *Result ) ;
 void		Util_geExtBox_ExtendToEnclose( jeExtBox *B, const jeVec3d *Point ) ;
-jeFloat		Util_geExtBox_GetExtent( const jeExtBox *B, int32 nElement ) ;
+float		Util_geExtBox_GetExtent( const jeExtBox *B, int32_t nElement ) ;
 void		Util_geExtBox_InitFromTwoPoints( jeExtBox * B, const jeVec3d * p1, const jeVec3d * p2 ) ;
 jeBoolean	Util_geExtBox_Intersection( const jeExtBox *B1, const jeExtBox *B2, jeExtBox *Result	);
 void		Util_ExtBox_SetInvalid( jeExtBox *B ) ;
 void		Util_ExtBox_Transform( const jeExtBox *B, const jeXForm3d *XForm, jeExtBox *Result ) ;
 void		Util_ExtBox_TransformJ( const jeExtBox *B, const jeXForm3d *XForm, jeExtBox *Result ) ;
-jeFloat		Util_log2( jeFloat f ) ;
-jeFloat		Util_NearestLowerPowerOf2( const jeFloat fVal ) ;
+float		Util_log2( float f ) ;
+float		Util_NearestLowerPowerOf2( const float fVal ) ;
 
-int32		Util_Time( void ) ;
+int32_t		Util_Time( void ) ;
 
-jeFloat		Util_PointToLineDistanceSquared( const Point * pL1, const Point * pL2, const Point * pPoint ) ;
-jeFloat		Util_PointDistanceSquared( const Point * pL1, const Point * pL2 ) ;
+float		Util_PointToLineDistanceSquared( const Point * pL1, const Point * pL2, const Point * pPoint ) ;
+float		Util_PointDistanceSquared( const Point * pL1, const Point * pL2 ) ;
 
 // FILE STUFF
 void		Util_DriveAndPathOnly( char * pszPath ) ;
 void		Util_NameOnly( char * pszPath ) ;
 void		Util_NewExtension(char * pszString, const char * pszNewExt) ;
 void		Util_StripTrailingBackslash(char * pszString ) ;
-jeBoolean	Util_geVFile_ReadString( jeVFile * pFile, char * pszBuffer, const int32 nMaxChars ) ;
+jeBoolean	Util_geVFile_ReadString( jeVFile * pFile, char * pszBuffer, const int32_t nMaxChars ) ;
 
-__inline jeBoolean IsFloatZero( jeFloat f )
+__inline jeBoolean IsFloatZero( float f )
 {
 	if( fabs( f ) < FLOAT_NEAR_ZERO )
 		return JE_TRUE ;
 
 	return JE_FALSE ;	 
 }
-__inline jeFloat Util_Round( jeFloat f )
+__inline float Util_Round( float f )
 {
-	return (jeFloat)floor((f)+0.5f) ;
+	return (float)floor((f)+0.5f) ;
 }
 
 #ifdef __cplusplus

@@ -31,29 +31,29 @@
 jeBoolean								D3D9_THandle_Startup();
 jeBoolean								D3D9_THandle_Shutdown();
 
-jeTexture*								DRIVERCC D3D9_THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+jeTexture*								DRIVERCC D3D9_THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
 jeTexture*								DRIVERCC D3D9_THandle_CreateFromFile(jeVFile *File);
 jeBoolean								DRIVERCC D3D9_THandle_Destroy(jeTexture *Handle);
 
-jeBoolean								DRIVERCC D3D9_THandle_Lock(jeTexture *Handle, int32 MipLevel, void **Bits);
-jeBoolean								DRIVERCC D3D9_THandle_Unlock(jeTexture *Handle, int32 MipLevel);
+jeBoolean								DRIVERCC D3D9_THandle_Lock(jeTexture *Handle, int32_t MipLevel, void **Bits);
+jeBoolean								DRIVERCC D3D9_THandle_Unlock(jeTexture *Handle, int32_t MipLevel);
 
-jeBoolean								DRIVERCC D3D9_THandle_GetInfo(jeTexture *Handle, int32 MipLevel, jeTexture_Info *Info);
+jeBoolean								DRIVERCC D3D9_THandle_GetInfo(jeTexture *Handle, int32_t MipLevel, jeTexture_Info *Info);
 IDirect3DTexture9						*D3D9_THandle_GetInterface(jeTexture *Handle);
-int32									D3D9_THandle_GetID(jeTexture *Handle);
+int32_t									D3D9_THandle_GetID(jeTexture *Handle);
 
 typedef struct jeTexture
 {
-	int32									id;
+	int32_t									id;
 
 	jeBoolean								Active;
 	IDirect3DTexture9						*pTexture;
 
-	int32									Width;
-	int32									Height;
+	int32_t									Width;
+	int32_t									Height;
 
-	int32									stride;
-	uint8									Log;
+	int32_t									stride;
+	uint8_t									Log;
 
 	D3DFORMAT								Format;
 	D3DLOCKED_RECT							lock;
@@ -61,7 +61,7 @@ typedef struct jeTexture
 	jeBoolean								Locked;
 	jeBoolean								Lightmap;
 
-	uint8									*Data;
+	uint8_t									*Data;
 	jeBoolean								DriverOwned;
 } jeTexture;
 

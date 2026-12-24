@@ -112,22 +112,22 @@ possible todos:
 struct lookupNode {
 	struct lookupNode * next;
 	struct lookupNode * prev;
-	uint32 Head;
-	uint8 *ptrPastHead;
+	uint32_t Head;
+	uint8_t *ptrPastHead;
 };
 
-#define getuint32(bptr) ( ((((uint8 *)(bptr))[0])<<24) + (((uint8 *)(bptr))[1]<<16) + (((uint8 *)(bptr))[2]<<8) + (((uint8 *)(bptr))[3]) )
-#define getuint16(bptr) ( (((uint8 *)(bptr))[0]<<8) + (((uint8 *)(bptr))[1]) )
+#define getuint32(bptr) ( ((((uint8_t *)(bptr))[0])<<24) + (((uint8_t *)(bptr))[1]<<16) + (((uint8_t *)(bptr))[2]<<8) + (((uint8_t *)(bptr))[3]) )
+#define getuint16(bptr) ( (((uint8_t *)(bptr))[0]<<8) + (((uint8_t *)(bptr))[1]) )
 
 #define HASHSIZE	(1<<16)
 #define HASHFUNC(x) ( ( x ^ ( x >> 15 ) ) & 0x0000FFFF )
 
-#define GetLit(c)		( Stats_LitsO1 ? (uint8)oOneDecode(Stats_LitsO1,c) : (uint8)ozeroDecode(Stats_LitsO0) )
+#define GetLit(c)		( Stats_LitsO1 ? (uint8_t)oOneDecode(Stats_LitsO1,c) : (uint8_t)ozeroDecode(Stats_LitsO0) )
 #define PutLit(c,ctx)	( Stats_LitsO1 ? oOneEncode(Stats_LitsO1,c,ctx) : ozeroEncode(Stats_LitsO0,c) )
 
-static const uint32 nonGreedy_ratioS10 = (((bitsPerMatch+bitsPerLiteral)<<10)/bitsPerMatch);
+static const uint32_t nonGreedy_ratioS10 = (((bitsPerMatch+bitsPerLiteral)<<10)/bitsPerMatch);
 
-static int intlog2(uint32 x) // !!! // <> do this in assembly for awesome speed
+static int intlog2(uint32_t x) // !!! // <> do this in assembly for awesome speed
 {
 	float xf;
 	//jeCPU_PauseMMX();
@@ -167,40 +167,40 @@ static oOne  * Stats_LitsO1;
 static rung_t MatchFlagRung[MATCH_CONTEXT_SIZE];
 static rung_t OffsetRung;
 
-uint32 Stats_OffsetBlockAlphaBet;
+uint32_t Stats_OffsetBlockAlphaBet;
 
 #define CleanUp(str) do { jeErrorLog_AddString(-1,str,NULL); assert((str) == NULL); } while(0)
 
 //protos:
-static void Encode(uint8 *rawArray,uint32 rawLen);
+static void Encode(uint8_t *rawArray,uint32_t rawLen);
 
-static void encodeMatchLen(uint32 gotMatchLen);
-static uint32 decodeMatchLen(void);
+static void encodeMatchLen(uint32_t gotMatchLen);
+static uint32_t decodeMatchLen(void);
 
 static void codeMatchFlagInit(void);
 static void encodeMatchFlag(jeBoolean bit);
 static jeBoolean decodeMatchFlag(void);
 
 static void codeOffsetInit(void);
-static void encodeOffset(uint32 offset);
-static uint32  decodeOffset(void);
+static void encodeOffset(uint32_t offset);
+static uint32_t  decodeOffset(void);
 
-static void addLookupNode(uint8 *rawPtr);
-static uint32 tellMatchLen(uint8 *MatchVsPtr1,uint8 *MatchVsPtr2);
-static void findMatch(uint8 *rawPtr,uint32 * pgotMatchLen,uint8 **pgotMatchPtr);
+static void addLookupNode(uint8_t *rawPtr);
+static uint32_t tellMatchLen(uint8_t *MatchVsPtr1,uint8_t *MatchVsPtr2);
+static void findMatch(uint8_t *rawPtr,uint32_t * pgotMatchLen,uint8_t **pgotMatchPtr);
 
-static void lzaInit(jeBoolean o1,uint32 rawLen);
+static void lzaInit(jeBoolean o1,uint32_t rawLen);
 static void lzaFree(void);
 
-void lzaEncodeSub(uint8 *rawArray,uint32 rawLen,uint8 **compArrayPtr,uint32 * compLenPtr,
+void lzaEncodeSub(uint8_t *rawArray,uint32_t rawLen,uint8_t **compArrayPtr,uint32_t * compLenPtr,
 						jeBoolean Order1Lits);
 
 /*}{**************/
 
-void lzaEncode(uint8 *rawArray,uint32 rawLen,uint8 **compArrayPtr,uint32 * compLenPtr)
+void lzaEncode(uint8_t *rawArray,uint32_t rawLen,uint8_t **compArrayPtr,uint32_t * compLenPtr)
 {
-uint8 *comp0,*comp1;
-uint32 len0,len1;
+uint8_t *comp0,*comp1;
+uint32_t len0,len1;
 
 	comp0 = comp1 = NULL;
 
@@ -223,10 +223,10 @@ uint32 len0,len1;
 	}
 }
 
-void lzaEncodeSub(uint8 *rawArray,uint32 rawLen,uint8 **compArrayPtr,uint32 * compLenPtr,
+void lzaEncodeSub(uint8_t *rawArray,uint32_t rawLen,uint8_t **compArrayPtr,uint32_t * compLenPtr,
 						jeBoolean Order1Lits)
 {
-uint8 *compArray;
+uint8_t *compArray;
 
 	lookupHunkNext = 0;
 	lookupFreeFlag = JE_FALSE;
@@ -240,9 +240,9 @@ uint8 *compArray;
 	Stats_Lens = NULL;
 	Stats_OffsetBlock = NULL;
 
-	assert( (((uint32)rawArray)&3) == 0 );
+	assert( (((uint32_t)rawArray)&3) == 0 );
 
-	if ( (compArray = (uint8*)JE_RAM_ALLOCATE(rawLen + 16384)) == NULL )
+	if ( (compArray = (uint8_t*)JE_RAM_ALLOCATE(rawLen + 16384)) == NULL )
 		CleanUp("AllocMem failed!");
 
 	*compArrayPtr = compArray;
@@ -264,7 +264,7 @@ uint8 *compArray;
 		CleanUp("arithInit failed!");
 
 #ifdef DO_CRC
-	*((uint32 *)compArray) = CRC32_Array(rawArray,rawLen); compArray += 4;
+	*((uint32_t *)compArray) = CRC32_Array(rawArray,rawLen); compArray += 4;
 #endif
 
 	arithEncodeInit(ari,compArray);
@@ -301,18 +301,18 @@ struct lzaDecoder
 	rung_t MatchFlagRung[MATCH_CONTEXT_SIZE];
 	rung_t OffsetRung;
 
-	uint32 CompLen,TotCompLen,rawLen;
-	uint8 *rawPtr,*rawPtrDone,*rawArray;
+	uint32_t CompLen,TotCompLen,rawLen;
+	uint8_t *rawPtr,*rawPtrDone,*rawArray;
 	
 #ifdef DO_CRC
-	uint32 crc;
+	uint32_t crc;
 #endif
 };
 
 /***
 **/
 
-lzaDecoder * lzaDecoder_Create(uint8 *compArray,uint32 TotCompLen,uint32 CurCompLen,uint8 * rawArray,int rawLen)
+lzaDecoder * lzaDecoder_Create(uint8_t *compArray,uint32_t TotCompLen,uint32_t CurCompLen,uint8_t * rawArray,int rawLen)
 {
 lzaDecoder * Stream;
 jeBoolean o1;
@@ -320,7 +320,7 @@ jeBoolean o1;
 	Stream = (lzaDecoder *)new(lzaDecoder);
 	assert(Stream);
 
-	assert( (((uint32)compArray)&3) == 0 );
+	assert( (((uint32_t)compArray)&3) == 0 );
 	assert( CurCompLen > 8 );
 	assert( TotCompLen >= CurCompLen );
 
@@ -342,7 +342,7 @@ jeBoolean o1;
 	ari = NULL;
 
 #ifdef DO_CRC
-	Stream->crc = *((uint32 *)compArray);
+	Stream->crc = *((uint32_t *)compArray);
 	compArray += 4;
 	CurCompLen -= 4;
 	TotCompLen -= 4;
@@ -398,14 +398,14 @@ jeBoolean o1;
 return Stream;
 }
 
-jeBoolean lzaDecoder_Extend(lzaDecoder * Stream,uint32 AddCompLen,uint32 * pCurAvailable)
+jeBoolean lzaDecoder_Extend(lzaDecoder * Stream,uint32_t AddCompLen,uint32_t * pCurAvailable)
 {
-uint8 *rawPtr,*rawPtrDone;
-uint32 stopLen;
+uint8_t *rawPtr,*rawPtrDone;
+uint32_t stopLen;
 
 	if ( ! Stream->ari )
 	{
-		*pCurAvailable = (uint32)(Stream->rawPtr - Stream->rawArray );
+		*pCurAvailable = (uint32_t)(Stream->rawPtr - Stream->rawArray );
 		return JE_FALSE;
 	}
 
@@ -441,7 +441,7 @@ uint32 stopLen;
 			{
 				if ( ! decodeMatchFlag() )
 				{
-					*rawPtr = (uint8)oOneDecode(Stats_LitsO1,rawPtr[-1]);
+					*rawPtr = (uint8_t)oOneDecode(Stats_LitsO1,rawPtr[-1]);
 					rawPtr++;
 				}
 				else
@@ -456,7 +456,7 @@ uint32 stopLen;
 					CurOff = decodeOffset();
 
 					{
-					uint8 *refPtr;
+					uint8_t *refPtr;
 					refPtr = rawPtr - CurOff;
 
 					assert( refPtr >= Stream->rawArray );
@@ -473,7 +473,7 @@ uint32 stopLen;
 			{
 				if ( ! decodeMatchFlag() )
 				{
-					*rawPtr = (uint8)ozeroDecode(Stats_LitsO0);
+					*rawPtr = (uint8_t)ozeroDecode(Stats_LitsO0);
 					rawPtr++;
 				}
 				else
@@ -488,7 +488,7 @@ uint32 stopLen;
 					CurOff = decodeOffset();
 
 					{
-					uint8 *refPtr;
+					uint8_t *refPtr;
 					refPtr = rawPtr - CurOff;
 
 					assert( refPtr >= Stream->rawArray );
@@ -507,11 +507,11 @@ uint32 stopLen;
 
 	assert(rawPtr <= rawPtrDone);
 
-	*pCurAvailable = (uint32)(rawPtr - Stream->rawArray );
+	*pCurAvailable = (uint32_t)(rawPtr - Stream->rawArray );
 
 #ifdef _DEBUG
 	{
-	uint32 ReadCompLen;
+	uint32_t ReadCompLen;
 		ReadCompLen = arithTellDecPos(ari);
 		if ( stopLen != Stream->TotCompLen )
 			assert( ReadCompLen < Stream->CompLen );
@@ -522,7 +522,7 @@ uint32 stopLen;
 	{
 	
 #ifdef DO_CRC
-	uint32 crc;
+	uint32_t crc;
 		crc = CRC32_Array(Stream->rawArray,Stream->rawLen);
 		assert( crc == Stream->crc );
 #endif
@@ -554,7 +554,7 @@ void lzaDecoder_Destroy(lzaDecoder ** pStream)
 
 /*}{**************/
 
-static void lzaInit(jeBoolean o1,uint32 rawLen)
+static void lzaInit(jeBoolean o1,uint32_t rawLen)
 {
 
 Stats_LitsO0 = NULL;
@@ -602,13 +602,13 @@ if ( Stats_OffsetBlock ) ozeroFree(Stats_OffsetBlock);
 
 /*}{**************/
 
-static void Encode(uint8 *rawArray,uint32 rawLen)
+static void Encode(uint8_t *rawArray,uint32_t rawLen)
 {
-uint32 gotMatchLen,offset;
-uint8 *rawPtr,*rawArrayPtrDone,*gotMatchPtr;
+uint32_t gotMatchLen,offset;
+uint8_t *rawPtr,*rawArrayPtrDone,*gotMatchPtr;
 #ifdef DO_NONGREEDY_LOOKAHEAD
-uint8 * gotMatchPtrNext;
-uint32 gotMatchLenNext;
+uint8_t * gotMatchPtrNext;
+uint32_t gotMatchLenNext;
 #endif
 
 	rawPtr = rawArray;
@@ -661,7 +661,7 @@ uint32 gotMatchLenNext;
 				gotMatchLen = HeadLen;
 
 				{
-				uint8 * vsPtr,*vsPtr2;
+				uint8_t * vsPtr,*vsPtr2;
 					vsPtr  = gotMatchPtr + HeadLen;
 					vsPtr2 = gotMatchPtr + HeadLen + 1;
 					while(*vsPtr++ == *vsPtr2++)
@@ -696,7 +696,7 @@ uint32 gotMatchLenNext;
 					encodeMatchFlag(1);
 					encodeMatchLen(gotMatchLen);
 
-					offset = (uint32)rawPtr - (uint32)gotMatchPtr;
+					offset = (uint32_t)rawPtr - (uint32_t)gotMatchPtr;
 					encodeOffset(offset);
 
 					rawPtr += gotMatchLen;
@@ -747,7 +747,7 @@ uint32 gotMatchLenNext;
 			encodeMatchFlag(1);
 			encodeMatchLen(gotMatchLen);
 
-			offset = (uint32)rawPtr - (uint32)gotMatchPtr;
+			offset = (uint32_t)rawPtr - (uint32_t)gotMatchPtr;
 			encodeOffset(offset);
 
 			/* add lookup nodes */
@@ -774,11 +774,11 @@ uint32 gotMatchLenNext;
 #define MatchFlagBitEnc(bit,c) 	rungModelEncBit(ari,bit,	&MatchFlagRung[c])
 #define MatchFlagBitDec(c) 		rungModelDecBit(ari,		&MatchFlagRung[c])
 
-static uint32 MatchFlag_cntx;
+static uint32_t MatchFlag_cntx;
 
 static void codeMatchFlagInit(void)
 {
-uint32 i;
+uint32_t i;
 	MatchFlag_cntx = 0;
 	for(i=0;i<MATCH_CONTEXT_SIZE;i++)
 	{
@@ -813,9 +813,9 @@ static void codeOffsetInit(void)
 OffsetBitInit();
 }
 
-static void inline encodeOffset(uint32 offset)
+static void inline encodeOffset(uint32_t offset)
 {
-uint32 bits,msb,low;
+uint32_t bits,msb,low;
 
 	assert( offset > 0 );
 
@@ -844,9 +844,9 @@ uint32 bits,msb,low;
 	arithEncByteRaw( ari, low);
 }
 
-static uint32 inline decodeOffset(void)
+static uint32_t inline decodeOffset(void)
 {
-uint32 bits,msb,offset;
+uint32_t bits,msb,offset;
 
 	bits = ozeroDecode(Stats_OffsetBlock);
 	assert( bits < Stats_OffsetBlockAlphaBet );
@@ -868,9 +868,9 @@ return offset;
 
 /*}{**************/
 
-static void inline encodeMatchLen(uint32 gotMatchLen)
+static void inline encodeMatchLen(uint32_t gotMatchLen)
 {
-uint32 matchLenOut;
+uint32_t matchLenOut;
 	matchLenOut = gotMatchLen - minMatchLen;
 	if ( matchLenOut >= matchLenEscape )
 	{
@@ -907,15 +907,15 @@ uint32 matchLenOut;
 	}
 }
 
-static uint32 inline decodeMatchLen(void)
+static uint32_t inline decodeMatchLen(void)
 {
-uint32 gotMatchLen;
+uint32_t gotMatchLen;
 
 	gotMatchLen = ozeroDecode(Stats_Lens);
 
 	if ( gotMatchLen == matchLenEscape )
 	{
-		uint32 matchLenTemp;
+		uint32_t matchLenTemp;
 		matchLenTemp = arithDecByteRaw( ari );
 		if ( matchLenTemp == 0xFF )
 		{
@@ -943,10 +943,10 @@ return gotMatchLen;
 
 /*}{**************/
 
-static void inline addLookupNode(uint8 *rawPtr)
+static void inline addLookupNode(uint8_t *rawPtr)
 {
 struct lookupNode *node;
-uint32 curHead,hash;
+uint32_t curHead,hash;
 
 	node = & lookupHunk[lookupHunkNext++];
 	if ( lookupFreeFlag )	
@@ -980,12 +980,12 @@ uint32 curHead,hash;
 
 /*}{**************/
 
-static uint32 inline tellMatchLen(uint8 *MatchVsPtr1,uint8 *MatchVsPtr2)
+static uint32_t inline tellMatchLen(uint8_t *MatchVsPtr1,uint8_t *MatchVsPtr2)
 {
-uint32 matchLen;
+uint32_t matchLen;
 
 #ifdef UNROLLED_MATCH_LOOP
-			uint8 * Match2Base = MatchVsPtr2;
+			uint8_t * Match2Base = MatchVsPtr2;
 
 #define MATCHER (*MatchVsPtr1++ != *MatchVsPtr2++)||
 
@@ -1015,16 +1015,16 @@ uint32 matchLen;
 return matchLen;
 }
 
-static void findMatch(uint8 *rawPtr,uint32 * pgotMatchLen,uint8 **pgotMatchPtr)
+static void findMatch(uint8_t *rawPtr,uint32_t * pgotMatchLen,uint8_t **pgotMatchPtr)
 {
-uint8 *gotMatchPtr;
-uint32 gotMatchLen,matchLen;
-uint32 curHead;
+uint8_t *gotMatchPtr;
+uint32_t gotMatchLen,matchLen;
+uint32_t curHead;
 struct lookupNode *node;
-uint32 hash;
-uint8 *rawptrPastHead;
+uint32_t hash;
+uint8_t *rawptrPastHead;
 #ifdef AMORTIZED_HASHING
-uint32 nodesChecked;
+uint32_t nodesChecked;
 #endif
 
 	curHead = getHead(rawPtr);
@@ -1072,7 +1072,7 @@ uint32 nodesChecked;
 this is irrelevant to our speed, it's just kind of cute
 
 			{
-			uint8 *refPtr;
+			uint8_t *refPtr;
 			refPtr = rawPtr - CurOff;
 
 			while(gotMatchLen--)

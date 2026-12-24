@@ -32,9 +32,9 @@ typedef struct
 {
 	union {
 		struct Matrix {
-			jeFloat AA,AB,AC,AD;
-			jeFloat BA,BB,BC,BD;
-			jeFloat CA,CB,CC,CD;
+			float AA,AB,AC,AD;
+			float BA,BB,BC,BD;
+			float CA,CB,CC,CD;
 		} Matrix;
 
 		struct Matrix {
@@ -52,11 +52,11 @@ typedef struct
 
 typedef struct jeXForm3d
 {	
-	jeFloat 	AX,AY,AZ;			// e[0][0],e[0][1],e[0][2]
-	uint32		Flags;				// Be careful!  We've sandwiched this in
+	float 	AX,AY,AZ;			// e[0][0],e[0][1],e[0][2]
+	uint32_t		Flags;				// Be careful!  We've sandwiched this in
 									//  where Katmai instructions will deal with it
-	jeFloat 	BX,BY,BZ, BPad;		// e[1][0],e[1][1],e[1][2]
-	jeFloat 	CX,CY,CZ, CPad;		// e[2][0],e[2][1],e[2][2]
+	float 	BX,BY,BZ, BPad;		// e[1][0],e[1][1],e[1][2]
+	float 	CX,CY,CZ, CPad;		// e[2][0],e[2][1],e[2][2]
 	jeVec3d 	Translation;		// e[0][3],e[1][3],e[2][3]
 	//	  0,0,0,1					// e[3][0],e[3][1],e[3][2]
 } jeXForm3d;
@@ -107,49 +107,49 @@ JETAPI void JETCC jeXForm3d_Orthonormalize(jeXForm3d *M);
 JETAPI void JETCC jeXForm3d_SetIdentity(jeXForm3d *M);			
 	// sets M to an identity matrix (clears it)
 	
-JETAPI void JETCC jeXForm3d_SetXRotation(jeXForm3d *M,jeFloat RadianAngle);
+JETAPI void JETCC jeXForm3d_SetXRotation(jeXForm3d *M,float RadianAngle);
 	// sets up a transform that rotates RadianAngle about X axis
 	// all existing contents of M are replaced
 	
-JETAPI void JETCC jeXForm3d_SetYRotation(jeXForm3d *M,jeFloat RadianAngle);
+JETAPI void JETCC jeXForm3d_SetYRotation(jeXForm3d *M,float RadianAngle);
 	// sets up a transform that rotates RadianAngle about Y axis
 	// all existing contents of M are replaced
 
-JETAPI void JETCC jeXForm3d_SetZRotation(jeXForm3d *M,jeFloat RadianAngle);
+JETAPI void JETCC jeXForm3d_SetZRotation(jeXForm3d *M,float RadianAngle);
 	// sets up a transform that rotates RadianAngle about Z axis
 	// all existing contents of M are replaced
 
-JETAPI void JETCC jeXForm3d_SetTranslation(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z);
+JETAPI void JETCC jeXForm3d_SetTranslation(jeXForm3d *M,float x, float y, float z);
 	// sets up a transform that translates x,y,z
 	// all existing contents of M are replaced
 
-JETAPI void JETCC jeXForm3d_SetScaling(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z);
+JETAPI void JETCC jeXForm3d_SetScaling(jeXForm3d *M,float x, float y, float z);
 	// sets up a transform that scales by x,y,z
 	// all existing contents of M are replaced
 
-JETAPI void JETCC jeXForm3d_RotateX(jeXForm3d *M,jeFloat RadianAngle);  
+JETAPI void JETCC jeXForm3d_RotateX(jeXForm3d *M,float RadianAngle);  
 	// Rotates M by RadianAngle about X axis   
 	// applies the rotation to the existing contents of M
 
-JETAPI void JETCC jeXForm3d_RotateY(jeXForm3d *M,jeFloat RadianAngle);
+JETAPI void JETCC jeXForm3d_RotateY(jeXForm3d *M,float RadianAngle);
 	// Rotates M by RadianAngle about Y axis
 	// applies the rotation to the existing contents of M
 
-JETAPI void JETCC jeXForm3d_RotateZ(jeXForm3d *M,jeFloat RadianAngle);
+JETAPI void JETCC jeXForm3d_RotateZ(jeXForm3d *M,float RadianAngle);
 	// Rotates M by RadianAngle about Z axis
 	// applies the rotation to the existing contents of M
 
-JETAPI void JETCC jeXForm3d_PostRotateX(jeXForm3d *M,jeFloat RadianAngle);  
-JETAPI void JETCC jeXForm3d_PostRotateY(jeXForm3d *M,jeFloat RadianAngle);
-JETAPI void JETCC jeXForm3d_PostRotateZ(jeXForm3d *M,jeFloat RadianAngle);
+JETAPI void JETCC jeXForm3d_PostRotateX(jeXForm3d *M,float RadianAngle);  
+JETAPI void JETCC jeXForm3d_PostRotateY(jeXForm3d *M,float RadianAngle);
+JETAPI void JETCC jeXForm3d_PostRotateZ(jeXForm3d *M,float RadianAngle);
 	// appends the rotation to M
 	// this operation does not change the translation in M, unlike the "_Rotate" functions
 
-JETAPI void JETCC jeXForm3d_Translate(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z);	
+JETAPI void JETCC jeXForm3d_Translate(jeXForm3d *M,float x, float y, float z);	
 	// Translates M by x,y,z
 	// applies the translation to the existing contents of M
 
-JETAPI void JETCC jeXForm3d_Scale(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z);		
+JETAPI void JETCC jeXForm3d_Scale(jeXForm3d *M,float x, float y, float z);		
 	// Scales M by x,y,z
 	// applies the scale to the existing contents of M
 
@@ -169,14 +169,14 @@ JETAPI void JETCC jeXForm3d_Transform(
 /*JETAPI void JETCC jeXForm3d_TransformVecArray(const jeXForm3d *XForm, 
 								const jeVec3d *Source, 
 								jeVec3d *Dest, 
-								int32 Count);
+								int32_t Count);
 
 JETAPI void JETCC jeXForm3d_TransformArray(	const jeXForm3d *XForm, 
 								const jeVec3d *Source, 
-									int32 SourceStride,
+									int32_t SourceStride,
 								jeVec3d *Dest,
-									int32 DestStride,
-								int32 Count);*/
+									int32_t DestStride,
+								int32_t Count);*/
 
 JETAPI void JETCC jeXForm3d_Rotate(
 	const jeXForm3d *M,

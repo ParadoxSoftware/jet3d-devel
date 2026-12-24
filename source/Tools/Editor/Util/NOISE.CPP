@@ -4,9 +4,9 @@
 #include "noise.h"
 #include "mtl9937.h"
 
-Noise::HashTable::HashTable (int32 seed)
+Noise::HashTable::HashTable (int32_t seed)
 {
-    int32 i, j, temp;
+    int32_t i, j, temp;
     srand (seed);
     for (i=0; i<256; ++i) 
         value[i] = i;
@@ -20,18 +20,18 @@ Noise::HashTable::HashTable (int32 seed)
 
 const Noise::HashTable Noise::hTable (14);
 
-Noise::VecTable::VecTable (int32 seed)
+Noise::VecTable::VecTable (int32_t seed)
 {
-    jeFloat l;
+    float l;
     srand (seed);
-    for (int32 m=0; m<256; ++m) {
+    for (int32_t m=0; m<256; ++m) {
         do {
             x[m] = Dblrand (-1, 1);
             y[m] = Dblrand (-1, 1);
             z[m] = Dblrand (-1, 1);
             o[m] = Dblrand (-0.5, 0.5);
         } while ((l = x[m]*x[m] + y[m]*y[m] + z[m]*z[m]) > 1.0);
-    l = 1.0f/(jeFloat)sqrt (l);
+    l = 1.0f/(float)sqrt (l);
     x[m] *= l; y[m] *= l; z[m] *= l;
     }
 }
@@ -40,15 +40,15 @@ const Noise::VecTable  Noise::vTable(14);
 
 const jeVec3d Noise::bigvect = {1000.2f, 1000.5f, 1000.7f};
 
-jeFloat Noise::NoiseAt (const jeVec3d &vec) const
+float Noise::NoiseAt (const jeVec3d &vec) const
 {
-    jeFloat x=vec.X+1e6f, y=vec.Y+1e6f, z=vec.Z+1e6f;
+    float x=vec.X+1e6f, y=vec.Y+1e6f, z=vec.Z+1e6f;
     int ix=int(x), iy=int(y), iz=int(z);
 
-    jeFloat fx0=x-ix, fx1=fx0-1, fy0=y-iy, fy1=fy0-1, fz0=z-iz, fz1=fz0-1;
-    jeFloat wx = Scurve(fx0), wy = Scurve(fy0), wz = Scurve(fz0);
+    float fx0=x-ix, fx1=fx0-1, fy0=y-iy, fy1=fy0-1, fz0=z-iz, fz1=fz0-1;
+    float wx = Scurve(fx0), wy = Scurve(fy0), wz = Scurve(fz0);
 
-    jeFloat vx0, vx1, vy0, vy1, vz0, vz1;
+    float vx0, vx1, vy0, vy1, vz0, vz1;
     int i;
 
     i = hTable (ix, iy, iz);
@@ -91,11 +91,11 @@ jeVec3d Noise::DNoiseAt (const jeVec3d &vec) const
     return result;
 }
 
-jeFloat Noise::fBm (jeVec3d loc, jeFloat lambda, jeFloat omega, uint32 octaves) const
+float Noise::fBm (jeVec3d loc, float lambda, float omega, uint32_t octaves) const
 {
-    jeFloat factor=1;
-    jeFloat val = NoiseAt (loc); 
-    for (uint32 i=0; i<(octaves-1); ++i) {
+    float factor=1;
+    float val = NoiseAt (loc); 
+    for (uint32_t i=0; i<(octaves-1); ++i) {
         jeVec3d_Scale(&loc,lambda,&loc);
         factor *= omega;
         val += NoiseAt(loc)*factor;
@@ -103,11 +103,11 @@ jeFloat Noise::fBm (jeVec3d loc, jeFloat lambda, jeFloat omega, uint32 octaves) 
     return val;
 }
 
-jeVec3d Noise::DfBm (jeVec3d loc, jeFloat lambda, jeFloat omega, uint32 octaves) const
+jeVec3d Noise::DfBm (jeVec3d loc, float lambda, float omega, uint32_t octaves) const
 {
-    jeFloat factor=1;
+    float factor=1;
     jeVec3d val = DNoiseAt (loc); 
-    for (uint32 i=0; i<(octaves-1); ++i) {
+    for (uint32_t i=0; i<(octaves-1); ++i) {
         jeVec3d_Scale(&loc,lambda,&loc);
         factor *= omega;
         jeVec3d tmp = DNoiseAt(loc);
@@ -117,21 +117,21 @@ jeVec3d Noise::DfBm (jeVec3d loc, jeFloat lambda, jeFloat omega, uint32 octaves)
     return val;
 }
 
-jeFloat Noise::Turbulence (jeVec3d loc, jeFloat lambda, jeFloat omega, uint32 octaves) const
+float Noise::Turbulence (jeVec3d loc, float lambda, float omega, uint32_t octaves) const
 {
-    jeFloat factor=1;
-    jeFloat val = (jeFloat)fabs(NoiseAt (loc)); 
-    for (uint32 i=0; i<(octaves-1); ++i) {
+    float factor=1;
+    float val = (float)fabs(NoiseAt (loc)); 
+    for (uint32_t i=0; i<(octaves-1); ++i) {
         jeVec3d_Scale(&loc,lambda,&loc);
         factor *= omega;
-        val += factor*(jeFloat)fabs(NoiseAt (loc));
+        val += factor*(float)fabs(NoiseAt (loc));
     }
     return val;
 }
 
-Noise2::HashTable::HashTable (int32 seed)
+Noise2::HashTable::HashTable (int32_t seed)
 {
-    int32 i, j, temp;
+    int32_t i, j, temp;
     srand (seed);
     for (i=0; i<256; ++i) 
         value[i] = i;
@@ -145,33 +145,33 @@ Noise2::HashTable::HashTable (int32 seed)
 
 const Noise2::HashTable Noise2::hTable (14);
 
-Noise2::VecTable::VecTable (int32 seed)
+Noise2::VecTable::VecTable (int32_t seed)
 {
-    jeFloat l;
+    float l;
     srand (seed);
-    for (int32 m=0; m<256; ++m) {
+    for (int32_t m=0; m<256; ++m) {
         do {
             x[m] = Dblrand (-1, 1);
             y[m] = Dblrand (-1, 1);
             o[m] = Dblrand (-0.5, 0.5);
         } while ((l = x[m]*x[m] + y[m]*y[m]) > 1.0);
-    l = 1.0f / (jeFloat)sqrt (l);
+    l = 1.0f / (float)sqrt (l);
     x[m] *= l; y[m] *= l;
     }
 }
 
 const Noise2::VecTable  Noise2::vTable (14);
 
-jeFloat Noise2::NoiseAt (jeFloat x, jeFloat y) const
+float Noise2::NoiseAt (float x, float y) const
 {
     x+=1e6;
     y+=1e6;
     int ix=int(x), iy=int(y);
 
-    jeFloat fx0=x-ix, fx1=fx0-1, fy0=y-iy, fy1=fy0-1;
-    jeFloat wx = Scurve(fx0), wy = Scurve(fy0);
+    float fx0=x-ix, fx1=fx0-1, fy0=y-iy, fy1=fy0-1;
+    float wx = Scurve(fx0), wy = Scurve(fy0);
 
-    jeFloat vx0, vx1, vy0, vy1;
+    float vx0, vx1, vy0, vy1;
     int i;
 
     i = hTable (ix, iy);
@@ -189,11 +189,11 @@ jeFloat Noise2::NoiseAt (jeFloat x, jeFloat y) const
     return (vy0 + wy*(vy1-vy0));
 }
 
-jeFloat Noise2::fBm (jeFloat x, jeFloat y, jeFloat lambda, jeFloat omega, uint32 octaves) const
+float Noise2::fBm (float x, float y, float lambda, float omega, uint32_t octaves) const
 {
-    jeFloat val = NoiseAt (x, y); 
-    jeFloat factor = 1;
-    for (uint32 i=0; i<(octaves-1); ++i) {
+    float val = NoiseAt (x, y); 
+    float factor = 1;
+    for (uint32_t i=0; i<(octaves-1); ++i) {
         x *= lambda;
         y *= lambda;
         factor *= omega;
@@ -202,15 +202,15 @@ jeFloat Noise2::fBm (jeFloat x, jeFloat y, jeFloat lambda, jeFloat omega, uint32
     return val;
 }
 
-jeFloat Noise2::Turbulence (jeFloat x, jeFloat y, jeFloat lambda, jeFloat omega, uint32 octaves) const
+float Noise2::Turbulence (float x, float y, float lambda, float omega, uint32_t octaves) const
 {
-    jeFloat factor = 1;
-    jeFloat val = (jeFloat)fabs(NoiseAt (x, y)); 
-    for (uint32 i=0; i<(octaves-1); ++i) {
+    float factor = 1;
+    float val = (float)fabs(NoiseAt (x, y)); 
+    for (uint32_t i=0; i<(octaves-1); ++i) {
         x *= lambda;
         y *= lambda;
         factor *= omega;
-        val += factor*(jeFloat)fabs(NoiseAt (x, y));
+        val += factor*(float)fabs(NoiseAt (x, y));
     }
     return val;
 }

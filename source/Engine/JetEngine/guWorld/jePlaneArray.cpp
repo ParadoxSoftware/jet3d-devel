@@ -43,13 +43,13 @@
 //=======================================================================================
 typedef struct jePlaneArray_Plane
 {
-	uint16					RefCount;		// Max of 65535 shared refs!!!
+	uint16_t					RefCount;		// Max of 65535 shared refs!!!
 	jePlane					Plane;
 } jePlaneArray_Plane;
 
 typedef struct jePlaneArray
 {
-	uint16				RefCount;
+	uint16_t				RefCount;
 
 	jePlaneArray_Index	ActivePlanes;		// Total active Planes
 	jePlaneArray_Index	MaxPlanes;			// Plane array size
@@ -67,7 +67,7 @@ static jePlaneArray_Plane *jePlaneArray_Extend(jePlaneArray *Array);
 //=======================================================================================
 //	jePlaneArray_Create
 //=======================================================================================
-jePlaneArray *jePlaneArray_Create(int32 StartPlanes)
+jePlaneArray *jePlaneArray_Create(int32_t StartPlanes)
 {
 	jePlaneArray		*Array;
 
@@ -166,7 +166,7 @@ jeBoolean jePlaneArray_IsValid(const jePlaneArray *Array)
 //=======================================================================================
 jePlaneArray_Plane *jePlaneArray_Extend(jePlaneArray *Array)
 {
-	int32				NewSize;
+	int32_t				NewSize;
 	jePlaneArray_Plane	*v;
 
 	NewSize = Array->MaxPlanes<<1;
@@ -175,7 +175,7 @@ jePlaneArray_Plane *jePlaneArray_Extend(jePlaneArray *Array)
 	{
 		NewSize = JE_PLANEARRAY_MAX_PLANES;
 
-		if (NewSize <= (int32)Array->MaxPlanes)	// Make sure it grows past original size!
+		if (NewSize <= (int32_t)Array->MaxPlanes)	// Make sure it grows past original size!
 		{
 			assert(0);							// No more verts available
 			return NULL;
@@ -287,12 +287,12 @@ static jePlaneArray_Index jePlaneArray_AddPlane(jePlaneArray *Array, const jePla
 	}
 	else 
 	{
-		int32				i;
+		int32_t				i;
 		jePlaneArray_Plane	*PEnd;
 
 		PEnd = &Array->Planes[Array->MaxPlanes];
 
-		for (p = Array->LastPlane, i=0; i<(int32)Array->MaxPlanes; i++, p++)
+		for (p = Array->LastPlane, i=0; i<(int32_t)Array->MaxPlanes; i++, p++)
 		{
 			if (p == PEnd)				// Wrap
 				p = Array->Planes;
@@ -322,7 +322,7 @@ jePlaneArray_Index jePlaneArray_SharePlane(jePlaneArray *Array, const jePlane *P
 {
 	jePlaneArray_Plane	*pPlane;
 	jePlane				Plane2;
-	int32				i;
+	int32_t				i;
 	jeBoolean			Sided;
 	jePlaneArray_Index	Index;
 
@@ -337,7 +337,7 @@ jePlaneArray_Index jePlaneArray_SharePlane(jePlaneArray *Array, const jePlane *P
 	else
 		Sided = 0;
 
-	for (pPlane = Array->Planes, i=0; i< (int32)Array->MaxPlanes; i++, pPlane++)
+	for (pPlane = Array->Planes, i=0; i< (int32_t)Array->MaxPlanes; i++, pPlane++)
 	{
 		if (pPlane->RefCount == 0)		// Planes must share!!!!
 			continue;

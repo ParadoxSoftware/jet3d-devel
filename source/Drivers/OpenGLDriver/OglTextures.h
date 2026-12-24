@@ -46,15 +46,15 @@ void									THandle_DownloadLightmap(jeTexture *THandle, jeRDriver_LMapCBInfo *
 // Public Functions
 jeBoolean DRIVERCC						OGLDrv_Reset();
 
-jeTexture *DRIVERCC						OGLDrv_THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+jeTexture *DRIVERCC						OGLDrv_THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
 jeTexture *DRIVERCC						OGLDrv_THandle_CreateFromFile(jeVFile *File);
 
 jeBoolean DRIVERCC						OGLDrv_THandle_Destroy(jeTexture *THandle);
 
-jeBoolean DRIVERCC						OGLDrv_THandle_Lock(jeTexture *THandle, int32 MipLevel, void **Data);
-jeBoolean DRIVERCC						OGLDrv_THandle_Unlock(jeTexture *THandle, int32 MipLevel);
+jeBoolean DRIVERCC						OGLDrv_THandle_Lock(jeTexture *THandle, int32_t MipLevel, void **Data);
+jeBoolean DRIVERCC						OGLDrv_THandle_Unlock(jeTexture *THandle, int32_t MipLevel);
 
-jeBoolean DRIVERCC						OGLDrv_THandle_GetInfo(jeTexture *THandle, int32 MipLevel, jeTexture_Info *Info);
+jeBoolean DRIVERCC						OGLDrv_THandle_GetInfo(jeTexture *THandle, int32_t MipLevel, jeTexture_Info *Info);
 
 extern GLint SnapToPower2(GLint Width);
 

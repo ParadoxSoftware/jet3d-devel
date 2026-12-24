@@ -95,7 +95,7 @@ HBITMAP CreateHBitmapFromgeBitmap (jeBitmap *Bitmap, HDC hdc)
 	return hbm;
 }
 
-HBITMAP Bmp_CreateEmpty24BitDIB( HDC hDC, int32 nWidth, int32 nHeight, void * pBits )
+HBITMAP Bmp_CreateEmpty24BitDIB( HDC hDC, int32_t nWidth, int32_t nHeight, void * pBits )
 {
 	BITMAPINFOHEADER bmih;
 
@@ -389,7 +389,7 @@ jeBoolean CreateThumbnails(jeBitmap* pBmps, jeMaterialSpec_Thumbnail* pThumb)
 	} else
 	if (bmp.bmWidth >= THUMBNAIL_SIZE) {
 		pThumb->width = THUMBNAIL_SIZE;
-		pThumb->height = (uint8)  min(bmp.bmHeight,THUMBNAIL_SIZE);
+		pThumb->height = (uint8_t)  min(bmp.bmHeight,THUMBNAIL_SIZE);
 		ShrinkDataInt(pDataIn, 
 					(WORD)bmp.bmWidth, 
 					(WORD)bmp.bmHeight,
@@ -398,8 +398,8 @@ jeBoolean CreateThumbnails(jeBitmap* pBmps, jeMaterialSpec_Thumbnail* pThumb)
 					pThumb->height);
 	} else {
 		memcpy(pDataOut, pDataIn, DataInLen);
-		pThumb->width = (uint8) bmp.bmWidth;
-		pThumb->height = (uint8) bmp.bmHeight;
+		pThumb->width = (uint8_t) bmp.bmWidth;
+		pThumb->height = (uint8_t) bmp.bmHeight;
 	}
 
     DeleteObject(hBitmap);

@@ -106,7 +106,7 @@ static jeBoolean ReadPtrMgrVerification(jeVFile *VFile, const jePtrMgr *PtrMgr);
 
 typedef struct jeWorld
 {
-	int32						RefCount;
+	int32_t						RefCount;
 
 	// Various arrays shared by ALL objects
 	jeFaceInfo_Array			*FaceInfoArray;
@@ -124,7 +124,7 @@ typedef struct jeWorld
 
 	//jeChain						*Actors;  // Added by Incarnadine
 	jeChain *CollisionObjectTypes; // Incarnadine
-	int32 CollisionLevel; // Incarnadine
+	int32_t CollisionLevel; // Incarnadine
 
 	// paradoxnj - Useless and incomplete
 	//jeChain						*ShaderChain; // Added by CyRiuS (Timothy Roff)
@@ -135,7 +135,7 @@ typedef struct jeWorld
 	
 	jet3d::jeResourceMgr				*ResourceMgr;
 
-	int32						Recursion;
+	int32_t						Recursion;
 
 	jeObject					*Model;
 	
@@ -258,7 +258,7 @@ jeBoolean JETCC DestroyMirrorObjectInstance(void **Portal)
 #define MAX_MIRROR_RECURSION		1
 
 #pragma message ("Fix this big hack-a-rama (MirrorRecursion global)")
-int32 MirrorRecursion		= 0;
+int32_t MirrorRecursion		= 0;
 jeBoolean					h_LeftHanded;
 
 //========================================================================================
@@ -340,7 +340,7 @@ static jeBoolean RenderMirrorObjectInstance2(void *Portal, const jePlane *Plane,
 //========================================================================================
 //	SendMirrorMessage
 //========================================================================================
-static jeBoolean JETCC SendMirrorMessage(void *Portal, int32 Msg, void *Data)
+static jeBoolean JETCC SendMirrorMessage(void *Portal, int32_t Msg, void *Data)
 {
 	switch (Msg)
 	{
@@ -773,7 +773,7 @@ JETAPI jeBoolean JETCC jeWorld_WriteToFile(const jeWorld *World, jeVFile *VFile,
 
 	// This is for debugging, so you can run your mouse over, and examine contents
 	{
-		int32		NumPtrs, PtrRefs;
+		int32_t		NumPtrs, PtrRefs;
 
 		jePtrMgr_GetPtrCount(PtrMgr, &NumPtrs);
 		jePtrMgr_GetPtrRefs(PtrMgr, &PtrRefs);
@@ -1108,12 +1108,12 @@ JETAPI jeChain * JETCC jeWorld_GetDLightChain(const jeWorld *World)
 	return World->DLightChain;
 }
 
-JETAPI	int32	JETCC jeWorld_GetRenderRecursion( const jeWorld *World )
+JETAPI	int32_t	JETCC jeWorld_GetRenderRecursion( const jeWorld *World )
 {
 	return( World->Recursion );
 }
 
-static uint32 WorldVisFrame = 0;
+static uint32_t WorldVisFrame = 0;
 
 
 /*
@@ -1265,7 +1265,7 @@ JETAPI jeBoolean JETCC jeWorld_AddLight(jeWorld *World, jeLight *Light, jeBoolea
 //========================================================================================
 JETAPI jeBoolean JETCC jeWorld_RemoveLight(jeWorld *World, jeLight *Light, jeBoolean Update)
 {
-	uint32		Index;
+	uint32_t		Index;
 	jeLight		*OldLight = NULL;
 	
 	assert(World);
@@ -1481,7 +1481,7 @@ JETAPI jeBoolean JETCC jeWorld_AddObject(jeWorld *World, jeObject *Object)
 	
 	// KROUER - Try to put actor into the BSP instead of the World
 	{
-		uint32 flags = jeObject_GetFlags(Object);
+		uint32_t flags = jeObject_GetFlags(Object);
 		jeObject_Type objectType = jeObject_GetType(Object);
 		if (JE_OBJECT_TYPE_MODEL == objectType && World->Model == NULL)
 		{
@@ -1652,7 +1652,7 @@ JETAPI jeBoolean JETCC jeWorld_Collision(	const jeWorld *World,
 										jeCollisionInfo *CollisionInfo)
 {
 	jeChain_Link	*Link;
-	jeFloat			BestDist;
+	float			BestDist;
 	jeBoolean		Hit;
 	
 	Hit = JE_FALSE;
@@ -1678,7 +1678,7 @@ JETAPI jeBoolean JETCC jeWorld_Collision(	const jeWorld *World,
 			{
 				if (jeObject_Collision(Object, Box, Front, Back, &Impact, &Plane, &SubObject))
 				{
-					jeFloat		Dist;
+					float		Dist;
 
 					Dist = jeVec3d_DistanceBetween(Front, &Impact);
 
@@ -1714,7 +1714,7 @@ JETAPI jeBoolean JETCC jeWorld_ChangeBoxCollision(	const jeWorld *World,
 												jeChangeBoxCollisionInfo *CollisionInfo)
 {
 	jeChain_Link	*Link;
-	jeFloat			BestDist;
+	float			BestDist;
 	jeBoolean		Hit;
 	
 	Hit = JE_FALSE;
@@ -1741,7 +1741,7 @@ JETAPI jeBoolean JETCC jeWorld_ChangeBoxCollision(	const jeWorld *World,
 			{
 				if (jeObject_ChangeBoxCollision(Object, Pos, FrontBox, BackBox, &ImpactBox, &Plane, &SubObject))
 				{
-					jeFloat		Dist;
+					float		Dist;
 
 					Dist = jeVec3d_DistanceBetween(&FrontBox->Min, &ImpactBox.Min);
 				
@@ -1959,8 +1959,8 @@ static jeBoolean jeWorld_DestroyAutoRemoveUserPolys(jeWorld *World)
 //========================================================================================
 static jeBoolean ReadPtrMgrVerification(jeVFile *VFile, const jePtrMgr *PtrMgr)
 {
-	int32		PtrCount1, PtrRefs1;
-	int32		PtrCount2, PtrRefs2;
+	int32_t		PtrCount1, PtrRefs1;
+	int32_t		PtrCount2, PtrRefs2;
 
 	jePtrMgr_GetPtrCount(PtrMgr, &PtrCount1);
 	jePtrMgr_GetPtrRefs(PtrMgr, &PtrRefs1);
@@ -1985,7 +1985,7 @@ static jeBoolean ReadPtrMgrVerification(jeVFile *VFile, const jePtrMgr *PtrMgr)
 //========================================================================================
 static jeBoolean WritePtrMgrVerification(jeVFile *VFile, const jePtrMgr *PtrMgr)
 {
-	int32		PtrCount, PtrRefs;
+	int32_t		PtrCount, PtrRefs;
 
 	jePtrMgr_GetPtrCount(PtrMgr, &PtrCount);
 	jePtrMgr_GetPtrRefs(PtrMgr, &PtrRefs);
@@ -2045,7 +2045,7 @@ static jeBoolean jeWorld_CreateArrays(jeWorld *World)
 static jeBoolean ReadFaceInfo(jeVFile *VFile, jeGArray_Element *Element, void *Context)
 {
 	jeFaceInfo		*pFaceInfo;
-	uint8			ReadWriteFlags;
+	uint8_t			ReadWriteFlags;
 
 	pFaceInfo = (jeFaceInfo*)Element;
 
@@ -2149,8 +2149,8 @@ static jeBoolean jeWorld_ReadArrays(jeWorld *World, jeVFile *VFile, jePtrMgr* Pt
 //========================================================================================
 static jeBoolean jeWorld_WriteHeader(const jeWorld *World, jeVFile *VFile)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(World);
 	assert(VFile);
@@ -2175,8 +2175,8 @@ static jeBoolean jeWorld_WriteHeader(const jeWorld *World, jeVFile *VFile)
 //========================================================================================
 static jeBoolean jeWorld_ReadHeader(jeWorld *World, jeVFile *VFile)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(World);
 	assert(VFile);
@@ -2202,7 +2202,7 @@ static jeBoolean jeWorld_ReadHeader(jeWorld *World, jeVFile *VFile)
 static jeBoolean WriteFaceInfo(jeVFile *VFile, jeGArray_Element *Element, void *Context)
 {
 	jeFaceInfo		*pFaceInfo;
-	uint8			ReadWriteFlags;
+	uint8_t			ReadWriteFlags;
 
 	pFaceInfo = (jeFaceInfo*)Element;
 
@@ -2340,7 +2340,7 @@ static jeBoolean ReadObject(jeVFile *VFile, void **LinkData, void *Context, jePt
 
 	// KROUER - Try to put actor into the BSP instead of the World
 	{
-		uint32 flags = jeObject_GetFlags(Object);
+		uint32_t flags = jeObject_GetFlags(Object);
 		jeObject_Type objectType = jeObject_GetType(Object);
 		if (JE_OBJECT_TYPE_MODEL == objectType && World->Model == NULL)
 		{
@@ -2440,11 +2440,11 @@ typedef struct
 	jePortal		*Portal;
 
 	jeBoolean		SkyBox;
-	jeFloat			RotateSpeed;
-	jeFloat			Rotation;
-	int32			RAxis;
+	float			RotateSpeed;
+	float			Rotation;
+	int32_t			RAxis;
 
-	int32			RefCount;
+	int32_t			RefCount;
 }  jeWorld_Portal;
 
 static void * JETCC CreatePortalObjectInstance(void)
@@ -2547,14 +2547,14 @@ jeBoolean JETCC GetPortalPropertyList(jeWorld_Portal *WPortal, jeProperty_List *
 	return JE_TRUE;
 }
 
-jeBoolean JETCC SetPortalProperty(jeWorld_Portal *WPortal, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean JETCC SetPortalProperty(jeWorld_Portal *WPortal, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	switch (FieldID)
 	{
 		case PORTAL_SKYBOX_CHECK_ID:
 		{
 			assert(DataType == PROPERTY_CHECK_TYPE);
-			WPortal->SkyBox = *(int32*)pData;
+			WPortal->SkyBox = *(int32_t*)pData;
 			break;
 		}
 
@@ -2684,7 +2684,7 @@ static jeBoolean RenderPortalObjectInstance2(jeWorld_Portal *WPortal, jePortal *
 {
 	jeXForm3d		XForm, InvXForm, NewXForm;
 	jeBoolean		Ret;
-	jeFloat			ZScale;
+	float			ZScale;
 
 	if (Portal->Recursion > 0)
 		return JE_TRUE;
@@ -2770,7 +2770,7 @@ static jeBoolean RenderPortalObjectInstance2(jeWorld_Portal *WPortal, jePortal *
 	return Ret;
 }
 
-static jeBoolean JETCC SendPortalMessage(jeWorld_Portal *WPortal, int32 Msg, void *Data)
+static jeBoolean JETCC SendPortalMessage(jeWorld_Portal *WPortal, int32_t Msg, void *Data)
 {
 	switch (Msg)
 	{
@@ -2796,7 +2796,7 @@ static jeBoolean JETCC SendPortalMessage(jeWorld_Portal *WPortal, int32 Msg, voi
 	return JE_TRUE;
 }
 
-jeBoolean JETCC PortalFrame(jeWorld_Portal *WPortal, jeFloat Time)
+jeBoolean JETCC PortalFrame(jeWorld_Portal *WPortal, float Time)
 {
 	WPortal->Rotation += WPortal->RotateSpeed*0.01f;
 
@@ -3069,7 +3069,7 @@ JETAPI jeBoolean JETCC jeWorld_DisableCollision(jeWorld *World, const char *Type
 //========================================================================================
 //	jeWorld_SetCollisionOptions - By Incarnadine
 //========================================================================================
-/*JETAPI void JETCC jeWorld_SetCollisionOptions(jeWorld* World, int32 Level, const char *Include, const char *Exclude)
+/*JETAPI void JETCC jeWorld_SetCollisionOptions(jeWorld* World, int32_t Level, const char *Include, const char *Exclude)
 {
 	char *Parse;
 	char seps[] = ", ";
@@ -3114,12 +3114,12 @@ JETAPI jeBoolean JETCC jeWorld_DisableCollision(jeWorld *World, const char *Type
 	}
 }
 */
-JETAPI int32 JETCC jeWorld_GetCollisionLevel(const jeWorld* World)
+JETAPI int32_t JETCC jeWorld_GetCollisionLevel(const jeWorld* World)
 {
 	return World->CollisionLevel;
 }
 
-JETAPI void JETCC jeWorld_SetCollisionLevel(jeWorld* World, int32 Level)
+JETAPI void JETCC jeWorld_SetCollisionLevel(jeWorld* World, int32_t Level)
 {
 	World->CollisionLevel = Level;
 }

@@ -46,13 +46,13 @@ jeImageImpl::~jeImageImpl()
 	Destroy();
 }
 
-uint32 jeImageImpl::AddRef()
+uint32_t jeImageImpl::AddRef()
 {
 	m_iRefCount++;
 	return m_iRefCount;
 }
 
-uint32 jeImageImpl::Release()
+uint32_t jeImageImpl::Release()
 {
 	m_iRefCount--;
 	if (m_iRefCount <= 0)
@@ -74,7 +74,7 @@ bool jeImageImpl::isLoaded()
 	return true;
 }
 
-jeBoolean jeImageImpl::Create(int32 Width, int32 Height, int32 BPP)
+jeBoolean jeImageImpl::Create(int32_t Width, int32_t Height, int32_t BPP)
 {
 	if (m_pData != nullptr)
 		JE_SAFE_DELETE_ARRAY(m_pData);
@@ -84,7 +84,7 @@ jeBoolean jeImageImpl::Create(int32 Width, int32 Height, int32 BPP)
 	m_ByteDepth = BPP;
 	m_ImageSize = Width * Height * (BPP / 8);
 
-	m_pData = new uint8[m_ImageSize];
+	m_pData = new uint8_t[m_ImageSize];
 	if (!m_pData)
 		return JE_FALSE;
 
@@ -98,33 +98,33 @@ void jeImageImpl::Destroy()
 	JE_SAFE_DELETE_ARRAY(m_pData);
 }
 
-const int32 jeImageImpl::GetWidth() const
+const int32_t jeImageImpl::GetWidth() const
 {
 	return m_Width;
 }
 
-const int32 jeImageImpl::GetHeight() const
+const int32_t jeImageImpl::GetHeight() const
 {
 	return m_Height;
 }
 
-const int32 jeImageImpl::GetBPP() const
+const int32_t jeImageImpl::GetBPP() const
 {
 	return m_ByteDepth;
 }
 
-const int32 jeImageImpl::GetImageSize() const
+const int32_t jeImageImpl::GetImageSize() const
 {
 	return m_ImageSize;
 }
 
-void jeImageImpl::SetBits(uint8 *pBits)
+void jeImageImpl::SetBits(uint8_t *pBits)
 {
 	memset(m_pData, 0, m_ImageSize);
 	memcpy(m_pData, pBits, m_ImageSize);
 }
 
-uint8 * jeImageImpl::GetBits()
+uint8_t * jeImageImpl::GetBits()
 {
 	return m_pData;
 }
@@ -143,7 +143,7 @@ jet3d::jeResource *jeImage_BMP::Load(jeVFile *pFile)
 {
 	jeImage_BMP::BitmapFileHeader bfh;
 	jeImage_BMP::BitmapInfoHeader bih;
-	uint8 *data = nullptr;
+	uint8_t *data = nullptr;
 
 	if (!pFile)
 		return nullptr;
@@ -163,7 +163,7 @@ jet3d::jeResource *jeImage_BMP::Load(jeVFile *pFile)
 	pImage->Create(bih.biWidth, bih.biHeight, bih.biBitCount / 8);
 
 	// Allocate the bits
-	data = new uint8[pImage->GetImageSize()];
+	data = new uint8_t[pImage->GetImageSize()];
 
 	// Move to the bitmap bits
 	jeVFile_Seek(pFile, bfh.bfOffBits, JE_VFILE_SEEKSET);

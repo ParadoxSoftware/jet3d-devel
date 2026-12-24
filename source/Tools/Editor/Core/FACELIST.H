@@ -41,7 +41,7 @@ void			FaceList_Destroy( FaceList **ppList, FaceList_DestroyCallback DestroyFcn 
 jeBrush_Face *	FaceList_GetFace( FaceIterator pMI ) ;
 jeBrush_Face *	FaceList_GetFirstFace( FaceList * pList, FaceIterator * pMI ) ;
 jeBrush_Face *	FaceList_GetNextFace( FaceList * pList, FaceIterator * pMI ) ;
-int32			FaceList_GetNumFace( FaceList * pList );
+int32_t			FaceList_GetNumFace( FaceList * pList );
 
 
 // MODIFIERS

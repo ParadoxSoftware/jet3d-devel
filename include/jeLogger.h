@@ -1,5 +1,3 @@
-#ifndef JE_LOGGER_H
-#define JE_LOGGER_H
 /*!
 	@file jeLogger.h
 	
@@ -22,6 +20,8 @@
 	The Original Code is Jet3D, released December 12, 1999.                            
 	Copyright (C) 1996-1999 Eclipse Entertainment, L.L.C. All Rights Reserved           
 */
+#ifndef JE_LOGGER_H
+#define JE_LOGGER_H
 
 #include <iostream>
 #include <sstream>
@@ -29,27 +29,26 @@
 
 namespace jet3d
 {
+
+	typedef enum _LogThreshold : uint16_t
+	{
+		LogFatal = 0x0001,
+		LogError = 0x0002,
+		LogWarn  = 0x0004,
+		LogInfo  = 0x0008,
+		LogDebug = 0x0010,
+	} LogThreshold;
+
 	//Abstract base logging class
-	class jeLogger
+	class Logger
 	{
 	protected:
-		jeLogger() {}
-		jeLogger(const jeLogger& rhs) = delete;
-		jeLogger(jeLogger&&) = delete;
-		jeLogger& operator=(const jeLogger& rhs) = delete;
-		jeLogger& operator=(jeLogger&&) = delete;
+		Logger() {}
+		Logger(const Logger& rhs) = delete;
+		Logger(Logger&&) = delete;
+		Logger& operator=(const Logger& rhs) = delete;
+		Logger& operator=(Logger&&) = delete;
 
-	public:
-		enum class LogThreshold
-		{
-			LogFatal = 0x0001,
-			LogError = 0x0002,
-			LogWarn  = 0x0004,
-			LogInfo  = 0x0008,
-			LogDebug = 0x0010,
-		};
-
-		
 	protected:
 		std::string _name;
 		unsigned short _logThreshold;
@@ -60,6 +59,7 @@ namespace jet3d
 		virtual bool flushLog()=0;
 		virtual bool closeLog()=0;
 		virtual void _logMessage(const LogThreshold& level, const std::string& message)=0;
+
 		bool isLogOpen() const noexcept
 		{
 			return(_logOpen);
@@ -68,23 +68,34 @@ namespace jet3d
 		{
 			switch(level)
 			{
-			case LogThreshold::LogFatal : return("FATAL");
-			case LogThreshold::LogError : return("ERROR");
-			case LogThreshold::LogWarn  : return("WARN");
-			case LogThreshold::LogInfo  : return("INFO");
-			case LogThreshold::LogDebug : return("DEBUG");
+			case LogFatal : return("FATAL");
+			case LogError : return("ERROR");
+			case LogWarn  : return("WARN");
+			case LogInfo  : return("INFO");
+			case LogDebug : return("DEBUG");
 			default: return("????");
 			}
 		}
 
 		const char* getTimeStamp() const noexcept
 		{
+			#ifdef _WIN32
 			const time_t curTime = time(NULL);
-			return(ctime(&curTime));
+			std::string o;
+			char buf[64];
+			ctime_s(buf, sizeof(buf), &curTime);
+			o = buf;
+			#else
+			auto now = std::chrono::system_clock::now();
+			std::time_t curTime = std::chrono::system_clock::to_time_t(now);
+			std::string o = std::ctime(&curTime);
+			#endif
+
+			return o;
 		}
 
 	public:
-		jeLogger(const std::string& name,
+		Logger(const std::string& name,
 			     unsigned short logThreshold) :
 			_name(name),
 			_logThreshold(logThreshold),
@@ -92,7 +103,7 @@ namespace jet3d
 		{
 		}
 
-		~jeLogger() {};
+		~Logger() {};
 		
 		void setLevelOn(const LogThreshold& level) noexcept
 		{

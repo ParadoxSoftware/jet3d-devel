@@ -19,11 +19,11 @@ private:
         class HashTable
         {
         private:
-                int32               value[256];
+                int32_t               value[256];
         public:
-                                    HashTable (int32 seed);
+                                    HashTable (int32_t seed);
 
-                int                 operator() (int32 i1, int32 i2, int32 i3) const
+                int                 operator() (int32_t i1, int32_t i2, int32_t i3) const
                                     {
                                         return value[value[value[i1%256]^(i2%256)]^(i3%256)];
                                     }
@@ -32,9 +32,9 @@ private:
         class VecTable
         {
         public:
-                jeFloat             x[256], y[256], z[256], o[256];
+                float             x[256], y[256], z[256], o[256];
 
-                                    VecTable (int32 seed);
+                                    VecTable (int32_t seed);
         };
 
 static  const HashTable             hTable;
@@ -42,13 +42,13 @@ static  const VecTable              vTable;
 static  const jeVec3d                bigvect;
 
 public:
-        jeFloat                     NoiseAt (const jeVec3d &) const;
+        float                     NoiseAt (const jeVec3d &) const;
         jeVec3d                     DNoiseAt (const jeVec3d &) const;
 
-        jeFloat                     fBm (jeVec3d, jeFloat, jeFloat, uint32) const;
-        jeVec3d                     DfBm (jeVec3d, jeFloat, jeFloat, uint32) const;
+        float                     fBm (jeVec3d, float, float, uint32_t) const;
+        jeVec3d                     DfBm (jeVec3d, float, float, uint32_t) const;
 
-        jeFloat                     Turbulence (jeVec3d, jeFloat, jeFloat, uint32) const;
+        float                     Turbulence (jeVec3d, float, float, uint32_t) const;
 };
 
 class Noise2
@@ -57,31 +57,31 @@ private:
         class HashTable
         {
         private:
-                uint32              value[256];
+                uint32_t              value[256];
         public:
-                                    HashTable (int32 seed);
+                                    HashTable (int32_t seed);
 
-                int                 operator() (int32 i1, int32 i2) const
+                int                 operator() (int32_t i1, int32_t i2) const
                                     { return value[value[i1%256]^(i2%256)]; }
         };
 
         class VecTable
         {
         public:
-                jeFloat             x[256], y[256], o[256];
+                float             x[256], y[256], o[256];
 
-                                    VecTable (int32 seed);
+                                    VecTable (int32_t seed);
         };
 
 static  const HashTable             hTable;
 static  const VecTable              vTable;
 
 public:
-        jeFloat                     NoiseAt (jeFloat, jeFloat) const;
+        float                     NoiseAt (float, float) const;
 
-        jeFloat                     fBm (jeFloat, jeFloat, jeFloat, jeFloat, uint32) const;
+        float                     fBm (float, float, float, float, uint32_t) const;
 
-        jeFloat                     Turbulence (jeFloat, jeFloat, jeFloat, jeFloat, uint32) const;
+        float                     Turbulence (float, float, float, float, uint32_t) const;
 };
 
 #endif

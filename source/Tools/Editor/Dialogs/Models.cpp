@@ -245,7 +245,7 @@ HTREEITEM CModel::GetObjectItem( CTreeCtrl *pList, Object *pObject )
 	HTREEITEM hObjectItem;
 	Object *pListObject;
 	Model  *pModel;
-	int32 Kind;
+	int32_t Kind;
 	
 	ASSERT( pObject );
 	ASSERT( pList );
@@ -519,7 +519,7 @@ jeBoolean CModel::SelectCB(Object *pObject, void *lParam)
 {
 	HTREEITEM hObjectItem;
 	CTreeCtrlEx	*pList = (CTreeCtrlEx	*)lParam;
-	int32 Kind;
+	int32_t Kind;
 	
 	ASSERT( pObject );
 	ASSERT( pList );

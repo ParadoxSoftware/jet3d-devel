@@ -78,7 +78,7 @@ JETAPI void JETCC jeMemAllocInfo_FileReport(const char *FName, const char *DumpF
 //		FreedMemoryReport	:	JE_TRUE  = report freed   pointers
 //								JE_FALSE = report current pointers
 
-JETAPI uint32 JETCC jeMemAllocInfo_GetFlags();
+JETAPI uint32_t JETCC jeMemAllocInfo_GetFlags();
 //	Get current flags
 
 #else

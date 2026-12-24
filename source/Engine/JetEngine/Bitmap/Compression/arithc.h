@@ -32,12 +32,12 @@
  */
 
 typedef struct {
-	uint32 code,range,queue;
-	uint8 * outPtr;
+	uint32_t code,range,queue;
+	uint8_t * outPtr;
 
-	uint32 probMax,probMaxSafe;
-	uint8 * outBuf;
-	uint32 overflow_bytes;	// encoder only
+	uint32_t probMax,probMaxSafe;
+	uint8_t * outBuf;
+	uint32_t overflow_bytes;	// encoder only
 } arithInfo;
 
 #define ARITHCC	__fastcall
@@ -47,34 +47,34 @@ typedef struct {
 extern arithInfo * arithInit(void);
 extern void arithFree(arithInfo * ari);
 
-extern void arithEncodeInit(arithInfo * ari,uint8 *outBuf);
-extern void ARITHCC arithEncode(arithInfo * ari,uint32 low,uint32 high,uint32 totrange);
-extern uint32 arithEncodeDone(arithInfo * ari);
+extern void arithEncodeInit(arithInfo * ari,uint8_t *outBuf);
+extern void ARITHCC arithEncode(arithInfo * ari,uint32_t low,uint32_t high,uint32_t totrange);
+extern uint32_t arithEncodeDone(arithInfo * ari);
 
-extern void arithDecodeInit(arithInfo * ari,uint8 *outBuf);
-extern uint32 ARITHCC arithGet(arithInfo * ari,uint32 tot);
-extern void ARITHCC arithDecode(arithInfo * ari,uint32 low,uint32 high,uint32 totrange);
+extern void arithDecodeInit(arithInfo * ari,uint8_t *outBuf);
+extern uint32_t ARITHCC arithGet(arithInfo * ari,uint32_t tot);
+extern void ARITHCC arithDecode(arithInfo * ari,uint32_t low,uint32_t high,uint32_t totrange);
 extern void arithDecodeDone(arithInfo * ari);
 
-extern void arithEncodeReInit(arithInfo * ari,uint8 *outBuf);	// for resuming after a flush
-extern void arithDecodeReInit(arithInfo * ari,uint8 *outBuf);	// for resuming after a flush
+extern void arithEncodeReInit(arithInfo * ari,uint8_t *outBuf);	// for resuming after a flush
+extern void arithDecodeReInit(arithInfo * ari,uint8_t *outBuf);	// for resuming after a flush
 
-extern void		arithEncByteRaw(arithInfo * ari,uint32 byte);
-extern uint32   arithDecByteRaw(arithInfo * ari);
+extern void		arithEncByteRaw(arithInfo * ari,uint32_t byte);
+extern uint32_t   arithDecByteRaw(arithInfo * ari);
 
 // these are deprecated:
-extern void arithEncBit(arithInfo * ari,uint32 p0,uint32 pt,jeBoolean bit);
-extern jeBoolean arithDecBit(arithInfo * ari,uint32 p0,uint32 pt);
-extern void arithModelEncBit(arithInfo * ari,uint32 *p0,uint32 *pt,jeBoolean bit);
-extern jeBoolean arithModelDecBit(arithInfo * ari,uint32 *p0,uint32 *pt);
+extern void arithEncBit(arithInfo * ari,uint32_t p0,uint32_t pt,jeBoolean bit);
+extern jeBoolean arithDecBit(arithInfo * ari,uint32_t p0,uint32_t pt);
+extern void arithModelEncBit(arithInfo * ari,uint32_t *p0,uint32_t *pt,jeBoolean bit);
+extern jeBoolean arithModelDecBit(arithInfo * ari,uint32_t *p0,uint32_t *pt);
 
 extern void ARITHCC arithEncBitRaw(arithInfo * ari,jeBoolean bit);
 extern jeBoolean ARITHCC arithDecBitRaw(arithInfo * ari);
 
-extern uint32 arithTellEncPos(arithInfo * ari);
-extern uint32 arithTellDecPos(arithInfo * ari);
+extern uint32_t arithTellEncPos(arithInfo * ari);
+extern uint32_t arithTellDecPos(arithInfo * ari);
 
-extern uint32 arithEncodeFlush(arithInfo * ari);
-extern void arithDecodeRestart(arithInfo * ari,uint32 pos);
+extern uint32_t arithEncodeFlush(arithInfo * ari);
+extern void arithDecodeRestart(arithInfo * ari,uint32_t pos);
 
 #endif // arithc

@@ -42,16 +42,16 @@ protected:
 	~jeImage() = delete;
 
 public:
-	virtual jeBoolean Create(int32 Width, int32 Height, int32 BPP) = 0;
+	virtual jeBoolean Create(int32_t Width, int32_t Height, int32_t BPP) = 0;
 	virtual void Destroy() = 0;
 
-	virtual const int32 GetWidth() const = 0;
-	virtual const int32 GetHeight() const = 0;
-	virtual const int32 GetBPP() const = 0;
-	virtual const int32 GetImageSize() const = 0;
+	virtual const int32_t GetWidth() const = 0;
+	virtual const int32_t GetHeight() const = 0;
+	virtual const int32_t GetBPP() const = 0;
+	virtual const int32_t GetImageSize() const = 0;
 	
-	virtual void SetBits(uint8 *pBits) = 0;
-	virtual uint8 * GetBits() = 0;
+	virtual void SetBits(uint8_t *pBits) = 0;
+	virtual uint8_t * GetBits() = 0;
 
 	virtual void SetTextureHandle(jeTexture *Texture) = 0;
 	virtual jeTexture * GetTextureHandle() = 0;

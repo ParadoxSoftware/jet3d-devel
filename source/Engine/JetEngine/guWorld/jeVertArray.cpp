@@ -44,13 +44,13 @@
 //=======================================================================================
 typedef struct jeVertArray_Vert
 {
-	uint8					RefCount;	// Max of 255 shared verts in any one spot!!!
+	uint8_t					RefCount;	// Max of 255 shared verts in any one spot!!!
 	jeVec3d					Vert;
 } jeVertArray_Vert;
 
 typedef struct jeVertArray
 {
-	uint16				RefCount;
+	uint16_t				RefCount;
 
 	jeVertArray_Index	ActiveVerts;		// Total active verts
 	jeVertArray_Index	MaxVerts;			// Vert array size
@@ -68,7 +68,7 @@ static jeVertArray_Vert *jeVertArray_Extend(jeVertArray *Array);
 //=======================================================================================
 //	jeVertArray_Create
 //=======================================================================================
-JETAPI jeVertArray * JETCC jeVertArray_Create(int32 StartVerts)
+JETAPI jeVertArray * JETCC jeVertArray_Create(int32_t StartVerts)
 {
 	jeVertArray		*VArray;
 
@@ -265,7 +265,7 @@ JETAPI jeBoolean JETCC jeVertArray_IsValid(const jeVertArray *VArray)
 //=======================================================================================
 jeVertArray_Vert * jeVertArray_Extend(jeVertArray *Array)
 {
-	uint32				NewSize;
+	uint32_t				NewSize;
 	jeVertArray_Vert	*v;
 
 	if (Array->MaxVerts >= JE_VERTARRAY_MAX_VERTS)
@@ -317,7 +317,7 @@ JETAPI jeVertArray_Index JETCC jeVertArray_AddVert(jeVertArray *Array, const jeV
 	}
 	else 
 	{
-		int32				i;
+		int32_t				i;
 		jeVertArray_Vert	*VEnd;
 
 		VEnd = &Array->Verts[Array->MaxVerts];
@@ -351,7 +351,7 @@ JETAPI jeVertArray_Index JETCC jeVertArray_AddVert(jeVertArray *Array, const jeV
 JETAPI jeVertArray_Index JETCC jeVertArray_ShareVert(jeVertArray *Array, const jeVec3d *Vert)
 {
 	jeVertArray_Vert	*pVert;
-	int32				i;
+	int32_t				i;
 
 	for (pVert = Array->Verts, i=0; i< Array->MaxVerts; i++, pVert++)
 	{
@@ -456,7 +456,7 @@ JETAPI const jeVec3d * JETCC jeVertArray_GetVertByIndex(const jeVertArray *VArra
 //=======================================================================================
 //	jeVertArray_GetMaxIndex
 //=======================================================================================
-JETAPI int16 JETCC jeVertArray_GetMaxIndex( const jeVertArray *VArray )
+JETAPI int16_t JETCC jeVertArray_GetMaxIndex( const jeVertArray *VArray )
 {
 	assert(jeVertArray_IsValid(VArray) == JE_TRUE);
 	return( VArray->ActiveVerts );
@@ -468,7 +468,7 @@ JETAPI int16 JETCC jeVertArray_GetMaxIndex( const jeVertArray *VArray )
 #define	HASH_SIZE2		HASH_SIZE*HASH_SIZE			// Squared(HASH_SIZE)
 #define HASH_SHIFT		8							// Log2(HASH_SIZE)+1
 
-#define HASH_ELEMENT(x)	((HASH_SIZE2 + (int32)((x) + 0.5f)) >> HASH_SHIFT)
+#define HASH_ELEMENT(x)	((HASH_SIZE2 + (int32_t)((x) + 0.5f)) >> HASH_SHIFT)
 
 typedef struct jeVertArray_Optimizer
 {	
@@ -482,9 +482,9 @@ typedef struct jeVertArray_Optimizer
 //=====================================================================================
 //	GetHashKeyFromVert
 //=====================================================================================
-static int32 GetHashKeyFromVert(jeVec3d *Vert)
+static int32_t GetHashKeyFromVert(jeVec3d *Vert)
 {
-	int32	x, y;
+	int32_t	x, y;
 
 	x = HASH_ELEMENT(Vert->X);
 	y = HASH_ELEMENT(Vert->Z);
@@ -499,20 +499,20 @@ static int32 GetHashKeyFromVert(jeVec3d *Vert)
 //=====================================================================================
 //	WeldVert
 //=====================================================================================
-static jeVertArray_Index WeldVert(jeVertArray *Array, jeVertArray_Optimizer *Optimizer, jeVertArray_Vert *Verts, int32 *NumVerts, jeVec3d *Vert)
+static jeVertArray_Index WeldVert(jeVertArray *Array, jeVertArray_Optimizer *Optimizer, jeVertArray_Vert *Verts, int32_t *NumVerts, jeVec3d *Vert)
 {
 	jeVertArray_Index		i;
-	int32					h;
+	int32_t					h;
 
 	// Snap the vert
 	for (h=0; h<3; h++)
 	{
-		int32	FVert;
+		int32_t	FVert;
 
-		FVert = (int32)(jeVec3d_GetElement(Vert, h)+0.5f);
+		FVert = (int32_t)(jeVec3d_GetElement(Vert, h)+0.5f);
 
 		if (fabs(jeVec3d_GetElement(Vert, h) - FVert) < INTEGRAL_EPSILON)
-			jeVec3d_SetElement(Vert, h, (jeFloat)FVert);
+			jeVec3d_SetElement(Vert, h, (float)FVert);
 	}
 
 	// Get the HashKey
@@ -554,7 +554,7 @@ static jeVertArray_Index WeldVert(jeVertArray *Array, jeVertArray_Optimizer *Opt
 static jeBoolean BuildOptimizedIndexList(jeVertArray *Array, jeVertArray_Optimizer *Optimizer)
 {
 	jeVertArray_Vert	*OptimizedVerts, *pVert;
-	int32				NumVerts, i;
+	int32_t				NumVerts, i;
 	
 	// Build a new vert array, where everything vert is welded
 	OptimizedVerts = JE_RAM_ALLOCATE_ARRAY(jeVertArray_Vert, Array->ActiveVerts);
@@ -609,7 +609,7 @@ static jeBoolean BuildOptimizedIndexList(jeVertArray *Array, jeVertArray_Optimiz
 JETAPI jeVertArray_Optimizer * JETCC jeVertArray_CreateOptimizer(jeVertArray *Array)
 {
 	jeVertArray_Optimizer	*Optimizer;
-	int32					i;
+	int32_t					i;
 
 	assert(jeVertArray_IsValid(Array) == JE_TRUE);
 
@@ -701,10 +701,10 @@ JETAPI jeVertArray_Index JETCC jeVertArray_GetOptimizedIndex(jeVertArray *Array,
 //=======================================================================================
 //	jeVertArray_GetEdgeVerts
 //=======================================================================================
-JETAPI jeBoolean JETCC jeVertArray_GetEdgeVerts(jeVertArray_Optimizer *Optimizer, const jeVec3d *v1, const jeVec3d *v2, jeVertArray_Index *EdgeVerts, int32 *NumEdgeVerts, int32 MaxEdgeVerts)
+JETAPI jeBoolean JETCC jeVertArray_GetEdgeVerts(jeVertArray_Optimizer *Optimizer, const jeVec3d *v1, const jeVec3d *v2, jeVertArray_Index *EdgeVerts, int32_t *NumEdgeVerts, int32_t MaxEdgeVerts)
 {
-	int32				x1, y1, x2, y2;
-	int32				t, x, y;
+	int32_t				x1, y1, x2, y2;
+	int32_t				t, x, y;
 
 	x1 = HASH_ELEMENT(v1->X);
 	y1 = HASH_ELEMENT(v1->Z);

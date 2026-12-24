@@ -45,7 +45,7 @@ void			LightList_Destroy( LightList **ppList ) ;
 // ACCESSORS
 Light *			LightList_GetFirst( LightList * pLightList, LightIterator	*pBI );
 Light *			LightList_GetNext( LightList * pLightList, LightIterator	*pBI );
-int32			LightList_GetNumItems( const LightList * pList ) ;
+int32_t			LightList_GetNumItems( const LightList * pList ) ;
 LightIterator	LightList_Find( LightList * pList, Light * pLight ) ;
 
 // MODIFIERS
@@ -55,7 +55,7 @@ void				LightList_Remove( LightList * pList, Light * pLight ) ;
 void				LightList_DeleteLight( LightList * pList, Light * pLight ) ;
 
 // ENUMERATION
-int32				LightList_EnumLights( LightList * pList, void * pVoid, LightListCB Callback ) ;
+int32_t				LightList_EnumLights( LightList * pList, void * pVoid, LightListCB Callback ) ;
 
 // FILE HANDLING
 jeBoolean			LightList_WriteToFile( LightList * pList, jeVFile * pF, jePtrMgr * pPtrMgr ) ;

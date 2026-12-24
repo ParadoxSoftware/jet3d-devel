@@ -29,7 +29,7 @@ typedef struct {
 } RGB;
 #pragma pack()
 
-extern jeBoolean sortPal(int size,uint8 *rgb_colors, int *permutation,int *usage,int flags);
+extern jeBoolean sortPal(int size,uint8_t *rgb_colors, int *permutation,int *usage,int flags);
 
 #define SORTPAL_FAST  		0
 #define SORTPAL_LAZY  		1
@@ -48,8 +48,8 @@ typedef struct _palNode {
 	int d_next;
 } palNode;
 
-extern palNode * initPal(uint8 * rgb_colors,int size);
-extern jeBoolean readOutPal(palNode *start_node,int size,uint8 *rgb_colors,int *permutation);
+extern palNode * initPal(uint8_t * rgb_colors,int size);
+extern jeBoolean readOutPal(palNode *start_node,int size,uint8_t *rgb_colors,int *permutation);
 
 extern void greedySort(palNode *start_node,palNode *nodes,int size,int *usage);
 extern void lazySort(palNode *start_node,palNode *nodes,int size,int *usage);
@@ -83,7 +83,7 @@ extern void restoreRGB(palNode *n);
 #define node_distance(x,y) sqrt(node_distance_sqr(x,y))
 #else
 #ifdef SQR_MEASURE
-#define node_distance(x,y) (uint32)min(square(node_distance_sqr(x,y)),(1<<24))
+#define node_distance(x,y) (uint32_t)min(square(node_distance_sqr(x,y)),(1<<24))
 #else
 #define node_distance(x,y) node_distance_sqr(x,y)
 #endif //  SQR MEASURE

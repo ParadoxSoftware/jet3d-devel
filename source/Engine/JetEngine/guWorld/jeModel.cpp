@@ -47,9 +47,9 @@
 
 typedef struct jeModel
 {
-	int32					RefCount;
+	int32_t					RefCount;
 
-	uint16					Flags;
+	uint16_t					Flags;
 
 	// The model creates these arrays...
 	jeBSP					*BSPTree;		// BSPTree for this model
@@ -229,7 +229,7 @@ JETAPI jeBoolean JETCC jeModel_WriteToFile(const jeModel *Model, jeVFile *VFile,
 {
 	if (PtrMgr)
 	{
-		uint32		Count;
+		uint32_t		Count;
 
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void*)Model, &Count))
 			return JE_FALSE;
@@ -474,7 +474,7 @@ JETAPI jeBoolean JETCC jeModel_RemoveObject(jeModel *Model, jeObject *Object)
 //=======================================================================================
 //	jeModel_RebuildightsFromPoint
 //=======================================================================================
-JETAPI jeBoolean JETCC jeModel_RebuildLightsFromPoint(jeModel *Model, const jeVec3d *Pos, jeFloat Radius)
+JETAPI jeBoolean JETCC jeModel_RebuildLightsFromPoint(jeModel *Model, const jeVec3d *Pos, float Radius)
 {
 	assert(Model);
 	assert(Pos);
@@ -721,8 +721,8 @@ JETAPI const jeXForm3d * JETCC jeModel_GetXForm(jeModel *Model )
 //========================================================================================
 static jeBoolean jeModel_WriteHeader(const jeModel *Model, jeVFile *VFile)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(Model);
 	assert(VFile);
@@ -759,8 +759,8 @@ static jeBoolean jeModel_WriteHeader(const jeModel *Model, jeVFile *VFile)
 //========================================================================================
 static jeBoolean jeModel_ReadHeader(jeModel *Model, jeVFile *VFile)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(Model);
 	assert(VFile);

@@ -84,8 +84,8 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 private:
-	jeFloat Increment( jeFloat fCur, jeFloat fMin, jeFloat fMax, jeFloat fInc, jeBoolean bDown );
-	void FillFields( jeFaceInfo * pFaceInfo, int32 BlankFieldFlag );
+	float Increment( float fCur, float fMin, float fMax, float fInc, jeBoolean bDown );
+	void FillFields( jeFaceInfo * pFaceInfo, int32_t BlankFieldFlag );
 };
 
 //{{AFX_INSERT_LOCATION}}

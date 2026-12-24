@@ -36,10 +36,10 @@ __inline DWORD FtoDW(FLOAT f) { return *((DWORD*)&f); }
 //	Log2
 //	Return the log of a size
 //=====================================================================================
-/*static uint32 Log2(uint32 P2)
+/*static uint32_t Log2(uint32_t P2)
 {
-	uint32		p = 0;
-	int32		i = 0;
+	uint32_t		p = 0;
+	int32_t		i = 0;
 	
 	for (i = P2; i > 0; i>>=1)
 		p++;
@@ -47,7 +47,7 @@ __inline DWORD FtoDW(FLOAT f) { return *((DWORD*)&f); }
 	return (p-1);
 }*/
 
-static int Log2(uint32 n) {
+static int Log2(uint32_t n) {
 
   int pos = 0;
 
@@ -64,7 +64,7 @@ static int Log2(uint32 n) {
 //	SnapToPower2
 //	Snaps a number to a power of 2
 //=====================================================================================
-static int32 SnapToPower2(int32 Width)
+static int32_t SnapToPower2(int32_t Width)
 {
 		 if (Width <= 1) return 1;
 	else if (Width <= 2) return 2;
@@ -85,9 +85,9 @@ static int32 SnapToPower2(int32 Width)
 //=====================================================================================
 //	Return the max log of a (power of 2) width and height
 //=====================================================================================
-static int32 GetLog(int32 Width, int32 Height)
+static int32_t GetLog(int32_t Width, int32_t Height)
 {
-	int32	LWidth = SnapToPower2(max(Width, Height));
+	int32_t	LWidth = SnapToPower2(max(Width, Height));
 	
 	return Log2(LWidth);
 }
@@ -95,13 +95,13 @@ static int32 GetLog(int32 Width, int32 Height)
 //=====================================================================================
 //	FillLMapSurface
 //=====================================================================================
-static void FillLMapSurface(jeTLVertex *Pnts,int32 NumPoints,jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum)
+static void FillLMapSurface(jeTLVertex *Pnts,int32_t NumPoints,jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum)
 {
 	U16					*pTempBits,*pTempBits2;
-	int32				w, h, Width, Height, Size;
+	int32_t				w, h, Width, Height, Size;
 	U8					*pBitPtr;
 	RGB_LUT				*Lut;
-	int32				Extra;
+	int32_t				Extra;
 	//U8					PrevR,PrevG,PrevB;
 
 	pBitPtr = (U8*)Info->RGBLight[LNum];
@@ -144,13 +144,13 @@ static void FillLMapSurface(jeTLVertex *Pnts,int32 NumPoints,jeTexture *THandle,
 //====================================================================================
 //	PrepPolyVerts
 //====================================================================================
-static jeBoolean PrepPolyVerts(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers,void *LMapCBContext)
+static jeBoolean PrepPolyVerts(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers,void *LMapCBContext)
 {
 	float			InvScale, u, v;
 	float			ShiftU, ShiftV, ScaleU, ScaleV;
 	jeTLVertex		*TempVerts,*pTVerts, *pVerts;
 	//float			du, dv, dx, dy, MipScale;
-	int32			j;
+	int32_t			j;
 //	D3DSURFACE_DESC				desc;
 
 	float				InvScale2, ShiftU2, ShiftV2;
@@ -311,7 +311,7 @@ void PolyCache::Shutdown()
 	m_StencilCache.clear();
 }
 
-jeBoolean PolyCache::AddMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+jeBoolean PolyCache::AddMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 {
 	HRESULT							hres;
 	PolyVert						*verts = NULL, *data = NULL;
@@ -342,7 +342,7 @@ jeBoolean PolyCache::AddMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDr
 		return JE_FALSE;
 	}
 
-	for (int32 i = 0; i < NumPoints; i++)
+	for (int32_t i = 0; i < NumPoints; i++)
 	{
 		float					zrecip;
 
@@ -401,7 +401,7 @@ jeBoolean PolyCache::AddMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDr
 	return JE_TRUE;
 }
 
-jeBoolean PolyCache::AddGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags)
+jeBoolean PolyCache::AddGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags)
 {	
 	HRESULT							hres;
 	PolyVert						*verts = NULL, *data = NULL;
@@ -432,7 +432,7 @@ jeBoolean PolyCache::AddGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Fl
 		return JE_FALSE;
 	}
 
-	for (int32 i = 0; i < NumPoints; i++)
+	for (int32_t i = 0; i < NumPoints; i++)
 	{
 		float					zrecip;
 
@@ -486,7 +486,7 @@ jeBoolean PolyCache::AddGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Fl
 	return JE_TRUE;
 }
 
-jeBoolean PolyCache::AddWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags)
+jeBoolean PolyCache::AddWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags)
 {
 	HRESULT							hres;
 	PolyCacheEntry					*p = NULL;
@@ -537,7 +537,7 @@ jeBoolean PolyCache::AddWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_L
 		return JE_FALSE;
 	}
 
-	for (int32 j = 0; j < NumPoints; j++)
+	for (int32_t j = 0; j < NumPoints; j++)
 	{
 		float						zrecip;
 
@@ -596,7 +596,7 @@ jeBoolean PolyCache::AddWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_L
 jeBoolean PolyCache::FlushWorldCache()
 {
 	HRESULT hres = S_OK;
-	int32 previd = -1;
+	int32_t previd = -1;
 	D3DMATERIAL9 mat;
 
 	mat.Diffuse.r = 1.0f;
@@ -677,7 +677,7 @@ jeBoolean PolyCache::FlushWorldCache()
 jeBoolean PolyCache::FlushMiscCache()
 {
 	HRESULT hres = S_OK;
-	int32 previd = -1;
+	int32_t previd = -1;
 	D3DMATERIAL9 mat;
 
 	mat.Diffuse.r = 1.0f;
@@ -829,10 +829,10 @@ jeBoolean PolyCache::Flush()
 	return JE_TRUE;
 }
 
-uint32 PolyCache::AddStaticBuffer(jeHWVertex *Points, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+uint32_t PolyCache::AddStaticBuffer(jeHWVertex *Points, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 {
 	HRESULT								hres;
-	uint32								currIndex;
+	uint32_t								currIndex;
 	void								*data = NULL;
 	StaticBuffer						*buffer = NULL;
 
@@ -858,14 +858,14 @@ uint32 PolyCache::AddStaticBuffer(jeHWVertex *Points, int32 NumPoints, jeRDriver
 
 		if (i >= m_StaticBuffers.size())
 		{
-			currIndex = (uint32)m_StaticBuffers.size();
+			currIndex = (uint32_t)m_StaticBuffers.size();
 			m_StaticBuffers.resize(m_StaticBuffers.size() + 1);
 			buffer = &m_StaticBuffers[currIndex];
 		}
 	}
 	else
 	{
-		currIndex = (uint32)m_StaticBuffers.size();
+		currIndex = (uint32_t)m_StaticBuffers.size();
 		m_StaticBuffers.resize(m_StaticBuffers.size() + 1);
 		buffer = &m_StaticBuffers[currIndex];
 	}
@@ -909,12 +909,12 @@ uint32 PolyCache::AddStaticBuffer(jeHWVertex *Points, int32 NumPoints, jeRDriver
 	}
 
 	buffer->Flags = Flags;
-	return (uint32)m_StaticBuffers.size();
+	return (uint32_t)m_StaticBuffers.size();
 }
 
-jeBoolean PolyCache::RemoveStaticBuffer(uint32 id)
+jeBoolean PolyCache::RemoveStaticBuffer(uint32_t id)
 {
-	uint32							actual_id = id - 1;
+	uint32_t							actual_id = id - 1;
 
 	if (LOG_LEVEL > 1)
 		LOG("Function Call:  PolyCache::RemoveStaticBuffer()");
@@ -934,9 +934,9 @@ jeBoolean PolyCache::RemoveStaticBuffer(uint32 id)
 	return JE_TRUE;
 }
 
-jeBoolean PolyCache::RenderStaticBuffer(uint32 id, int32 StartVertex, int32 NumPolys, jeXForm3d *XForm)
+jeBoolean PolyCache::RenderStaticBuffer(uint32_t id, int32_t StartVertex, int32_t NumPolys, jeXForm3d *XForm)
 {
-	uint32							actual_id = id - 1;
+	uint32_t							actual_id = id - 1;
 	HRESULT							hres;
 
 	if (LOG_LEVEL > 1)
@@ -1014,7 +1014,7 @@ jeBoolean PolyCache::RenderStaticBuffer(uint32 id, int32 StartVertex, int32 NumP
 	return JE_TRUE;
 }
 
-jeBoolean PolyCache::SetTexture(int32 Stage, jeTexture *Texture)
+jeBoolean PolyCache::SetTexture(int32_t Stage, jeTexture *Texture)
 {
 	if (m_TextureStages[Stage] == Texture)
 		return JE_TRUE;
@@ -1026,7 +1026,7 @@ jeBoolean PolyCache::SetTexture(int32 Stage, jeTexture *Texture)
 	return JE_TRUE;
 }
 
-void PolyCache::SetFilterType(uint32 FilterType)
+void PolyCache::SetFilterType(uint32_t FilterType)
 {
 	if (m_OldFilterType == FilterType)
 		return;
@@ -1087,7 +1087,7 @@ void PolyCache::EnableAlpha(jeBoolean Enable)
 	m_bOldAlphaEnable = Enable;
 }
 
-void PolyCache::SetTexWrap(int32 Stage, jeBoolean bWrap)
+void PolyCache::SetTexWrap(int32_t Stage, jeBoolean bWrap)
 {
 	if (m_bOldTexWrap[Stage] == bWrap)
 		return;

@@ -25,10 +25,10 @@
 
 typedef struct lzaDecoder lzaDecoder;
 
-extern void lzaEncode(uint8 *rawArray,uint32 rawLen,uint8 **compArrayPtr,uint32 * compLenPtr);
+extern void lzaEncode(uint8_t *rawArray,uint32_t rawLen,uint8_t **compArrayPtr,uint32_t * compLenPtr);
 
-extern lzaDecoder * lzaDecoder_Create(uint8 *compArray,uint32 TotCompLen,uint32 CurCompLen,uint8 * rawArray,int rawLen);
-extern jeBoolean	lzaDecoder_Extend(lzaDecoder * Stream,uint32 AddCompLen,uint32 * pCurAvailable);
+extern lzaDecoder * lzaDecoder_Create(uint8_t *compArray,uint32_t TotCompLen,uint32_t CurCompLen,uint8_t * rawArray,int rawLen);
+extern jeBoolean	lzaDecoder_Extend(lzaDecoder * Stream,uint32_t AddCompLen,uint32_t * pCurAvailable);
 extern void			lzaDecoder_Destroy(lzaDecoder ** pStream);
 
 /*******

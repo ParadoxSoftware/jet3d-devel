@@ -130,7 +130,7 @@ void	DirTree_Destroy(DirTree *Tree)
 typedef	struct	DirTree_Header
 {
 	unsigned long	Signature;
-	uint32	ArchaicIgnored;
+	uint32_t	ArchaicIgnored;
 }	DirTree_Header;
 
 static	jeBoolean	WriteTree(const DirTree *Tree, jeVFile *File)
@@ -311,7 +311,7 @@ jeBoolean DirTree_GetSize(const DirTree *Tree, long *Size)
 	return JE_TRUE;
 }
 
-jeBoolean DirTree_OpenFile(DirTree * Tree,uint32 OpenFlags)
+jeBoolean DirTree_OpenFile(DirTree * Tree,uint32_t OpenFlags)
 {
 	assert(Tree);
 

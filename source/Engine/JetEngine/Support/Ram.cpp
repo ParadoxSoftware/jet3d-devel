@@ -44,12 +44,12 @@ using namespace std;
 class CMemBlockInfo
 {
     char   m_szFileName[RAM_BLK_MAX_FILENAME]; // just to prevent small rapid memory allocation
-    int32  m_iLine;
-    int32  m_iSize;
+    int32_t  m_iLine;
+    int32_t  m_iSize;
     DWORD  m_dwAddress;
 
 public:
-    CMemBlockInfo( const char* lpszFile, int32 iLine, int32 iSize, DWORD dwAddress )
+    CMemBlockInfo( const char* lpszFile, int32_t iLine, int32_t iSize, DWORD dwAddress )
     {
         size_t iLen = strlen( lpszFile );
         if( iLen > RAM_BLK_MAX_FILENAME-1 )
@@ -83,8 +83,8 @@ public:
     ~CMemBlockInfo() { ; }
 
     inline const char* GetFileName() const { return m_szFileName; }
-    inline int32       GetLine() const { return m_iLine; }
-    inline int32       GetSize() const { return m_iSize; }
+    inline int32_t       GetLine() const { return m_iLine; }
+    inline int32_t       GetSize() const { return m_iSize; }
     inline DWORD       GetAddress() const { return m_dwAddress; }
 };
 
@@ -136,17 +136,17 @@ public:
 
     //////////////////////////////////////////////////////////////////////////
     // Release version doesn't do runtime checks!!!, also not need to lock here, since serialization is ON
-    inline void* Allocate( uint32 iSize )
+    inline void* Allocate( uint32_t iSize )
     {
         return HeapAlloc( m_hHeap, 0, iSize );
     }
 
-    inline void* AllocateClear( uint32 iSize )
+    inline void* AllocateClear( uint32_t iSize )
     {
         return HeapAlloc( m_hHeap, HEAP_ZERO_MEMORY, iSize );
     }
 
-    inline void* Realloc( void *pPtr, uint32 iNewSize )
+    inline void* Realloc( void *pPtr, uint32_t iNewSize )
     {
         return HeapReAlloc( m_hHeap, 0, pPtr, iNewSize );
     }
@@ -158,7 +158,7 @@ public:
 
     //////////////////////////////////////////////////////////////////////////
     // Debug version
-    void* DebugAllocate( uint32 iSize, const char* pFile, uint32 iLine )
+    void* DebugAllocate( uint32_t iSize, const char* pFile, uint32_t iLine )
     {
         CAutoLocker lock( this );
 
@@ -173,7 +173,7 @@ public:
         return p;
     }
 
-    void* DebugAllocateClear( uint32 iSize, const char* pFile, uint32 iLine )
+    void* DebugAllocateClear( uint32_t iSize, const char* pFile, uint32_t iLine )
     {
         CAutoLocker lock( this );
 
@@ -188,7 +188,7 @@ public:
         return p;
     }
 
-    void* DebugRealloc( void* pPtr, uint32 iSize, const char* pFile, uint32 iLine )
+    void* DebugRealloc( void* pPtr, uint32_t iSize, const char* pFile, uint32_t iLine )
     {
         CAutoLocker lock( this );
 
@@ -212,7 +212,7 @@ public:
         return p;
     }
 
-    void  DebugFree( void *pPtr, const char* pFile, uint32 iLine )
+    void  DebugFree( void *pPtr, const char* pFile, uint32_t iLine )
     {
         CAutoLocker lock( this );
 
@@ -273,19 +273,19 @@ static CJetRam g_Ram; // only 1 instance
 
 //////////////////////////////////////////////////////////////////////////
 // Release version
-JETAPI void * JETCC jeRam_Allocate( uint32 iSize )        // allocate memory
+JETAPI void * JETCC jeRam_Allocate( uint32_t iSize )        // allocate memory
 {
     CHECK_RELEASE();
     return g_Ram.Allocate( iSize );
 }
 
-JETAPI void * JETCC jeRam_AllocateClear( uint32 iSize )   // allocate the ram & clear it. (calloc)
+JETAPI void * JETCC jeRam_AllocateClear( uint32_t iSize )   // allocate the ram & clear it. (calloc)
 {
     CHECK_RELEASE();
     return g_Ram.AllocateClear( iSize );
 }
 
-JETAPI void * JETCC jeRam_Realloc( void *pPtr, uint32 iNewSize )
+JETAPI void * JETCC jeRam_Realloc( void *pPtr, uint32_t iNewSize )
 {
     CHECK_RELEASE();
     if( !pPtr )
@@ -302,21 +302,21 @@ JETAPI void   JETCC jeRam_Free( void *pPtr )              // Free an allocated m
 //////////////////////////////////////////////////////////////////////////
 // Debug version
 
-JETAPI void*  JETCC jeRam_DebugAllocate( uint32 iSize, const char* pFile, uint32 iLine )
+JETAPI void*  JETCC jeRam_DebugAllocate( uint32_t iSize, const char* pFile, uint32_t iLine )
 {
     assert(iSize); assert(pFile); assert(iLine);
 
     return g_Ram.DebugAllocate( iSize, pFile, iLine );
 }
 
-JETAPI void*  JETCC jeRam_DebugAllocateClear( uint32 iSize, const char* pFile, uint32 iLine )
+JETAPI void*  JETCC jeRam_DebugAllocateClear( uint32_t iSize, const char* pFile, uint32_t iLine )
 {
     assert(iSize); assert(pFile); assert(iLine);
 
     return g_Ram.DebugAllocateClear( iSize, pFile, iLine );
 }
 
-JETAPI void * JETCC jeRam_DebugRealloc( void* pPtr, uint32 iSize, const char* pFile, uint32 iLine )
+JETAPI void * JETCC jeRam_DebugRealloc( void* pPtr, uint32_t iSize, const char* pFile, uint32_t iLine )
 {
     assert(iSize); assert(pFile); assert(iLine);
     if( !pPtr )
@@ -324,7 +324,7 @@ JETAPI void * JETCC jeRam_DebugRealloc( void* pPtr, uint32 iSize, const char* pF
     return g_Ram.DebugRealloc( pPtr, iSize, pFile, iLine );
 }
 
-JETAPI void   JETCC jeRam_DebugFree( void *pPtr, const char* pFile, uint32 iLine )
+JETAPI void   JETCC jeRam_DebugFree( void *pPtr, const char* pFile, uint32_t iLine )
 {
     assert(pFile); assert(iLine);
     if( pPtr )

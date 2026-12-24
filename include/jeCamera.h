@@ -43,7 +43,7 @@ JETAPI jeCamera * JETCC jeCamera_Create(float fov, jeRect *Rect);
 	@class jeCamera jeCamera.h "include\jeCamera.h"
 	@brief Manages a view and projection matrix
 */
-class jeCamera : virtual public jeUnknown
+class jeCamera
 {
 protected:
 	virtual ~jeCamera()						{}
@@ -67,7 +67,7 @@ public:
 	virtual jeBoolean						SetFOV(float fov) = 0;
 	virtual float							GetFOV() = 0;
 
-	virtual jeBoolean						ScreenPointToWorld(int32 x, int32 y, jeVec3d *Result) = 0;
+	virtual jeBoolean						ScreenPointToWorld(int32_t x, int32_t y, jeVec3d *Result) = 0;
 };
 
 #endif

@@ -161,7 +161,7 @@ typedef struct QuadPoint
 	jeRGBA  Color;			// not used when tex-lighting and not dynamic lighting
 							// $$ if we got rid of the cool tesselation for dynamic lighting,
 							//	then we could get rid of this and just recompute the color on the fly
-	uint32  DLightFlags;	// only used while in the process of dynamic lighting
+	uint32_t  DLightFlags;	// only used while in the process of dynamic lighting
 							//	tracks which lights have touched us since when traversing by quad, 
 							//	you can touch each point repeatedly
 } QuadPoint;
@@ -171,12 +171,12 @@ struct Quad
 	LinkNode LN;	// must be at head
 	
 	// all the stuff that doesn't need a full 32 bits:
-	uint8 Active;
-	uint8 Position;
-	uint8 Pad;
-	uint8 Vis;
+	uint8_t Active;
+	uint8_t Position;
+	uint8_t Pad;
+	uint8_t Vis;
 
-	uint32 ClipFlags;	// necessary? can't put in on the stack when radixing...
+	uint32_t ClipFlags;	// necessary? can't put in on the stack when radixing...
 
 	// all precomputed:
 
@@ -208,11 +208,11 @@ struct QuadTri
 	QuadPoint * Points[3];
 };
 
-#define QUADTREE_SIGNATURE	((uint32)0xC0CAC01A)
+#define QUADTREE_SIGNATURE	((uint32_t)0xC0CAC01A)
 
 struct QuadTree
 {
-	uint32 Signature1;
+	uint32_t Signature1;
 
 	MemPool *	QuadPool;
 	MemPool *	VertexPool;
@@ -228,7 +228,7 @@ struct QuadTree
 	// config info:
 	int BaseDepth,MaxNumLeaves,MinError;
 
-	uint32 Signature2;
+	uint32_t Signature2;
 
 	int TexDim;
 	float XtoU,YtoV;
@@ -368,7 +368,7 @@ const Quad* Quad_GetEdgeNeighbor(const Quad* pQuad, ENodeEdge edge);
 Link * Quad_GetEdgeNeighborPoints(const Quad *pQuad,ENodeEdge edge,int *pNumPoints);	// use Link_Destroy() when you're done
 Link * Quad_GetEdgeNeighborQuads(const Quad *pQuad,ENodeEdge edge,int *pNumQuads);
 
-Quad * QuadTree_GetQuadAtXY(const QuadTree *QT,jeFloat X,jeFloat Y);
+Quad * QuadTree_GetQuadAtXY(const QuadTree *QT,float X,float Y);
 
 /*}{************ Vec3d Inlines **********/
 #define VEC_INLINE_CC __stdcall
@@ -747,12 +747,12 @@ QuadPoint *	Points = NULL;
 return QT;
 }
 
-void QuadTree_SetParameters(QuadTree * QT,uint32 BaseDepth,uint32 MaxLeaves,float MinError)
+void QuadTree_SetParameters(QuadTree * QT,uint32_t BaseDepth,uint32_t MaxLeaves,float MinError)
 {
 	if ( BaseDepth < 3 ) BaseDepth = 3;
 	QT->BaseDepth = BaseDepth;
 	QT->MaxNumLeaves = MaxLeaves; // based on PolysPerLeaf = 2
-	QT->MinError = jeFloat_ToInt(MinError * ERROR_MAX);
+	QT->MinError = JE_FLOAT_TO_INT(MinError * ERROR_MAX);
 }
 
 /*}{********* Setup Stuff ************/
@@ -907,18 +907,18 @@ float invsize = 1.0f / (size-1);
 		}
 		HMPtr += stride - size;
 	}
-	MaxErrZ2 = jeFloat_Sqrt(MaxErrZ2);
+	MaxErrZ2 = sqrtf(MaxErrZ2);
 	pQuad->ErrNormal = MaxErrZ2 * pQuad->Normal.Z;
 	pQuad->ErrNormal = JE_ABS(pQuad->ErrNormal);
 
 	// this isn't really right for the isotropic error..
 	
-	pQuad->ErrIsotropic = MaxErrZ2 * jeFloat_Sqrt( 1.0f - (pQuad->Normal.Z * pQuad->Normal.Z));
+	pQuad->ErrIsotropic = MaxErrZ2 * sqrtf( 1.0f - (pQuad->Normal.Z * pQuad->Normal.Z));
 
 /**
 	{
 	float ErrIsotropic1,ErrIsotropic2;
-	ErrIsotropic1 = MaxErrZ2 * jeFloat_Sqrt( 1.0f - (pQuad->Normal.Z * pQuad->Normal.Z));
+	ErrIsotropic1 = MaxErrZ2 * sqrtf( 1.0f - (pQuad->Normal.Z * pQuad->Normal.Z));
 	ErrIsotropic2 = MaxErrZ2 * pQuad->MaxSin2Normal;
 	pQuad->ErrIsotropic = max(ErrIsotropic1,ErrIsotropic2);
 	}
@@ -1362,8 +1362,8 @@ float lowu,lowv;
 		lowv = min(lowv,Verts[i].v);
 	}
 
-	lowu = jeFloat_RoundToInt(lowu + JE_EPSILON);
-	lowv = jeFloat_RoundToInt(lowv + JE_EPSILON);
+	lowu = roundf(lowu + JE_EPSILON);
+	lowv = roundf(lowv + JE_EPSILON);
 
 	while(nVerts--)
 	{
@@ -1379,17 +1379,17 @@ float lowu,lowv;
 int Quad_TexNum(Quad *pQuad)
 {
 int u,v;
-	u = jeFloat_ToInt((pQuad->Points[QUAD_SW]->World.X + pQuad->Points[QUAD_SE]->World.X)*0.5f*XtoU_g);
-	v = jeFloat_ToInt((pQuad->Points[QUAD_SW]->World.Y + pQuad->Points[QUAD_NW]->World.Y)*0.5f*YtoV_g);
+	u = JE_FLOAT_TO_INT((pQuad->Points[QUAD_SW]->World.X + pQuad->Points[QUAD_SE]->World.X)*0.5f*XtoU_g);
+	v = JE_FLOAT_TO_INT((pQuad->Points[QUAD_SW]->World.Y + pQuad->Points[QUAD_NW]->World.Y)*0.5f*YtoV_g);
 return (u + v * TexDim_g);
 }
 
 void Quad_RenderQuad(Quad *pQuad)
 {
-int32 nVerts;
-uint32 ClipFlags;
+int32_t nVerts;
+uint32_t ClipFlags;
 jeLVertex Verts1[MAX_CLIP_VERTS],Verts2[MAX_CLIP_VERTS],*pVerts1,*pVerts2;
-uint32 mask;
+uint32_t mask;
 jePlane * pPlane;
 
 	ClipFlags = pQuad->ClipFlags;
@@ -1489,11 +1489,11 @@ RenderNextQuadTri:
 
 void Quad_RenderQuadTri(Quad *pQuad,QuadPoint *v0,QuadPoint *v1,QuadPoint *v2)
 {
-int32 nVerts;
+int32_t nVerts;
 jeLVertex Verts1[MAX_CLIP_VERTS],Verts2[MAX_CLIP_VERTS],*pVerts1,*pVerts2;
-uint32 mask;
+uint32_t mask;
 jePlane * pPlane;
-uint32 ClipFlags;
+uint32_t ClipFlags;
 
 	ClipFlags = pQuad->ClipFlags;
 
@@ -1671,7 +1671,7 @@ int err;
 
 	dot *= (2.0f * ERROR_MAX / len); // divide by screen-space Z
 
-	err = jeFloat_ToInt(dot);
+	err = JE_FLOAT_TO_INT(dot);
 	err = min(err,ERROR_MAX);
 
 	REPORT( if ( err > ViewError_Max ) ViewError_Max = err );
@@ -1775,12 +1775,12 @@ Quad **ppLeaves;
 	RadixLN_AddTail(pRadix,(LinkNode *)*ppLeaves, Quad_ViewError(*ppLeaves) ); 
 }
 
-Vis Quad_VisFrustumBBox(jeFrustum *pFrustum,uint32 * pClipFlags, jeVec3d *pMin,jeVec3d *pMax)
+Vis Quad_VisFrustumBBox(jeFrustum *pFrustum,uint32_t * pClipFlags, jeVec3d *pMin,jeVec3d *pMax)
 {
 Vis vis;
-jeFloat Dist;
+float Dist;
 jePlane * Plane;
-uint32 ClipFlags,mask;
+uint32_t ClipFlags,mask;
 jeVec3d InclusionPoint,ExclusionPoint,*pNormal;
 
 	vis = VIS_FULL;
@@ -1963,7 +1963,7 @@ static const ENodeEdge EdgeOpposite[NUM_EDGES] = {
 	EDGE_S , EDGE_W, EDGE_N, EDGE_E 
 };
 
-void Quad_AddEdgePoints(const Quad * pQuad, ENodeEdge edge,Link * Points,int *pNumPoints, jeFloat low,jeFloat high)
+void Quad_AddEdgePoints(const Quad * pQuad, ENodeEdge edge,Link * Points,int *pNumPoints, float low,float high)
 {
 	if ( ! Quad_IsLeaf(pQuad) ) 
 	{
@@ -1973,7 +1973,7 @@ void Quad_AddEdgePoints(const Quad * pQuad, ENodeEdge edge,Link * Points,int *pN
 	else 
 	{
 	QuadPoint *pPoint;
-	jeFloat coord;
+	float coord;
 		pPoint = pQuad->Points[EdgePointPre[edge]];
 		switch(edge)
 		{
@@ -1997,7 +1997,7 @@ void Quad_AddEdgePoints(const Quad * pQuad, ENodeEdge edge,Link * Points,int *pN
 Link * Quad_GetEdgeNeighborPoints(const Quad *pQuad,ENodeEdge edge,int *pNumPoints)
 {
 Link * Points;
-jeFloat low,high;
+float low,high;
 
 	*pNumPoints = 0;
 
@@ -2050,7 +2050,7 @@ jeFloat low,high;
 return Points;
 }
 
-void Quad_AddEdgeQuads(const Quad * pQuad, ENodeEdge edge,Link * Quads,int *pNumQuads, jeFloat low,jeFloat high)
+void Quad_AddEdgeQuads(const Quad * pQuad, ENodeEdge edge,Link * Quads,int *pNumQuads, float low,float high)
 {
 	if ( ! Quad_IsLeaf(pQuad) ) 
 	{
@@ -2059,7 +2059,7 @@ void Quad_AddEdgeQuads(const Quad * pQuad, ENodeEdge edge,Link * Quads,int *pNum
 	}
 	else 
 	{
-	jeFloat coord1,coord2;
+	float coord1,coord2;
 	jeVec3d *pt1,*pt2;
 		pt1 = &(pQuad->Points[EdgePointPre[edge]]->World);
 		pt2 = &(pQuad->Points[EdgePointPost[edge]]->World);
@@ -2087,7 +2087,7 @@ void Quad_AddEdgeQuads(const Quad * pQuad, ENodeEdge edge,Link * Quads,int *pNum
 Link * Quad_GetEdgeNeighborQuads(const Quad *pQuad,ENodeEdge edge,int *pNumQuads)
 {
 Link * Quads;
-jeFloat low,high;
+float low,high;
 
 	*pNumQuads = 0;
 
@@ -2458,9 +2458,9 @@ Quad * pQuad;
 	TIMER_Q(LightDynamic_Clamp);
 }
 
-__inline jeBoolean JETCC PointInRectXY(const jeExtBox * BBox,const jeVec3d * V,jeFloat Radius)
+__inline jeBoolean JETCC PointInRectXY(const jeExtBox * BBox,const jeVec3d * V,float Radius)
 {
-jeFloat D;
+float D;
 
 	// <> all these ifs might be slower than some
 	//		more mathematical method
@@ -2528,7 +2528,7 @@ void GetPointClosestToRectXY(const jeExtBox * BBox,const jeVec3d * V,jeVec3d *pG
 	pGot->Y = JE_CLAMP(V->Y,BBox->Min.Y,BBox->Max.Y);
 }
 
-jeFloat DistanceSquaredToClosestXY(const jeExtBox * BBox,const jeVec3d * V)
+float DistanceSquaredToClosestXY(const jeExtBox * BBox,const jeVec3d * V)
 {
 float X,Y;
 	// this is really trival :
@@ -2621,7 +2621,7 @@ int i;
 jeBoolean ThreePointsAreColinearXY(jeVec3d *p0,jeVec3d *p1,jeVec3d *p2)
 {
 jeVec3d v0,v1;
-jeFloat Len;
+float Len;
 	jeVec3d_Subtract(p1,p0,&v0);
 	jeVec3d_Subtract(p2,p1,&v1);
 	v0.Z = v1.Z = 0.0f; // kill the Z's
@@ -2630,14 +2630,14 @@ jeFloat Len;
 return JE_FLOAT_ISZERO(Len);
 }
 
-void QuadTree_ApplyDynamicLight_Sphere_Subdividing(QuadTree * QT,jeTerrain_Light * pLight,uint32 Mask)
+void QuadTree_ApplyDynamicLight_Sphere_Subdividing(QuadTree * QT,jeTerrain_Light * pLight,uint32_t Mask)
 {
 Stack *pStack;
 Quad * pQuad;
 jeVec3d LightPos;
 jeRGBA LightColor;
-jeFloat LightRadius,LightRadiusSquared;
-jeFloat ErrorToleranceSquared;
+float LightRadius,LightRadiusSquared;
+float ErrorToleranceSquared;
 REPORT(int SphereLight_QuadsLit = 0);
 
 
@@ -2646,9 +2646,9 @@ REPORT(int SphereLight_QuadsLit = 0);
 	LightPos = pLight->Vector;
 	LightColor = pLight->Color;
 	LightRadiusSquared = pLight->MaxColor;
-	LightRadius = jeFloat_Sqrt(LightRadiusSquared);
+	LightRadius = sqrtf(LightRadiusSquared);
 
-	ErrorToleranceSquared = jeFloat_Sqr( QT->MinError * 0.3f );
+	ErrorToleranceSquared = JE_SQR( QT->MinError * 0.3f );
 	ErrorToleranceSquared = max(ErrorToleranceSquared, 2.0f );
 
 	pStack = QT->TheStack;
@@ -2811,13 +2811,13 @@ REPORT(int SphereLight_QuadsLit = 0);
 	TIMER_Q(LightDynamic_Sphere);
 }
 
-void QuadTree_ApplyDynamicLight_Sphere(QuadTree * QT,jeTerrain_Light * pLight,uint32 Mask)
+void QuadTree_ApplyDynamicLight_Sphere(QuadTree * QT,jeTerrain_Light * pLight,uint32_t Mask)
 {
 Stack *pStack;
 Quad * pQuad;
 jeVec3d LightPos;
 jeRGBA LightColor;
-jeFloat LightRadius,LightRadiusSquared;
+float LightRadius,LightRadiusSquared;
 REPORT(int SphereLight_QuadsLit = 0);
 
 	TIMER_P(LightDynamic_Sphere);
@@ -2825,7 +2825,7 @@ REPORT(int SphereLight_QuadsLit = 0);
 	LightPos = pLight->Vector;
 	LightColor = pLight->Color;
 	LightRadiusSquared = pLight->MaxColor;
-	LightRadius = jeFloat_Sqrt(LightRadiusSquared);
+	LightRadius = sqrtf(LightRadiusSquared);
 
 	pStack = QT->TheStack;
 	Stack_Push(pStack,QT->Root);
@@ -2957,7 +2957,7 @@ const jeTerrain * Terrain;
 		TexBBox.Max.Y = TexBBox.Min.Y + TexBBox_StepY;
 		for(tx=0;tx<TexDim;tx++)
 		{
-		uint8 *TexBits,*ptr;
+		uint8_t *TexBits,*ptr;
 		jePixelFormat_ColorGetter pfGetColor;
 		jePixelFormat_ColorPutter pfPutColor;
 		const jePixelFormat_Operations * pfOps;
@@ -3005,7 +3005,7 @@ const jeTerrain * Terrain;
 			Bitmap_StepX = (TexBBox.Max.X - TexBBox.Min.X) / TexInfo.Width;
 			Bitmap_StepY = (TexBBox.Max.Y - TexBBox.Min.Y) / TexInfo.Height;
 
-			TexBits = (uint8 *)jeBitmap_GetBits(Lock);
+			TexBits = (uint8_t *)jeBitmap_GetBits(Lock);
 			assert(TexBits);
 			ptr = TexBits;
 
@@ -3026,7 +3026,7 @@ const jeTerrain * Terrain;
 				Y = TexBBox.Min.Y + Bitmap_StepY * (by + 0.5f);
 				for(bx=0;bx<(TexInfo.Width);bx++,X += Bitmap_StepX)
 				{
-				uint8 * saveptr;
+				uint8_t * saveptr;
 				int R,G,B,A,l;
 				jeRGBA LightColor;
 				jeVec3d World;
@@ -3047,8 +3047,8 @@ const jeTerrain * Terrain;
 
 					if ( WorldShadow )
 					{
-					uint32 Flags;
-					jeFloat Radius,Brightness;
+					uint32_t Flags;
+					float Radius,Brightness;
 					jeVec3d LightVec,Color;
 					jeVec3d RaisedWorld;
 					Quad * MyQ;
@@ -3089,8 +3089,8 @@ const jeTerrain * Terrain;
 					else if ( SelfShadow )
 					{
 					jeBoolean Blocked;
-					uint32 Flags;
-					jeFloat Radius,Brightness;
+					uint32_t Flags;
+					float Radius,Brightness;
 					jeVec3d LightVec,Color;
 					jeVec3d RaisedWorld;
 					Quad * MyQ;
@@ -3236,7 +3236,7 @@ jeBoolean jeExtBox_HitsSegment(const jeExtBox * pBox,jeVec3d * pA,jeVec3d *pB)
 
 	{
 	jeVec3d VA,VB;
-	jeFloat Mult;
+	float Mult;
 
 		// pA & pB get modified, so put 'em in temp stores
 		VA = *pA; pA = &VA;
@@ -3326,7 +3326,7 @@ jeBoolean jeExtBox_HitsSegment(const jeExtBox * pBox,jeVec3d * pA,jeVec3d *pB)
 return JE_TRUE;
 }
 
-Quad * QuadTree_GetQuadAtXY(const QuadTree *QT,jeFloat X,jeFloat Y)
+Quad * QuadTree_GetQuadAtXY(const QuadTree *QT,float X,float Y)
 {
 Quad * Q;
 	Q = QT->Root;
@@ -3368,7 +3368,7 @@ return Q;
 jeBoolean CollideExtBoxXY2(const jeVec3d *pVec,const jeVec3d *pDirection,const jeExtBox *pBox,
 								jeVec3d * pHits)
 {
-jeFloat Scale;
+float Scale;
 jeVec3d Hit;
 int HitI = 0;
 
@@ -3428,7 +3428,7 @@ int HitI = 0;
 		{
 			while(HitI > 2)
 			{
-			jeFloat d1,d2,d3;
+			float d1,d2,d3;
 				d1 = jeVec3d_DistanceBetweenSquared(pHits+0,pHits+1);
 				d2 = jeVec3d_DistanceBetweenSquared(pHits+HitI-1,pHits+HitI-2);
 				d3 = jeVec3d_DistanceBetweenSquared(pHits+HitI-1,pHits+0);
@@ -3458,7 +3458,7 @@ return JE_FALSE;
 
 jeBoolean CollideExtBoxXY(jeVec3d *pVec,const jeVec3d *pDirection,const jeExtBox *pBox)
 {
-jeFloat Scale;
+float Scale;
 
 	// left or right edge plane
 
@@ -3548,7 +3548,7 @@ return JE_FALSE;
 
 jeBoolean Quad_RayCollision(const Quad *pQuad,const jeVec3d * pStart,const jeVec3d *pDirection)
 {
-jeFloat DNormal,Dot;
+float DNormal,Dot;
 jeVec3d P;
 
 	// <> this is kinda foogly cuz a quad is not really planar; it is four points which may not be coplanar!
@@ -3591,9 +3591,9 @@ jeVec3d P;
 return JE_TRUE;
 }
 
-jeBoolean Quad_RayCollision2(const Quad *pQuad,const jeVec3d * pStart,const jeVec3d *pDirection,jeFloat RayLength,jeVec3d *pHit)
+jeBoolean Quad_RayCollision2(const Quad *pQuad,const jeVec3d * pStart,const jeVec3d *pDirection,float RayLength,jeVec3d *pHit)
 {
-jeFloat DNormal,Dot;
+float DNormal,Dot;
 jeVec3d P;
 
 	// find the intersection with the plane of the quad :
@@ -3633,7 +3633,7 @@ return JE_TRUE;
 }
 
 jeBoolean QuadTree_ThickRayCollision(const QuadTree * QT,const Quad *pQuad,const jeVec3d * pStart,const jeVec3d *pDirection,
-										jeFloat Radius,jeFloat RayLength,jeVec3d *pHit)
+										float Radius,float RayLength,jeVec3d *pHit)
 {
 jeVec3d Hits[4];
 const jeExtBox *pBox;
@@ -3661,9 +3661,9 @@ return JE_FALSE;
 }
 
 jeBoolean Quad_ThickRayCollision(const Quad *pQuad,const jeVec3d * pStart,const jeVec3d *pDirection,
-										jeFloat Radius,jeFloat RayLength,jeVec3d *pHit)
+										float Radius,float RayLength,jeVec3d *pHit)
 {
-jeFloat DNormal,Dot;
+float DNormal,Dot;
 jeVec3d P;
 
 	// find the intersection with the plane of the quad :
@@ -3757,7 +3757,7 @@ Quad * Q = NULL;
 	{
 	jeExtBox *pBox;
 	jeVec3d AtoQ;
-	jeFloat Dot,DistSqr,BoxRadiusSqr;
+	float Dot,DistSqr,BoxRadiusSqr;
 
 		pBox = &(Q->BBox);
 
@@ -3805,10 +3805,10 @@ return JE_FALSE;
 
 jeBoolean	QuadTree_IntersectThickRay(const QuadTree * QT,
 				const jeVec3d * pFrom,const jeVec3d * pTo,
-				jeFloat Radius,jeVec3d * pImpact)
+				float Radius,jeVec3d * pImpact)
 {
 jeVec3d StartP,EndP,Direction;
-jeFloat RayLength;
+float RayLength;
 Stack * S;
 Quad * Q;
 
@@ -3827,7 +3827,7 @@ Quad * Q;
 	{
 	jeExtBox *pBox;
 	jeVec3d AtoQ,Qcenter;
-	jeFloat Dot,DistSqr,BoxRadius,BoxRadiusSqr;
+	float Dot,DistSqr,BoxRadius,BoxRadiusSqr;
 
 		pBox = &(Q->BBox);
 
@@ -3913,7 +3913,7 @@ jeVec3d rayX,rayY;
 }
 
 jeBoolean Quad_ThickRayCollisionProjecting(const Quad * Q,const jeXForm3d * pXF,
-	jeFloat Radius,jeFloat RayLength,jeVec3d * pImpact)
+	float Radius,float RayLength,jeVec3d * pImpact)
 {
 jeVec3d Points[4];
 jeExtBox EB;
@@ -3971,7 +3971,7 @@ int i;
 }
 
 jeBoolean Quad_ThickRayCollisionProjectingBBox(const Quad * Q,const jeXForm3d * pXF,
-	jeFloat Radius,jeFloat RayLength)
+	float Radius,float RayLength)
 {
 jeExtBox EB;
 
@@ -4002,10 +4002,10 @@ here's another way to do collisions :
 
 jeBoolean	QuadTree_IntersectThickRayProjecting(const QuadTree * QT,
 				const jeVec3d * pFrom,const jeVec3d * pTo,
-				jeFloat Radius,jeVec3d * pImpact)
+				float Radius,jeVec3d * pImpact)
 {
 jeVec3d StartP,EndP,Direction;
-jeFloat RayLength;
+float RayLength;
 Stack * S;
 Quad * Q;
 jeXForm3d XF;

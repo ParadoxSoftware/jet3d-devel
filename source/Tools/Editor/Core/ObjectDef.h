@@ -36,14 +36,14 @@ typedef struct tagObject
 {
 	OBJECT_KIND	ObjectKind ;
 	Group	*	pGroup ;
-	uint32		GroupTag ; //Used to reattach to group
-	int32		RefCnt;
+	uint32_t		GroupTag ; //Used to reattach to group
+	int32_t		RefCnt;
 	char	*	pszName ;
-	int32		nNumber ; //Unique numeber for objects of same name and kind
-	uint32		miscFlags ; // Temporary flags set to mark an object
+	int32_t		nNumber ; //Unique numeber for objects of same name and kind
+	uint32_t		miscFlags ; // Temporary flags set to mark an object
 } Object ;
 
-jeBoolean		Object_Init( Object * pObject, Group * pGroup, OBJECT_KIND ObjectKind, const char * const pszName, int32 nNumber );
+jeBoolean		Object_Init( Object * pObject, Group * pGroup, OBJECT_KIND ObjectKind, const char * const pszName, int32_t nNumber );
 #define OBJECT_DIRTY	0x10000000
 #define OBJECT_INLEVEL  0x20000000
 

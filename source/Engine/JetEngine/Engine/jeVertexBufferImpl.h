@@ -18,13 +18,13 @@ public:
 private:
 	std::vector<jeTLVertex>					m_Buffer;
 	jeMaterial								*m_pMaterial;
-	uint32									m_RefCount;
+	uint32_t									m_RefCount;
 
 public:
-	uint32									AddRef();
-	uint32									Release();
+	uint32_t									AddRef();
+	uint32_t									Release();
 
-	int16									AddVertices(jeTLVertex *Pnts, int32 NumPoints);
+	int16_t									AddVertices(jeTLVertex *Pnts, int32_t NumPoints);
 	jeBoolean								SetMaterial(jeMaterial *Material);
 	void									ClearBuffer();
 };

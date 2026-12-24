@@ -43,10 +43,10 @@ typedef struct jeOGGStream
 	OggVorbis_File							VorbisFile;
 	vorbis_info								*VorbisInfo;
 
-	uint8									*BufferPtr;
-	uint8									*Buffer;
-	uint32									BufferSize;
-	uint32									NumSamples;
+	uint8_t									*BufferPtr;
+	uint8_t									*Buffer;
+	uint32_t									BufferSize;
+	uint32_t									NumSamples;
 
 	jeBoolean								IsEOF;
 	WAVEFORMATEX							Format;
@@ -56,10 +56,10 @@ typedef struct jeOGGStream
 jeOGGStream									*jeOGGStream_Create(jeVFile *FS, const char *filename);
 void										jeOGGStream_Destroy(jeOGGStream **OGG);
 
-uint32										jeOGGStream_Read(jeOGGStream *OGG, char *buffer, uint32 size);
+uint32_t										jeOGGStream_Read(jeOGGStream *OGG, char *buffer, uint32_t size);
 void										jeOGGStream_Reset(jeOGGStream *OGG);
 
-uint32										jeOGGStream_GetSize(jeOGGStream *OGG);
+uint32_t										jeOGGStream_GetSize(jeOGGStream *OGG);
 jeBoolean									jeOGGStream_IsEOF(jeOGGStream *OGG);
 
 #endif

@@ -13,13 +13,13 @@ jeVertexBufferImpl::~jeVertexBufferImpl()
 	m_pMaterial = NULL;
 }
 
-uint32 jeVertexBufferImpl::AddRef()
+uint32_t jeVertexBufferImpl::AddRef()
 {
 	m_RefCount++;
 	return m_RefCount;
 }
 
-uint32 jeVertexBufferImpl::Release()
+uint32_t jeVertexBufferImpl::Release()
 {
 	m_RefCount--;
 	if (m_RefCount == 0)
@@ -31,14 +31,14 @@ uint32 jeVertexBufferImpl::Release()
 	return m_RefCount;
 }
 
-int16 jeVertexBufferImpl::AddVertices(jeTLVertex *Pnts, int32 NumPoints)
+int16_t jeVertexBufferImpl::AddVertices(jeTLVertex *Pnts, int32_t NumPoints)
 {
-	int16						start_vertex = 0;
+	int16_t						start_vertex = 0;
 
-	start_vertex = (int16)m_Buffer.size();
-	m_Buffer.resize((int32)start_vertex + NumPoints);
+	start_vertex = (int16_t)m_Buffer.size();
+	m_Buffer.resize((int32_t)start_vertex + NumPoints);
 
-	for (int16 i = start_vertex, j = 0; i < (start_vertex + (int16)NumPoints); i++, j++)
+	for (int16_t i = start_vertex, j = 0; i < (start_vertex + (int16_t)NumPoints); i++, j++)
 	{
 		m_Buffer[i].x = Pnts[j].x;
 		m_Buffer[i].y = Pnts[j].y;

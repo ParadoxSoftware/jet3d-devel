@@ -52,10 +52,10 @@ typedef void jeAssertCallbackFn( void *exp, void *file, unsigned long line );
 
 jeAssertCallbackFn *jeAssertSetCallback( jeAssertCallbackFn *newAssertCallback );
 
-typedef void (*jeAssert_CriticalShutdownCallback) (uint32 Context);
+typedef void (*jeAssert_CriticalShutdownCallback) (uint32_t Context);
 
-extern void jeAssert_SetCriticalShutdownCallback( jeAssert_CriticalShutdownCallback CB , uint32 Context,
-												jeAssert_CriticalShutdownCallback * pOldCB , uint32 * pOldContext);
+extern void jeAssert_SetCriticalShutdownCallback( jeAssert_CriticalShutdownCallback CB , uint32_t Context,
+												jeAssert_CriticalShutdownCallback * pOldCB , uint32_t * pOldContext);
 
 /************************************************************/
 

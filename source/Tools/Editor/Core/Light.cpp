@@ -61,11 +61,11 @@ typedef enum
 typedef struct tagLight
 {
 	Object				ObjectData ;
-	uint32				nIndexTag ;		// Used only during load
+	uint32_t				nIndexTag ;		// Used only during load
 #ifdef _DEBUG
 	int					nSignature ;
 #endif
-	int32				Flags;
+	int32_t				Flags;
 	jeExtBox			WorldBounds ;
 	LightInfo			LightData ;
 	jeLight			*	pgeLight;
@@ -114,7 +114,7 @@ jeBoolean Light_UpdateData( Light * pLight )
 	return( JE_TRUE );
 }
 
-static jeBoolean Light_SizeEdge( Light * pLight, const jeVec3d * pStillEdge, const jeFloat fScale, ORTHO_AXIS Axis )
+static jeBoolean Light_SizeEdge( Light * pLight, const jeVec3d * pStillEdge, const float fScale, ORTHO_AXIS Axis )
 {
 	float	fTemp;
 
@@ -132,7 +132,7 @@ static jeBoolean Light_SizeEdge( Light * pLight, const jeVec3d * pStillEdge, con
 }
 
 // CREATORS
-Light *	Light_Create( const char * const pszName, Group * pGroup, int32 nNumber,jeWorld	* pWorld )
+Light *	Light_Create( const char * const pszName, Group * pGroup, int32_t nNumber,jeWorld	* pWorld )
 {
 	Light	*	pLight;
 	assert( pszName );
@@ -182,7 +182,7 @@ Light *	Light_Create( const char * const pszName, Group * pGroup, int32 nNumber,
 }// Light_Create
 
 
-Light *	Light_Copy( Light *	pLight, int32 nNumber )
+Light *	Light_Copy( Light *	pLight, int32_t nNumber )
 {
 	Light *pNewLight;
 
@@ -206,7 +206,7 @@ Light *	Light_Copy( Light *	pLight, int32 nNumber )
 	return( pNewLight );
 }
 
-Light *	Light_FromTemplate( char * pszName, Group * pGroup, Light *	pLight, int32 nNumber, jeBoolean bUpdate )
+Light *	Light_FromTemplate( char * pszName, Group * pGroup, Light *	pLight, int32_t nNumber, jeBoolean bUpdate )
 {
 	Light *pNewLight;
 
@@ -308,7 +308,7 @@ jeBoolean Light_Move( Light * pLight, const jeVec3d * pWorldDistance )
 
 }// Light_Move
 
-jeBoolean Light_Size( Light * pLight, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+jeBoolean Light_Size( Light * pLight, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	jeBoolean bResult = JE_TRUE;
 
@@ -412,7 +412,7 @@ void Light_SetModified( Light * pLight )
 	pLight->Flags |= LIGHT_FLAG_DIRTYALL ;	
 }// Light_SetModified
 
-jeBoolean Light_SetInfo( Light * pLight, LightInfo *pLightInfo, int32 BlankFieldFlag )
+jeBoolean Light_SetInfo( Light * pLight, LightInfo *pLightInfo, int32_t BlankFieldFlag )
 {
 	assert( pLight );
 	assert( pLightInfo );
@@ -431,7 +431,7 @@ jeBoolean Light_SetInfo( Light * pLight, LightInfo *pLightInfo, int32 BlankField
 	return( Light_SetData( pLight ) );
 }//Light_SetInfo
 
-void Light_SetIndexTag( Light * pLight, const uint32 nIndex ) 
+void Light_SetIndexTag( Light * pLight, const uint32_t nIndex ) 
 {
 	pLight->nIndexTag = nIndex;
 	//jeLight_SetIndexTAG( pLight->pgeLight, nIndex );
@@ -490,7 +490,7 @@ void Light_GetWorldDrawBounds( const Light * pLight, jeExtBox *DrawBounds )
 
 }// Light_GetWorldDrawBounds
 
-void Light_GetInfo( const Light * pLight, LightInfo *pLightInfo, int32 *BlankFieldFlag )
+void Light_GetInfo( const Light * pLight, LightInfo *pLightInfo, int32_t *BlankFieldFlag )
 {
 	assert( pLight );
 	assert( pLightInfo );
@@ -520,11 +520,11 @@ jeBoolean Light_SelectClosest( Light * pLight, FindInfo	*	pFindInfo )
 {
 	Point				pt1;
 	Point				pt2;
-	jeFloat				DistSq ;
+	float				DistSq ;
 	jeVec3d			Vert1 ;
 	jeVec3d			Vert2 ;
 	jeExtBox		Bounds;
-	int32			y ;
+	int32_t			y ;
 
 	assert( pLight != NULL );
 	assert( pFindInfo != NULL );
@@ -929,13 +929,13 @@ jeBoolean Light_WriteToFile( Light * pLight, jeVFile * pF, jePtrMgr * pPtrMgr )
 
 //DISPLAY
 #define LIGHT_MAXPOINTSPERFACE (64)
-void Light_RenderOrtho( const Ortho * pOrtho, Light *pLight, int32 hDC, jeBoolean bColorOveride )
+void Light_RenderOrtho( const Ortho * pOrtho, Light *pLight, int32_t hDC, jeBoolean bColorOveride )
 {
 	Point			points[LIGHT_MAXPOINTSPERFACE];
 	jeVec3d			Vert1 ;
 	jeVec3d			Vert2 ;
 	jeExtBox  Bounds;
-	int32			y ;
+	int32_t			y ;
 
 	assert( pOrtho != NULL ) ;
 	assert( SIGNATURE == pLight->nSignature ) ;

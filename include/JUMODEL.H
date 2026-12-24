@@ -65,7 +65,7 @@ JETAPI jeBoolean	juModel_AddObject(juModel *Model, jeObject *Object);
 JETAPI jeBoolean	juModel_RemoveObject(juModel *Model, jeObject *Object);
 
 JETAPI jeBoolean	juModel_UpdateBrushFace(juModel *Model, const jeBrush_Face *Face, jeBoolean AutoLight);
-JETAPI jeBoolean	juModel_RebuildLightsFromPoint(juModel *Model, const jeVec3d *Pos, jeFloat Radius);
+JETAPI jeBoolean	juModel_RebuildLightsFromPoint(juModel *Model, const jeVec3d *Pos, float Radius);
 
 JETAPI jeBoolean	juModel_RebuildBSP(	juModel *Model, 
 								jeBSP_Options Options, 

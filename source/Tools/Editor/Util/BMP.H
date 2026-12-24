@@ -36,7 +36,7 @@
 #include "jeMaterial.h"
 
 HBITMAP		CreateHBitmapFromgeBitmap (jeBitmap *Bitmap, HDC hdc);
-HBITMAP		Bmp_CreateEmpty24BitDIB( HDC hDC, int32 nWidth, int32 nHeight, void * pBits ) ;
+HBITMAP		Bmp_CreateEmpty24BitDIB( HDC hDC, int32_t nWidth, int32_t nHeight, void * pBits ) ;
 
 // helper function prototypes
 BITMAPINFO *PrepareRGBBitmapInfo(WORD wWidth, WORD wHeight);

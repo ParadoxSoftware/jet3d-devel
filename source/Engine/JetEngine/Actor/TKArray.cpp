@@ -43,16 +43,16 @@
 
 typedef struct jeTKArray
 {
-	int32 NumElements;		// number of elements in use
-	int32 ElementSize;		// size of each element
+	int32_t NumElements;		// number of elements in use
+	int32_t ElementSize;		// size of each element
 	char Elements[1];		// array elements.  This list will be expanded by changing
 							// the allocated size of the entire jeTKArray object
 }	jeTKArray;
 
 typedef struct 
 {
-	int32 NumElements;		// number of elements in use
-	int32 ElementSize;		// size of each element
+	int32_t NumElements;		// number of elements in use
+	int32_t ElementSize;		// size of each element
 } jeTKArray_FileHeader;
 
 
@@ -116,7 +116,7 @@ jeTKArray *JETCC jeTKArray_CreateEmpty(
 	// is assumed to be the jeTKArray_TimeType key.
 {
 	jeTKArray *A;
-	int32 size = TK_ARRAYSIZE + ElementCount * ElementSize;
+	int32_t size = TK_ARRAYSIZE + ElementCount * ElementSize;
 	A = (jeTKArray*)JE_RAM_ALLOCATE_CLEAR(size);
 	if( A == NULL )
 	{
@@ -135,7 +135,7 @@ jeTKArray* JETCC jeTKArray_CreateFromFile(
 	jeVFile* pFile)					// stream positioned at array data
 	// Creates a new array from the given stream.
 {
-	int32 size;
+	int32_t size;
 	jeTKArray* A;
 	jeTKArray_FileHeader Header;
 
@@ -168,7 +168,7 @@ jeTKArray* JETCC jeTKArray_CreateFromFile(
 }
 
 
-jeBoolean JETCC jeTKArray_SamplesAreTimeLinear(const jeTKArray *Array,jeFloat Tolerance)
+jeBoolean JETCC jeTKArray_SamplesAreTimeLinear(const jeTKArray *Array,float Tolerance)
 {
 	int i;
 

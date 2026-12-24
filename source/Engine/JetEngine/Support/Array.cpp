@@ -82,13 +82,13 @@ struct Element
 {
 	jeArray_Index	Index;		// @@ could compute this with one subtract & one divide
 	jeBoolean		IsInUse;	// @@ this is redundant; look in the IndexTable[] for null
-	uint8			Data[1];
+	uint8_t			Data[1];
 };
 
-#define ElementHeaderSize	((uint32)&(((Element *)0)->Data))
+#define ElementHeaderSize	((uint32_t)&(((Element *)0)->Data))
 
-#define Hunk2Element(ptr)	((Element *)( ((uint32)(ptr)) - ElementHeaderSize ))
-#define Element2Hunk(h)		((void *)( (uint32)(ptr) + ElementHeaderSize ))
+#define Hunk2Element(ptr)	((Element *)( ((uint32_t)(ptr)) - ElementHeaderSize ))
+#define Element2Hunk(h)		((void *)( (uint32_t)(ptr) + ElementHeaderSize ))
 
 typedef struct MemBlock MemBlock;
 struct MemBlock
@@ -99,12 +99,12 @@ struct MemBlock
 	jeArray_Index BaseIndex;
 };
 
-#define jeArray_Signature	((uint32)0xABADF00D)
+#define jeArray_Signature	((uint32_t)0xABADF00D)
 #define JE_ARRAY_VERSION	0x0000
 
 struct jeArray
 {
-	uint32 Signature1;
+	uint32_t Signature1;
 	int RefCount;
 	int HunkLength,ElementLength;
 	jeArray_Index NextBaseIndex;
@@ -113,7 +113,7 @@ struct jeArray
 	int AutoExtendNumItems;
 	int NumFreedElements,MaxNumFreedElements;
 	void ** FreedElements;
-	uint32 Signature2;
+	uint32_t Signature2;
 	void ** IndexTable;	// points to *Data*
 	jeArray_Index MaxIndex;	// the actual max index could be smaller than this!
 	jeArray_Index IndexTableLen;
@@ -121,7 +121,7 @@ struct jeArray
 
 /*}{************* Structs ***********/
 
-JETAPI jeArray * JETCC jeArray_Create (int32 HunkLength, int32 NumHunks, int32 AutoExtendNumItems)
+JETAPI jeArray * JETCC jeArray_Create (int32_t HunkLength, int32_t NumHunks, int32_t AutoExtendNumItems)
 {
 	jeArray * Array;
 
@@ -219,7 +219,7 @@ JETAPI void JETCC jeArray_Reset(jeArray * Array)
 	}
 }
 
-JETAPI jeBoolean JETCC jeArray_Extend(jeArray * Array, int32 NumHunks)
+JETAPI jeBoolean JETCC jeArray_Extend(jeArray * Array, int32_t NumHunks)
 {
 	MemBlock * MB;
 
@@ -451,13 +451,13 @@ return NULL;
 
 /*}{************************/
 
-JETAPI jeArray * JETCC jeArray_CreateFromFile(jeVFile * File, uint16 lVersionSizeOffset, jeArray_IOFunc ElementReader,void *ReaderContext)
+JETAPI jeArray * JETCC jeArray_CreateFromFile(jeVFile * File, uint16_t lVersionSizeOffset, jeArray_IOFunc ElementReader,void *ReaderContext)
 {
 	jeArray			*Array;
 	jeArray_Index	Index;
 	MemBlock		*MB;
 	Element			*E;
-	uint16			Version;
+	uint16_t			Version;
 
 	if ( (Array = (jeArray *)RamCalloc(sizeof(jeArray))) == NULL )
 	  return(NULL);
@@ -522,7 +522,7 @@ JETAPI jeArray * JETCC jeArray_CreateFromFile(jeVFile * File, uint16 lVersionSiz
 
 	for(Index = 0;Index <= Array->MaxIndex; Index++ )
 	{
-		uint8 UseFlag;
+		uint8_t UseFlag;
 
 		if ( ! jeVFile_Read(File,&UseFlag,sizeof(UseFlag)) )
 			return NULL;
@@ -606,7 +606,7 @@ JETAPI jeBoolean JETCC jeArray_WriteToFile(const jeArray * Array,jeVFile * File,
 {
 	MemBlock		*MB;
 	jeArray_Index	Index;
-	uint16			Version;
+	uint16_t			Version;
 
 	assert( jeArray_IsValid(Array) );
 	assert( File && ElementWriter );
@@ -639,7 +639,7 @@ JETAPI jeBoolean JETCC jeArray_WriteToFile(const jeArray * Array,jeVFile * File,
 	{
 		Element *E;
 		int		i;
-		uint8	UseFlag;
+		uint8_t	UseFlag;
 
 		assert( MB->BaseIndex == Index );
 
@@ -666,7 +666,7 @@ JETAPI jeBoolean JETCC jeArray_WriteToFile(const jeArray * Array,jeVFile * File,
 
 	for( ;Index <= Array->MaxIndex ; Index++ )
 	{
-		uint8 UseFlag = 0;
+		uint8_t UseFlag = 0;
 
 		if ( ! jeVFile_Write(File,&UseFlag,sizeof(UseFlag)) )
 			return JE_FALSE;

@@ -22,7 +22,7 @@ enum PropertyType
 typedef struct Property
 {
 	std::string					Name;
-	uint32						Type;
+	uint32_t						Type;
 
 	union {
 		std::string					StringVal;

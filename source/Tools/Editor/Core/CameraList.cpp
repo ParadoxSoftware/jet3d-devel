@@ -82,7 +82,7 @@ void CameraList_Destroy( CameraList **ppCameraList )
 //
 // ACCESSORS
 //
-int32 CameraList_GetNumItems( const CameraList * pCameraList )
+int32_t CameraList_GetNumItems( const CameraList * pCameraList )
 {
 	assert( pCameraList != NULL ) ;
 
@@ -149,7 +149,7 @@ void CameraList_DeleteCamera( CameraList * pCameraList, Camera * pCamera )
 
 // ENUMERATION
 
-int32 CameraList_EnumCameras( CameraList * pCameraList, void * pVoid, CameraListCB Callback )
+int32_t CameraList_EnumCameras( CameraList * pCameraList, void * pVoid, CameraListCB Callback )
 {
 	assert( pCameraList != NULL ) ;
 
@@ -163,9 +163,9 @@ CameraList * CameraList_CreateFromFile( jeVFile * pF, jePtrMgr *pPtrMgr  )
 {
 	CameraList	*	pCameraList = NULL ;
 	Camera		*	pCamera ;
-	int32			i ;
-	int32			nItems ;
-	int32			nVersion ;
+	int32_t			i ;
+	int32_t			nItems ;
+	int32_t			nVersion ;
 	assert( jeVFile_IsValid( pF ) ) ;
 
 	if( !jeVFile_Read( pF, &nVersion, sizeof nVersion ) )
@@ -210,8 +210,8 @@ CameraList * CameraList_CreateFromFile( jeVFile * pF, jePtrMgr *pPtrMgr  )
 jeBoolean CameraList_WriteToFile( CameraList * pList, jeVFile * pF, jePtrMgr *pPtrMgr )
 
 {
-	int32	nVersion ;
-	int32	nItems ;
+	int32_t	nVersion ;
+	int32_t	nItems ;
 	Camera	* pCamera;
 	ListIterator pli;
 

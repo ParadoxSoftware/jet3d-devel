@@ -441,7 +441,7 @@ const jeBodyInst_Geometry * JETCF jeBodyInst_GetGeometry(
 						D++;
 					}
 			}
-		assert( ((uint32)D) - ((uint32)G->FaceList) == (uint32)(G->FaceListSize) );
+		assert( ((uint32_t)D) - ((uint32_t)G->FaceList) == (uint32_t)(G->FaceListSize) );
 		G->FaceCount = Count;
 		((jeBodyInst *)BI)->LastLevelOfDetail = LevelOfDetail;
 	}

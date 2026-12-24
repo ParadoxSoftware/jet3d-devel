@@ -51,15 +51,15 @@ typedef struct jeSound_System
 {
 	jeBoolean		Active;
 	SoundManager	*SoundM;
-	jeFloat			GlobalVolume;
+	float			GlobalVolume;
 	jeMp3Mgr		*Mp3M;
 } jeSound_System;
 
 typedef struct jeSound_Cfg
 {
-	jeFloat			Volume;
-	jeFloat			Pan;
-	jeFloat			Frequency;
+	float			Volume;
+	float			Pan;
+	float			Frequency;
 } jeSound_Cfg;
 
 
@@ -159,7 +159,7 @@ typedef struct	SoundManager
 // BEGIN - OGG Streamer - paradoxnj 4/17/2005
 static DWORD WINAPI StreamUpdateFunction(LPVOID Context);
 static jeBoolean UpdateSoundBuffer(StreamChannel *stream);
-static uint8 GetSilenceData(const jeOGGStream *OGG) noexcept;
+static uint8_t GetSilenceData(const jeOGGStream *OGG) noexcept;
 static void FillBuffer(StreamChannel *sc);
 // END - OGG Streamer - paradoxnj 4/17/2005
 
@@ -312,7 +312,7 @@ JETAPI	jeBoolean JETCC jeSound_FreeSoundDef(jeSound_System *SoundS, jeSound_Def 
 //=====================================================================================
 //	Sound_SetGlobalVolume
 //=====================================================================================
-JETAPI	jeBoolean JETCC jeSound_SetMasterVolume( jeSound_System *SoundS, jeFloat Volume )
+JETAPI	jeBoolean JETCC jeSound_SetMasterVolume( jeSound_System *SoundS, float Volume )
 {
 	assert ( SoundS );
 	SoundS->GlobalVolume = Volume;
@@ -324,9 +324,9 @@ JETAPI	jeBoolean JETCC jeSound_SetMasterVolume( jeSound_System *SoundS, jeFloat 
 //=====================================================================================
 JETAPI	jeSound * JETCC jeSound_PlaySoundDef(jeSound_System *SoundS, 
 							jeSound_Def *SoundDef, 
-							jeFloat Volume, 
-							jeFloat Pan, 
-							jeFloat Frequency, 
+							float Volume, 
+							float Pan, 
+							float Frequency, 
 							jeBoolean Loop)
 {
 	unsigned int Sound;
@@ -394,9 +394,9 @@ JETAPI	jeBoolean JETCC jeSound_StopSound(jeSound_System *SoundS, jeSound *Sound)
 //	Sound_ModifySound
 //=====================================================================================
 JETAPI	jeBoolean JETCC jeSound_ModifySound(jeSound_System *SoundS, 
-								jeSound *Sound,jeFloat Volume, 
-								jeFloat Pan, 
-								jeFloat Frequency)
+								jeSound *Sound,float Volume, 
+								float Pan, 
+								float Frequency)
 {
 	Channel*	Channel;
 	jeSound_Cfg	LocalCfg;
@@ -748,9 +748,9 @@ static	BOOL CreateChannel(DSBUFFERDESC *dsBD, Channel** chanelPtr)
 static	BOOL GetSoundData( jeVFile *File, unsigned char** dataPtr)
 {
 //	FILE * f;
-	int32 Size = 0;
-	uint8 *data = nullptr;
-//	int32		CurPos;
+	int32_t Size = 0;
+	uint8_t *data = nullptr;
+//	int32_t		CurPos;
 	
 	assert(File != nullptr);
 	assert(dataPtr != nullptr);
@@ -778,7 +778,7 @@ static	BOOL GetSoundData( jeVFile *File, unsigned char** dataPtr)
 			return FALSE;
 		}
 
-	data = static_cast<uint8*>(JE_RAM_ALLOCATE(Size));
+	data = static_cast<uint8_t*>(JE_RAM_ALLOCATE(Size));
 
 	if (!data) 
 	{
@@ -802,7 +802,7 @@ static	BOOL GetSoundData( jeVFile *File, unsigned char** dataPtr)
 	return( TRUE );
 }
 
-static	BOOL ParseData( const uint8* data, DSBUFFERDESC* dsBD, BYTE ** pbWaveData )
+static	BOOL ParseData( const uint8_t* data, DSBUFFERDESC* dsBD, BYTE ** pbWaveData )
 {
 
 	//Parse the Data
@@ -825,7 +825,7 @@ static	BOOL jeSound_FillSoundChannel(SoundManager *sm, jeVFile *File, unsigned i
 {
 	DSBUFFERDESC dsBD;
 	INT NumBytes = 0;
-	uint8 *data = nullptr;
+	uint8_t *data = nullptr;
 	BYTE* pbWaveData = nullptr;
 	Channel* channel;
 
@@ -1016,7 +1016,7 @@ static	Channel* ReloadData(void *Data)
 	INT NumBytes = 0;
 	Channel* channel = nullptr;
 
-	if( !ParseData( static_cast<const uint8*>(Data), &dsBD, &pbWaveData ) )
+	if( !ParseData( static_cast<const uint8_t*>(Data), &dsBD, &pbWaveData ) )
 		{
 			jeErrorLog_Add(JE_ERR_SUBSYSTEM_FAILURE,"ReloadData");
 			return( NULL );
@@ -1422,7 +1422,7 @@ static jeBoolean UpdateSoundBuffer(StreamChannel *stream)
 	}
 	else
 	{
-		uint32						bytes_read = 0;
+		uint32_t						bytes_read = 0;
 
 		bytes_read = jeOGGStream_Read(stream->OGG, (char*)data1, size1);
 		if (bytes_read == 0)
@@ -1493,7 +1493,7 @@ static DWORD WINAPI StreamUpdateFunction(LPVOID Context)
 	return 0;
 }
 
-static uint8 GetSilenceData(const jeOGGStream *OGG) noexcept
+static uint8_t GetSilenceData(const jeOGGStream *OGG) noexcept
 {
 	if (OGG->Format.wBitsPerSample == 8)
 		return 0x80;
@@ -1507,7 +1507,7 @@ static void FillBuffer(StreamChannel *sc)
 {
 	char					*data1 = nullptr;
 	DWORD					size1 = 0;
-	uint32					bytes_read = 0;
+	uint32_t					bytes_read = 0;
 	HRESULT					hres = S_OK;
 
 	if (!sc)

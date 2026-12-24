@@ -41,7 +41,7 @@ typedef struct tagRotateBrushInfo
 	jeExtBox		*	pWorldBounds ;
 	ORTHO_AXIS			RAxis ;
 	jeVec3d				RotationCenter ;
-	jeFloat				fRadianAngle ;
+	float				fRadianAngle ;
 } RotateBrushInfo ;
 
 typedef struct tagShearBrushInfo
@@ -63,8 +63,8 @@ typedef struct tagSizeBrushInfo
 	ORTHO_AXIS			HAxis ;
 	ORTHO_AXIS			VAxis ;
 	SELECT_HANDLE		eSizeType ;
-	jeFloat				fHScale ;
-	jeFloat				fVScale ;
+	float				fHScale ;
+	float				fVScale ;
 	const jeExtBox	*	pSelectedBounds ;
 } SizeBrushInfo ;
 
@@ -73,7 +73,7 @@ typedef struct tagSnapBrushInfo
 {
 	Level			*	pLevel ;
 	jeExtBox		*	pWorldBounds ;
-	jeFloat				fSnapSize ;
+	float				fSnapSize ;
 } SnapBrushInfo ;
 
 
@@ -150,11 +150,11 @@ static jeBoolean Transform_SizeObject( Object * pObject, void * lParam )
 
 
 // Snap to a multiple of the snap size
-static jeFloat Transform_SnapCoord( jeFloat fCoord, jeFloat fSnapSize )
+static float Transform_SnapCoord( float fCoord, float fSnapSize )
 {
-	jeFloat fRemainder ;
+	float fRemainder ;
 
-	fRemainder = (jeFloat) fmod( fCoord, fSnapSize ) ;
+	fRemainder = (float) fmod( fCoord, fSnapSize ) ;
 	if( fabs( fRemainder ) < (fSnapSize *0.5f) )
 	{
 		return fRemainder ;		
@@ -173,11 +173,11 @@ static jeFloat Transform_SnapCoord( jeFloat fCoord, jeFloat fSnapSize )
 }// Transform_SnapCoord
 
 // Snap to the nearest grid line
-static jeFloat Transform_SnapCoordLR( jeFloat fCoord, jeFloat fSnapSize )
+static float Transform_SnapCoordLR( float fCoord, float fSnapSize )
 {
-	jeFloat fRemainder ;
+	float fRemainder ;
 
-	fRemainder = (jeFloat) fmod( fCoord, fSnapSize ) ;
+	fRemainder = (float) fmod( fCoord, fSnapSize ) ;
 	if( fabs( fRemainder ) < (fSnapSize/2.0f) )
 	{
 		return fRemainder ;		
@@ -197,10 +197,10 @@ static jeFloat Transform_SnapCoordLR( jeFloat fCoord, jeFloat fSnapSize )
 	}
 }// Transform_Snap
 
-static void Transform_Snap( jeFloat fMin, jeFloat fMax, jeFloat fSnapSize, jeFloat * pResult )
+static void Transform_Snap( float fMin, float fMax, float fSnapSize, float * pResult )
 {
-	jeFloat fSide1 ;
-	jeFloat fSide2 ;
+	float fSide1 ;
+	float fSide2 ;
 
 	fSide1 = Transform_SnapCoordLR( fMin, fSnapSize ) ;
 	fSide2 = Transform_SnapCoordLR( fMax, fSnapSize ) ;
@@ -273,7 +273,7 @@ void Transform_ShearSelected( Level * pLevel, const jeVec3d * pWorldDistance,  S
 
 }// Transform_MoveSelected
 
-void Transform_RotateSelected( Level * pLevel, jeFloat fRadianAngle, ORTHO_AXIS RAxis, jeVec3d *pCenter3d, jeExtBox * pWorldBounds )
+void Transform_RotateSelected( Level * pLevel, float fRadianAngle, ORTHO_AXIS RAxis, jeVec3d *pCenter3d, jeExtBox * pWorldBounds )
 {
 	RotateBrushInfo	rbi ;
 	assert( pLevel != NULL ) ;
@@ -290,7 +290,7 @@ void Transform_RotateSelected( Level * pLevel, jeFloat fRadianAngle, ORTHO_AXIS 
 	Level_SetModifiedSelection( pLevel ) ;
 }// Transform_RotateSelected
 
-void Transform_RotateSubSelected( Level * pLevel, jeFloat fRadianAngle, ORTHO_AXIS RAxis, jeExtBox * pWorldBounds )
+void Transform_RotateSubSelected( Level * pLevel, float fRadianAngle, ORTHO_AXIS RAxis, jeExtBox * pWorldBounds )
 {
 	RotateBrushInfo	rbi ;
 	const jeExtBox * pSubDrawBounds;
@@ -311,10 +311,10 @@ void Transform_RotateSubSelected( Level * pLevel, jeFloat fRadianAngle, ORTHO_AX
 
 #define TRANSFORM_MIN_EXTENT	(0.001f)
 
-static jeFloat Transform_CalcScale( const jeExtBox * pWorldBounds, jeBoolean bHorzAxis, ORTHO_AXIS Axis,  const jeVec3d * pWorldDistance, SELECT_HANDLE eSizeType )
+static float Transform_CalcScale( const jeExtBox * pWorldBounds, jeBoolean bHorzAxis, ORTHO_AXIS Axis,  const jeVec3d * pWorldDistance, SELECT_HANDLE eSizeType )
 {
-	jeFloat fExtent;
-	jeFloat fScale = 1.0;
+	float fExtent;
+	float fScale = 1.0;
 	fExtent = Util_geExtBox_GetExtent( pWorldBounds, Axis ) ;
 	if( fExtent < TRANSFORM_MIN_EXTENT )
 		return 1.0f;
@@ -404,7 +404,7 @@ static jeFloat Transform_CalcScale( const jeExtBox * pWorldBounds, jeBoolean bHo
 
 void Transform_SizeSelected( Level * pLevel, const jeVec3d * pWorldDistance, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis, jeExtBox * pWorldBounds )
 {
-	jeFloat				fExtent ;
+	float				fExtent ;
 	SizeBrushInfo		sbi ;
 	const jeExtBox	*	pSelectedBounds ;
 	assert( pLevel != NULL ) ;
@@ -445,9 +445,9 @@ void Transform_SizeSelected( Level * pLevel, const jeVec3d * pWorldDistance, SEL
 
 void Transform_PlaceSnap( Level * pLevel, jeVec3d *placePt, jeVec3d * pSnapDelta )
 {
-	jeFloat				fSnapSize ;
+	float				fSnapSize ;
 
-	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (jeFloat)Level_GetGridSnapSize( pLevel ) : 1.0f ;
+	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (float)Level_GetGridSnapSize( pLevel ) : 1.0f ;
 	Transform_SnapPointLR( placePt, fSnapSize, pSnapDelta ) ;
 	jeVec3d_Inverse( pSnapDelta ) ;
 }
@@ -456,14 +456,14 @@ void Transform_MoveSnapSelected( Level * pLevel, SELECT_HANDLE eCorner, ORTHO_AX
 {
 	const jeExtBox *	pSelBounds ;
 	jeVec3d				Corner ;
-	jeFloat				fSnapSize ;
+	float				fSnapSize ;
 	assert( pLevel != NULL ) ;
 	assert( pWorldBounds != NULL ) ;
 
 	pSelBounds = Level_GetSelBounds( pLevel ) ;
 	Transform_GetHandlePoint( eCorner, HAxis, VAxis, pSelBounds, &Corner ) ;
 
-	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (jeFloat)Level_GetGridSnapSize( pLevel ) : 1.0f ;
+	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (float)Level_GetGridSnapSize( pLevel ) : 1.0f ;
 
 	Transform_SnapPointLR( &Corner, fSnapSize, pSnapDelta ) ;
 	jeVec3d_Inverse( pSnapDelta ) ;
@@ -483,7 +483,7 @@ void Transform_SizeSnapSelected
 {
 	const jeExtBox *	pSelBounds ;
 	jeVec3d				Corner ;
-	jeFloat				fSnapSize ;
+	float				fSnapSize ;
 	assert( pLevel != NULL ) ;
 	assert( pWorldBounds != NULL ) ;
 
@@ -493,7 +493,7 @@ void Transform_SizeSnapSelected
 	pSelBounds = Level_GetSelBounds( pLevel ) ;
 
 	Transform_GetHandlePoint( eCorner, HAxis, VAxis, pSelBounds, &Corner ) ;
-	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (jeFloat)Level_GetGridSnapSize( pLevel ) : 1.0f ;
+	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (float)Level_GetGridSnapSize( pLevel ) : 1.0f ;
 
 	Transform_SnapPointLR( &Corner, fSnapSize, pSnapDelta ) ;
 	jeVec3d_Inverse( pSnapDelta ) ;
@@ -501,14 +501,14 @@ void Transform_SizeSnapSelected
 
 }// Transform_SizeSnapSelected
 
-void Transform_SnapBounds( const jeExtBox * pBox, const jeFloat fSnapSize, jeVec3d * pDelta )
+void Transform_SnapBounds( const jeExtBox * pBox, const float fSnapSize, jeVec3d * pDelta )
 {
 	Transform_Snap( pBox->Min.X, pBox->Max.X, fSnapSize, &pDelta->X ) ;
 	Transform_Snap( pBox->Min.Y, pBox->Max.Y, fSnapSize, &pDelta->Y ) ;
 	Transform_Snap( pBox->Min.Z, pBox->Max.Z, fSnapSize, &pDelta->Z ) ;
 }// Transform_SnapBounds
 
-void Transform_SnapPoint( const jeVec3d * pPoint, const jeFloat fSnapSize, jeVec3d * pDelta )
+void Transform_SnapPoint( const jeVec3d * pPoint, const float fSnapSize, jeVec3d * pDelta )
 {
 	assert( pPoint != NULL ) ;
 	assert( pDelta != NULL ) ;
@@ -518,7 +518,7 @@ void Transform_SnapPoint( const jeVec3d * pPoint, const jeFloat fSnapSize, jeVec
 	pDelta->Z = Transform_SnapCoord( pPoint->Z, fSnapSize )	;
 }// Transform_SnapPoint
 
-void Transform_SnapPointLR( const jeVec3d * pPoint, const jeFloat fSnapSize, jeVec3d * pDelta )
+void Transform_SnapPointLR( const jeVec3d * pPoint, const float fSnapSize, jeVec3d * pDelta )
 {
 	assert( pPoint != NULL ) ;
 	assert( pDelta != NULL ) ;
@@ -530,11 +530,11 @@ void Transform_SnapPointLR( const jeVec3d * pPoint, const jeFloat fSnapSize, jeV
 
 void Transform_PointToGrid( Level * pLevel, const jeVec3d * pPoint,  jeVec3d * pGridPoint )
 {
-	jeFloat		fSnapSize ;
+	float		fSnapSize ;
 	jeVec3d		SnapDelta ;
 	assert( pLevel != NULL ) ;
 
-	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (jeFloat)Level_GetGridSnapSize( pLevel ) : 1.0f ;
+	fSnapSize = (Level_IsSnapGrid( pLevel )) ? (float)Level_GetGridSnapSize( pLevel ) : 1.0f ;
 	Transform_SnapPoint( pPoint, fSnapSize, &SnapDelta ) ;
 	jeVec3d_Subtract( pPoint, &SnapDelta, pGridPoint ) ;
 }// Transform_PointToGrid
@@ -647,7 +647,7 @@ static jeBoolean Transform_AddShearUndoCB( Object * pObject, void *lParam  )
 {
 	jeBrush			*	pgeBrush;
 	Undo				*	pUndo;
-	uint32				Contents;
+	uint32_t				Contents;
 
 	assert( pObject!= NULL );
 	assert( lParam != NULL );

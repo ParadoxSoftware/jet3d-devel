@@ -367,7 +367,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 {
 	ModelInstance * pModelInstance;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 	
 
 	pModelInstance = JE_RAM_ALLOCATE_STRUCT( ModelInstance );
@@ -423,7 +423,7 @@ jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrM
 {
 	ModelInstance *pModelInstance = (ModelInstance*)Instance;
 	BYTE Version = MODELOBJECT_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	assert( Instance );
 
@@ -667,7 +667,7 @@ fail:
 	return( JE_FALSE );
 }
 
-jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC SetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 
 	assert( Instance );
@@ -726,7 +726,7 @@ jeBoolean JETCC EditDialog (void * Instance,HWND Parent)
 	return( JE_TRUE );
 }
 
-jeBoolean JETCC SendModelMessage(void *Instance, int32 Msg, void *Data)
+jeBoolean JETCC SendModelMessage(void *Instance, int32_t Msg, void *Data)
 {
 	ModelInstance *pModelInstance = (ModelInstance*)Instance;
 
@@ -754,7 +754,7 @@ jeBoolean JETCC SendModelMessage(void *Instance, int32 Msg, void *Data)
 		case JE_OBJECT_MSG_WORLD_REMOVE_SLIGHT_UPDATE:
 		{
 			jeVec3d		Pos;
-			jeFloat		Radius;
+			float		Radius;
 
 			assert(Data);
 

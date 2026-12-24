@@ -222,7 +222,7 @@ extern "C" {
 	// GetS eats \n\r\0 at the end of a string
 	JETAPI jeBoolean JETCC jeVFile_BytesAvailable(jeVFile *File, long *Count);
 	// returns number of bytes which a Read can perform immediately
-	JETAPI jeBoolean JETCC jeVFile_Read(jeVFile *File, void *Buff, uint32 Count); // cjp modified from int to uint32..
+	JETAPI jeBoolean JETCC jeVFile_Read(jeVFile *File, void *Buff, uint32_t Count); // cjp modified from int to uint32_t..
 	JETAPI jeBoolean JETCC jeVFile_Write(jeVFile *File, const void *Buff, int Count);
 	JETAPI jeBoolean JETCC jeVFile_Seek(jeVFile *File, int where, jeVFile_Whence Whence);
 	// do NOT seek forward on Internet files!
@@ -266,7 +266,7 @@ extern "C" {
 
 #define DebugShowOpenCount() do { char str[1024]; sprintf(str,"vfiles : %d\n",jeVFile_OpenCount()); OutputDebugString(str); } while(0)
 
-	JETAPI uint32 JETCC jeVFile_OpenCount(void);
+	JETAPI uint32_t JETCC jeVFile_OpenCount(void);
 
 #else
 

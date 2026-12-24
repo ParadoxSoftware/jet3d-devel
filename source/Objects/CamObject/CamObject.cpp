@@ -59,12 +59,12 @@ jeBrush *	Brush;
 
 typedef struct CamObj {
 
-	jeFloat				FOV;
+	float				FOV;
 	jeXForm3d			XForm;
 
 	// BEGIN - Far clip plane box - paradoxnj 3/9/2005
 	jeBoolean			FarClipEnabled;
-	jeFloat				FarClip;
+	float				FarClip;
 	// END - Far clip plane box - paradoxnj 3/9/2005
 
 	int					RefCnt;
@@ -120,7 +120,7 @@ static jeBoolean BrushExtBox( jeBrush * pBrush, jeExtBox * pExtBox )
 	return( JE_TRUE );
 }// BrushExtBox
 
-static jeBoolean CamObj_CreateFace( jeBrush * Brush, jeVec3d *Verts, int32 nVerts, jeFaceInfo * pFaceInfo)
+static jeBoolean CamObj_CreateFace( jeBrush * Brush, jeVec3d *Verts, int32_t nVerts, jeFaceInfo * pFaceInfo)
 {
 	jeBrush_Face *Face;
 	int i;
@@ -491,7 +491,7 @@ jeBoolean JETCC Render(const void * Instance, const jeWorld * pWorld, const jeEn
 	// BEGIN - Far clip plane box - paradoxnj 3/9/2005
 	CamObj					*pCamObj = (CamObj*)Instance;
 	jeRect					Rect;
-	jeFloat					FOV;
+	float					FOV;
 
 	jeCamera_GetAttributes((jeCamera*)Camera, &FOV, &Rect);
 	jeCamera_SetFarClipPlane((jeCamera*)Camera, pCamObj->FarClipEnabled, pCamObj->FarClip);
@@ -567,7 +567,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 {
 	CamObj	*pCamObj;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 	OutputDebugString("CamObject\n");
 	pCamObj = JE_RAM_ALLOCATE_STRUCT( CamObj );
 	
@@ -619,7 +619,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 		    goto CFF_ERROR;
 		}
 
-	    if (!jeVFile_Read(File, &pCamObj->FarClip, sizeof(jeFloat)))
+	    if (!jeVFile_Read(File, &pCamObj->FarClip, sizeof(float)))
 		{
 		    jeErrorLog_Add( JE_ERR_FILEIO_READ, "CamObject_CreateFromFile:FarClip");
 		    goto CFF_ERROR;
@@ -648,7 +648,7 @@ CFF_ERROR:
 jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrMgr)
 {
 	BYTE Version = CAMOBJECT_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	CamObj *pCamObj = (CamObj*)Instance;
 	
@@ -686,7 +686,7 @@ jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrM
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pCamObj->FarClip, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pCamObj->FarClip, sizeof(float)))
 	{
 		jeErrorLog_Add(JE_ERR_FILEIO_WRITE, "WriteToFile:FarClip");
 		return JE_FALSE;
@@ -714,7 +714,7 @@ jeBoolean	JETCC GetPropertyList(void * Instance, jeProperty_List **List)
 	return( JE_TRUE );
 }
 
-jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC SetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	CamObj *pCamObj = (CamObj*)Instance;
 
@@ -742,7 +742,7 @@ jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE
 	return( JE_TRUE );
 }
 
-jeBoolean	JETCC GetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC GetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	CamObj *pCamObj = (CamObj*)Instance;
 
@@ -816,7 +816,7 @@ jeBoolean JETCC EditDialog (void * Instance,HWND Parent)
 	return( JE_TRUE );
 }
 
-jeBoolean JETCC SendMsg(void * Instance, int32 Msg, void * Data)
+jeBoolean JETCC SendMsg(void * Instance, int32_t Msg, void * Data)
 {
 	CamObj *pCamObj = (CamObj*)Instance;
 
@@ -838,7 +838,7 @@ jeBoolean JETCC SendMsg(void * Instance, int32 Msg, void * Data)
 	return( JE_FALSE );
 }
 
-jeBoolean JETCC PortalFrame( void *Instance, jeFloat Time)
+jeBoolean JETCC PortalFrame( void *Instance, float Time)
 {
 	Instance;
 	Time;

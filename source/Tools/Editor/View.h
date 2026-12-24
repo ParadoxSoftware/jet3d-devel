@@ -145,7 +145,7 @@ protected:
 
 	//}}AFX_MSG
 public:
-	void DoZoom( jeFloat fZoomInc ) ;
+	void DoZoom( float fZoomInc ) ;
 	afx_msg void OnViewType( UINT nID ) ;
 	Ortho	*GetOrtho();	// Added JH
 
@@ -157,14 +157,14 @@ protected:
 	afx_msg void OnUpdateViewType( CCmdUI* pCmdUI ) ;
 	DECLARE_MESSAGE_MAP()
 private:
-	int32 GetAutoScrollRegion( POINT * ptCursor );
-	void SetAutoScroll( int32 ScrollRegion );
+	int32_t GetAutoScrollRegion( POINT * ptCursor );
+	void SetAutoScroll( int32_t ScrollRegion );
 	void SetBeginDragViewMode(POINT ptCursor);
 	void Pan( jeVec3d *pWorldDistance );
 	jeBoolean IsBeginDrag( POINT ptCursor );
 	void Drag( POINT ptCursor, jeVec3d *pWorldDistance );
 	void DragEnd(CPoint point);
-	int32 GetViewSigniture();
+	int32_t GetViewSigniture();
 	void ShowMenu(CPoint point) ;
 	void SetUpRotateBox(jeExtBox  *pSelBounds );
 	void DrawRotateBox( HDC hDC);
@@ -184,7 +184,7 @@ private:
 	bool m_bDragging;
 	bool m_bPanning;
 	bool m_bZooming;
-	int32 m_ScrollType;
+	int32_t m_ScrollType;
 	UINT m_nViewType;
 	static int m_CXDRAG ;
 	static int m_CYDRAG ;

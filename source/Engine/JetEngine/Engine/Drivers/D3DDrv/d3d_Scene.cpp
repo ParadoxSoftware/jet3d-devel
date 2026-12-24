@@ -36,8 +36,8 @@
 //#define D3D_MANAGE_TEXTURES
 #define SUPER_FLUSH
 
-int32 RenderMode;
-uint32 Scene_CurrentFrame;
+int32_t RenderMode;
+uint32_t Scene_CurrentFrame;
 
 BOOL DRIVERCC D3DBeginScene(BOOL Clear, BOOL ClearZ, RECT *WorldRect, jeBoolean WireFrame)
 {

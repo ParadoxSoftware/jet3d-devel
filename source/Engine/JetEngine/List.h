@@ -42,13 +42,13 @@ extern "C" {
 
 	extern List *	LISTCALL List_Create(void);
 	extern void		LISTCALL List_Destroy(List * pList);
-	extern List *	LISTCALL List_AddTail(List *pList, uint32 Data);
-	extern List *	LISTCALL List_AddHead(List *pList, uint32 Data);
+	extern List *	LISTCALL List_AddTail(List *pList, uint32_t Data);
+	extern List *	LISTCALL List_AddHead(List *pList, uint32_t Data);
 	// returns a pointer to the node created
-	extern uint32	LISTCALL List_CutHead(List *pList);
-	extern uint32	LISTCALL List_CutTail(List *pList);
-	extern uint32	LISTCALL List_PeekHead(List *pList);
-	extern uint32	LISTCALL List_PeekTail(List *pList);
+	extern uint32_t	LISTCALL List_CutHead(List *pList);
+	extern uint32_t	LISTCALL List_CutTail(List *pList);
+	extern uint32_t	LISTCALL List_PeekHead(List *pList);
+	extern uint32_t	LISTCALL List_PeekTail(List *pList);
 
 	extern List *	LISTCALL List_Next(List *pNode);
 	extern List *	LISTCALL List_Prev(List *pNode);
@@ -58,9 +58,9 @@ extern "C" {
 	extern void		LISTCALL List_CutNode(List *pNode);
 	extern void		LISTCALL List_DeleteNode(List *pNode);
 	extern void		LISTCALL List_FreeNode(List *pNode);
-	extern uint32	LISTCALL List_NodeData(List *pNode);
+	extern uint32_t	LISTCALL List_NodeData(List *pNode);
 
-	extern List *	List_Find(List *pList, uint32 Data);
+	extern List *	List_Find(List *pList, uint32_t Data);
 
 	/*******************************************/
 
@@ -68,9 +68,9 @@ extern "C" {
 
 	extern Pool *	LISTCALL Pool_Create(void);
 	extern void		LISTCALL Pool_Destroy(Pool * pPool);
-	extern void		LISTCALL Pool_Add(Pool * Pool, uint32 Data);
-	extern void		LISTCALL Pool_Remove(Pool * Pool, uint32 Data);
-	extern uint32	LISTCALL Pool_GetNext(Pool * Pool, uint32 Data);
+	extern void		LISTCALL Pool_Add(Pool * Pool, uint32_t Data);
+	extern void		LISTCALL Pool_Remove(Pool * Pool, uint32_t Data);
+	extern uint32_t	LISTCALL Pool_GetNext(Pool * Pool, uint32_t Data);
 
 	/****
 
@@ -134,11 +134,11 @@ extern "C" {
 
 	extern RadixList * RadixList_Create(int RadixListMax);
 	extern void RadixList_Destroy(RadixList * pRadixList);
-	extern List * RadixList_Add(RadixList *pRadixList, uint32 Data, int Key);
+	extern List * RadixList_Add(RadixList *pRadixList, uint32_t Data, int Key);
 	// returns a pointer to the node created
-	extern uint32 RadixList_CutMax(RadixList *pRadixList, int * pMaxKey);
-	extern uint32 RadixList_CutMin(RadixList *pRadixList, int * pMinKey);
-	extern uint32 RadixList_CutKey(RadixList *pRadixList, int Key);
+	extern uint32_t RadixList_CutMax(RadixList *pRadixList, int * pMaxKey);
+	extern uint32_t RadixList_CutMin(RadixList *pRadixList, int * pMinKey);
+	extern uint32_t RadixList_CutKey(RadixList *pRadixList, int Key);
 
 	typedef struct RadixLN RadixLN;
 
@@ -170,21 +170,21 @@ extern "C" {
 
 	extern Hash *	Hash_Create(void);
 	extern void		Hash_Destroy(Hash *pHash);
-	HashNode *	LISTCALL Hash_Add(Hash *pHash, uint32 Key, uint32 Data);
+	HashNode *	LISTCALL Hash_Add(Hash *pHash, uint32_t Key, uint32_t Data);
 	void		LISTCALL Hash_DeleteNode(Hash *pHash, HashNode *pNode);
-	HashNode *	LISTCALL Hash_Get(Hash *pHash, uint32 Key, uint32 *pData);
+	HashNode *	LISTCALL Hash_Get(Hash *pHash, uint32_t Key, uint32_t *pData);
 	// pdata is optional
 	HashNode *	LISTCALL Hash_WalkNext(Hash *pHash, HashNode *pCur);
 	//use pCur == NULL to start walking
 
 	int    	LISTCALL Hash_NumMembers(Hash *pHash);
 
-	void	LISTCALL HashNode_SetData(HashNode *pNode, uint32 Data);
-	void	LISTCALL HashNode_GetData(HashNode *pNode, uint32 *pKey, uint32 *pData);
-	uint32	LISTCALL HashNode_Key(HashNode *pNode);
-	uint32	LISTCALL HashNode_Data(HashNode *pNode);
+	void	LISTCALL HashNode_SetData(HashNode *pNode, uint32_t Data);
+	void	LISTCALL HashNode_GetData(HashNode *pNode, uint32_t *pKey, uint32_t *pData);
+	uint32_t	LISTCALL HashNode_Key(HashNode *pNode);
+	uint32_t	LISTCALL HashNode_Data(HashNode *pNode);
 
-	uint32	LISTCALL Hash_StringToKey(const char * String);
+	uint32_t	LISTCALL Hash_StringToKey(const char * String);
 
 	/******************************/
 

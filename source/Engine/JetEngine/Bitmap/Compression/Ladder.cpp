@@ -1308,4 +1308,4 @@ const srung ladder[] = {
 
 
 srung const * const pladder = ladder;
-const uint32 asmladder = (uint32)ladder;
+const uint32_t asmladder = (uint32_t)ladder;

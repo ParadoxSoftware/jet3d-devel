@@ -30,9 +30,9 @@ typedef struct BitmapList		BitmapList;
 BitmapList *BitmapList_Create(void);
 jeBoolean BitmapList_Destroy(BitmapList *pList);
 
-jeBoolean BitmapList_SetGamma(BitmapList *pList, jeFloat Gamma);
+jeBoolean BitmapList_SetGamma(BitmapList *pList, float Gamma);
 
-jeBoolean BitmapList_AttachAll(BitmapList *pList, DRV_Driver *Drivera, jeFloat Gamma);
+jeBoolean BitmapList_AttachAll(BitmapList *pList, DRV_Driver *Drivera, float Gamma);
 jeBoolean BitmapList_DetachAll(BitmapList *pList);
 
 	// _Add & _Remove do NOT return Ok/NOk	

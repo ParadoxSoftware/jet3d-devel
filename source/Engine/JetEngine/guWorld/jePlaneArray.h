@@ -27,7 +27,7 @@
 
 typedef struct		jePlaneArray		jePlaneArray;
 
-typedef uint32		jePlaneArray_Index;
+typedef uint32_t		jePlaneArray_Index;
 
 #define JE_PLANEARRAY_MAX_PLANES		((0xffffffff>>1)-1)
 #define	JE_PLANEARRAY_NULL_INDEX		(JE_PLANEARRAY_MAX_PLANES+1)
@@ -39,7 +39,7 @@ typedef uint32		jePlaneArray_Index;
 #define jePlaneArray_IndexReverse(p) (p^1)
 #define	jePlaneArray_IndexGetPositive(p) (p&(~1))
 
-jePlaneArray	*jePlaneArray_Create(int32 StartPlanes);
+jePlaneArray	*jePlaneArray_Create(int32_t StartPlanes);
 void			jePlaneArray_Destroy(jePlaneArray **Array);
 jeBoolean		jePlaneArray_IsValid(const jePlaneArray *Array);
 jePlaneArray_Index jePlaneArray_SharePlane(jePlaneArray *Array, const jePlane *Plane);

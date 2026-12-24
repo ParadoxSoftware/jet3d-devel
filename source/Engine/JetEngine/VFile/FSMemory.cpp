@@ -190,7 +190,7 @@ static	void *	JETCC FSMemory_OpenNewSystem(
 		{
 #if 1
 			jeVFile_MemoryContext	MemoryContext;
-			if	((uint32)HintsHeader->HintDataLength + sizeof(*HintsHeader) > (uint32)NewFS->Size)
+			if	((uint32_t)HintsHeader->HintDataLength + sizeof(*HintsHeader) > (uint32_t)NewFS->Size)
 			{
 				//  Oops.  Something is wrong with this file
 				JE_RAM_FREE(NewFS);
@@ -289,7 +289,7 @@ static	jeBoolean	JETCC FSMemory_Close(void *Handle)
 	return JE_TRUE;
 }
 
-static uint32 JETCC ClampOperationSize(const MemoryFile *File, int Size)
+static uint32_t JETCC ClampOperationSize(const MemoryFile *File, int Size)
 {
 	return min(File->Size - File->Position, Size);
 }
@@ -349,7 +349,7 @@ static	jeBoolean	JETCC FSMemory_BytesAvailable(void *Handle, long *Count)
 	return JE_TRUE;
 }
 
-static	jeBoolean	JETCC FSMemory_Read(void *Handle, void *Buff, uint32 Count)
+static	jeBoolean	JETCC FSMemory_Read(void *Handle, void *Buff, uint32_t Count)
 {
 	MemoryFile *	File;
 

@@ -46,7 +46,7 @@ void			CameraList_Destroy( CameraList **ppList ) ;
 // ACCESSORS
 Camera *			CameraList_GetFirst( CameraList * pCameraList, CameraIterator	*pBI );
 Camera *			CameraList_GetNext( CameraList * pCameraList, CameraIterator	*pBI );
-int32			CameraList_GetNumItems( const CameraList * pList ) ;
+int32_t			CameraList_GetNumItems( const CameraList * pList ) ;
 CameraIterator	CameraList_Find( CameraList * pList, Camera * pCamera ) ;
 
 // MODIFIERS
@@ -56,7 +56,7 @@ void				CameraList_Remove( CameraList * pList, Camera * pCamera ) ;
 void				CameraList_DeleteCamera( CameraList * pList, Camera * pCamera ) ;
 
 // ENUMERATION
-int32				CameraList_EnumCameras( CameraList * pList, void * pVoid, CameraListCB Callback ) ;
+int32_t				CameraList_EnumCameras( CameraList * pList, void * pVoid, CameraListCB Callback ) ;
 
 // FILE HANDLING
 CameraList *			CameraList_CreateFromFile( jeVFile * pF, jePtrMgr *pPtrMgr  ) ;

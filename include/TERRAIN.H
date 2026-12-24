@@ -66,12 +66,12 @@ JETAPI jeBoolean 	JETCC jeTerrain_WriteToFile(const void *pTerrain,jeVFile * Fil
 
 // NOTEZ : GetHeight and GetNormal are in "Terrain Space", a 1x1x1 cube
 
-JETAPI jeFloat		JETCC jeTerrain_GetHeightAtXY(const jeTerrain *T,jeFloat X,jeFloat Y);
-JETAPI void 		JETCC jeTerrain_GetNormalAtXY(const jeTerrain *T,jeFloat X,jeFloat Y,jeVec3d *pNormal);
+JETAPI float		JETCC jeTerrain_GetHeightAtXY(const jeTerrain *T,float X,float Y);
+JETAPI void 		JETCC jeTerrain_GetNormalAtXY(const jeTerrain *T,float X,float Y,jeVec3d *pNormal);
 
-JETAPI void			JETCC jeTerrain_GetNormalAtXY_Rough(const jeTerrain *Terrain,jeFloat X,jeFloat Y,jeVec3d *pNormal);
+JETAPI void			JETCC jeTerrain_GetNormalAtXY_Rough(const jeTerrain *Terrain,float X,float Y,jeVec3d *pNormal);
 
-JETAPI jeFloat		JETCC jeTerrain_GetHeightAtWorldSpaceVec(const jeTerrain *Terrain,const jeVec3d *pV);
+JETAPI float		JETCC jeTerrain_GetHeightAtWorldSpaceVec(const jeTerrain *Terrain,const jeVec3d *pV);
 JETAPI void			JETCC jeTerrain_GetNormalAtWorldSpaceVec(const jeTerrain *Terrain,const jeVec3d *pV,jeVec3d *pN);
 
 JETAPI jeBoolean	JETCC jeTerrain_GetExtBox(const void *T,jeExtBox * pBox);
@@ -83,7 +83,7 @@ JETAPI jeBoolean	JETCC jeTerrain_IntersectsRay(const jeTerrain *T,jeVec3d *pStar
 //JETAPI jeBoolean	JETCC jeTerrain_ExtBoxIsVis(const jeTerrain *T,const jeExtBox *pBox,const jeCamera *pCamera);
 
 JETAPI jeBoolean JETCC jeTerrain_SphereCollision(const jeTerrain *T,
-													const jeVec3d *pFrom, const jeVec3d *pTo, jeFloat Radius,
+													const jeVec3d *pFrom, const jeVec3d *pTo, float Radius,
 													jeVec3d *Impact, jePlane *Plane);
 
 JETAPI jeBoolean JETCC jeTerrain_BoxCollision(const void *T, const jeExtBox *Box, 
@@ -100,7 +100,7 @@ JETAPI jeBoolean	JETCC jeTerrain_GetXForm(const void * T,jeXForm3d *pXF);
 JETAPI jeBoolean	JETCC jeTerrain_SetHeightmap(jeTerrain * T,jeBitmap * Bmp);
 JETAPI jeBoolean	JETCC jeTerrain_GetHeightmap(jeTerrain * T,jeBitmap ** pBmp);
 
-JETAPI jeBoolean	JETCC jeTerrain_SetParameters(jeTerrain *T,uint32 MaxQuads,float MinError);
+JETAPI jeBoolean	JETCC jeTerrain_SetParameters(jeTerrain *T,uint32_t MaxQuads,float MinError);
 														// 250 and 0.005 are reasonable numbers here
 
 JETAPI jeBoolean	JETCC jeTerrain_SetLightsOnVertsFromWorld(jeTerrain *T,jeWorld *World);
@@ -111,7 +111,7 @@ JETAPI jeBoolean JETCC jeTerrain_SetLightsOnVerts(jeTerrain *T, jeLight **SrcLig
 JETAPI jeBoolean	JETCC jeTerrain_SetATexture(jeTerrain *T,const jeBitmap * Bmp,int tx,int ty);
 										// tx & ty in [0,TexDim-1]
 
-JETAPI jeBoolean	JETCC jeTerrain_GetTextureAtXY(const jeTerrain *T,jeFloat X,jeFloat Y,const jeBitmap ** pBmp,int *pTX,int *pTY);
+JETAPI jeBoolean	JETCC jeTerrain_GetTextureAtXY(const jeTerrain *T,float X,float Y,const jeBitmap ** pBmp,int *pTX,int *pTY);
 JETAPI jeBoolean	JETCC jeTerrain_GetTextureAtWorldVec(const jeTerrain *T,const jeVec3d *pVec,const jeBitmap ** pBmp,int *pTX,int *pTY);
 									// fills out pBmp,pTX,pTY unless null; tx and ty are texture x & t's for use in SetATexture
 

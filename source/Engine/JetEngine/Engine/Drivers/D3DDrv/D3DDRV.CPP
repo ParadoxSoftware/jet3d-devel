@@ -51,7 +51,7 @@ static	LPDIRECTDRAWENUMERATE	DirectDrawEnumerateFN;
 
 jeBoolean	DRIVERCC DrvShutdown(void);
 jeBoolean	DRIVERCC ScreenShot(const char *Name);
-jeBoolean	DRIVERCC DrawDDText(char *text, int x,int y, uint32 color);
+jeBoolean	DRIVERCC DrawDDText(char *text, int x,int y, uint32_t color);
 jeBoolean	DRIVERCC SetFog(float r, float g, float b, float start, float endi, jeBoolean Enable);
 
 //============================================================================================
@@ -205,9 +205,9 @@ jeBoolean DRIVERCC DrvResetAll(void)
 //============================================================================================
 jeBoolean DRIVERCC EnumPixelFormats(DRV_ENUM_PFORMAT_CB *Cb, void *Context)
 {
-	int32			i;
+	int32_t			i;
 	jePixelFormat	Format3d, Format2d;
-	uint32			CurrentBpp;
+	uint32_t			CurrentBpp;
 
 	CurrentBpp = D3DInfo.ddsd.ddpfPixelFormat.dwRGBBitCount;
 
@@ -283,7 +283,7 @@ static jeBoolean DRIVERCC DrvGetDeviceCaps(jeDeviceCaps *DeviceCaps)
 }
 
 BOOL DRIVERCC EnumSubDrivers2(DRV_ENUM_DRV_CB *Cb, void *Context);
-BOOL DRIVERCC EnumModes2(int32 Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context);
+BOOL DRIVERCC EnumModes2(int32_t Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context);
 
 std::string temp = "D3D driver. v" + DRV_VMAJS + "." + DRV_VMINS + ". Copyright 1999, Eclipse Entertainment; All Rights Reserved.";
 
@@ -397,7 +397,7 @@ JETAPI void * JETCC jeEngine_D3DDriver(void)
 	return (void *)DriverHook;
 }
 
-void SetLastDrvError(int32 Error, char *ErrorStr)
+void SetLastDrvError(int32_t Error, char *ErrorStr)
 {
 	//LastError = Error;
 	
@@ -426,7 +426,7 @@ void SetLastDrvError(int32 Error, char *ErrorStr)
 	#define	BLUE(x)		((unsigned short)((x>>0 ) & 0x1f))
 #endif
 
-static jeBoolean WriteBMP(unsigned short *ScreenBuffer, int32 Width, int32 Height, int32 Stride, const char *Name)
+static jeBoolean WriteBMP(unsigned short *ScreenBuffer, int32_t Width, int32_t Height, int32_t Stride, const char *Name)
 {
 	BITMAPFILEHEADER bfh = 
 	{
@@ -457,7 +457,7 @@ static jeBoolean WriteBMP(unsigned short *ScreenBuffer, int32 Width, int32 Heigh
 	int				y;
 	unsigned char	*Buff;
 
-	Buff = JE_RAM_ALLOCATE_ARRAY(uint8, Width*3);
+	Buff = JE_RAM_ALLOCATE_ARRAY(uint8_t, Width*3);
 
 	if (!Buff)
 		return JE_FALSE;
@@ -540,9 +540,9 @@ static jeBoolean WriteBMP(unsigned short *ScreenBuffer, int32 Width, int32 Heigh
 BOOL DRIVERCC ScreenShot(const char *Name)
 {
 #if 1
-	int32				Width, Height, Stride;
+	int32_t				Width, Height, Stride;
     DDSURFACEDESC2		SurfDesc;
-	uint16				*Surface;
+	uint16_t				*Surface;
 	HRESULT				Result;
 
     memset(&SurfDesc, 0, sizeof(DDSURFACEDESC2));
@@ -553,7 +553,7 @@ BOOL DRIVERCC ScreenShot(const char *Name)
 	if (Result != DD_OK)
 		return JE_FALSE;
 
-	Surface = (uint16*)SurfDesc.lpSurface;
+	Surface = (uint16_t*)SurfDesc.lpSurface;
 	Width = SurfDesc.dwWidth;
 	Height = SurfDesc.dwHeight;
 	Stride = SurfDesc.lPitch>>1;
@@ -600,7 +600,7 @@ BOOL DRIVERCC SetFog(float r, float g, float b, float start, float endi, jeBoole
 }
 
 
-jeBoolean DRIVERCC DrawDDText(char *text, int x,int y, uint32 color)
+jeBoolean DRIVERCC DrawDDText(char *text, int x,int y, uint32_t color)
 {
 	HFONT fnt;
 	fnt = CreateFont(14,0,0,0,0,0,0,0,0,0,0,0,0, "Courier New");

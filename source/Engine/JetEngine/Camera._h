@@ -30,14 +30,14 @@
 
 typedef struct jeCamera 
 {
-	jeFloat		FovRadians;					// Field of View for Camera
-	jeFloat		Width;						// Width of viewport
-	jeFloat		Height;						// Height of viewport
-	jeFloat		Left,Right,Top,Bottom;		// Clipping rect
+	float		FovRadians;					// Field of View for Camera
+	float		Width;						// Width of viewport
+	float		Height;						// Height of viewport
+	float		Left,Right,Top,Bottom;		// Clipping rect
 
-	jeFloat		Scale;						// X and Y Scale based on Fov
-	jeFloat		XCenter;					// Screen Width/2
-	jeFloat		YCenter;					// Screen Height/2
+	float		Scale;						// X and Y Scale based on Fov
+	float		XCenter;					// Screen Width/2
+	float		YCenter;					// Screen Height/2
 
 	jeXForm3d	XForm;						// View transform
 
@@ -47,23 +47,23 @@ typedef struct jeCamera
 
 	// the camera points along Z in camera space,
 	// these trigs define the viewing pyramid frustum
-	jeFloat		SinViewAngleX;				
-	jeFloat		CosViewAngleX;				
-	jeFloat		SinViewAngleY;				
-	jeFloat		CosViewAngleY;				
+	float		SinViewAngleX;				
+	float		CosViewAngleX;				
+	float		SinViewAngleY;				
+	float		CosViewAngleY;				
 	
 	Stack		*XFormStack;
 
-	jeFloat		ZScale;						// Z Project scalar
+	float		ZScale;						// Z Project scalar
 	
 	// BEGIN - Far clip plane - paradoxnj 2/9/2005
 	jeBoolean	ZFarEnable;
-	jeFloat		ZFar;
+	float		ZFar;
 	// END - Far clip plane - paradoxnj 2/9/2005
 } jeCamera;
 
 // foward definition
-void	JETCF jeCamera_GetWidthHeight(const jeCamera *Camera,jeFloat *Width,jeFloat *Height);
+void	JETCF jeCamera_GetWidthHeight(const jeCamera *Camera,float *Width,float *Height);
 float	JETCF jeCamera_GetScale(const jeCamera *Camera);
 
 const jeXForm3d *		JETCF jeCamera_XForm( const jeCamera *Camera);
@@ -71,8 +71,8 @@ const jeXForm3d *		JETCF jeCamera_WorldXForm( const jeCamera *Camera);
 const jeVec3d *		JETCF jeCamera_GetPov(const jeCamera *Camera);
 void  jeCamera_FillDriverInfo(jeCamera *Camera);
 
-void JETCF jeCamera_GetViewAngleXSinCos( const jeCamera *Camera, jeFloat *SinAngle, jeFloat *CosAngle );
-void JETCF jeCamera_GetViewAngleYSinCos( const jeCamera *Camera, jeFloat *SinAngle, jeFloat *CosAngle );
+void JETCF jeCamera_GetViewAngleXSinCos( const jeCamera *Camera, float *SinAngle, float *CosAngle );
+void JETCF jeCamera_GetViewAngleYSinCos( const jeCamera *Camera, float *SinAngle, float *CosAngle );
 
 //-----------------------------------------------------
 

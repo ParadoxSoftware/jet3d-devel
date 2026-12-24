@@ -45,7 +45,7 @@ typedef struct tagCamera
 #endif
 	float				XRotation;
 	float				YRotation;
-	int32				Flags;
+	int32_t				Flags;
 	Brush				* pCamBrush;
 	jeObject			*pgeObject;
 	jeExtBox			WorldBounds;
@@ -57,7 +57,7 @@ typedef struct tagCamera
 #define CAMERA_FLAG_DIRTYALL			CAMERA_FLAG_DIRTY | CAMERA_FLAG_WBOUNDSDIRTY
 #define CAMERA_MAXNAMELENGTH	(31)
 
-Camera * Camera_Create( const char * const pszName, Group * pGroup, int32 nNumber) 
+Camera * Camera_Create( const char * const pszName, Group * pGroup, int32_t nNumber) 
 {
 	Camera	*	pCamera;
 	jeBrush	* pgeBrush;
@@ -102,7 +102,7 @@ Camera * Camera_Create( const char * const pszName, Group * pGroup, int32 nNumbe
 	return( pCamera );
 }// Camera_Create
 
-Camera *	Camera_Copy( Camera *	pCamera, int32 nNumber )
+Camera *	Camera_Copy( Camera *	pCamera, int32_t nNumber )
 {
 	Camera *pNewCamera;
 	jeBrush	* pgeBrush;
@@ -182,7 +182,7 @@ jeBoolean Camera_Move( Camera * pCamera, const jeVec3d * pWorldDistance )
 
 }// Camera_Move
 
-void Camera_Rotate( Camera * pCamera, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter )
+void Camera_Rotate( Camera * pCamera, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter )
 {
 	jeXForm3d	XForm ;
 	jeXForm3d	XRot_XForm ;
@@ -217,7 +217,7 @@ void Camera_Rotate( Camera * pCamera, ORTHO_AXIS RAxis, jeFloat RadianAngle, con
 	pRotationCenter;
 }// Camera_Rotate
 
-static jeBoolean Camera_SizeEdge( Camera * pCamera, const jeVec3d * pStillEdge, const jeFloat fScale, ORTHO_AXIS Axis )
+static jeBoolean Camera_SizeEdge( Camera * pCamera, const jeVec3d * pStillEdge, const float fScale, ORTHO_AXIS Axis )
 {
 	float	fTemp;
 	jeXForm3d	CamXForm;
@@ -231,7 +231,7 @@ static jeBoolean Camera_SizeEdge( Camera * pCamera, const jeVec3d * pStillEdge, 
 	return( JE_TRUE );
 }
 
-jeBoolean Camera_Size( Camera * pCamera, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+jeBoolean Camera_Size( Camera * pCamera, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	jeBoolean bResult = JE_TRUE;
 
@@ -668,7 +668,7 @@ jeBoolean Camera_WriteToFile( Camera * pCamera, jeVFile * pF, jePtrMgr *PtrMgr )
 
 
 //PRESENTATION
-void Camera_RenderOrtho( const Ortho * pOrtho, Camera *pCamera, int32 hDC, jeBoolean bColorOveride)
+void Camera_RenderOrtho( const Ortho * pOrtho, Camera *pCamera, int32_t hDC, jeBoolean bColorOveride)
 {
 /*	jeBrush * pgeBrush;
 	jwePen  * pPen = NULL;

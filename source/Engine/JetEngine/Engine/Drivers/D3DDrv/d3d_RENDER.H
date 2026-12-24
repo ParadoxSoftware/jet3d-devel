@@ -25,9 +25,9 @@
 
 #include "DCommon.h"
 
-jeBoolean DRIVERCC RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags);
-jeBoolean DRIVERCC RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags);
-jeBoolean DRIVERCC RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
-jeBoolean DRIVERCC DrawDecal(jeTexture *THandle, RECT *SRect, int32 x, int32 y);
+jeBoolean DRIVERCC RenderGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags);
+jeBoolean DRIVERCC RenderWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags);
+jeBoolean DRIVERCC RenderMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
+jeBoolean DRIVERCC DrawDecal(jeTexture *THandle, RECT *SRect, int32_t x, int32_t y);
 
 #endif

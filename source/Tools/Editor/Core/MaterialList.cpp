@@ -62,7 +62,7 @@ void MaterialList_Destroy( MaterialList_Struct **hMaterialList )
 	JE_RAM_FREE( (*hMaterialList) );
 }
 
-int32 MaterialList_GetNumItems( const MaterialList_Struct * pMaterials )
+int32_t MaterialList_GetNumItems( const MaterialList_Struct * pMaterials )
 {
 	assert( pMaterials != NULL ) ;
 
@@ -241,7 +241,7 @@ void MaterialList_SetCurMaterial( MaterialList_Struct* MaterialList, Material_St
 
 // ENUMERATION
 
-int32 MaterialList_EnumMaterials( MaterialList_Struct * pList, void * pVoid, MaterialListCB Callback )
+int32_t MaterialList_EnumMaterials( MaterialList_Struct * pList, void * pVoid, MaterialListCB Callback )
 {
 	assert( pList != NULL ) ;
 

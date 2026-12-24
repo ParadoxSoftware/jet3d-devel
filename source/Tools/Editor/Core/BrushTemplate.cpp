@@ -78,18 +78,18 @@ typedef struct BrushTemplate {
 typedef struct BoxTemplate 
 {
 	BRUSH_KIND	Kind;
-	jeFloat		XSizeTop;
-	jeFloat		XSizeBot;
-	jeFloat		YSize;
-	jeFloat		ZSizeTop;
-	jeFloat		ZSizeBot;
+	float		XSizeTop;
+	float		XSizeBot;
+	float		YSize;
+	float		ZSizeTop;
+	float		ZSizeBot;
 } BoxTemplate ;
 
 typedef struct SheetTemplate 
 {
 	BRUSH_KIND	Kind;
-	jeFloat		XSize;
-	jeFloat		ZSize;
+	float		XSize;
+	float		ZSize;
 } SheetTemplate ;
 
 typedef struct SphereTemplate 
@@ -97,40 +97,40 @@ typedef struct SphereTemplate
 	BRUSH_KIND	Kind;
 	int			HorizontalBands;
 	int			VerticalBands;
-	jeFloat		Radius;
+	float		Radius;
 } SphereTemplate ;
 
 typedef struct CylinderTemplate 
 {
 	BRUSH_KIND	Kind;
-	jeFloat		BotXOffset;
-	jeFloat		BotXSize;
-	jeFloat		BotZOffset;
-	jeFloat		BotZSize;
-	jeFloat		TopXOffset;
-	jeFloat		TopXSize;
-	jeFloat		TopZOffset;
-	jeFloat		TopZSize;
+	float		BotXOffset;
+	float		BotXSize;
+	float		BotZOffset;
+	float		BotZSize;
+	float		TopXOffset;
+	float		TopXSize;
+	float		TopZOffset;
+	float		TopZSize;
 	int			VerticalStripes;
-	jeFloat		YSize;
+	float		YSize;
 }CylinderTemplate ;
 
 typedef struct ArchTemplate
 {
 	BRUSH_KIND	Kind;
 	int			NumSlits;
-	jeFloat		Thickness;
-	jeFloat		Width;
-	jeFloat		Radius;
-	jeFloat		WallSize;
+	float		Thickness;
+	float		Width;
+	float		Radius;
+	float		WallSize;
 	int			Style;
-	jeFloat		EndAngle;
-	jeFloat		StartAngle;
+	float		EndAngle;
+	float		StartAngle;
 	jeBoolean	TCut;
 } ArchTemplate;
 
 //STATIC
-static jeBoolean BrushTemplate_CreateFace( jeBrush * Brush, jeVec3d *Verts, int32 nVerts, jeFaceInfo * pFaceInfo)
+static jeBoolean BrushTemplate_CreateFace( jeBrush * Brush, jeVec3d *Verts, int32_t nVerts, jeFaceInfo * pFaceInfo)
 {
 	jeBrush_Face *Face;
 	int i;
@@ -586,7 +586,7 @@ jeBrush *BrushTemplate_CreateCylinderBrush (const CylinderTemplate *pTemplate,  
 
 
 	jeXForm3d_SetIdentity(&YRotation);
-	jeXForm3d_SetYRotation(&YRotation, (M_PI * 2.0f)/(jeFloat)NumVerticalBands);
+	jeXForm3d_SetYRotation(&YRotation, (M_PI * 2.0f)/(float)NumVerticalBands);
 
 	// Start with the top of cylinder
 	CurrentXDiameter	=pTemplate->TopXSize;
@@ -707,9 +707,9 @@ jeBrush *BrushTemplate_CreateArchBrush(const ArchTemplate *pTemplate, jeFaceInfo
 
 	int		i, NumSlits			=pTemplate->NumSlits;
 	int		NumCrossSections	=NumSlits + 2;
-	jeFloat	Thickness			=pTemplate->Thickness;
-	jeFloat	Width				=pTemplate->Width;
-	jeFloat	InnerRadius			=pTemplate->Radius;
+	float	Thickness			=pTemplate->Thickness;
+	float	Width				=pTemplate->Width;
+	float	InnerRadius			=pTemplate->Radius;
 	double	StartAngleDegrees	=pTemplate->StartAngle;
 	double	EndAngleDegrees		=pTemplate->EndAngle;
 	double	AngleDelta			=0;
@@ -1722,43 +1722,43 @@ jeBoolean BrushTemplate_SheetReadFromFile( SheetTemplate * pSheetTemplate, jeVFi
 
 jeBoolean BrushTemplate_ArchReadFromFile(ArchTemplate *pTemplate, jeVFile *File)
 {
-	if (!jeVFile_Read(File, &pTemplate->StartAngle, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->StartAngle, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Read(File, &pTemplate->EndAngle, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->EndAngle, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Read(File, &pTemplate->Thickness, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->Thickness, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Read(File, &pTemplate->Width, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->Width, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Read(File, &pTemplate->Radius, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->Radius, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Read(File, &pTemplate->WallSize, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->WallSize, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Read(File, &pTemplate->NumSlits, sizeof(jeFloat)))
+	if (!jeVFile_Read(File, &pTemplate->NumSlits, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_READ, "BrushTemplate_ArchReadFromFile", NULL);
 		return JE_FALSE;
@@ -1939,43 +1939,43 @@ jeBoolean BrushTemplate_WriteSheetToFile( SheetTemplate * pSheetTemplate, jeVFil
 
 jeBoolean BrushTemplate_WriteArchToFile(ArchTemplate *pTemplate, jeVFile *File)
 {
-	if (!jeVFile_Write(File, &pTemplate->StartAngle, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->StartAngle, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pTemplate->EndAngle, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->EndAngle, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pTemplate->Thickness, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->Thickness, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pTemplate->Width, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->Width, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pTemplate->Radius, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->Radius, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pTemplate->WallSize, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->WallSize, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;
 	}
 
-	if (!jeVFile_Write(File, &pTemplate->NumSlits, sizeof(jeFloat)))
+	if (!jeVFile_Write(File, &pTemplate->NumSlits, sizeof(float)))
 	{
 		jeErrorLog_AddString(JE_ERR_FILEIO_WRITE, "BrushTemplate_WriteArchToFile", NULL);
 		return JE_FALSE;

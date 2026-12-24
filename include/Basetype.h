@@ -21,12 +21,34 @@
 #ifndef JE_BASETYPE_H
 #define JE_BASETYPE_H
  
-#include <cmath>
+#include <cstdint>
+#include <cstddef>
+#include <cstring>
 #include <memory>
-#include <vector>
-#include <list>
 #include <map>
+#include <set>
+#include <algorithm>
+#include <unordered_map>
+#include <list>
+#include <array>
+#include <queue>
 #include <string>
+#include <vector>
+#include <filesystem>
+#include <optional>
+#include <any>
+
+#include <string.h>
+#ifdef _WIN32
+#define strncasecmp _strnicmp
+#else
+#include <strings.h>
+#endif
+
+#include "jeSingleton.h"
+#include "jeConsoleLogger.h"
+#include "jeFileLogger.h"
+#include "jeTimer.h"
 
 /*
 	Some basic types defined with clear names for
@@ -63,14 +85,14 @@ typedef int			jeBoolean;
 
 //------------------------------
 
-typedef float jeFloat;
+// typedef float float;
 
-typedef signed long     int32;
-typedef signed short    int16;
-typedef signed char     int8 ;
-typedef unsigned long	uint32;
-typedef unsigned short	uint16;
-typedef unsigned char	uint8 ;
+// typedef signed long     int32_t;
+// typedef signed short    int16_t;
+// typedef signed char     int8_t ;
+// typedef unsigned long	uint32_t;
+// typedef unsigned short	uint16_t;
+// typedef unsigned char	uint8_t ;
 
 //------------------------------
 
@@ -78,36 +100,36 @@ typedef unsigned char	uint8 ;
 #define NULL													nullptr
 #endif
 
-#define	JE_PI													((jeFloat)3.14159265358979323846)
-#define	JE_TWOPI											((jeFloat)6.28318530717958647692)
-#define	JE_HALFPI											((jeFloat)1.57079632679489661923)
+#define	JE_PI													((float)3.14159265358979323846)
+#define	JE_TWOPI											((float)6.28318530717958647692)
+#define	JE_HALFPI											((float)1.57079632679489661923)
 
-#define JE_DEGS_PER_RAD								((jeFloat)0.01745329251994329576)
-#define JE_RADS_PER_DEG								((jeFloat)57.2957795130823208767)
+#define JE_DEGS_PER_RAD								((float)0.01745329251994329576)
+#define JE_RADS_PER_DEG								((float)57.2957795130823208767)
 
 // BEGIN - 32-bit color values - paradoxnj 8/3/2005
-// maps unsigned 8 bits/channel to uint32
-#define JE_COLOR_ARGB(a,r,g,b)						((uint32)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
+// maps unsigned 8 bits/channel to uint32_t
+#define JE_COLOR_ARGB(a,r,g,b)						((uint32_t)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 #define JE_COLOR_RGBA(r,g,b,a)						JE_COLOR_ARGB(a,r,g,b)
 #define JE_COLOR_XRGB(r,g,b)						JE_COLOR_ARGB(0xff,r,g,b)
 
 #define JE_COLOR_XYUV(y,u,v)						JE_COLOR_ARGB(0xff,y,u,v)
 #define JE_COLOR_AYUV(a,y,u,v)						JE_COLOR_ARGB(a,y,u,v)
 
-// maps floating point channels (0.f to 1.f range) to uint32
-#define JE_COLOR_COLORVALUE(r,g,b,a)				JE_COLOR_RGBA((uint32)((r)*255.f),(uint32)((g)*255.f),(uint32)((b)*255.f),(uint32)((a)*255.f))
+// maps floating point channels (0.f to 1.f range) to uint32_t
+#define JE_COLOR_COLORVALUE(r,g,b,a)				JE_COLOR_RGBA((uint32_t)((r)*255.f),(uint32_t)((g)*255.f),(uint32_t)((b)*255.f),(uint32_t)((a)*255.f))
 
 #define JE_COLOR_GETARGB(argb,a,r,g,b)				{a=((argb>>24)&0xff); r=((argb>>16)&0xff); g=((argb>>8)&0xff); b=((argb)&0xff); }
 
 // END - 32-bit color values - paradoxnj 8/3/2005
 
 // should probably be moved to trig module
-__inline constexpr jeFloat jeFloat_DegToRad(jeFloat d) noexcept
+__inline constexpr float jeFloat_DegToRad(float d) noexcept
 {
 	return d * JE_DEGS_PER_RAD;
 }
 
-__inline constexpr jeFloat jeFloat_RadToDeg(jeFloat r) noexcept
+__inline constexpr float jeFloat_RadToDeg(float r) noexcept
 {
 	return r * JE_RADS_PER_DEG;
 }
@@ -131,63 +153,82 @@ __inline constexpr jeFloat jeFloat_RadToDeg(jeFloat r) noexcept
 #define JE_MINMAX(x,lo,hi)								( (x)<(lo)?(lo):( (x)>(hi)?(hi):(x)) )
 #define JE_ISINRANGE(x,lo,hi)							( (x) >= (lo) && (x) <= (hi) )
 
-// you're right... inline funcs are more useful :^)
-static __inline constexpr jeFloat jeFloat_Sqr(jeFloat a) noexcept
-{
-	return a * a;
+#define JE_SQR(x)                      					((x) * (x))
+#define JE_CUBE(x)										((x) * (x) * (x))
+
+#define JE_FLOOR(v, cmp)               { \
+    if (cmp.x < v.x) v.x = cmp.x; \
+    if (cmp.y < v.y) v.y = cmp.y; \
+    if (cmp.z < v.z) v.z = cmp.z; \
 }
 
-static __inline constexpr jeFloat jeFloat_Cube(jeFloat a) noexcept
-{
-	return a * a * a;
+#define JE_CEIL(v, cmp)                { \
+    if (cmp.x > v.x) v.x = cmp.x; \
+    if (cmp.y > v.y) v.y = cmp.y; \
+    if (cmp.z > v.z) v.z = cmp.z; \
 }
+
+#define JE_MAKE4CC(a, b, c, d)              ((uint32_t)(a) | ((uint32_t)(b) << 8) | ((uint32_t)(c) << 16) | ((uint32_t)(d) << 24))
+
+#define JE_FLOAT_TO_INT(f)					(*((int32_t*)(&f));)
+
+// you're right... inline funcs are more useful :^)
+// static __inline constexpr float jeFloat_Sqr(float a) noexcept
+// {
+// 	return a * a;
+// }
+
+// static __inline constexpr float jeFloat_Cube(float a) noexcept
+// {
+// 	return a * a * a;
+// }
 
 //------------------------------
 
 // CB : what does the optimizer do with inline assembly in inline functions ?
 //		will it turn off all optimizations?
 
-static jeFloat __inline jeFloat_RoundToInt(jeFloat val) noexcept // rounds depending on how you set jeCPU_FloatControl
-{
-	return roundf(val);
-}
+// static float __inline jeFloat_RoundToInt(float val) noexcept // rounds depending on how you set jeCPU_FloatControl
+// {
+// 	return roundf(val);
+// }
 
-static jeFloat __inline jeFloat_Sqrt(jeFloat val) noexcept
-{
-	return sqrtf(val);
-}
+// static float __inline jeFloat_Sqrt(float val) noexcept
+// {
+// 	return sqrtf(val);
+// }
 
-static jeFloat __inline jeFloat_Sin(jeFloat val) noexcept
-{
-	return sinf(val);
-}
+// static float __inline jeFloat_Sin(float val) noexcept
+// {
+// 	return sinf(val);
+// }
 
-static jeFloat __inline jeFloat_Cos(jeFloat val) noexcept
-{
-	return cosf(val);
-}
+// static float __inline jeFloat_Cos(float val) noexcept
+// {
+// 	return cosf(val);
+// }
 
-static int32 __inline constexpr jeFloat_ToInt(jeFloat f) noexcept
-{
-	return *((int32*)(&f));
-}
+// static int32_t __inline constexpr jeFloat_ToInt(float f) noexcept
+// {
+// 	return *((int32_t*)(&f));
+// }
 
-#pragma warning (disable:4514)	// unreferenced inline function
+// #pragma warning (disable:4514)	// unreferenced inline function
 
 //------------------------------
 
-#ifdef __cplusplus
-class jeUnknown
-{
-public:
-	virtual uint32					AddRef() = 0;
-	virtual uint32					Release() = 0;
-};
+// #ifdef __cplusplus
+// class jeUnknown
+// {
+// public:
+// 	virtual uint32_t					AddRef() = 0;
+// 	virtual uint32_t					Release() = 0;
+// };
 
 #define JE_SAFE_DELETE(x)			{ if (x) delete x; x = nullptr; }
 #define JE_SAFE_DELETE_ARRAY(x)		{ if (x) delete []x; x = nullptr; }
 #define JE_SAFE_RELEASE(x)			{ if (x) (x)->Release(); x = nullptr; }
 
-#endif
+// #endif
 
 #endif

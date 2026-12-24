@@ -200,7 +200,7 @@ JETAPI void JETCC jeActor_CreateRef(jeActor *Actor);
 JETAPI jeBoolean JETCC jeActor_SetBody( jeActor_Def *ActorDefinition, jeBody *jeBodyGeometry);
 
 ///////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AddMotion(jeActor_Def *ActorDefinition, jeMotion *M, int32 *Index)
+/// @fn jeBoolean jeActor_AddMotion(jeActor_Def *ActorDefinition, jeMotion *M, int32_t *Index)
 /// @brief Adds a jeMotion to the Actor Definition's library.  The ActorDefinition becomes responsible for its destruction.
 /// returns the library index to the new jeMotion
 /// @param[in] ActorDefinition The actor definition to add the motion to
@@ -208,7 +208,7 @@ JETAPI jeBoolean JETCC jeActor_SetBody( jeActor_Def *ActorDefinition, jeBody *je
 /// @param[out] Index The index of the new motion in the actor definition
 /// @return JE_TRUE on success, JE_FALSE on failure
 ///////////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_AddMotion(jeActor_Def *ActorDefinition, jeMotion *M, int32 *Index);
+JETAPI jeBoolean JETCC jeActor_AddMotion(jeActor_Def *ActorDefinition, jeMotion *M, int32_t *Index);
 
 ///////////////////////////////////////////////////////
 /// @fn jeBoolean jeActor_Destroy(jeActor **pA)
@@ -288,15 +288,15 @@ JETAPI jeBoolean JETCC jeActor_DefHasBoneNamed(const jeActor_Def *Ad, const char
 JETAPI void JETCC jeActor_SetBlendingType( jeActor *A, jeActor_BlendingType BlendingType );
 
 ////////////////////////////////////////////////////////
-/// @fn int32 jeActor_GetMotionCount(const jeActor_Def *ActorDefinition)
+/// @fn int32_t jeActor_GetMotionCount(const jeActor_Def *ActorDefinition)
 /// @brief Gets the number of jeMotions in the jeActors jeMotion library.
 /// @param[in] ActorDefinition The actor definition to query
 /// @return The amount of motions in the actor's motion library
 ////////////////////////////////////////////////////////
-JETAPI int32 JETCC jeActor_GetMotionCount(const jeActor_Def *ActorDefinition);
+JETAPI int32_t JETCC jeActor_GetMotionCount(const jeActor_Def *ActorDefinition);
 
 ////////////////////////////////////////////////////////
-/// @fn jeMotion *jeActor_GetMotionByIndex(const jeActor_Def *ActorDefinition, int32 Index)
+/// @fn jeMotion *jeActor_GetMotionByIndex(const jeActor_Def *ActorDefinition, int32_t Index)
 /// @brief Gets a jeMotion pointer from the jeActors jeMotion library referenced by index
 /// @param[in] ActorDefinition The actor definition to query
 /// @param[in] Index The index to return
@@ -305,7 +305,7 @@ JETAPI int32 JETCC jeActor_GetMotionCount(const jeActor_Def *ActorDefinition);
 ///   in the actor.  Destroying this return motion will confuse the actor.
 /// Index must be in range [0..jeActor_GetMotionCount-1]
 ////////////////////////////////////////////////////////
-JETAPI jeMotion* JETCC jeActor_GetMotionByIndex(const jeActor_Def *ActorDefinition, int32 Index );
+JETAPI jeMotion* JETCC jeActor_GetMotionByIndex(const jeActor_Def *ActorDefinition, int32_t Index );
 
 ////////////////////////////////////////////////////////
 /// @fn jeMotion *jeActor_GetMotionByName(const jeActor_Def *ActorDefinition, const char *Name)
@@ -320,24 +320,24 @@ JETAPI jeMotion* JETCC jeActor_GetMotionByIndex(const jeActor_Def *ActorDefiniti
 JETAPI jeMotion* JETCC jeActor_GetMotionByName(const jeActor_Def *ActorDefinition, const char *Name );
 
 ////////////////////////////////////////////////////////
-/// @fn const char *jeActor_GetMotionName(const jeActor_Def *ActorDefinition, int32 Index)
+/// @fn const char *jeActor_GetMotionName(const jeActor_Def *ActorDefinition, int32_t Index)
 /// @brief Gets a motion name given an ActorDef and a motion index.
 /// @param[in] ActorDefinition The actor definition to query
 /// @param[in] Index The inded of the motion to query
 /// @return The name of the motion at the given index, NULL if it doesn't exist
 ////////////////////////////////////////////////////////
-JETAPI const char* JETCC jeActor_GetMotionName(const jeActor_Def *ActorDefinition, int32 Index );
+JETAPI const char* JETCC jeActor_GetMotionName(const jeActor_Def *ActorDefinition, int32_t Index );
 
 ////////////////////////////////////////////////////////
-/// @fn int32 jeActor_GetMaterialCount(const jeActor *A)
+/// @fn int32_t jeActor_GetMaterialCount(const jeActor *A)
 /// @brief Gets the number of materials for an instance of an actor.
 /// @param[in] A The actor to query
 /// @return The amount of materials for the actor given
 ////////////////////////////////////////////////////////
-JETAPI int32 JETCC jeActor_GetMaterialCount(const jeActor *A);
+JETAPI int32_t JETCC jeActor_GetMaterialCount(const jeActor *A);
 
 ////////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_GetMaterial(const jeActor *Actor, int32 MaterialIndex, jeMaterialSpec **Bitmap, jeFloat *Red, jeFloat *Green, jeFloat *Blue, jeUVMapper *pMapper)
+/// @fn jeBoolean jeActor_GetMaterial(const jeActor *Actor, int32_t MaterialIndex, jeMaterialSpec **Bitmap, float *Red, float *Green, float *Blue, jeUVMapper *pMapper)
 /// @brief Gets the current material for an instance of an actor
 /// @param[in] Actor The actor to query
 /// @param[in] MaterialIndex The index of the material
@@ -348,10 +348,10 @@ JETAPI int32 JETCC jeActor_GetMaterialCount(const jeActor *A);
 /// @param[out] pMapper The UV Mapper
 /// @return JE_TRUE on success, JE_FALSE on failure
 ////////////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_GetMaterial(const jeActor *Actor, int32 MaterialIndex, jeMaterialSpec **Bitmap, jeFloat *Red, jeFloat *Green, jeFloat *Blue, jeUVMapper* pMapper);
+JETAPI jeBoolean JETCC jeActor_GetMaterial(const jeActor *Actor, int32_t MaterialIndex, jeMaterialSpec **Bitmap, float *Red, float *Green, float *Blue, jeUVMapper* pMapper);
 
 ////////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_SetMaterial(jeActor *Actor, int32 MaterialIndex, jeMaterialSpec *Bitmap, jeFloat Red, jeFloat Green, jeFloat Blue, jeUVMapper Mapper)
+/// @fn jeBoolean jeActor_SetMaterial(jeActor *Actor, int32_t MaterialIndex, jeMaterialSpec *Bitmap, float Red, float Green, float Blue, jeUVMapper Mapper)
 /// @brief Allows a material to be overriden in an actor instance
 /// @param[in] Actor The actor to override the material for
 /// @param[in] MaterialIndex The index of the material to override
@@ -362,7 +362,7 @@ JETAPI jeBoolean JETCC jeActor_GetMaterial(const jeActor *Actor, int32 MaterialI
 /// @param[in] Mapper The UV mapper
 /// @return JE_TRUE on success, JE_FALSE on failure
 ////////////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_SetMaterial(jeActor *Actor, int32 MaterialIndex, jeMaterialSpec *Bitmap,  jeFloat Red,  jeFloat Green,  jeFloat Blue, jeUVMapper Mapper);
+JETAPI jeBoolean JETCC jeActor_SetMaterial(jeActor *Actor, int32_t MaterialIndex, jeMaterialSpec *Bitmap,  float Red,  float Green,  float Blue, jeUVMapper Mapper);
 
 ////////////////////////////////////////////////////////
 /// @fn jeBoolean jeActor_GetBoneTransform(const jeActor *A, const char *BoneName, jeXForm3d *Transform)
@@ -561,7 +561,7 @@ JETAPI void JETCC jeActor_ForceStaticRelighting(jeActor* pActor);
 JETAPI void JETCC jeActor_ClearPose(jeActor *A, const jeXForm3d *Transform);
 
 ////////////////////////////////////////////////////////
-/// @fn void jeActor_SetPose(jeActor *A, const jeMotion *Motion, jeFloat Time, const jeXForm3d *Transform)
+/// @fn void jeActor_SetPose(jeActor *A, const jeMotion *Motion, float Time, const jeXForm3d *Transform)
 /// @brief Poses the actor using given motion M at a time offset of Time
 /// @param[in] A The actor to pose
 /// @param[in] Motion The motion to pose it in
@@ -569,10 +569,10 @@ JETAPI void JETCC jeActor_ClearPose(jeActor *A, const jeXForm3d *Transform);
 /// @param[in] Transform Where to position the root for this pose.
 /// @note If Transform is NULL, the root for the pose is assumed to be the root of the actor
 ////////////////////////////////////////////////////////
-JETAPI void JETCC jeActor_SetPose(jeActor *A, const jeMotion *Motion, jeFloat Time, const jeXForm3d *Transform);
+JETAPI void JETCC jeActor_SetPose(jeActor *A, const jeMotion *Motion, float Time, const jeXForm3d *Transform);
 
 ////////////////////////////////////////////////////////
-/// @fn void jeActor_BlendPose(jeActor *A, const jeMotion *Motion, jeFloat Time, const jeXForm3d *Transform, jeFloat BlendAmount)
+/// @fn void jeActor_BlendPose(jeActor *A, const jeMotion *Motion, float Time, const jeXForm3d *Transform, float BlendAmount)
 /// @brief Blends the current pose of the jeActor with a new pose using motion M at a time offset of Time
 /// @param[in] A The actor to pose
 /// @param[in] Motion The motion to pose it in
@@ -584,8 +584,8 @@ JETAPI void JETCC jeActor_SetPose(jeActor *A, const jeMotion *Motion, jeFloat Ti
 /// the blending function between 0 and 1
 /// If Transform is NULL, the root for the pose is assumed to be the root of the actor.
 ////////////////////////////////////////////////////////
-JETAPI void JETCC jeActor_BlendPose(jeActor *A, const jeMotion *Motion, jeFloat Time,
-						const jeXForm3d *Transform, jeFloat BlendAmount);
+JETAPI void JETCC jeActor_BlendPose(jeActor *A, const jeMotion *Motion, float Time,
+						const jeXForm3d *Transform, float BlendAmount);
 
 ////////////////////////////////////////////////////////
 /// @fn jeBoolean jeActor_GetBoneAttachment(const jeActor *A, const char *BoneName, jeXForm3d *Transform)
@@ -629,7 +629,7 @@ JETAPI jeBoolean JETCC jeActor_Attach( jeActor *Slave,  const char *SlaveBoneNam
 JETAPI void JETCC jeActor_Detach(jeActor *Slave);
 
 ///////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_SetLightingOptions(jeActor *A, jeBoolean UseFillLight, const jeVec3d *FillLightNormal, jeFloat FillLightRed, jeFloat FillLightGreen, jeFloat FillLightBlue, jeFloat AmbientLightRed, jeFloat AmbientLightGreen, jeFloat AmbientLightBlue, jeBoolean AmbientLightFromFloor, int32 MaximumDynamicLightsToUse, int32 MaximumStaticLightsToUse, const char *LightReferenceBoneName, jeBoolean PerBoneLighting);
+/// @fn jeBoolean jeActor_SetLightingOptions(jeActor *A, jeBoolean UseFillLight, const jeVec3d *FillLightNormal, float FillLightRed, float FillLightGreen, float FillLightBlue, float AmbientLightRed, float AmbientLightGreen, float AmbientLightBlue, jeBoolean AmbientLightFromFloor, int32_t MaximumDynamicLightsToUse, int32_t MaximumStaticLightsToUse, const char *LightReferenceBoneName, jeBoolean PerBoneLighting);
 /// @brief Lights up and actor
 /// @param[in] A The actor to light
 /// @param[in] UseFillLight Flag for whether or not to use fill lights
@@ -650,15 +650,15 @@ JETAPI void JETCC jeActor_Detach(jeActor *Slave);
 JETAPI jeBoolean JETCC jeActor_SetLightingOptions(jeActor *A,
 									jeBoolean UseFillLight,				// JE_TRUE or JE_FALSE
 									const jeVec3d *FillLightNormal,		// normalized vector
-									jeFloat FillLightRed,				// 0 .. 255
-									jeFloat FillLightGreen,				// 0 .. 255
-									jeFloat FillLightBlue,				// 0 .. 255
-									jeFloat AmbientLightRed,			// 0 .. 255
-									jeFloat AmbientLightGreen,			// 0 .. 255
-									jeFloat AmbientLightBlue,			// 0 .. 255
+									float FillLightRed,				// 0 .. 255
+									float FillLightGreen,				// 0 .. 255
+									float FillLightBlue,				// 0 .. 255
+									float AmbientLightRed,			// 0 .. 255
+									float AmbientLightGreen,			// 0 .. 255
+									float AmbientLightBlue,			// 0 .. 255
 									jeBoolean AmbientLightFromFloor,	// JE_TRUE or JE_FALSE
-									int32 MaximumDynamicLightsToUse,		// 0 for none
-									int32 MaximumStaticLightsToUse, // 0 for none
+									int32_t MaximumDynamicLightsToUse,		// 0 for none
+									int32_t MaximumStaticLightsToUse, // 0 for none
 									const char *LightReferenceBoneName,	//NULL for root
 									jeBoolean PerBoneLighting);			
 									// if JE_TRUE, then dynamic lighting attenuation and direction is computed
@@ -667,7 +667,7 @@ JETAPI jeBoolean JETCC jeActor_SetLightingOptions(jeActor *A,
 
 
 ////////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_GetLightingOptions(const jeActor *A, jeBoolean *UseFillLight, jeVec3d *FillLightNormal, jeFloat *FillLightRed, jeFloat *FillLightGreen, jeFloat *FillLightBlue, jeFloat *AmbientLightRed, jeFloat *AmbientLightGreen, jeFloat *AmbientLightBlue, jeBoolean *UseAmbientLightFromFloor, int32 *MaximumDynamicLightsToUse, int32 *MaximumStaticLightsToUse, const char **LightReferenceBoneName, jeBoolean *PerBoneLighting)
+/// @fn jeBoolean jeActor_GetLightingOptions(const jeActor *A, jeBoolean *UseFillLight, jeVec3d *FillLightNormal, float *FillLightRed, float *FillLightGreen, float *FillLightBlue, float *AmbientLightRed, float *AmbientLightGreen, float *AmbientLightBlue, jeBoolean *UseAmbientLightFromFloor, int32_t *MaximumDynamicLightsToUse, int32_t *MaximumStaticLightsToUse, const char **LightReferenceBoneName, jeBoolean *PerBoneLighting)
 /// @brief Gets the light information from an actor
 /// @param[in] A The actor to query
 /// @param[out] UseFillLight Flags for whether or not to use fill lights
@@ -687,31 +687,31 @@ JETAPI jeBoolean JETCC jeActor_SetLightingOptions(jeActor *A,
 JETAPI jeBoolean JETCC jeActor_GetLightingOptions(const jeActor *A,
 									jeBoolean *UseFillLight,			// JE_TRUE or JE_FALSE
 									jeVec3d *FillLightNormal,			// normalized vector
-									jeFloat *FillLightRed,				// 0 .. 255
-									jeFloat *FillLightGreen,			// 0 .. 255
-									jeFloat *FillLightBlue,				// 0 .. 255
-									jeFloat *AmbientLightRed,			// 0 .. 255
-									jeFloat *AmbientLightGreen,			// 0 .. 255
-									jeFloat *AmbientLightBlue,			// 0 .. 255
+									float *FillLightRed,				// 0 .. 255
+									float *FillLightGreen,			// 0 .. 255
+									float *FillLightBlue,				// 0 .. 255
+									float *AmbientLightRed,			// 0 .. 255
+									float *AmbientLightGreen,			// 0 .. 255
+									float *AmbientLightBlue,			// 0 .. 255
 									jeBoolean *UseAmbientLightFromFloor,// JE_TRUE or JE_FALSE
-									int32 *MaximumDynamicLightsToUse,
-									int32 *MaximumStaticLightsToUse,		
+									int32_t *MaximumDynamicLightsToUse,
+									int32_t *MaximumStaticLightsToUse,		
 									const char **LightReferenceBoneName,
 									jeBoolean *PerBoneLighting);		// NULL for root
 
 
 ////////////////////////////////////////////////////////
-/// @fn void jeActor_SetScale(jeActor *A, jeFloat ScaleX, jeFloat ScaleY, jeFloat ScaleZ)
+/// @fn void jeActor_SetScale(jeActor *A, float ScaleX, float ScaleY, float ScaleZ)
 /// @brief Sets the actor's scale value
 /// @param[in] A The actor to scale
 /// @param[in] ScaleX The X axis scale value
 /// @param[in] ScaleY The Y axis scale value
 /// @param[in] ScaleZ The Z axis scale value
 ///////////////////////////////////////////////////////
-JETAPI void JETCC jeActor_SetScale(jeActor *A, jeFloat ScaleX,jeFloat ScaleY,jeFloat ScaleZ);
+JETAPI void JETCC jeActor_SetScale(jeActor *A, float ScaleX,float ScaleY,float ScaleZ);
 
 ///////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_SetShadow(jeActor *A, jeBoolean DoShadow, jeFloat Radius, const jeMaterialSpec *ShadowMap, const char *BoneName)
+/// @fn jeBoolean jeActor_SetShadow(jeActor *A, jeBoolean DoShadow, float Radius, const jeMaterialSpec *ShadowMap, const char *BoneName)
 /// @brief Sets an actor's shadow map
 /// @param[in] A The actor to set the shadow map on
 /// @param[in] DoShadow Turn on/Turn off shadow
@@ -720,7 +720,7 @@ JETAPI void JETCC jeActor_SetScale(jeActor *A, jeFloat ScaleX,jeFloat ScaleY,jeF
 /// @param[in] BoneName The bone to center the shadow from
 /// @return JE_TRUE on success, JE_FALSE on failure
 //////////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_SetShadow(jeActor *A, jeBoolean DoShadow, jeFloat Radius, const jeMaterialSpec *ShadowMap, const char * BoneName);
+JETAPI jeBoolean JETCC jeActor_SetShadow(jeActor *A, jeBoolean DoShadow, float Radius, const jeMaterialSpec *ShadowMap, const char * BoneName);
 
 /// @note Animation Cuing API:
 /// high level Actor animation:  The principle is that motions can be applied to an actor
@@ -730,7 +730,7 @@ JETAPI jeBoolean JETCC jeActor_SetShadow(jeActor *A, jeBoolean DoShadow, jeFloat
 
 
 //////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AnimationCue(jeActor *A, jeMotion *Motion, jeFloat TimeScaleFactor, jeFloat TimeIntoMotion, jeFloat BlendTime, jeFloat BlendFromAmount, jeFloat BlendToAmount, const jeXForm3d *MotionTransform)
+/// @fn jeBoolean jeActor_AnimationCue(jeActor *A, jeMotion *Motion, float TimeScaleFactor, float TimeIntoMotion, float BlendTime, float BlendFromAmount, float BlendToAmount, const jeXForm3d *MotionTransform)
 /// @brief Cues up a new motion
 /// @param[in] A The actor to cue the motion for
 /// @param[in] Motion The motion to cue up
@@ -748,11 +748,11 @@ JETAPI jeBoolean JETCC jeActor_SetShadow(jeActor *A, jeBoolean DoShadow, jeFloat
 JETAPI jeBoolean JETCC jeActor_AnimationCue( 
 		jeActor *A,						// actor to apply animation to
 		jeMotion *Motion,				// motion to Cue
-		jeFloat TimeScaleFactor,		// time scale to apply to cued motion
-		jeFloat TimeIntoMotion,			// time offset to begin motion with (Not TimeScaled)
-		jeFloat BlendTime,				// time to apply a blend. 
-		jeFloat BlendFromAmount,		// blend value at current time
-		jeFloat BlendToAmount,			// blend value after BlendTime time has elapsed
+		float TimeScaleFactor,		// time scale to apply to cued motion
+		float TimeIntoMotion,			// time offset to begin motion with (Not TimeScaled)
+		float BlendTime,				// time to apply a blend. 
+		float BlendFromAmount,		// blend value at current time
+		float BlendToAmount,			// blend value after BlendTime time has elapsed
 		const jeXForm3d *MotionTransform);	// local transform to adjust motion by (NULL implies NO transform)
 
 ////////////////////////////////////////////////////
@@ -765,17 +765,17 @@ JETAPI jeBoolean JETCC jeActor_AnimationCue(
 JETAPI jeBoolean JETCC jeActor_AnimationRemoveLastCue( jeActor *A );
 
 ///////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime)
+/// @fn jeBoolean jeActor_AnimationStep(jeActor *A, float DeltaTime)
 /// @brief Applies a time step
 /// @param[in] A The actor to apply the time step to
 /// @param[in] DeltaTime The time to apply
 /// @return JE_TRUE on success, JE_FALSE on failure
 /// @note Re-poses the actor according to all currently applicable Animation Cues. (failure implies Actor is incompletely initialized)
 //////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime );
+JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, float DeltaTime );
 
 //////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AnimationTestStep(jeActor *A, jeFloat DeltaTime)
+/// @fn jeBoolean jeActor_AnimationTestStep(jeActor *A, float DeltaTime)
 /// @brief Applies a 'temporary' time step
 /// @param[in] A Actor to apply step to
 /// @param[in] DeltaTime The time to apply
@@ -783,10 +783,10 @@ JETAPI jeBoolean JETCC jeActor_AnimationStep(jeActor *A, jeFloat DeltaTime );
 /// @note Re-poses the actor according to all currently appliciable cues.  (failure implies Actor is incompletely initialized)
 /// DeltaTime is always relative to the the last AnimationStep()
 //////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_AnimationTestStep(jeActor *A, jeFloat DeltaTime);
+JETAPI jeBoolean JETCC jeActor_AnimationTestStep(jeActor *A, float DeltaTime);
 
 //////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat DeltaTime, const char *BoneName)
+/// @fn jeBoolean jeActor_AnimationStepBoneOptimized(jeActor *A, float DeltaTime, const char *BoneName)
 /// @brief Optimized version of jeActor_AnimationStep 
 /// @param[in] A The actor to apply the animation step to
 /// @param[in] DeltaTime The time to apply
@@ -798,10 +798,10 @@ JETAPI jeBoolean JETCC jeActor_AnimationTestStep(jeActor *A, jeFloat DeltaTime);
 /// until the actor is given any pose or animation that doesn't go through jeActor_AnimationStepBoneOptimized() or 
 ///  jeActor_AnimationTestStepBoneOptimized().  BoneName can be NULL to compute only 'root' bone.
 //////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat DeltaTime, const char *BoneName );
+JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, float DeltaTime, const char *BoneName );
 
 //////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AnimationTestStepBoneOptimized(jeActor *A, jeFloat DeltaTime, const char *BoneName)
+/// @fn jeBoolean jeActor_AnimationTestStepBoneOptimized(jeActor *A, float DeltaTime, const char *BoneName)
 /// @brief Optimized version of jeActor_AnimationTestStep
 /// @param[in] A The actor to apply the step to
 /// @param[in] DeltaTime The time to apply
@@ -813,7 +813,7 @@ JETAPI jeBoolean JETCC jeActor_AnimationStepBoneOptimized(jeActor *A, jeFloat De
 /// until the actor is given any pose or animation that doesn't go through jeActor_AnimationStepBoneOptimized() or 	
 /// jeActor_AnimationTestStepBoneOptimized().  BoneName can be NULL to compute only 'root' bone.
 //////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_AnimationTestStepBoneOptimized(jeActor *A, jeFloat DeltaTime, const char *BoneName);
+JETAPI jeBoolean JETCC jeActor_AnimationTestStepBoneOptimized(jeActor *A, float DeltaTime, const char *BoneName);
 
 /////////////////////////////////////////////////
 /// @fn jeBoolean jeActor_AnimationNudge(jeActor *A, jeXForm3d *Offset)
@@ -835,7 +835,7 @@ JETAPI jeBoolean JETCC jeActor_GetAnimationEvent(jeActor *A,
 	const char **ppEventString);		// Return data, if return value is JE_TRUE
 
 ////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeActor *Actor, int32 boneIndex, int32 aSize, jeVec3d *pVerts)
+/// @fn jeBoolean jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeActor *Actor, int32_t boneIndex, int32_t aSize, jeVec3d *pVerts)
 /// @brief Gets the vertices of a bone in world coordinates
 /// @param[in] Actor The actor to query
 /// @param[in] boneIndex The index of the bone that has the vertices
@@ -843,11 +843,11 @@ JETAPI jeBoolean JETCC jeActor_GetAnimationEvent(jeActor *A,
 /// @param[out] pVerts The vertex array
 /// @return JE_TRUE on success, JE_FALSE on failure
 ////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeActor* pActor, int32 boneIndex, int32 aSize,
+JETAPI jeBoolean JETCC jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeActor* pActor, int32_t boneIndex, int32_t aSize,
 	jeVec3d* pVerts);
 
 ////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_GetNamedBoneWorldSpaceVertexLocations(const jeActor *pActor, const char *pBoneName, int32 aSize, jeVec3d *pVerts)
+/// @fn jeBoolean jeActor_GetNamedBoneWorldSpaceVertexLocations(const jeActor *pActor, const char *pBoneName, int32_t aSize, jeVec3d *pVerts)
 /// @brief Gets the vertices of a bone in world coordinates
 /// @param[in] pActor The actor to query
 /// @param[in] pBoneName The name of the bone that has the vertices
@@ -855,15 +855,15 @@ JETAPI jeBoolean JETCC jeActor_GetIndexedBoneWorldSpaceVertexLocations(const jeA
 /// @param[out] pVerts The vertex array
 /// @return JE_TRUE on success, JE_FALSE on failure
 ///////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_GetNamedBoneWorldSpaceVertexLocations(const jeActor* pActor, const char* pBoneName, int32 aSize,
+JETAPI jeBoolean JETCC jeActor_GetNamedBoneWorldSpaceVertexLocations(const jeActor* pActor, const char* pBoneName, int32_t aSize,
 	jeVec3d* pVerts);
 
 ///////////////////////////////////////////////
-/// @fn int32 jeActor_GetCount(void)
+/// @fn int32_t jeActor_GetCount(void)
 /// @brief Returns number of actors that are currently created
 /// @return The number of actors that are created
 ///////////////////////////////////////////////
-JETAPI int32 JETCC jeActor_GetCount(void);
+JETAPI int32_t JETCC jeActor_GetCount(void);
 
 //////////////////////////////////////////////////////////////////////////////////////////
 /// @fn	jeBoolean jeActor_MoveCollision(jeActor *Actor, const jeWorld *World, const jeVec3d *Front, const jeVec3d *Back, jeCollisionInfo *CollisionInfo)
@@ -894,7 +894,7 @@ JETAPI jeBoolean JETCC jeActor_MoveCollision(jeActor *Actor, const jeWorld *Worl
 JETAPI jeBoolean JETCC jeActor_RotateCollision(jeActor *Actor, const jeWorld *World, const jeXForm3d *NewTransform, jeCollisionInfo *CollisionInfo);
 
 //////////////////////////////////////////////////////////////////////////////////////////
-/// @fn jeBoolean jeActor_AnimationCollision(jeActor *Actor, const jeWorld *World, const jeFloat DeltaTime, jeCollisionInfo *CollisionInfo)
+/// @fn jeBoolean jeActor_AnimationCollision(jeActor *Actor, const jeWorld *World, const float DeltaTime, jeCollisionInfo *CollisionInfo)
 /// @brief This function checks an Actor to see if it collides with other Actors in the world orwith the world itself during an animation change
 /// @param[in] Actor The actor to test collision for
 /// @param[in] World The world to test collision with
@@ -904,7 +904,7 @@ JETAPI jeBoolean JETCC jeActor_RotateCollision(jeActor *Actor, const jeWorld *Wo
 /// @note  This isn't really needed if you're not using bone level collisions.  If you are, it's very necessary in order to keep 
 /// your actors in the world.
 /////////////////////////////////////////////////////////////////////////////////////////
-JETAPI jeBoolean JETCC jeActor_AnimationCollision(jeActor *Actor, const jeWorld *World,	const jeFloat DeltaTime, jeCollisionInfo *CollisionInfo);
+JETAPI jeBoolean JETCC jeActor_AnimationCollision(jeActor *Actor, const jeWorld *World,	const float DeltaTime, jeCollisionInfo *CollisionInfo);
 
 /////////////////////////////////////////////////////////////////////////////////////////
 /// @fn jeBoolean jeActor_Collision(jeActor *Actor, const jeWorld *World, const jeExtBox *Box, const jeVec3d *Front, const jeVec3d *Back, jeCollisionInfo *CollisionInfo)
@@ -1027,20 +1027,20 @@ JETAPI char* JETCC jeActor_GetCollidedBone(const jeActor* Actor);
 #define COLLIDE_INVISIBLE (1<<14)	
 
 ////////////////////////////////////////////////////////////////////////////////////////////
-/// @fn void jeActor_SetCollisionFlags(jeActor *Actor, const uint32 Flags)
+/// @fn void jeActor_SetCollisionFlags(jeActor *Actor, const uint32_t Flags)
 /// @brief Sets the actor's collision flags
 /// @param[in] Actor The Actor to set collision flags for
 /// @param[in] Flags The flags to set
 ///////////////////////////////////////////////////////////////////////////////////////////
-JETAPI void JETCC jeActor_SetCollisionFlags(jeActor* Actor, const uint32 Flags);
+JETAPI void JETCC jeActor_SetCollisionFlags(jeActor* Actor, const uint32_t Flags);
 
 ///////////////////////////////////////////////////////////////////////////////////////////
-/// @fn uint32 jeActor_GetCollisionFlags(const jeActor *Actor)
+/// @fn uint32_t jeActor_GetCollisionFlags(const jeActor *Actor)
 /// @brief Gets the collision flags for an actor
 /// @param[in] Actor The actor to query
 /// @return The collision flags
 ///////////////////////////////////////////////////////////////////////////////////////////
-JETAPI uint32 JETCC jeActor_GetCollisionFlags(const jeActor* Actor);
+JETAPI uint32_t JETCC jeActor_GetCollisionFlags(const jeActor* Actor);
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 /// @fn void jeActor_InitObject(const jeActor *A, jeObject *O)

@@ -31,7 +31,7 @@ protected:
 	jeXForm3d							m_ActorXForm;
 
 	jeRect								m_CameraRect;
-	jeFloat								m_FOV;
+	float								m_FOV;
 	jeXForm3d							m_CameraXForm;
 
 	jeWorld								*m_pWorld;

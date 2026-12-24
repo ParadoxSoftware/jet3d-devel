@@ -88,7 +88,7 @@ void JETCC jeQKFrame_Modify(
 void JETCC jeQKFrame_LinearInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result);			// put the result in here (jeQuaternion)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -98,7 +98,7 @@ void JETCC jeQKFrame_LinearInterpolation(
 void JETCC jeQKFrame_SlerpInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result);			// put the result in here (jeQuaternion)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -108,7 +108,7 @@ void JETCC jeQKFrame_SlerpInterpolation(
 void JETCC jeQKFrame_SquadInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result);			// put the result in here (jeQuaternion)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -118,7 +118,7 @@ void JETCC jeQKFrame_SquadInterpolation(
 void JETCC jeQKFrame_SquadRecompute(
 	int       Looped,			// if keylist has the first key connected to last key
 	jeTKArray *KeyList,			// list of keys to recompute hermite values for
-	jeFloat CutInterval);		// intervals <= CutInterval are to be treated as discontinuous
+	float CutInterval);		// intervals <= CutInterval are to be treated as discontinuous
 	// rebuild precomputed data for keyframe list.
 
 void JETCC jeQKFrame_SlerpRecompute(
@@ -131,7 +131,7 @@ jeTKArray *JETCC jeQKFrame_CreateFromFile(
 	jeVFile						*pFile, 
 	jeQKFrame_InterpolationType *InterpolationType, 
 	int							*Looping,
-	jeFloat						CutInterval);	// intervals <= CutInterval are to be treated as discontinuous
+	float						CutInterval);	// intervals <= CutInterval are to be treated as discontinuous
 
 
 

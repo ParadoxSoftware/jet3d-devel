@@ -219,10 +219,10 @@ jeSymbol * EntityTable_CreateType( jeSymbol_Table * pSymbols, const char * pszNa
 	return pTypeSym ;
 }// EntityTable_CreateType
 
-int32 EntityTable_ListGetNumItems( jeSymbol_List * pList )
+int32_t EntityTable_ListGetNumItems( jeSymbol_List * pList )
 {
 	jeSymbol *	p ;
-	int32		nCount ;
+	int32_t		nCount ;
 	assert( pList != NULL ) ;
 
 	nCount = 0 ;
@@ -368,7 +368,7 @@ void EntityTable_RemoveEntityAndInstances( jeSymbol_Table * pST, jeSymbol * pEnt
 {
 	jeSymbol_List	*	pList ;
 	jeSymbol		*	p ;
-	int32				nIndex ;
+	int32_t				nIndex ;
 
 	assert( pST != NULL ) ;
 	assert( pEntityDef != NULL ) ;
@@ -406,7 +406,7 @@ jeBoolean EntityTable_SetDefaultValue( jeSymbol_Table *pST, jeSymbol *pFieldSym,
 	switch( Type )
 	{
 		int		Integer;
-		jeFloat	Float;
+		float	Float;
 		jeVec3d	Vector;
 		JE_RGBA	Color;
 
@@ -419,7 +419,7 @@ jeBoolean EntityTable_SetDefaultValue( jeSymbol_Table *pST, jeSymbol *pFieldSym,
 								  JE_SYMBOL_TYPE_INT);
 
 	case JE_SYMBOL_TYPE_FLOAT:
-		Float = (jeFloat)atof(DefaultValue);
+		Float = (float)atof(DefaultValue);
 		return jeSymbol_SetProperty(pFieldSym, 
 								pDefaultValueSym,
 								&Float, sizeof(Float), JE_SYMBOL_TYPE_FLOAT);

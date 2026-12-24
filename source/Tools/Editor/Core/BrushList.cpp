@@ -38,7 +38,7 @@ typedef struct tagBrushModelReattachInfo
 
 static jeBoolean BrushList_ClearMiscFlagsCB( Brush *pBrush, void* lParam )
 {
-	Object_ClearMiscFlags( (Object*)pBrush, (const uint32)lParam ) ;
+	Object_ClearMiscFlags( (Object*)pBrush, (const uint32_t)lParam ) ;
 	return JE_TRUE ;
 }// BrushList_ClearMiscFlagsCB
 
@@ -66,7 +66,7 @@ static jeBoolean BrushList_FindGECB( void *p1, void *lParam )
 
 static jeBoolean BrushList_SetMiscFlagsCB( Brush *pBrush, void* lParam )
 {
-	Object_SetMiscFlags( (Object*)pBrush, (const uint32)lParam ) ;
+	Object_SetMiscFlags( (Object*)pBrush, (const uint32_t)lParam ) ;
 	return JE_TRUE ;
 }// BrushList_SetMiscFlagsCB
 
@@ -89,7 +89,7 @@ void BrushList_Destroy( BrushList **ppList, BrushList_DestroyCallback DestroyFcn
 //
 // ACCESSORS
 //
-int32 BrushList_GetNumItems( const BrushList * pList )
+int32_t BrushList_GetNumItems( const BrushList * pList )
 {
 	assert( pList != NULL ) ;
 
@@ -161,7 +161,7 @@ jeBoolean BrushList_AppendNoDup( BrushList * pList, Brush * pBrush )
 	return JE_TRUE ;
 }// BrushList_AppendNoDup
 
-void BrushList_ClearMiscFlags( BrushList * pList, const uint32 nFlags )
+void BrushList_ClearMiscFlags( BrushList * pList, const uint32_t nFlags )
 {
 	assert( pList != NULL ) ;
 
@@ -184,7 +184,7 @@ void BrushList_Remove( BrushList * pList, Brush * pBrush )
 	List_Remove( pList, pBI, NULL ) ;
 }// BrushList_Remove
 
-void BrushList_SetMiscFlags( BrushList * pList, const uint32 nFlags )
+void BrushList_SetMiscFlags( BrushList * pList, const uint32_t nFlags )
 {
 	assert( pList != NULL ) ;
 
@@ -194,7 +194,7 @@ void BrushList_SetMiscFlags( BrushList * pList, const uint32 nFlags )
 
 // ENUMERATION
 
-int32 BrushList_EnumBrushes( BrushList * pList, void * pVoid, BrushListCB Callback )
+int32_t BrushList_EnumBrushes( BrushList * pList, void * pVoid, BrushListCB Callback )
 {
 	assert( pList != NULL ) ;
 
@@ -208,9 +208,9 @@ BrushList * BrushList_CreateFromFile( jeVFile * pF, jePtrMgr * pPtrMgr )
 {
 	BrushList	*	pList = NULL ;
 	Brush		*	pBrush ;
-	int32			i ;
-	int32			nItems ;
-	int32			nVersion ;
+	int32_t			i ;
+	int32_t			nItems ;
+	int32_t			nVersion ;
 
 	assert( jeVFile_IsValid( pF ) ) ;
 
@@ -254,8 +254,8 @@ BLCFF_FAILURE :
 
 jeBoolean BrushList_WriteToFile( BrushList * pList, Brush_WriteInfo * pWriteInfo  )
 {
-	int32	nVersion ;
-	int32	nItems ;
+	int32_t	nVersion ;
+	int32_t	nItems ;
 	jeVFile * pF = pWriteInfo->pF;
 	assert( pList != NULL ) ;
 	assert( jeVFile_IsValid( pF ) ) ;

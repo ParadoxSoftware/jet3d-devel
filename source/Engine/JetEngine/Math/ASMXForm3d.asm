@@ -23,7 +23,7 @@ BITS 32
 
 SECTION .text
 
-; prototype: void jeXForm3d_TransformVecArrayKatmai(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32 Count);
+; prototype: void jeXForm3d_TransformVecArrayKatmai(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32_t Count);
 jeXForm3d_TransformVecArrayKatmai:
 ; variables passed from right to left i believe..
 

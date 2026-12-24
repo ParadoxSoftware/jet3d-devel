@@ -1803,7 +1803,7 @@ jeBoolean Make_ActorSummary(AProject *Prj, MkUtil_Printf Printf)
 					const char *n;
 					jeBitmap_Info BmpInfo;
 					jeBitmap *Bmp = NULL;
-					jeFloat r,g,b;
+					float r,g,b;
 					int ir,ig,ib;
 					jeUVMapper Mapper;
 

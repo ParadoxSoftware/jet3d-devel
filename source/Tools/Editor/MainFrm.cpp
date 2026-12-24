@@ -581,7 +581,7 @@ void CMainFrame::SetStatusText( const char * Text )
 	m_wndStatusBar.SetPaneText(0, Text);
 }
 
-void CMainFrame::Set3DViewStats(jeFloat fps, int32 nbFaces)
+void CMainFrame::Set3DViewStats(float fps, int32_t nbFaces)
 {
     char tmp[40];
 /*
@@ -595,7 +595,7 @@ void CMainFrame::Set3DViewStats(jeFloat fps, int32 nbFaces)
 }
 
 // Added JH 4.3.2000
-void CMainFrame::SetStatusSize(jeFloat X,jeFloat Y,jeFloat Z)
+void CMainFrame::SetStatusSize(float X,float Y,float Z)
 {
     char sSize[40];
 
@@ -609,7 +609,7 @@ void CMainFrame::SetStatusSize(jeFloat X,jeFloat Y,jeFloat Z)
     m_sZSize.SetWindowText(sSize);
 }
 
-void CMainFrame::SetStatusPos (jeFloat X,jeFloat Y,jeFloat Z)
+void CMainFrame::SetStatusPos (float X,float Y,float Z)
 {
     char sSize[40];
 
@@ -642,9 +642,9 @@ void CMainFrame::CloseCurDoc( void )
 void CMainFrame::InitObjectList( void )
 {
 	CComboBox * ObjectList;
-	int32 RegObjN;
+	int32_t RegObjN;
 	const char * ObjTypeName;
-	uint32	flags;
+	uint32_t	flags;
 
 	ObjectList = &m_wndObjectType;
 	
@@ -872,7 +872,7 @@ void CMainFrame::AddObject(Object *pObject)
 }// AddObject
 
 // World object added, update UI
-void CMainFrame::AddObjectEx(Object *pObject, uint32 flags)
+void CMainFrame::AddObjectEx(Object *pObject, uint32_t flags)
 {
 	if (flags & MAINFRM_ADDOBJECT_LIST) {
 		m_ListsDialog.AddObject( pObject ) ;

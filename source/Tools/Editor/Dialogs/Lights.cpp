@@ -141,8 +141,8 @@ BOOL CLights::OnInitDialog()
 void CLights::Update(CJweDoc *pDoc)
 {
 	LightInfo			LightInfo ;
-	int32			BlankFieldFlag ;
-	int32			nNumber ;
+	int32_t			BlankFieldFlag ;
+	int32_t			nNumber ;
 	const char *	pszName ;
 
 	ASSERT( pDoc->IsKindOf( RUNTIME_CLASS(CJweDoc)) ) ;
@@ -155,7 +155,7 @@ void CLights::Update(CJweDoc *pDoc)
 
 }// Update
 
-void CLights::FillFields(LightInfo *pLightInfo, int32 BlankFieldFlag, const char * pszName, int32 nNumber )
+void CLights::FillFields(LightInfo *pLightInfo, int32_t BlankFieldFlag, const char * pszName, int32_t nNumber )
 {
 	COLORREF	Color ;
 	UpdateData( true ) ;
@@ -211,7 +211,7 @@ void CLights::OnKillfocusEdBrightness()
 		return ;
 	
 	UpdateData( true ) ;
-	LightInfo.Brightness = (jeFloat)atof( m_csfBrightness ) ;
+	LightInfo.Brightness = (float)atof( m_csfBrightness ) ;
 	pDoc->SetLightInfo( &LightInfo, LIGHT_FIELD_BRIGHTNESS ) ;
 	m_csfBrightness.Format( "%5.2f", LightInfo.Brightness ) ;
 	TrimString( m_csfBrightness ) ;
@@ -227,7 +227,7 @@ void CLights::OnKillfocusEdRadius()
 		return ;
 
 	UpdateData( true ) ;
-	LightInfo.Radius = (jeFloat)atof( m_csfRadius ) ;
+	LightInfo.Radius = (float)atof( m_csfRadius ) ;
 	pDoc->SetLightInfo( &LightInfo, LIGHT_FIELD_RADIUS ) ;
 	m_csfRadius.Format( "%5.2f", LightInfo.Radius ) ;
 	TrimString( m_csfRadius ) ;
@@ -269,9 +269,9 @@ void CLights::GetPosition(jeVec3d *pPos)
 {
 	UpdateData( true ) ;
 
-	pPos->X = (jeFloat)atof( m_csfX ) ;
-	pPos->Y = (jeFloat)atof( m_csfY ) ;
-	pPos->Z	= (jeFloat)atof( m_csfZ ) ;
+	pPos->X = (float)atof( m_csfX ) ;
+	pPos->Y = (float)atof( m_csfY ) ;
+	pPos->Z	= (float)atof( m_csfZ ) ;
 }// GetPosition
 
 void CLights::SetPosition(jeVec3d *pPos)
@@ -292,9 +292,9 @@ LRESULT CLights::OnChangeColor( WPARAM wParam, LPARAM lParam )
 	if( pDoc == NULL )
 		return 0 ;
 
-	LightInfo.Color.X = (jeFloat)GetRValue( color ) ;
-	LightInfo.Color.Y = (jeFloat)GetGValue( color ) ;
-	LightInfo.Color.Z = (jeFloat)GetBValue( color ) ;
+	LightInfo.Color.X = (float)GetRValue( color ) ;
+	LightInfo.Color.Y = (float)GetGValue( color ) ;
+	LightInfo.Color.Z = (float)GetBValue( color ) ;
 
 	pDoc->SetLightInfo( &LightInfo, LIGHT_FIELD_COLOR ) ;
 
@@ -304,7 +304,7 @@ LRESULT CLights::OnChangeColor( WPARAM wParam, LPARAM lParam )
 
 void CLights::OnKillfocusEdName() 
 {
-	int32		nNumber ;
+	int32_t		nNumber ;
 	CJweDoc	*	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument();
 	if( pDoc == NULL )
 		return ;

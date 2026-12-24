@@ -638,7 +638,7 @@ BOOL CJweView::OnEraseBkgnd(CDC* pDC)
 }// OnEraseBkgnd
 
 
-int32 CJweView::GetViewSigniture()
+int32_t CJweView::GetViewSigniture()
 {
 	switch( Ortho_GetViewType( m_pOrtho ) ) 
 	{
@@ -738,10 +738,10 @@ void CJweView::OnLButtonDown(UINT nFlags, CPoint point)
 	CView::OnLButtonDown(nFlags, point);
 }// OnLButtonDown
 
-int32 CJweView::GetAutoScrollRegion( POINT * ptCursor )
+int32_t CJweView::GetAutoScrollRegion( POINT * ptCursor )
 {
 	CRect rect ;
-	int32 ScrollType = VIEW_SCROLL_NONE;
+	int32_t ScrollType = VIEW_SCROLL_NONE;
 
 
 	if( m_Mode == VIEW_MODE_DRAG_BRUSH_HEIGHT )
@@ -765,7 +765,7 @@ int32 CJweView::GetAutoScrollRegion( POINT * ptCursor )
 	return( ScrollType );
 }
 
-void CJweView::SetAutoScroll( int32 ScrollRegion )
+void CJweView::SetAutoScroll( int32_t ScrollRegion )
 {
 	if( ScrollRegion == VIEW_SCROLL_NONE )
 	{
@@ -865,7 +865,7 @@ void CJweView::SetBeginDragViewMode(POINT ptCursor)
 	SELECT_HANDLE	Handle ;
 	SELECT_HANDLE	SubHandle ;
 	DOC_HANDLE_MODE	HandleMode;
-	int32			SubModFlags = 0;
+	int32_t			SubModFlags = 0;
 	CJweDoc	* pDoc = GetDocument() ;
 	DOC_CONSTRUCTORS Constructor;
 
@@ -1119,7 +1119,7 @@ void CJweView::OnMouseMove(UINT nFlags, CPoint point)
 
 		if( m_bDragging )
 		{
-			int32 ScrollRegion;
+			int32_t ScrollRegion;
 
 			ScrollRegion = GetAutoScrollRegion( &ptCursor );
 			if( ScrollRegion != m_ScrollType )
@@ -1360,7 +1360,7 @@ BOOL CJweView::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
 //---------------------------------------------------
 
 
-void CJweView::DoZoom( jeFloat fZoomInc )
+void CJweView::DoZoom( float fZoomInc )
 {
 	Ortho_ZoomChange( m_pOrtho, fZoomInc ) ;
 

@@ -30,10 +30,10 @@ namespace jet3d {
 struct JETAPI jeVec3d
 {
 	jeVec3d();
-	jeVec3d(jeFloat _x, jeFloat _y, jeFloat _z);
+	jeVec3d(float _x, float _y, float _z);
 	virtual ~jeVec3d();
 
-	jeFloat x, y, z;
+	float x, y, z;
 
 	static jeVec3d UP;
 	static jeVec3d DOWN;
@@ -47,23 +47,23 @@ struct JETAPI jeVec3d
 
 	jeVec3d &add(const jeVec3d &v1);
 	jeVec3d &subtract(const jeVec3d &v1);
-	jeVec3d &scale(jeFloat s);
+	jeVec3d &scale(float s);
 	jeVec3d cross(const jeVec3d &v1) const;
-	jeFloat dot(const jeVec3d &v1) const;
+	float dot(const jeVec3d &v1) const;
 
 	jeVec3d &inverse();
 
-	jeFloat magnitude() const;
+	float magnitude() const;
 	jeVec3d normalize() const;
-	jeFloat distance(const jeVec3d &v1) const;
+	float distance(const jeVec3d &v1) const;
 
 	bool operator ==(const jeVec3d &v1) const;
 	bool operator !=(const jeVec3d &v1) const;
 
 	jeVec3d &operator +=(const jeVec3d &v1);
 	jeVec3d &operator -=(const jeVec3d &v1);
-	jeVec3d &operator *=(const jeFloat scale);
-	jeVec3d &operator /=(const jeFloat scale);
+	jeVec3d &operator *=(const float scale);
+	jeVec3d &operator /=(const float scale);
 };
 
 __inline jeVec3d operator +(jeVec3d &v1, const jeVec3d &v2)
@@ -76,7 +76,7 @@ __inline jeVec3d operator -(jeVec3d &v1, const jeVec3d &v2)
 	return v1.subtract(v2);
 }
 
-__inline jeVec3d operator *(jeVec3d &v1, jeFloat scale)
+__inline jeVec3d operator *(jeVec3d &v1, float scale)
 {
 	return v1.scale(scale);
 }

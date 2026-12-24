@@ -617,7 +617,7 @@ typedef struct DrawFaceInfo_Struct {
 	jeBitmap* pBitmap;
 } DrawFaceInfo_Struct;
 
-void CJweDoc::DrawFaceCB(const jeTLVertex *Verts, int32 NumVerts, void *Context)
+void CJweDoc::DrawFaceCB(const jeTLVertex *Verts, int32_t NumVerts, void *Context)
 {
 	jeTLVertex *ModVerts;
 	int i;
@@ -935,7 +935,7 @@ void CJweDoc::DrawSelectBounds( CDC *pDC, Ortho *pOrtho )
 	const jeExtBox *	pSelWorldBounds;
 	Rect				SelBounds;
 	CRect				cSelBounds; // Added jh
-	int32				ModFlags;
+	int32_t				ModFlags;
 	COLORREF			co;
 
 	pSelWorldBounds =	Level_GetSelDrawBounds( m_pLevel ) ;
@@ -1325,7 +1325,7 @@ jeBoolean CJweDoc::SubSelectgeObject(jeObject *pgeObject, LEVEL_STATE eState)
 	return b ;
 }//SelectObject
 
-jeBoolean CJweDoc::MarkSubSelect(jeObject *pgeObject, int32 flag)
+jeBoolean CJweDoc::MarkSubSelect(jeObject *pgeObject, int32_t flag)
 {
 	jeBoolean b ;
 	CMainFrame *	pMainFrm ;
@@ -1383,7 +1383,7 @@ jeBoolean CJweDoc::RectangleSelect( jeExtBox *pBox, jeBoolean bAppend )
 jeBoolean CJweDoc::Select3d( const jeCamera * pCamera, const Point *pViewPt )
 {
 	jeBoolean	bSelChanged ;
-	uint32		c1,c2;
+	uint32_t		c1,c2;
 	char		Buff[255];
 
 	CMainFrame *	pMainFrm;
@@ -1423,7 +1423,7 @@ void CJweDoc::DeselectAllSub()
 SELECT_HANDLE CJweDoc::ViewPointHandle( Ortho * pOrtho, Point * pViewPt, jeExtBox * pWorldBox )
 {
 	SELECT_HANDLE Handle;
-	int32 XFormMod;
+	int32_t XFormMod;
 
 	Handle = Select_ViewPointHandle( pOrtho, pViewPt, pWorldBox );
 	XFormMod = Level_SelXFormModFlags( m_pLevel );
@@ -1442,7 +1442,7 @@ SELECT_HANDLE CJweDoc::ViewPointHandle( Ortho * pOrtho, Point * pViewPt, jeExtBo
 SELECT_HANDLE CJweDoc::SubViewPointHandle( Ortho * pOrtho, Point * pViewPt, jeExtBox * pWorldBox )
 {
 	SELECT_HANDLE Handle;
-	int32 XFormMod;
+	int32_t XFormMod;
 
 	XFormMod = Level_SubSelXFormModFlags( m_pLevel );
 
@@ -1733,7 +1733,7 @@ jeBoolean CJweDoc::HasSubSelections( jeExtBox * pSelBounds )
 	return bHasSelections ;
 }// HasSelections
 
-int32 CJweDoc::SubSelXFormModFlags()
+int32_t CJweDoc::SubSelXFormModFlags()
 {
 	return( Level_SubSelXFormModFlags( m_pLevel ));
 }
@@ -1925,7 +1925,7 @@ void CJweDoc::SetCursor(Ortho *pOrtho, POINT *pViewPt)
 		}
 		else
 		{
-			int32 XFormMod;
+			int32_t XFormMod;
 			WorldBox = *Level_GetSelDrawBounds( m_pLevel ) ;
 			if( jeExtBox_IsValid( &WorldBox ) && Ortho_IsViewPointInWorldBox( pOrtho, pViewPt->x, pViewPt->y, &WorldBox ) )
 			{
@@ -1988,7 +1988,7 @@ void CJweDoc::SetCursor(Ortho *pOrtho, POINT *pViewPt)
 	
 	if( Level_HasSubSelections( m_pLevel ) )
 	{
-		int32 XFormMod;
+		int32_t XFormMod;
 		WorldBox = *Level_GetSubSelDrawBounds(m_pLevel );
 		if( Ortho_IsViewPointInWorldBox( pOrtho, pViewPt->x, pViewPt->y, &WorldBox ) )
 		{
@@ -2084,12 +2084,12 @@ jeBoolean CJweDoc::BeginMoveHandle( const Ortho * pOrtho, SELECT_HANDLE eHandle,
 
 void CJweDoc::RotateSelectedSub(const Ortho * pOrtho,  Point * pMousePt, Point *pAnchor )
 {
-	jeFloat RotationAngle;
+	float RotationAngle;
 	jeVec3d SelCenter;
 	CPoint	SelCenterPt;
 	jeExtBox	WorldBounds ;
 	const jeExtBox * SubDrawBounds;
-	jeFloat dRotationAngle;
+	float dRotationAngle;
 	
 	
 	SubDrawBounds = Level_GetSubSelDrawBounds( m_pLevel );
@@ -2177,8 +2177,8 @@ void CJweDoc::MoveHandle(const Ortho * pOrtho, jeVec3d *pWorldDistance, SELECT_H
 	case MODE_POINTER_RS :
 		if( Select_IsCorner( eSizeType ) )
 		{
-			jeFloat RotationAngle;
-			jeFloat dRotationAngle;
+			float RotationAngle;
+			float dRotationAngle;
 			CPoint	SelCenterPt;
 			LEVEL_SEL SelectType;
 
@@ -2600,7 +2600,7 @@ Free:
 }
 
 
-void CJweDoc::RotateObjects (jeFloat Angle )
+void CJweDoc::RotateObjects (float Angle )
 {
 	Ortho			*	pOrtho;
 	CMDIFrameWnd	*	pFrame = (CMDIFrameWnd*)AfxGetApp()->m_pMainWnd;
@@ -2669,8 +2669,8 @@ void CJweDoc::AlignObjects (DOC_ALIGN_MODE Align_Mode )
 	pOrtho=((CJweView*)pView)->GetOrtho();
 	if (pOrtho == NULL) return;
 
-	jeFloat XSource,  YSource,  ZSource;
-	jeFloat XDest, YDest,  ZDest;
+	float XSource,  YSource,  ZSource;
+	float XDest, YDest,  ZDest;
 
 	jeVec3d_Set (&Distance,0,0,0);
 
@@ -2938,7 +2938,7 @@ BOOL CJweDoc::OnSaveDocument(LPCTSTR lpszPathName)
 	char		TempName[MAX_PATH];
 	jePtrMgr	*pPtrMgr = NULL;
 	
-	int32 Signature = SIGNATURE;
+	int32_t Signature = SIGNATURE;
 	float Version= DOC_VERSION;
 	
 	pPtrMgr = jePtrMgr_Create();
@@ -3234,7 +3234,7 @@ BOOL CJweDoc::OnOpenDocument(LPCTSTR lpszPathName)
 	CJetView * pJetView = (CJetView *)GetJetView();
 
 
-	int32 Signature;
+	int32_t Signature;
 	float Version;
 
 
@@ -3438,7 +3438,7 @@ void CJweDoc::OnEditUndo()
 #define UNDOREDOLENGTH	(10)	// Enough room for 'undo' mbcs
 void CJweDoc::OnUpdateEditUndo(CCmdUI* pCmdUI) 
 {
-	int32		nID ;
+	int32_t		nID ;
 	jeBoolean	bEnable ;
 	char		szMessage[UNDO_MAX_STRING+UNDOREDOLENGTH] ;
 	char		szBuffer[UNDO_MAX_STRING] ;
@@ -3542,7 +3542,7 @@ void CJweDoc::ModelLock( Model * pModel, jeBoolean bLock )
 	Level_ModelLock( m_pLevel, pModel, bLock );
 }
 
-const char * CJweDoc::GetSelectionName(int32 * pnNumber)
+const char * CJweDoc::GetSelectionName(int32_t * pnNumber)
 {
 	return Select_GetName( m_pLevel, pnNumber ) ;
 }// GetSelectionName
@@ -4157,7 +4157,7 @@ BOOL CJweDoc::UpdateWindow(
 // Added DJT
 //---------------------------------------------------
 
-void CJweDoc::SelectAll(jeBoolean UpdatePanel, int32 Mask)
+void CJweDoc::SelectAll(jeBoolean UpdatePanel, int32_t Mask)
 {
 	jeExtBox	ChangedBounds ;
 	jeBoolean	bSelChanged = JE_FALSE ;
@@ -4543,8 +4543,8 @@ jeBoolean EnumLevelCB(Brush* curBrush, void* param)
 		int texWidth = jeMaterialSpec_Width(pMatSpec);
 		int texHeight = jeMaterialSpec_Height(pMatSpec);
 
-		jeFloat ShiftU;
-		jeFloat ShiftV;
+		float ShiftU;
+		float ShiftV;
 
 		bool bFirstUV = true;
 		int vcnt = jeBrush_FaceGetVertCount(pFace);
@@ -4565,8 +4565,8 @@ jeBoolean EnumLevelCB(Brush* curBrush, void* param)
 			vd.v = jeVec3d_DotProduct(pos, &VecV);
 
 			if (bFirstUV) {
-				ShiftU = (jeFloat)(((int32)(vd.u/(jeFloat)texWidth))*texWidth);
-				ShiftV = (jeFloat)(((int32)(vd.v/(jeFloat)texHeight))*texHeight);
+				ShiftU = (float)(((int32_t)(vd.u/(float)texWidth))*texWidth);
+				ShiftV = (float)(((int32_t)(vd.v/(float)texHeight))*texHeight);
 
 				ShiftU *= (finfo.DrawScaleU/finfo.LMapScaleU);
 				ShiftV *= (finfo.DrawScaleV/finfo.LMapScaleV);

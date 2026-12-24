@@ -28,8 +28,8 @@
 #include "Log.h"
 #include "Ram.h"
 
-static		int32 ActivePortals;
-static		int32 PeekPortals;
+static		int32_t ActivePortals;
+static		int32_t PeekPortals;
 
 //=====================================================================================
 //	jeBSPNode_PortalCreate
@@ -86,8 +86,8 @@ jeBoolean jeBSPNode_PortalIsValid(const jeBSPNode_Portal *Portal)
 {
 	jePoly		*Poly;
 	jeVec3d		*Verts;
-	int32		i, k;
-	jeFloat		Val;
+	int32_t		i, k;
+	float		Val;
 
 	Poly = Portal->Poly;
 	Verts = Poly->Verts;
@@ -117,7 +117,7 @@ jeBoolean jeBSPNode_PortalIsValid(const jeBSPNode_Portal *Portal)
 //	Examines the brushes on each side of the portal, and finde the side best suited to use
 //	for the portal
 //=====================================================================================
-void jeBSPNode_PortalFindTopSide(jeBSPNode_Portal *Portal, jeBSP *BSP, int32 s)
+void jeBSPNode_PortalFindTopSide(jeBSPNode_Portal *Portal, jeBSP *BSP, int32_t s)
 {
 	jeBSP_TopBrush		*TopBrush;
 
@@ -159,7 +159,7 @@ void jeBSPNode_PortalResetTopSide(jeBSPNode_Portal *Portal)
 //=====================================================================================
 //	jeBSPNode_PortalGetActiveCount
 //=====================================================================================
-int32 jeBSPNode_PortalGetActiveCount(void)
+int32_t jeBSPNode_PortalGetActiveCount(void)
 {
 	return ActivePortals;
 }
@@ -167,7 +167,7 @@ int32 jeBSPNode_PortalGetActiveCount(void)
 //=====================================================================================
 //	jeBSPNode_PortalGetPeekCount
 //=====================================================================================
-int32 jeBSPNode_PortalGetPeekCount(void)
+int32_t jeBSPNode_PortalGetPeekCount(void)
 {
 	return PeekPortals;
 }

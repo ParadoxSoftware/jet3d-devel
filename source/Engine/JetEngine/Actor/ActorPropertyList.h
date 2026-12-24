@@ -620,7 +620,7 @@ jeBoolean JETCC GetPropertyList(
 ///////////////////////////////////////////////////////////////////////////////////////
 jeBoolean JETCC SetProperty(
 	void *Instance,	// object instance data
-	int32				FieldID,	// id of field to be changed
+	int32_t				FieldID,	// id of field to be changed
 	PROPERTY_FIELD_TYPE	DataType,	// type of data
 	jeProperty_Data		*pData )	// new data
 {
@@ -1320,7 +1320,7 @@ jeBoolean JETCC SetProperty(
 
 					// locals
 					jeMaterialSpec	*Bitmap;
-					jeFloat		Red, Green, Blue;
+					float		Red, Green, Blue;
 					jeUVMapper	Mapper;
 
 					// free old overide bitmap
@@ -1483,7 +1483,7 @@ jeBoolean JETCC SetProperty(
 				jeBody		*Body;
 				jeMaterialSpec	*Material;
 				char		*MaterialName;
-				jeFloat		Red, Green, Blue;
+				float		Red, Green, Blue;
 				jeUVMapper	Mapper;
 				jeBoolean	Result;
 				int			MapperIndex;

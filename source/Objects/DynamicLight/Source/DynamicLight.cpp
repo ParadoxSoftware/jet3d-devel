@@ -778,7 +778,7 @@ void * JETCC CreateFromFile(
 	DynamicLight	*Object;
 	jeBoolean		Result = JE_TRUE;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 	
 	// ensure valid data
 	assert( File != NULL );
@@ -862,7 +862,7 @@ jeBoolean JETCC WriteToFile(
 	DynamicLight	*Object;
 	jeBoolean		Result = JE_TRUE;
 	BYTE Version = DYNAMICLIGHT_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	// ensure valid data
 	assert( Instance != NULL );
@@ -955,7 +955,7 @@ jeBoolean JETCC GetPropertyList(
 ///////////////////////////////////////////////////////////////////////////////////////
 jeBoolean JETCC SetProperty(
 	void				*Instance,	// object instance data
-	int32				FieldID,	// id of field to be changed
+	int32_t				FieldID,	// id of field to be changed
 	PROPERTY_FIELD_TYPE	DataType,	// type of data
 	jeProperty_Data		*pData )	// new data
 {
@@ -1276,7 +1276,7 @@ jeBoolean JETCC Frame(
 ///////////////////////////////////////////////////////////////////////////////////////
 jeBoolean JETCC SendAMessage(
 	void	*Instance,	// object instance data
-	int32	Msg,		// message id
+	int32_t	Msg,		// message id
 	void	*Data )		// message data
 {
 

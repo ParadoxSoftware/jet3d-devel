@@ -55,39 +55,39 @@ typedef struct jeSound3d						jeSound3d;
 typedef struct jeSoundListener					jeSoundListener;
 
 /*!
-*	@fn jeSoundSystem *jeSoundSystem_Create(HWND hWnd, uint32 Flags)
+*	@fn jeSoundSystem *jeSoundSystem_Create(HWND hWnd, uint32_t Flags)
 *	@brief Creates the sound system
 *	@param[in] hWnd The window handle to attach the sound system to.
 *   @param[in] Flags The sound system creation flags.
 *	@return The created sound system.  NULL if unsuccessful.
 */
-JETAPI jeSoundSystem *JETCC jeSoundSystem_Create(HWND hWnd, uint32 Flags);
+JETAPI jeSoundSystem *JETCC jeSoundSystem_Create(HWND hWnd, uint32_t Flags);
 
 /*!
-*	@fn uint32 jeSoundSystem_CreateRef(jeSoundSystem *SoundSys)
+*	@fn uint32_t jeSoundSystem_CreateRef(jeSoundSystem *SoundSys)
 *	@brief Increments the reference counter for the sound system.
 *	@param[in] SoundSys The sound system to reference.
 *	@return The number of current references
 */
-JETAPI uint32 JETCC jeSoundSystem_CreateRef(jeSoundSystem *SoundSys);
+JETAPI uint32_t JETCC jeSoundSystem_CreateRef(jeSoundSystem *SoundSys);
 
 /*!
-*	@fn uint32 jeSoundSystem_Destroy(jeSoundSystem **SoundSys)
+*	@fn uint32_t jeSoundSystem_Destroy(jeSoundSystem **SoundSys)
 *	@brief Dereferences the sound system.  Destroys it if there are no more references.
 *	@param[in] SoundSys The sound system to dereference.
 *	@return The number of current references
 */
-JETAPI uint32 JETCC jeSoundSystem_Destroy(jeSoundSystem **SoundSys);
+JETAPI uint32_t JETCC jeSoundSystem_Destroy(jeSoundSystem **SoundSys);
 
 /*!
-*	@fn jeSound *jeSoundSystem_LoadSound(jeSoundSystem *SoundSys, jeVFile *File, uint32 Flags)
+*	@fn jeSound *jeSoundSystem_LoadSound(jeSoundSystem *SoundSys, jeVFile *File, uint32_t Flags)
 *	@brief Loads a sound from a file.
 *	@param[in] SoundSys The active sound system.
 *	@param[in] File The file to load it from.
 *   @param[in] Flags The flags of the sound.
 *	@return The loaded sound.  NULL on failure.
 */
-JETAPI jeSound *JETCC jeSoundSystem_LoadSound(jeSoundSystem *SoundSys, jeVFile *File, uint32 Flags);
+JETAPI jeSound *JETCC jeSoundSystem_LoadSound(jeSoundSystem *SoundSys, jeVFile *File, uint32_t Flags);
 
 /*!
 *	@fn jeBoolean jeSoundSystem_DestroySound(jeSoundSystem *SoundSys, jeSound **Snd)

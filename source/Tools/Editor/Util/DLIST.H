@@ -37,11 +37,11 @@ typedef struct
 	DList_NodeP Tail;
 	DList_NodeP NodeArray;
 	DList_NodeP FreeNode;
-	int32 DataSize;
-	int32 NodeN;
+	int32_t DataSize;
+	int32_t NodeN;
 }	DListS, *DListP;
 
-typedef int32 DList_NodeHandle;
+typedef int32_t DList_NodeHandle;
 
 #define DLIST_HEAD 1
 #define DLIST_TAIL 2
@@ -52,7 +52,7 @@ typedef int32 DList_NodeHandle;
 //the routine should return no zero for not equal
 //the return is done this way so that the same routine could be
 //used for a sort.
-typedef int32 (*DList_SearchCB)( void* NodeData, void* CompData );
+typedef int32_t (*DList_SearchCB)( void* NodeData, void* CompData );
 
 //NodeData is the data to be destroyed.
 typedef void (*DList_DestroyCB)( void* NodeData, void* Context );
@@ -62,10 +62,10 @@ typedef void (*DList_DestroyCB)( void* NodeData, void* Context );
 // if itemN is 0 nodes are created from the heap as needed.
 // data size is size of the data stored in a node.  If you
 // plan just to store pointer to other data pass sizeof( void* )
-DListP DList_Create( int32 itemN, int32 dataSize );
+DListP DList_Create( int32_t itemN, int32_t dataSize );
 
 //Returns if any nodes have  been added to the list
-int32 DList_NodeN( DListP List );
+int32_t DList_NodeN( DListP List );
 
 //Inerts a node before the given NodeHandle.
 // NodeHandle DLIST_HEAD will make the new node the head of the list

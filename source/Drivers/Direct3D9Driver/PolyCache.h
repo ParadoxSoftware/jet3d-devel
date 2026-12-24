@@ -26,13 +26,13 @@ typedef struct PolyVert
 
 typedef struct PolyCacheEntry
 {
-	int32						StartVertex;
-	int32						NumVertices;
+	int32_t						StartVertex;
+	int32_t						NumVertices;
 	
 	jeTexture					*Layers[MAX_LAYERS];
-	int32						NumLayers;
+	int32_t						NumLayers;
 
-	uint32						Flags;
+	uint32_t						Flags;
 } PolyCacheEntry;
 
 typedef struct StaticBuffer
@@ -40,18 +40,18 @@ typedef struct StaticBuffer
 	jeBoolean					Active;
 
 	IDirect3DVertexBuffer9		*pVB;
-	int32						NumVerts;
+	int32_t						NumVerts;
 
 	jeRDriver_Layer				*Layers;
-	int32						NumLayers;
+	int32_t						NumLayers;
 
-	uint32						Flags;
+	uint32_t						Flags;
 } StaticBuffer;
 
 typedef std::vector<PolyCacheEntry>			CacheVector;
 
-static const uint32 FILTER_TYPE_BILINEAR = 0;
-static const uint32 FILTER_TYPE_ANISOTROPIC = 1;
+static const uint32_t FILTER_TYPE_BILINEAR = 0;
+static const uint32_t FILTER_TYPE_ANISOTROPIC = 1;
 
 class PolyCache
 {
@@ -65,7 +65,7 @@ private:
 	CacheVector								m_GouraudCache;
 	CacheVector								m_StencilCache;
 
-	int32									m_NumVerts;
+	int32_t									m_NumVerts;
 	IDirect3DVertexBuffer9					*m_pVB;
 
 	std::vector<StaticBuffer>				m_StaticBuffers;
@@ -76,7 +76,7 @@ private:
 	jeBoolean								m_bOldAlphaEnable;
 	D3DBLEND								m_OldSFunc, m_OldDFunc;
 	jeBoolean								m_bOldTexWrap[MAX_LAYERS];
-	uint32									m_OldFilterType;
+	uint32_t									m_OldFilterType;
 
 	RenderStateManager						*m_pRS;
 
@@ -84,13 +84,13 @@ public:
 	jeBoolean					Initialize(IDirect3DDevice9 *pDevice);
 	void						Shutdown();
 
-	uint32						AddStaticBuffer(jeHWVertex *Points, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
-	jeBoolean					RemoveStaticBuffer(uint32 id);
-	jeBoolean					RenderStaticBuffer(uint32 id, int32 StartVertex, int32 NumPolys, jeXForm3d *XForm);
+	uint32_t						AddStaticBuffer(jeHWVertex *Points, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
+	jeBoolean					RemoveStaticBuffer(uint32_t id);
+	jeBoolean					RenderStaticBuffer(uint32_t id, int32_t StartVertex, int32_t NumPolys, jeXForm3d *XForm);
 
-	jeBoolean					AddGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags);
-	jeBoolean					AddMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
-	jeBoolean					AddWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags);
+	jeBoolean					AddGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags);
+	jeBoolean					AddMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
+	jeBoolean					AddWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags);
 
 	jeBoolean					Flush();
 	jeBoolean					FlushWorldCache();
@@ -100,10 +100,10 @@ public:
 
 private:
 	void						EnableAlpha(jeBoolean Enable);
-	jeBoolean					SetTexture(int32 Stage, jeTexture *Texture);
+	jeBoolean					SetTexture(int32_t Stage, jeTexture *Texture);
 	void						SetBlendFunc(D3DBLEND SFunc, D3DBLEND DFunc);
-	void						SetTexWrap(int32 Stage, jeBoolean bWrap);
-	void						SetFilterType(uint32 FilterType);
+	void						SetTexWrap(int32_t Stage, jeBoolean bWrap);
+	void						SetFilterType(uint32_t FilterType);
 };
 
 #endif

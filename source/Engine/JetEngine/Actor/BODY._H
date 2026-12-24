@@ -38,13 +38,13 @@
 #define JE_BODY_BBOX_LOD_MASK		( 1 << JE_BODY_NUMBER_OF_LOD ) // bounding box mask
 
 
-typedef int16 jeBody_Index;
+typedef int16_t jeBody_Index;
 
 typedef struct jeBody_BlendData
 {
 	jeVec3d			XPoint;
 	jeVec3d			Normal;
-	jeFloat			weight;
+	float			weight;
 	jeBody_Index	boneIndex;
 
 }jeBody_BlendData;
@@ -52,11 +52,11 @@ typedef struct jeBody_BlendData
 typedef struct jeBody_XSkinVertex
 {
 	jeVec3d			XPoint;
-	jeFloat			XU,XV;
-	int8			LevelOfDetailMask;
+	float			XU,XV;
+	int8_t			LevelOfDetailMask;
 	jeBody_Index	BoneIndex;
 
-	int16			nBlends; // = 0 if vertex isn't blended
+	int16_t			nBlends; // = 0 if vertex isn't blended
 	jeBody_Index	bdaOffset; // offset into body's blend data array
 
 } jeBody_XSkinVertex;
@@ -64,10 +64,10 @@ typedef struct jeBody_XSkinVertex
 typedef struct jeBody_Normal
 {
 	jeVec3d			Normal;
-	int8			LevelOfDetailMask;
+	int8_t			LevelOfDetailMask;
 	jeBody_Index	BoneIndex;
 
-	int16			nBlends; // = 0 if vertex isn't blended
+	int16_t			nBlends; // = 0 if vertex isn't blended
 	jeBody_Index	bdaOffset; // offset into body's blend data array
 
 } jeBody_Normal;
@@ -97,7 +97,7 @@ typedef struct jeBody_TriangleList
 typedef struct jeBody_Material
 {
 	jeMaterialSpec *MatSpec;
-	jeFloat Red,Green,Blue;
+	float Red,Green,Blue;
 	jeUVMapper Mapper;
 } jeBody_Material;
 
@@ -105,7 +105,7 @@ typedef struct jeBody_Material
 typedef struct jeBody_Weight
 {
 	jeBody_Index	BoneIndex;
-	jeFloat			Weight;
+	float			Weight;
 } jeBody_Weight;
 */
 
@@ -120,7 +120,7 @@ typedef struct jeBody
 	jeBody_Index		  SkinNormalCount;
 	jeBody_Normal		 *SkinNormalArray;
 
-	int16				blendDataCount;
+	int16_t				blendDataCount;
 	jeBody_BlendData	*blendDataArray;
 
 	jeBody_Index		  BoneCount;
@@ -134,7 +134,7 @@ typedef struct jeBody
 	int					  LevelsOfDetail;
 	jeBody_TriangleList	  SkinFaces[JE_BODY_NUMBER_OF_LOD];
 
-	uint32 optFlags;
+	uint32_t optFlags;
 	
 	jeBody				 *IsValid;
 } jeBody;

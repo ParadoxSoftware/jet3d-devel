@@ -66,39 +66,39 @@ jeBoolean jePuppet_Render(const jePuppet *P,
 int JETCF jePuppet_GetMaterialCount( jePuppet *P );
 jeBoolean jePuppet_GetMaterial( jePuppet *P, int MaterialIndex,
 									jeMaterialSpec **Bitmap, 
-									jeFloat *Red, jeFloat *Green, jeFloat *Blue,
+									float *Red, float *Green, float *Blue,
 									jeUVMapper * pMapper);
 jeBoolean jePuppet_SetMaterial(jePuppet *P, int MaterialIndex, jeMaterialSpec *Bitmap, 
-										jeFloat Red, jeFloat Green, jeFloat Blue, jeUVMapper Mapper);
+										float Red, float Green, float Blue, jeUVMapper Mapper);
 
-void	  jePuppet_SetShadow(jePuppet *P, jeBoolean DoShadow, jeFloat Scale, 
+void	  jePuppet_SetShadow(jePuppet *P, jeBoolean DoShadow, float Scale, 
 						const jeMaterialSpec *ShadowMap,int BoneIndex);
 
 void	  jePuppet_GetLightingOptions(const jePuppet *P,
 	jeBoolean *UseFillLight,
 	jeVec3d *FillLightNormal,
-	jeFloat *FillLightRed,				
-	jeFloat *FillLightGreen,				
-	jeFloat *FillLightBlue,				
-	jeFloat *AmbientLightRed,			
-	jeFloat *AmbientLightGreen,			
-	jeFloat *AmbientLightBlue,			
+	float *FillLightRed,				
+	float *FillLightGreen,				
+	float *FillLightBlue,				
+	float *AmbientLightRed,			
+	float *AmbientLightGreen,			
+	float *AmbientLightBlue,			
 	jeBoolean *UseAmbientLightFromFloor,
-	int32 *MaximumDynamicLightsToUse,
-	int32 *MaximumStaticLightsToUse,	
-	int32 *LightReferenceBoneIndex,
+	int32_t *MaximumDynamicLightsToUse,
+	int32_t *MaximumStaticLightsToUse,	
+	int32_t *LightReferenceBoneIndex,
 	jeBoolean *PerBoneLighting
 	);
 
 void	  jePuppet_SetLightingOptions(jePuppet *P,
 	jeBoolean UseFillLight,
 	const jeVec3d *FillLightNormal,
-	jeFloat FillLightRed,				// 0 .. 255
-	jeFloat FillLightGreen,				// 0 .. 255
-	jeFloat FillLightBlue,				// 0 .. 255
-	jeFloat AmbientLightRed,			// 0 .. 255
-	jeFloat AmbientLightGreen,			// 0 .. 255
-	jeFloat AmbientLightBlue,			// 0 .. 255
+	float FillLightRed,				// 0 .. 255
+	float FillLightGreen,				// 0 .. 255
+	float FillLightBlue,				// 0 .. 255
+	float AmbientLightRed,			// 0 .. 255
+	float AmbientLightGreen,			// 0 .. 255
+	float AmbientLightBlue,			// 0 .. 255
 	jeBoolean AmbientLightFromFloor,
 	int MaximumDynamicLightsToUse,		// 0 for none
 	int MaximumStaticLightsToUse, // 0 for none

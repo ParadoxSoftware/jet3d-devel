@@ -69,7 +69,7 @@ JETAPI jeBoolean JETCC jeQuaternion_IsValid(const jeQuaternion *Q)
 }
 
 JETAPI void JETCC jeQuaternion_Set( 
-	jeQuaternion *Q, jeFloat W, jeFloat X, jeFloat Y, jeFloat Z)
+	jeQuaternion *Q, float W, float X, float Y, float Z)
 {
 	assert( Q != NULL );
 
@@ -81,7 +81,7 @@ JETAPI void JETCC jeQuaternion_Set(
 }
 
 JETAPI void JETCC jeQuaternion_SetVec3d(
-	jeQuaternion *Q, jeFloat W, const jeVec3d *V)
+	jeQuaternion *Q, float W, const jeVec3d *V)
 {
 	assert( Q != NULL );
 	assert( jeVec3d_IsValid(V) != JE_FALSE );
@@ -94,10 +94,10 @@ JETAPI void JETCC jeQuaternion_SetVec3d(
 
 JETAPI void JETCC jeQuaternion_Get( 
 	const jeQuaternion *Q, 
-	jeFloat *W, 
-	jeFloat *X, 
-	jeFloat *Y, 
-	jeFloat *Z)
+	float *W, 
+	float *X, 
+	float *Y, 
+	float *Z)
 	// get quaternion components into W,X,Y,Z
 {
 	assert( jeQuaternion_IsValid(Q) != JE_FALSE );
@@ -112,18 +112,18 @@ JETAPI void JETCC jeQuaternion_Get(
 	*Z = Q->Z;
 }
 
-JETAPI void JETCC jeQuaternion_SetFromAxisAngle(jeQuaternion *Q, const jeVec3d *Axis, jeFloat Theta)
+JETAPI void JETCC jeQuaternion_SetFromAxisAngle(jeQuaternion *Q, const jeVec3d *Axis, float Theta)
 	// set a quaternion from an axis and a rotation around the axis
 {
-	jeFloat sinTheta;
+	float sinTheta;
 	assert( Q != NULL);
 	assert( jeVec3d_IsValid(Axis) != JE_FALSE);
 	assert( (Theta * Theta) >= 0.0f );
 	assert( ( fabs(jeVec3d_Length(Axis)-1.0f) < AA_QZERO_TOLERANCE) );
 	
-	Theta = Theta * (jeFloat)0.5f;
-	Q->W     = (jeFloat) cos(Theta);
-	sinTheta = (jeFloat) sin(Theta);
+	Theta = Theta * (float)0.5f;
+	Q->W     = (float) cos(Theta);
+	sinTheta = (float) sin(Theta);
 	Q->X = sinTheta * Axis->X;
 	Q->Y = sinTheta * Axis->Y;
 	Q->Z = sinTheta * Axis->Z;
@@ -132,7 +132,7 @@ JETAPI void JETCC jeQuaternion_SetFromAxisAngle(jeQuaternion *Q, const jeVec3d *
 }
 
 
-JETAPI jeBoolean JETCC jeQuaternion_GetAxisAngle(const jeQuaternion *Q, jeVec3d *Axis, jeFloat *Theta)
+JETAPI jeBoolean JETCC jeQuaternion_GetAxisAngle(const jeQuaternion *Q, jeVec3d *Axis, float *Theta)
 {	
 	float OneOverSinTheta;
 	float HalfTheta;
@@ -141,10 +141,10 @@ JETAPI jeBoolean JETCC jeQuaternion_GetAxisAngle(const jeQuaternion *Q, jeVec3d 
 	assert( Theta != NULL );
 	jeQuaternion_Assert( jeQuaternion_IsUnit(Q) != JE_FALSE );
 	
-	HalfTheta  = (jeFloat)acos( Q->W );
+	HalfTheta  = (float)acos( Q->W );
 	if (HalfTheta>QZERO_TOLERANCE)
 		{
-			OneOverSinTheta = 1.0f / (jeFloat)sin( HalfTheta );
+			OneOverSinTheta = 1.0f / (float)sin( HalfTheta );
 			Axis->X = OneOverSinTheta * Q->X;
 			Axis->Y = OneOverSinTheta * Q->Y;
 			Axis->Z = OneOverSinTheta * Q->Z;
@@ -164,7 +164,7 @@ JETAPI jeBoolean JETCC jeQuaternion_GetAxisAngle(const jeQuaternion *Q, jeVec3d 
 
 JETAPI void JETCC jeQuaternion_GetVec3d( 
 	const jeQuaternion *Q, 
-	jeFloat *W, 
+	float *W, 
 	jeVec3d *V)
 	// get quaternion components into W and V
 {
@@ -185,7 +185,7 @@ JETAPI void JETCC jeQuaternion_FromMatrix(
 	// takes upper 3 by 3 portion of matrix (rotation sub matrix) 
 	// and generates a quaternion
 {
-	jeFloat trace = 0,s = 0;
+	float trace = 0,s = 0;
 
 	assert( M != nullptr );
 	assert( Q != nullptr );
@@ -339,10 +339,10 @@ JETAPI void JETCC jeQuaternion_ToMatrix(
 	// takes a unit quaternion and fills out an equivelant rotation
 	// portion of a xform
 {
-	jeFloat X2 = 0,Y2 = 0,Z2 = 0;		//2*QX, 2*QY, 2*QZ
-	jeFloat XX2 = 0,YY2 = 0,ZZ2 = 0;	//2*QX*QX, 2*QY*QY, 2*QZ*QZ
-	jeFloat XY2 = 0,XZ2 = 0,XW2 = 0;	//2*QX*QY, 2*QX*QZ, 2*QX*QW
-	jeFloat YZ2 = 0,YW2 = 0,ZW2 = 0;	// ...
+	float X2 = 0,Y2 = 0,Z2 = 0;		//2*QX, 2*QY, 2*QZ
+	float XX2 = 0,YY2 = 0,ZZ2 = 0;	//2*QX*QX, 2*QY*QY, 2*QZ*QZ
+	float XY2 = 0,XZ2 = 0,XW2 = 0;	//2*QX*QY, 2*QX*QZ, 2*QX*QW
+	float YZ2 = 0,YW2 = 0,ZW2 = 0;	// ...
 
 	assert( Q != nullptr && jeQuaternion_IsValid(Q) != JE_FALSE );
 	assert( M != nullptr );
@@ -394,13 +394,13 @@ JETAPI void JETCC jeQuaternion_ToMatrix(
 JETAPI void JETCC jeQuaternion_Slerp(
 	const jeQuaternion		*Q0, 
 	const jeQuaternion		*Q1, 
-	jeFloat					T,		
+	float					T,		
 	jeQuaternion			*QT) noexcept
 	// spherical interpolation between q0 and q1.   0<=t<=1 
 	// resulting quaternion is 'between' q0 and q1
 	// with t==0 being all q0, and t==1 being all q1.
 {
-	jeFloat omega = 0,cosom = 0,sinom = 0,Scale0 = 0,Scale1 = 0;
+	float omega = 0,cosom = 0,sinom = 0,Scale0 = 0,Scale1 = 0;
 	jeQuaternion QL = { 0 };
 	assert( Q0 != nullptr );
 	assert( Q1 != nullptr );
@@ -456,13 +456,13 @@ JETAPI void JETCC jeQuaternion_Slerp(
 JETAPI void JETCC jeQuaternion_SlerpNotShortest(
 	const jeQuaternion		*Q0, 
 	const jeQuaternion		*Q1, 
-	jeFloat					T,		
+	float					T,		
 	jeQuaternion			*QT) noexcept
 	// spherical interpolation between q0 and q1.   0<=t<=1 
 	// resulting quaternion is 'between' q0 and q1
 	// with t==0 being all q0, and t==1 being all q1.
 {
-	jeFloat omega = 0, cosom = 0,sinom = 0,Scale0 = 0,Scale1 = 0;
+	float omega = 0, cosom = 0,sinom = 0,Scale0 = 0,Scale1 = 0;
 	assert( Q0 != nullptr );
 	assert( Q1 != nullptr );
 	assert( QT  != nullptr );
@@ -570,7 +570,7 @@ JETAPI void JETCC jeQuaternion_Rotate(
 
 	{
 		jeQuaternion Qinv,QV,QRotated, QT;
-		jeFloat zero;
+		float zero;
 		jeQuaternion_SetVec3d(&QV ,0.0f,V);
 		jeQuaternion_Inverse (Q,&Qinv);
 		jeQuaternion_Multiply(Q,&QV,&QT);
@@ -585,7 +585,7 @@ JETAPI void JETCC jeQuaternion_Rotate(
 JETAPI jeBoolean JETCC jeQuaternion_IsUnit(const jeQuaternion *Q) noexcept
 	// returns JE_TRUE if Q is a unit jeQuaternion.  JE_FALSE otherwise.
 {
-	jeFloat magnitude = 0;
+	float magnitude = 0;
 	assert( Q != nullptr );
 
 	magnitude  =   (Q->W * Q->W) + (Q->X * Q->X) 
@@ -596,7 +596,7 @@ JETAPI jeBoolean JETCC jeQuaternion_IsUnit(const jeQuaternion *Q) noexcept
 	return JE_FALSE;
 }
 
-JETAPI jeFloat JETCC jeQuaternion_Magnitude(const jeQuaternion *Q)
+JETAPI float JETCC jeQuaternion_Magnitude(const jeQuaternion *Q)
 	// returns Magnitude of Q.  
 {
 	assert(Q != nullptr);
@@ -605,10 +605,10 @@ JETAPI jeFloat JETCC jeQuaternion_Magnitude(const jeQuaternion *Q)
 }
 
 
-JETAPI jeFloat JETCC jeQuaternion_Normalize(jeQuaternion *Q)
+JETAPI float JETCC jeQuaternion_Normalize(jeQuaternion *Q)
 	// normalizes Q to be a unit jeQuaternion
 {
-	jeFloat magnitude = 0,one_over_magnitude = 0;
+	float magnitude = 0,one_over_magnitude = 0;
 	assert(Q != nullptr);
 	assert( jeQuaternion_IsValid(Q) != JE_FALSE );
 	
@@ -689,7 +689,7 @@ JETAPI void JETCC jeQuaternion_Ln(
 	jeQuaternion *LnQ)
 	// ln(Q) for unit quaternion only!
 {
-	jeFloat Theta = 0;
+	float Theta = 0;
 	jeQuaternion QL = { 0 };
 	assert( Q != nullptr && jeQuaternion_IsValid(Q) != JE_FALSE );
 	assert( LnQ != nullptr );
@@ -718,7 +718,7 @@ JETAPI void JETCC jeQuaternion_Ln(
 		}
 	else
 		{
-			const jeFloat Theta_Over_sin_Theta =  Theta / sinf ( Theta );
+			const float Theta_Over_sin_Theta =  Theta / sinf ( Theta );
 			LnQ->W = 0.0f;
 			LnQ->X = Theta_Over_sin_Theta * QL.X;
 			LnQ->Y = Theta_Over_sin_Theta * QL.Y;
@@ -732,8 +732,8 @@ JETAPI void JETCC jeQuaternion_Exp(
 	jeQuaternion *ExpQ)
 	// exp(Q) for pure quaternion only!  (zero scalar part (W))
 {
-	jeFloat Theta = 0;
-	jeFloat sin_Theta_over_Theta = 0;
+	float Theta = 0;
+	float sin_Theta_over_Theta = 0;
 
 	assert( Q != nullptr && jeQuaternion_IsValid(Q) != JE_FALSE );
 	assert( ExpQ != nullptr);
@@ -757,7 +757,7 @@ JETAPI void JETCC jeQuaternion_Exp(
 
 JETAPI void JETCC jeQuaternion_Scale(
 	const jeQuaternion *Q,
-	jeFloat Scale,
+	float Scale,
 	jeQuaternion *QScaled)
 	// Q = Q * Scale  (result is not generally a unit quaternion!)
 {
@@ -788,7 +788,7 @@ JETAPI void JETCC jeQuaternion_SetNoRotation(jeQuaternion *Q) noexcept
 
 
 
-JETAPI jeBoolean JETCC jeQuaternion_Compare( const jeQuaternion *Q1, const jeQuaternion *Q2, jeFloat Tolerance )
+JETAPI jeBoolean JETCC jeQuaternion_Compare( const jeQuaternion *Q1, const jeQuaternion *Q2, float Tolerance )
 {
 	assert( Q1 != nullptr && jeQuaternion_IsValid(Q1) != JE_FALSE );
 	assert( Q2 != nullptr && jeQuaternion_IsValid(Q2) != JE_FALSE );

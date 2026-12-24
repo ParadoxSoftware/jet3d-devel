@@ -36,13 +36,13 @@
 
 typedef struct TPage_Block
 {
-	int32					RefCount;			// Number of references to this object
+	int32_t					RefCount;			// Number of references to this object
 
 	LPDIRECTDRAWSURFACE7	Surface;			// The DD surface for this Block
 
 	RECT					Rect;				// The Rect into the surface that this block can use
 
-	uint32					LRU;				// Set to the TPage->TPageMgr->LRU when accesed...
+	uint32_t					LRU;				// Set to the TPage->TPageMgr->LRU when accesed...
 
 	void					*UserData;
 
@@ -53,14 +53,14 @@ typedef struct TPage_Block
 
 typedef struct TPage
 {
-	int32					RefCount;
+	int32_t					RefCount;
 
 	DDSURFACEDESC2			SurfaceDesc;		// Surface description of this page (note all blocks must use this format!!!)
 	LPDIRECTDRAWSURFACE7	Surface;			// The DD surface for this TPage
 
 	TPage_Block				*Blocks;			//	Linked list of blocks
 
-	uint32					LRU;
+	uint32_t					LRU;
 
 	struct TPage			*Prev;
 	struct TPage			*Next;
@@ -68,7 +68,7 @@ typedef struct TPage
 
 typedef struct TPage_Mgr
 {
-	int32					NumPages;
+	int32_t					NumPages;
 
 	TPage					*TPages;			// Linked list of TPages
 
@@ -82,10 +82,10 @@ typedef struct TPage_Mgr
 //============================================================================
 //	TPage_MgrCreate
 //============================================================================
-TPage_Mgr *TPage_MgrCreate(LPDIRECTDRAW7 lpDD, const DDSURFACEDESC2 *SurfaceDesc, int32 NumPages)
+TPage_Mgr *TPage_MgrCreate(LPDIRECTDRAW7 lpDD, const DDSURFACEDESC2 *SurfaceDesc, int32_t NumPages)
 {
 	TPage_Mgr	*TPageMgr;
-	int32		i;
+	int32_t		i;
 
 	TPageMgr = (TPage_Mgr*)malloc(sizeof(TPage_Mgr));
 
@@ -227,12 +227,12 @@ void TPage_MgrDetachTPage(TPage_Mgr *Mgr, TPage *TPage)
 //============================================================================
 //	TPage_MgrFindOptimalBlock
 //============================================================================
-TPage_Block *TPage_MgrFindOptimalBlock(TPage_Mgr *Mgr, uint32 LRU)
+TPage_Block *TPage_MgrFindOptimalBlock(TPage_Mgr *Mgr, uint32_t LRU)
 {
 #if 0
 	TPage		*Page, *BestPage;
 	TPage_Block	*Block, *BestBlock;
-	uint32		BestLRU;
+	uint32_t		BestLRU;
 
 	// We really should make a TPage_GetOptimalBlock...
 
@@ -271,7 +271,7 @@ TPage_Block *TPage_MgrFindOptimalBlock(TPage_Mgr *Mgr, uint32 LRU)
 #else
 	TPage		*Page;
 	TPage_Block	*Block, *BestBlock;
-	uint32		BestLRU;
+	uint32_t		BestLRU;
 
 	// We really should make a TPage_GetOptimalBlock...
 	BestBlock = NULL;
@@ -305,7 +305,7 @@ TPage_Block *TPage_MgrFindOptimalBlock(TPage_Mgr *Mgr, uint32 LRU)
 TPage *TPage_Create(LPDIRECTDRAW7 lpDD, const DDSURFACEDESC2 *SurfDesc)
 {
 	TPage	*Page;
-	int32	w, h;
+	int32_t	w, h;
 
 	Page = (TPage*)malloc(sizeof(TPage));
 
@@ -615,7 +615,7 @@ const RECT *TPage_BlockGetRect(TPage_Block *Block)
 //============================================================================
 //	TPage_BlockSetLRU
 //============================================================================
-void TPage_BlockSetLRU(TPage_Block *Block, uint32 LRU)
+void TPage_BlockSetLRU(TPage_Block *Block, uint32_t LRU)
 {
 	assert(Block);
 

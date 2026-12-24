@@ -222,14 +222,14 @@ void CLightTemplate::GetFields(LightInfo *pLightInfo)
 	pLightInfo->Brightness = m_fIntensity  ;
 	pLightInfo->Radius = m_fRadius ;
 	Color = m_bnColor.GetColor( ) ;
-	pLightInfo->Color.X = (jeFloat)GetRValue( Color ) ;
-	pLightInfo->Color.Y = (jeFloat)GetGValue( Color ) ;
-	pLightInfo->Color.Z = (jeFloat)GetBValue( Color ) ;
+	pLightInfo->Color.X = (float)GetRValue( Color ) ;
+	pLightInfo->Color.Y = (float)GetGValue( Color ) ;
+	pLightInfo->Color.Z = (float)GetBValue( Color ) ;
 
 	UpdateData( false ) ;
 }// GetFields
 
-void CLightTemplate::UpdateTemplate(LightInfo *pLightInfo, int32 BlankFieldFlag )
+void CLightTemplate::UpdateTemplate(LightInfo *pLightInfo, int32_t BlankFieldFlag )
 {
 	CJweDoc	*	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument();
 	if( pDoc != NULL )
@@ -245,9 +245,9 @@ LRESULT CLightTemplate::OnChangeColor( WPARAM wParam, LPARAM lParam )
 	CJweDoc	*	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument();
 	if( pDoc != NULL )
 	{
-		sLightInfo.Color.X = (jeFloat)GetRValue( color ) ;
-		sLightInfo.Color.Y = (jeFloat)GetGValue( color ) ;
-		sLightInfo.Color.Z = (jeFloat)GetBValue( color ) ;
+		sLightInfo.Color.X = (float)GetRValue( color ) ;
+		sLightInfo.Color.Y = (float)GetGValue( color ) ;
+		sLightInfo.Color.Z = (float)GetBValue( color ) ;
 
 		Light_SetInfo( (Light*)pDoc->GetTemplate(), &sLightInfo, LIGHT_FIELD_COLOR ) ;
 	}

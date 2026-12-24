@@ -37,7 +37,7 @@
 typedef struct
 {
 	jeTKEvents_TimeType EventTime;
-	uint32 DataOffset;
+	uint32_t DataOffset;
 }	EventType;
 
 typedef struct jeTKEventsIterator 
@@ -49,7 +49,7 @@ typedef struct jeTKEventsIterator
 typedef struct jeTKEvents
 {
 	jeTKArray* pTimeKeys;
-	uint32 DataSize;
+	uint32_t DataSize;
 	char* pEventData;
 
 	jeTKEventsIterator Iterator;
@@ -140,8 +140,8 @@ void JETCC jeTKEvents_Destroy(jeTKEvents** ppEvents)
 jeBoolean JETCC jeTKEvents_Insert(jeTKEvents* pEvents, jeTKEvents_TimeType tKey, const char* pEventData)
 {
 	int nIndex;
-	uint32 DataLength;
-	uint32 InitialOffset;
+	uint32_t DataLength;
+	uint32_t InitialOffset;
 	int nNumElements;
 	EventType* pKeyInfo;
 	char* pNewData;
@@ -312,7 +312,7 @@ jeTKEvents* JETCC jeTKEvents_CreateFromFile(
 	jeVFile* pFile)					// stream positioned at array data
 	// Creates a new array from the given stream.
 {
-	uint32 u;
+	uint32_t u;
 	jeTKEvents* pEvents;
 
 	assert( pFile != NULL );
@@ -386,7 +386,7 @@ jeBoolean JETCC jeTKEvents_WriteToFile(
 	jeVFile* pFile)					// stream positioned for writing
 	// Writes the array to the given stream.
 {
-	uint32 u;
+	uint32_t u;
 	assert( pEvents != NULL );
 	assert( pFile != NULL );
 

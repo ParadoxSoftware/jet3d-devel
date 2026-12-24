@@ -81,7 +81,7 @@ void JETCC jeVKFrame_Modify(
 void JETCC jeVKFrame_LinearInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result);			// put the result in here (jeVec3d)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -91,7 +91,7 @@ void JETCC jeVKFrame_LinearInterpolation(
 void JETCC jeVKFrame_HermiteInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result);			// put the result in here (jeVec3d)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -104,7 +104,7 @@ void JETCC jeVKFrame_HermiteRecompute(
 	jeBoolean ZeroDerivative,	// if each key should have a zero derivatives (good for 2 point S curves)
 	jeTKArray *KeyList,			// list of keys to recompute hermite values for
 								// rebuild precomputed data for keyframe list.
-	jeFloat CutInterval);		// intervals <= CutInterval are to be treated as discontinuous
+	float CutInterval);		// intervals <= CutInterval are to be treated as discontinuous
 
 
 jeBoolean JETCC jeVKFrame_WriteToFile(
@@ -117,6 +117,6 @@ jeTKArray *JETCC jeVKFrame_CreateFromFile(
 	jeVFile					  *pFile, 
 	jeVKFrame_InterpolationType *InterpolationType, 
 	int						  *Looping,
-	jeFloat					  CutInterval);	// intervals <= CutInterval are to be treated as discontinuous
+	float					  CutInterval);	// intervals <= CutInterval are to be treated as discontinuous
 
 #endif

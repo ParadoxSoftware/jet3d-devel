@@ -91,8 +91,8 @@ jet3d::jeResourceMgr	*	Level_CreateResourceMgr( jeEngine* pEngine );
 // ACCESSORS
 Group *					Level_GetCurrentGroup( const Level * pLevel ) ;
 jeSymbol_Table *		Level_GetEntities( Level * pLevel ) ;
-int32					Level_GetGridSnapSize( const Level * pLevel ) ;
-int32					Level_GetRotateSnapSize( const Level * pLevel );
+int32_t					Level_GetGridSnapSize( const Level * pLevel ) ;
+int32_t					Level_GetRotateSnapSize( const Level * pLevel );
 
 GroupList *				Level_GetGroupList( Level * pLevel ) ;
 LEVEL_GROUPVIS			Level_GetGroupVisibility( const Level *pLevel ) ;
@@ -104,7 +104,7 @@ TerrainList	*			Level_GetTerrainList( Level * pLevel ) ;
 Model *					Level_GetCurModel( Level * pLevel ) ;
 ObjectList *			Level_GetSelList( Level * pLevel );
 ObjectList *			Level_GetSubSelList( Level * pLevel );
-int32					Level_GetNextObjectId( Level * pLevel, OBJECT_KIND Kind, const char* Name );
+int32_t					Level_GetNextObjectId( Level * pLevel, OBJECT_KIND Kind, const char* Name );
 const jeExtBox *		Level_GetSelBounds( const Level * pLevel ) ;
 const jeExtBox *		Level_GetSubSelDrawBounds( const Level * pLevel );
 const jeExtBox *		Level_GetSelDrawBounds( const Level * pLevel ) ;
@@ -112,9 +112,9 @@ jeBoolean				Level_GetSelBoundsCenter( const Level * pLevel, jeVec3d * const pCe
 LEVEL_SEL				Level_GetSelType( const Level * pLevel ) ;
 Undo	*				Level_GetUndo( const Level * pLevel );
 const jeFaceInfo *		Level_GetCurFaceInfo( const Level * pLevel );
-int32					Level_SelXFormModFlags(  const Level * pLevel );
-int32					Level_SubSelXFormModFlags(  const Level * pLevel );
-float					Level_GetConstructorPlane( const Level * pLevel, int32 Index );
+int32_t					Level_SelXFormModFlags(  const Level * pLevel );
+int32_t					Level_SubSelXFormModFlags(  const Level * pLevel );
+float					Level_GetConstructorPlane( const Level * pLevel, int32_t Index );
 LEVEL_UPDATE			Level_GetBrushUpdate( const Level * pLevel );
 LEVEL_UPDATE			Level_GetLightUpdate( const Level * pLevel );
 jeBoolean				Level_GetBrushLighting( const Level * pLevel );
@@ -157,25 +157,25 @@ jeBoolean           Level_TestForObject(Level * pLevel, OBJECT_KIND Kind);
 
 
 // ENUMERATION
-int32				Level_EnumBrushes( Level * pLevel, void *lParam, BrushListCB Callback ) ;
-int32				Level_EnumModels( Level * pLevel, void *lParam, ModelListCB Callback ) ;
-int32				Level_EnumObjects( Level * pLevel, void * lParam, ObjectListCB Callback );
-int32				Level_EnumSelected( Level * pLevel, void * lParam, ObjectListCB Callback ) ;
-int32				Level_EnumSubSelected( Level * pLevel, void * lParam, ObjectListCB Callback ) ;
+int32_t				Level_EnumBrushes( Level * pLevel, void *lParam, BrushListCB Callback ) ;
+int32_t				Level_EnumModels( Level * pLevel, void *lParam, ModelListCB Callback ) ;
+int32_t				Level_EnumObjects( Level * pLevel, void * lParam, ObjectListCB Callback );
+int32_t				Level_EnumSelected( Level * pLevel, void * lParam, ObjectListCB Callback ) ;
+int32_t				Level_EnumSubSelected( Level * pLevel, void * lParam, ObjectListCB Callback ) ;
 
 // STATE CHANGES
 void				Level_SetChanged( Level * pLevel, jeBoolean bChanged );
 void				Level_SetCurCamXYRot( const Level * pLevel, float XRot, float YRot );
-void				Level_ClearMiscFlags( Level * pLevel, const uint32 nFlags ) ;
+void				Level_ClearMiscFlags( Level * pLevel, const uint32_t nFlags ) ;
 void				Level_RebuildAll( Level * pLevel, jeBSP_Options Options, jeBSP_Logic Logic, jeBSP_LogicBalance LogicBalance );
 void				Level_RebuildLights( Level * pLevel );
 void				Level_RebuildBSP( Level * pLevel , jeBSP_Options Options, jeBSP_Logic Logic, jeBSP_LogicBalance LogicBalance );
-void				Level_SetMiscFlags( Level * pLevel, const uint32 nFlags ) ;
+void				Level_SetMiscFlags( Level * pLevel, const uint32_t nFlags ) ;
 void				Level_SetModifiedSelection( Level * pLevel ) ;
 void				Level_SetSelType( Level * pLevel ) ;
 void				Level_SetSnapGrid( Level * pLevel, jeBoolean bState ) ;
-void				Level_SetGridSnapSize( Level * pLevel, int32 nSnapSize ) ;
-void				Level_SetRotateSnapSize( Level * pLevel, int32 nSnapSize );
+void				Level_SetGridSnapSize( Level * pLevel, int32_t nSnapSize ) ;
+void				Level_SetRotateSnapSize( Level * pLevel, int32_t nSnapSize );
 void				Level_SelectFirstFace( Level * pLevel );
 void				Level_SelectLastFace( Level * pLevel  );
 jeBoolean			Level_SetFaceInfoToCurMaterial( Level * pLevel );
@@ -207,7 +207,7 @@ jeBoolean			Level_SelectObject( Level * pLevel, Object * pObject , LEVEL_STATE e
 jeBoolean			Level_SubSelectObject( Level * pLevel, Object * pObject , LEVEL_STATE eState ) ;
 jeBoolean			Level_DeselectAllSub( Level * pLevel, jeExtBox * pWorldBounds );
 jeBoolean			Level_UnMarkAllSub( Level * pLevel, jeExtBox * pWorldBounds );
-jeBoolean			Level_MarkSubSelect( Level * pLevel,  jeObject * pgeObject , int32 flag );
+jeBoolean			Level_MarkSubSelect( Level * pLevel,  jeObject * pgeObject , int32_t flag );
 jeBoolean			Level_SubSelectgeObject( Level * pLevel, jeObject * pgeObject , LEVEL_STATE eState ) ;
 jeBoolean			Level_SelectGroup( Level * pLevel, Group * pGroup, LEVEL_STATE eState );
 jeBoolean			Level_AddObject( Level * pLevel, Object* pObject );

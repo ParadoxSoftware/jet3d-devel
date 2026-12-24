@@ -124,7 +124,7 @@ void FreeAllCaches(void)
 //============================================================================================
 jeTexture *FindTextureHandle(void)
 {
-	int32				i;
+	int32_t				i;
 	jeTexture	*pHandle;
 
 	pHandle = TextureHandles;
@@ -150,7 +150,7 @@ jeTexture *FindTextureHandle(void)
 //============================================================================================
 jeBoolean FreeAllTextureHandles(void)
 {
-	int32				i;
+	int32_t				i;
 	jeTexture	*pHandle;
 
 	pHandle = TextureHandles;
@@ -187,7 +187,7 @@ jeBoolean THandle_Startup(void)
 #else
 
 	// Create partition 0
-	Partition0 = DDMemMgr_PartitionCreate(MemMgr, (uint32)((float)DDMemMgr_GetFreeMem(MemMgr)*TEXTURE_CACHE_PERCENT));
+	Partition0 = DDMemMgr_PartitionCreate(MemMgr, (uint32_t)((float)DDMemMgr_GetFreeMem(MemMgr)*TEXTURE_CACHE_PERCENT));
 
 #endif
 
@@ -272,17 +272,17 @@ BOOL THandle_EvictAll(void) // called by Main_RestoreAll
 //============================================================================================
 //	Create3DTHandle
 //============================================================================================
-jeTexture *Create3DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
+jeTexture *Create3DTHandle(jeTexture *THandle, int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
 {
-	int32				Size, i;
+	int32_t				Size, i;
 
 	assert(NumMipLevels < THANDLE_MAX_MIP_LEVELS);
 
 	// Store width/height info
-	THandle->Width = static_cast<uint16>(Width);
-	THandle->Height = static_cast<uint16>(Height);
-	THandle->NumMipLevels = static_cast<uint8>(NumMipLevels);
-	THandle->Log = static_cast<uint8>(GetLog(Width, Height));
+	THandle->Width = static_cast<uint16_t>(Width);
+	THandle->Height = static_cast<uint16_t>(Height);
+	THandle->NumMipLevels = static_cast<uint8_t>(NumMipLevels);
+	THandle->Log = static_cast<uint8_t>(GetLog(Width, Height));
 	THandle->Stride = (1<<THandle->Log);
 
 	// Create the surfaces to hold all the mips
@@ -303,7 +303,7 @@ jeTexture *Create3DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 
 	// Create all the surfaces for each mip level
 	for (i=0; i< NumMipLevels; i++)
 	{
-		int32	Stage = 0;
+		int32_t	Stage = 0;
 
 		if (!THandle_CreateSurfaces(&THandle->MipData[i], Size, Size, &CurrentSurfDesc, JE_FALSE, 0 , true))
 		{
@@ -336,9 +336,9 @@ jeTexture *Create3DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 
 //============================================================================================
 //	CreateLightmapTHandle
 //============================================================================================
-jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
+jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
 {
-	int32				Size, Stage;
+	int32_t				Size, Stage;
 
 	assert(NumMipLevels < THANDLE_MAX_MIP_LEVELS && THandle != nullptr);
 
@@ -349,10 +349,10 @@ jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32 Width, int32 Height, 
 	}
 	
 	// Save some info about the lightmap
-	THandle->Width = (uint16)Width;
-	THandle->Height = (uint16)Height;
-	THandle->NumMipLevels = (uint8)NumMipLevels;
-	THandle->Log = (uint8)GetLog(Width, Height);
+	THandle->Width = (uint16_t)Width;
+	THandle->Height = (uint16_t)Height;
+	THandle->NumMipLevels = (uint8_t)NumMipLevels;
+	THandle->Log = (uint8_t)GetLog(Width, Height);
 	THandle->Stride = 1<<THandle->Log;
 
 	assert(THandle->Log < MAX_LMAP_LOG_SIZE);
@@ -372,7 +372,7 @@ jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32 Width, int32 Height, 
 #ifdef D3D_MANAGE_TEXTURES
 	#ifndef USE_TPAGES
 	{
-		int32		Stage = 0;
+		int32_t		Stage = 0;
 
 		if (D3DInfo.CanDoMultiTexture)
 			Stage = 1;
@@ -413,7 +413,7 @@ jeTexture *CreateLightmapTHandle(jeTexture *THandle, int32 Width, int32 Height, 
 //============================================================================================
 //	Create2DTHandle
 //============================================================================================
-jeTexture *Create2DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
+jeTexture *Create2DTHandle(jeTexture *THandle, int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
 {
 	assert(NumMipLevels < THANDLE_MAX_MIP_LEVELS && THandle != nullptr);
 
@@ -424,12 +424,12 @@ jeTexture *Create2DTHandle(jeTexture *THandle, int32 Width, int32 Height, int32 
 	}
 
 	// Save some info about the lightmap
-	THandle->Width = (uint16)Width;
-	THandle->Height = (uint16)Height;
-	THandle->NumMipLevels = (uint8)NumMipLevels;
-	THandle->Log = (uint8)GetLog(Width, Height);
-	//THandle->Stride = (uint16)Width;
-	THandle->Stride = (uint16)( ( Width + 3 ) & (~3) ); // Fix by Stu, added by Incarnadine
+	THandle->Width = (uint16_t)Width;
+	THandle->Height = (uint16_t)Height;
+	THandle->NumMipLevels = (uint8_t)NumMipLevels;
+	THandle->Log = (uint8_t)GetLog(Width, Height);
+	//THandle->Stride = (uint16_t)Width;
+	THandle->Stride = (uint16_t)( ( Width + 3 ) & (~3) ); // Fix by Stu, added by Incarnadine
 
 	// Create the surfaces to hold all the mips
 	THandle->MipData = new THandle_MipData[NumMipLevels];
@@ -488,7 +488,7 @@ jeBoolean SetupCurrent3dDesc(jePixelFormat PixelFormat)
 //============================================================================================
 //	THandle_Create
 //============================================================================================
-jeTexture *DRIVERCC THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
+jeTexture *DRIVERCC THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat)
 {
 	jeTexture	*THandle;
 
@@ -571,7 +571,7 @@ return MipData->Slot;
 //============================================================================================
 jeBoolean DRIVERCC THandle_Destroy(jeTexture *THandle)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(THandle);
 //	assert(THandle->Active);
@@ -615,7 +615,7 @@ jeBoolean DRIVERCC THandle_Destroy(jeTexture *THandle)
 
 //=====================================================================================
 //=====================================================================================
-jeBoolean DRIVERCC THandle_Lock(jeTexture *THandle, int32 MipLevel, void **Bits)
+jeBoolean DRIVERCC THandle_Lock(jeTexture *THandle, int32_t MipLevel, void **Bits)
 {
     DDSURFACEDESC2		SurfDesc;
     HRESULT				Result;
@@ -646,7 +646,7 @@ jeBoolean DRIVERCC THandle_Lock(jeTexture *THandle, int32 MipLevel, void **Bits)
 //=====================================================================================
 //	THandle_UnLock
 //=====================================================================================
-jeBoolean DRIVERCC THandle_UnLock(jeTexture *THandle, int32 MipLevel)
+jeBoolean DRIVERCC THandle_UnLock(jeTexture *THandle, int32_t MipLevel)
 {
     HRESULT				Result;
 
@@ -676,7 +676,7 @@ jeBoolean DRIVERCC THandle_UnLock(jeTexture *THandle, int32 MipLevel)
 //=====================================================================================
 //	THandle_GetInfo
 //=====================================================================================
-jeBoolean DRIVERCC THandle_GetInfo(jeTexture *THandle, int32 MipLevel, jeTexture_Info *Info)
+jeBoolean DRIVERCC THandle_GetInfo(jeTexture *THandle, int32_t MipLevel, jeTexture_Info *Info)
 {
 	assert(THandle);
 
@@ -708,14 +708,14 @@ jeBoolean DRIVERCC THandle_GetInfo(jeTexture *THandle, int32 MipLevel, jeTexture
 //=====================================================================================
 jeBoolean CreateSystemToVideoSurfaces(void)
 {
-	int32				i;
+	int32_t				i;
 	DDSURFACEDESC2		SurfDesc;
 
 	memcpy(&SurfDesc, &D3DInfo.ddTexFormat, sizeof(DDSURFACEDESC2));
 
 	for (i=0; i<MAX_LMAP_LOG_SIZE; i++)
 	{
-		int32		Size;
+		int32_t		Size;
 
 		Size = 1<<i;
 		
@@ -734,7 +734,7 @@ jeBoolean CreateSystemToVideoSurfaces(void)
 //=====================================================================================
 void DestroySystemToVideoSurfaces(void)
 {
-	int32				i;
+	int32_t				i;
 
 	for (i=0; i<MAX_LMAP_LOG_SIZE; i++)
 		THandle_DestroySurfaces(&SystemToVideo[i]);
@@ -743,7 +743,7 @@ void DestroySystemToVideoSurfaces(void)
 //=====================================================================================
 //	THandle_CreateSurfaces
 //=====================================================================================
-jeBoolean THandle_CreateSurfaces(THandle_MipData *Surf, int32 Width, int32 Height, DDSURFACEDESC2 *SurfDesc, jeBoolean ColorKey, int32 Stage , jeBoolean autoResize)
+jeBoolean THandle_CreateSurfaces(THandle_MipData *Surf, int32_t Width, int32_t Height, DDSURFACEDESC2 *SurfDesc, jeBoolean ColorKey, int32_t Stage , jeBoolean autoResize)
 {
 	LPDIRECTDRAWSURFACE7 Surface;
 	DDSURFACEDESC2		ddsd;
@@ -883,7 +883,7 @@ jeBoolean THandle_CheckCache(void)
 
 	for (i=0; i< NumTextureHandles; i++, pTHandle++)
 	{
-		int32		m;
+		int32_t		m;
 
 		for (m=0; m< pTHandle->NumMipLevels; m++)
 		{
@@ -903,11 +903,11 @@ return JE_TRUE;
 //	this is done for each CacheType in a D3DCache_Update
 //	@@ this could be done much faster by walking the list in one pass to get all usages!
 //============================================================================================
-int32 THandle_GetCacheTypeUse(D3DCache_Type *Type)
+int32_t THandle_GetCacheTypeUse(D3DCache_Type *Type)
 {
-int32				i;
+int32_t				i;
 jeTexture	*pHandle;
-int32			Uses = 0;
+int32_t			Uses = 0;
 
 	pHandle = TextureHandles;
 
@@ -933,7 +933,7 @@ return Uses;
 
 void THandle_GetCacheTypeUses(void)
 {
-int32				i;
+int32_t				i;
 jeTexture	*pHandle;
 
 	pHandle = TextureHandles;

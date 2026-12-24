@@ -36,8 +36,8 @@ typedef struct tagUserObj UserObj ;
 //#endif
 
 // CREATORS
-UserObj *			UserObj_Create( const char * const pszName, Group * pGroup, int32 nNumber, jeObject	* pgeObject) ;
-UserObj *			UserObj_Copy( UserObj *	pUserObj, int32 nNumber );
+UserObj *			UserObj_Create( const char * const pszName, Group * pGroup, int32_t nNumber, jeObject	* pgeObject) ;
+UserObj *			UserObj_Copy( UserObj *	pUserObj, int32_t nNumber );
 void				UserObj_Destroy( UserObj ** ppUserObj ) ;
 char  *				UserObj_CreateDefaultName( jeObject	* pgeObject );
 char  *				UserObj_CreateKindName( );
@@ -45,10 +45,10 @@ char  *				UserObj_CreateKindName( );
 // MODIFIERS
 jeBoolean			UserObj_Move( UserObj * pUserObj, const jeVec3d * pWorldDistance ) ;
 void				UserObj_SetModified( UserObj * pUserObj ) ;
-void				UserObj_Snap( UserObj * pUserObj, jeFloat fSnapSize ) ;
+void				UserObj_Snap( UserObj * pUserObj, float fSnapSize ) ;
 jeBoolean			UserObj_SetXForm( UserObj * pUserObj, const jeXForm3d * XForm );
 void				UserObj_UpdateBounds( UserObj * pUserObj ) ;
-jeBoolean			UserObj_Size( UserObj * pUserObj, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+jeBoolean			UserObj_Size( UserObj * pUserObj, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
 jeBoolean			UserObj_RemoveFromWorld( UserObj * pUserObj, jeWorld * pWorld );
 jeBoolean			UserObj_AddToWorld( UserObj * pUserObj, jeWorld * pWorld );
 jeBoolean			UserObj_UpdateData( UserObj * pUserObj );
@@ -58,9 +58,9 @@ jeProperty_List *	UserObj_GlobalPropertyList( const char * TypeName );
 void				UserObj_SetGlobalProperty( const char * TypeName, int DataId, int DataType, jeProperty_Data * pData );
 
 void				UserObj_Update( UserObj * pUserObj, int Update_Type );
-void				UserObj_Rotate( UserObj * pUserObj, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter );
-jeBoolean			UserObj_SendMessage( UserObj * pUserObj, int32 message, void * data );
-int32				UserObj_GetXFormModFlag( UserObj * pUserObj );
+void				UserObj_Rotate( UserObj * pUserObj, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter );
+jeBoolean			UserObj_SendMessage( UserObj * pUserObj, int32_t message, void * data );
+int32_t				UserObj_GetXFormModFlag( UserObj * pUserObj );
 void				UserObj_Select3d( UserObj* pUserObj, jeVec3d * Front, jeVec3d * Back, jeVec3d * Impact );
 #ifdef _USE_BITMAPS
 void				UserObj_ApplyMatr( UserObj* pUserObj, jeBitmap * pBitmap );
@@ -83,7 +83,7 @@ UserObj * UserObj_CreateFromFile( jeVFile * pF, jePtrMgr * pPtrMgr );
 jeBoolean UserObj_WriteToFile( UserObj * pUserObj, jeVFile * pF, jePtrMgr * pPtrMgr );
 
 //PRESENTATION
-void UserObj_RenderOrtho( const Ortho * pOrtho, UserObj *pUserObj, int32 hDC, jeBoolean bColorOveride );
+void UserObj_RenderOrtho( const Ortho * pOrtho, UserObj *pUserObj, int32_t hDC, jeBoolean bColorOveride );
 
 
 jeBoolean UserObj_AddToObject( UserObj * pUserObj, jeObject * pParent );

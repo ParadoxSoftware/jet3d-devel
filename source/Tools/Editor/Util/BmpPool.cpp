@@ -29,7 +29,7 @@
 typedef struct {
 	char  Name[NAME_MAX];
 	HBITMAP hBitmap;
-	int32 Usage;
+	int32_t Usage;
 } BmpEntry;
 
 typedef struct BmpPool{
@@ -93,7 +93,7 @@ BmpEntry* BmpSearchPtr( List * pList, HBITMAP hBitmap, ListIterator *pli )
 jeBoolean BmpPool_Add( BmpPool* pBmpPool, HINSTANCE	hRes, char* BmpName )
 {
 	BmpEntry *pNewEntry;
-	int32 sLen;
+	int32_t sLen;
 	ListIterator li;
 
 	if( BmpSearch( pBmpPool->Pool, BmpName, &li) != NULL )
@@ -121,7 +121,7 @@ jeBoolean BmpPool_Add( BmpPool* pBmpPool, HINSTANCE	hRes, char* BmpName )
 BOOL BmpPool_AddWithName(BmpPool* pBmpPool, HINSTANCE hRes, char* BmpFile, char* BmpName)
 {
 	BmpEntry *pNewEntry;
-	int32 sLen;
+	int32_t sLen;
 	ListIterator li;
 
 	if( BmpSearch( pBmpPool->Pool, BmpName, &li) != NULL )

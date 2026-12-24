@@ -48,7 +48,7 @@ void			VertList_Destroy( VertList **ppList, VertList_DestroyCallback DestroyFcn 
 Vert_Struct		*	VertList_GetVert( VertIterator pMI ) ;
 Vert_Struct		*	VertList_GetFirstVert( VertList * pList, VertIterator * pMI ) ;
 Vert_Struct		*	VertList_GetNextVert( VertList * pList, VertIterator * pMI ) ;
-int32				VertList_GetNumVert( VertList * pList );
+int32_t				VertList_GetNumVert( VertList * pList );
 
 
 // MODIFIERS
@@ -60,7 +60,7 @@ jeBoolean		VertList_Search( VertList * pList, Vert_Struct	* pVert, VertIterator 
 jeBoolean		VertList_SearchByIndex( VertList * pList, jeVertArray_Index * Index, VertIterator * vI );
 
 // ENUMERATION
-int32			VertList_Enum( VertList * pList, void * pVoid, VertListCB Callback ) ;
+int32_t			VertList_Enum( VertList * pList, void * pVoid, VertListCB Callback ) ;
 
 #ifdef __cplusplus
 }

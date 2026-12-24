@@ -38,7 +38,7 @@ MaterialList_Struct *		MaterialList_Create( void ) ;
 void				MaterialList_Destroy( MaterialList_Struct **ppList ) ;
 
 // ACCESSORS
-int32				MaterialList_GetNumItems( const MaterialList_Struct * pList ) ;
+int32_t				MaterialList_GetNumItems( const MaterialList_Struct * pList ) ;
 Material_Struct *	MaterialList_GetMaterial(		MaterialList_Struct * pList, MaterialIterator pMI ) ;
 Material_Struct *	MaterialList_GetFirstMaterial(	MaterialList_Struct * pList, MaterialIterator * pMI ) ;
 Material_Struct *	MaterialList_GetNextMaterial(	MaterialList_Struct * pList, MaterialIterator * pMI ) ;
@@ -52,7 +52,7 @@ MaterialIterator	MaterialList_Append( MaterialList_Struct * pList, Material_Stru
 jeBoolean			MaterialList_LoadFromDir( MaterialList_Struct* MaterialList, jeEngine* pEngine, jet3d::jeResourceMgr* pResMgr, char* DirPath );
 
 // ENUMERATION
-int32				MaterialList_EnumMaterials( MaterialList_Struct * pList, void * pVoid, MaterialListCB Callback ) ;
+int32_t				MaterialList_EnumMaterials( MaterialList_Struct * pList, void * pVoid, MaterialListCB Callback ) ;
 
 // SEARCH
 Material_Struct *	MaterialList_SearchByName( MaterialList_Struct* MaterialList, MaterialIterator * pMI, char* Name );

@@ -39,7 +39,7 @@
 
 typedef struct jeBodyInst jeBodyInst;
 
-typedef int16 jeBodyInst_Index;
+typedef int16_t jeBodyInst_Index;
 
 typedef enum 
 {
@@ -54,7 +54,7 @@ typedef struct jeBodyInst_SkinVertex
 	jeVec3d SVPoint;
 	// added unxformed body skin vert member to structure for uv mapping
 	jeVec3d SVW; // world-space (unxformed, unprojected) point
-	jeFloat SVU,SVV;
+	float SVU,SVV;
 	int	ReferenceBoneIndex;
 } jeBodyInst_SkinVertex;
 
@@ -67,7 +67,7 @@ typedef struct jeBodyInst_Geometry
 	jeVec3d					*NormalArray;
 
 	jeBodyInst_Index		 FaceCount;
-	int32					 FaceListSize;
+	int32_t					 FaceListSize;
 	jeBodyInst_Index		*FaceList;
 
 	jeVec3d					 Maxs, Mins;

@@ -119,20 +119,20 @@ extern "C" {
 Settings	*	Settings_Create( void ) ;
 void			Settings_Destroy( Settings ** ppSettings ) ;
 
-uint32			Settings_GetGridBk( void ) ;
-uint32			Settings_GetGridColor( void ) ;
-uint32			Settings_GetConstructorColor( void );
-uint32			Settings_GetGridSnapColor( void ) ;
-uint32			Settings_GetSelectedColor( void ) ;
-uint32			Settings_GetSubSelectedColor( void ) ;
-uint32			Settings_GetSelectedBk( void ) ;
-uint32			Settings_GetSelectedFaceColor( void ) ;
-uint32			Settings_GetTemplateColor( void ) ;
-uint32			Settings_GetCutBrushColor( void ) ;
+uint32_t			Settings_GetGridBk( void ) ;
+uint32_t			Settings_GetGridColor( void ) ;
+uint32_t			Settings_GetConstructorColor( void );
+uint32_t			Settings_GetGridSnapColor( void ) ;
+uint32_t			Settings_GetSelectedColor( void ) ;
+uint32_t			Settings_GetSubSelectedColor( void ) ;
+uint32_t			Settings_GetSelectedBk( void ) ;
+uint32_t			Settings_GetSelectedFaceColor( void ) ;
+uint32_t			Settings_GetTemplateColor( void ) ;
+uint32_t			Settings_GetCutBrushColor( void ) ;
 
-uint32			Settings_GetSubtractBrushColor( void ) ;
-uint32			Settings_GetAddBrushColor( void ) ;
-uint32			Settings_GetAddSubtractEmptyColor( void ) ;
+uint32_t			Settings_GetSubtractBrushColor( void ) ;
+uint32_t			Settings_GetAddBrushColor( void ) ;
+uint32_t			Settings_GetAddSubtractEmptyColor( void ) ;
 
 jeBoolean		Settings_IsSelByEncompass( void ) ;
 
@@ -156,20 +156,20 @@ void               MouseSettings_SetWheelState(eMouseWheel eState);
 //---------------------------------------------------
 // Added 30.01.2000 gaspode
 //---------------------------------------------------
-void			Settings_SetGridBk( uint32 ) ;
-void			Settings_SetGridColor( uint32 ) ;
-void			Settings_SetConstructorColor( uint32 );
-void			Settings_SetGridSnapColor( uint32 ) ;
-void			Settings_SetSelectedColor( uint32 ) ;
-void			Settings_SetSubSelectedColor( uint32 ) ;
-void			Settings_SetSelectedBk( uint32 ) ;
-void			Settings_SetSelectedFaceColor( uint32 ) ;
-void			Settings_SetTemplateColor( uint32 ) ;
-void			Settings_SetCutBrushColor( uint32 ) ;
+void			Settings_SetGridBk( uint32_t ) ;
+void			Settings_SetGridColor( uint32_t ) ;
+void			Settings_SetConstructorColor( uint32_t );
+void			Settings_SetGridSnapColor( uint32_t ) ;
+void			Settings_SetSelectedColor( uint32_t ) ;
+void			Settings_SetSubSelectedColor( uint32_t ) ;
+void			Settings_SetSelectedBk( uint32_t ) ;
+void			Settings_SetSelectedFaceColor( uint32_t ) ;
+void			Settings_SetTemplateColor( uint32_t ) ;
+void			Settings_SetCutBrushColor( uint32_t ) ;
 
-void			Settings_SetSubtractBrushColor( uint32 ) ;
-void			Settings_SetAddBrushColor( uint32 ) ;
-void			Settings_SetAddSubtractEmptyColor( uint32 ) ;
+void			Settings_SetSubtractBrushColor( uint32_t ) ;
+void			Settings_SetAddBrushColor( uint32_t ) ;
+void			Settings_SetAddSubtractEmptyColor( uint32_t ) ;
 
 //---------------------------------------------------
 // Added 20.02.2000 JH

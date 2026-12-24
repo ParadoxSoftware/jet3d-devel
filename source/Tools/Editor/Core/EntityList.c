@@ -67,7 +67,7 @@ void EntityList_Destroy( EntityList **ppList, EntityList_DestroyCallback Destroy
 }// EntityList_Destroy
 
 // ACCESSORS
-int32 EntityList_GetNumItems( const EntityList * pList )
+int32_t EntityList_GetNumItems( const EntityList * pList )
 {
 	assert( pList != NULL ) ;
 
@@ -107,7 +107,7 @@ void EntityList_Delete( EntityList * pEntityList, Entity * pEntity )
 
 // ENUMERATION
 
-int32 EntityList_Enum( EntityList * pEntityList, void * pVoid, EntityListCB Callback )
+int32_t EntityList_Enum( EntityList * pEntityList, void * pVoid, EntityListCB Callback )
 {
 	assert( pEntityList != NULL ) ;
 
@@ -121,9 +121,9 @@ EntityList * EntityList_CreateFromFile( jeVFile * pF, jeSymbol_Table * pEntities
 {
 	EntityList	*	pList = NULL ;
 	Entity		*	pEntity ;
-	int32			i ;
-	int32			nItems ;
-	int32			nVersion ;
+	int32_t			i ;
+	int32_t			nItems ;
+	int32_t			nVersion ;
 
 	assert( jeVFile_IsValid( pF ) ) ;
 
@@ -165,8 +165,8 @@ ELCFF_FAILURE :
 
 jeBoolean EntityList_WriteToFile( EntityList * pList, jeVFile * pF )
 {
-	int32	nVersion ;
-	int32	nItems ;
+	int32_t	nVersion ;
+	int32_t	nItems ;
 	assert( pList != NULL ) ;
 	assert( jeVFile_IsValid( pF ) ) ;
 

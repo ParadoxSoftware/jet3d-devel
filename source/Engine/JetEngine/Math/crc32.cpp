@@ -21,7 +21,7 @@
 
 #include "crc32.h"
 
-static uint32 crc_table[256] =
+static uint32_t crc_table[256] =
 {
   0x00000000, 0x77073096, 0xEE0E612C, 0x990951BA, 0x076DC419,
   0x706AF48F, 0xE963A535, 0x9E6495A3, 0x0EDB8832, 0x79DCB8A4,
@@ -79,35 +79,35 @@ static uint32 crc_table[256] =
 
 #define STEPCRC(crc,byte) crc = crc_table[((int)crc ^ (byte)) & 0xff] ^ (crc >> 8)
 
-uint32 CRC32_Start(void)
+uint32_t CRC32_Start(void)
 {
-return (~((uint32)0));
+return (~((uint32_t)0));
 }
 
-uint32 CRC32_Finish(uint32 crc)
+uint32_t CRC32_Finish(uint32_t crc)
 {
 return (~crc);
 }
 
-uint32 CRC32_AddByte(uint32 crc,uint8 b) 
+uint32_t CRC32_AddByte(uint32_t crc,uint8_t b) 
 {
 	STEPCRC(crc,b);
 return(crc); 
 }
 
-uint32 CRC32_AddWord(uint32 crc,uint16 w) 
+uint32_t CRC32_AddWord(uint32_t crc,uint16_t w) 
 { 
-uint8 *ptr;
-	ptr = (uint8 *)&w;
+uint8_t *ptr;
+	ptr = (uint8_t *)&w;
 	STEPCRC(crc,ptr[0]);
 	STEPCRC(crc,ptr[1]);
 return(crc); 
 }
 
-uint32 CRC32_AddLong(uint32 crc,uint32 l) 
+uint32_t CRC32_AddLong(uint32_t crc,uint32_t l) 
 {
-uint8 *ptr;
-	ptr = (uint8 *)&l;
+uint8_t *ptr;
+	ptr = (uint8_t *)&l;
 	STEPCRC(crc,ptr[0]);
 	STEPCRC(crc,ptr[1]);
 	STEPCRC(crc,ptr[2]);
@@ -115,9 +115,9 @@ uint8 *ptr;
 return(crc); 
 }
 
-uint32 CRC32_Array(const uint8 * buf,uint32 buflen)
+uint32_t CRC32_Array(const uint8_t * buf,uint32_t buflen)
 {
-uint32 crc = (~((uint32)0));
+uint32_t crc = (~((uint32_t)0));
 
 	if (!buf ) return 0;
 

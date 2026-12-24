@@ -54,11 +54,11 @@ typedef struct  _LARGE_INTEGER
 
 typedef struct 
 {
-	int32			x,y;
+	int32_t			x,y;
 	char			String[MAX_CLIENT_STRING_LEN];
-	int32 size;
-	//int32 r,g,b;
-	uint32			Color;	
+	int32_t size;
+	//int32_t r,g,b;
+	uint32_t			Color;	
 	jeFont			*Font;
 }	Engine_String;
 
@@ -67,29 +67,29 @@ typedef struct
 	jeBitmap		*FontBitmap;
 	jeFont			*Font;
 	
-	uint32			FontLUT1[256];
+	uint32_t			FontLUT1[256];
 	Engine_String	ClientStrings[MAX_CLIENT_STRINGS];
-	int32			NumStrings;
+	int32_t			NumStrings;
 
-	int32			NumDebugStrings;
+	int32_t			NumDebugStrings;
 } Engine_FontInfo;
 
 typedef struct jeDriver_Mode
 {
-	int32			Id;							// Driver assigned mode id
+	int32_t			Id;							// Driver assigned mode id
 	char			Name[512];					// Driver assigned mode name
-	int32			Width,Height,Bpp;
+	int32_t			Width,Height,Bpp;
 } jeDriver_Mode;
 
 typedef struct jeDriver
 {
-	int32			Id;							// Driver assigned Id
+	int32_t			Id;							// Driver assigned Id
 	char			Name[512];					// Driver assigned name
 	char			FileName[256];				// FileName of driver
 	DRV_Hook *		HookProc;					// Function pointer to hook, if not a DLL
 
 	jeDriver_Mode	Modes[MAX_DRIVER_MODES];	// Modes for this driver
-	int32			NumModes;					// Num modes for this driver
+	int32_t			NumModes;					// Num modes for this driver
 
 } jeDriver;
 
@@ -97,12 +97,12 @@ typedef struct
 {
 	// Info the enuming fills in
 	jeDriver		SubDrivers[MAX_SUB_DRIVERS];
-	int32			NumSubDrivers;
+	int32_t			NumSubDrivers;
 	char			CurFileName[_MAX_PATH];
 	DRV_Hook *		CurHookProc;
 
 	//	Data for current driver
-	int32			DriverHandle;		// CurrentDriver Handle (for DLL)
+	int32_t			DriverHandle;		// CurrentDriver Handle (for DLL)
 	
 	jeDriver		*CurDriver;			// Current driver
 	jeDriver_Mode	*CurMode;			// Current mode
@@ -112,20 +112,20 @@ typedef struct
 
 typedef struct
 {
-	int32			TraversedPolys;		// Total Polys traversed
-	int32			SentPolys;			// Total Polys sent to driver
-	int32			RenderedPolys;		// Total Rendered polys reported by driver
+	int32_t			TraversedPolys;		// Total Polys traversed
+	int32_t			SentPolys;			// Total Polys sent to driver
+	int32_t			RenderedPolys;		// Total Rendered polys reported by driver
 
-	int32			NumModels;
-	int32			NumMirrors;
+	int32_t			NumModels;
+	int32_t			NumMirrors;
 #ifdef	MESHES
-	int32			NumMeshes;
+	int32_t			NumMeshes;
 #endif
-	int32			NumActors;
-	int32			NumDLights;
-	int32			NumFog;
-	int32			LMap1;				// Lmaps gone through first pass (reg light)
-	int32			LMap2;				// LMaps gone through 2nd pass (fog)
+	int32_t			NumActors;
+	int32_t			NumDLights;
+	int32_t			NumFog;
+	int32_t			LMap1;				// Lmaps gone through first pass (reg light)
+	int32_t			LMap2;				// LMaps gone through 2nd pass (fog)
 } Engine_DebugInfo;
 
 //{} Hack:
@@ -140,7 +140,7 @@ typedef struct BitmapList BitmapList;
 // System globals initialized by module it belongs to...
 struct jeEngine
 {
-	int32				RefCount;
+	int32_t				RefCount;
 
 	jeEngine			* MySelf1;
 
@@ -161,11 +161,11 @@ struct jeEngine
 	std::string			AppName;
 
 	//	Global LUT's
-	int16				WaveTable[20];		// Global Wave table (for wavy effects, pumping, etc)
-	int16				WaveDir[20];
+	int16_t				WaveTable[20];		// Global Wave table (for wavy effects, pumping, etc)
+	int16_t				WaveDir[20];
 
 	// Light module info
-	uint8				StyleLUT1[64][256];	// Style intensity table (StyleLUT1[Intensity][Number]);
+	uint8_t				StyleLUT1[64][256];	// Style intensity table (StyleLUT1[Intensity][Number]);
 
 	jeBoolean			Changed;			// == JE_TRUE if needs to be updated with Driver
 
@@ -182,11 +182,11 @@ struct jeEngine
 
 	jeEngine_FrameState	FrameState;
 
-	uint32				DefaultRenderFlags;
+	uint32_t				DefaultRenderFlags;
 
 	jeBoolean			SplashDisplayed;	// Have we already done the splash screen?
 
-	int32				RenderMode;
+	int32_t				RenderMode;
 
 	// jeImage to replace jeBitmap
 	//ImageList			AttachedImages;

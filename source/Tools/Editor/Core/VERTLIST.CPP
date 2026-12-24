@@ -74,7 +74,7 @@ Vert_Struct	* VertList_GetNextVert( VertList * pList, VertIterator * pMI )
 	return pVert ;
 }// VertList_GetNextID
 
-int32 VertList_GetNumVert( VertList * pList )
+int32_t VertList_GetNumVert( VertList * pList )
 {
 	return( List_GetNumItems( pList ) );
 }// VirtList_GetNumVert
@@ -128,7 +128,7 @@ jeBoolean VertList_SearchByIndex( VertList * pList, jeVertArray_Index * Index, V
 	return( List_Search ( pList, VertList_SearchByIndexCB, Index, &FoundVoid, vI ) );
 }
 // ITERATION
-int32	VertList_Enum( VertList * pList, void * pVoid, VertListCB Callback )
+int32_t	VertList_Enum( VertList * pList, void * pVoid, VertListCB Callback )
 {
 	assert( pList != NULL ) ;
 

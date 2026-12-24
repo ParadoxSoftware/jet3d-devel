@@ -39,23 +39,23 @@ typedef struct tagCamera Camera ;
 #endif
 
 // CREATORS
-Camera *			Camera_Create( const char * const pszName, Group * pGroup, int32 nNumber) ;
-Camera *			Camera_Copy( Camera *	pCamera, int32 nNumber );
+Camera *			Camera_Create( const char * const pszName, Group * pGroup, int32_t nNumber) ;
+Camera *			Camera_Copy( Camera *	pCamera, int32_t nNumber );
 void				Camera_Destroy( Camera ** ppCamera ) ;
-Camera *			Camera_FromTemplate( char * pszName, Group * pGroup, Camera *	pCamera, int32 nNumber );
+Camera *			Camera_FromTemplate( char * pszName, Group * pGroup, Camera *	pCamera, int32_t nNumber );
 char  *				Camera_CreateDefaultName( void );
 Camera *			Camera_CreateTemplate(  );
 
 // MODIFIERS
 jeBoolean			Camera_Move( Camera * pCamera, const jeVec3d * pWorldDistance ) ;
-void				Camera_Rotate( Camera * pCamera, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter );
-void				Camera_SetIndexTag( Camera * pCamera, const uint32 nIndex ) ;
+void				Camera_Rotate( Camera * pCamera, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter );
+void				Camera_SetIndexTag( Camera * pCamera, const uint32_t nIndex ) ;
 void				Camera_SetModified( Camera * pCamera ) ;
-void				Camera_Snap( Camera * pCamera, jeFloat fSnapSize ) ;
+void				Camera_Snap( Camera * pCamera, float fSnapSize ) ;
 jeBoolean			Camera_SetXForm( Camera * pCamera, const jeXForm3d * XForm );
 void				Camera_UpdateBounds( Camera * pCamera ) ;
-jeBoolean			Camera_Size( Camera * pCamera, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
-void				Camera_SetIndexTag( Camera * pCamera, const uint32 nIndex ) ;
+jeBoolean			Camera_Size( Camera * pCamera, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+void				Camera_SetIndexTag( Camera * pCamera, const uint32_t nIndex ) ;
 void				Camera_AddToWorld( Camera * pCamera );
 jeBoolean			Camera_UpdateData( Camera * pCamera );
 jeProperty_List *	Camera_BuildDescriptor( Camera * pCamera );
@@ -83,7 +83,7 @@ jeBoolean		Camera_WriteToFile( Camera * pCamera, jeVFile * pF, jePtrMgr *PtrMgr 
 Camera *		Camera_CreateFromFile( jeVFile * pF, jePtrMgr *PtrMgr );
 
 //PRESENTATION
-void Camera_RenderOrtho( const Ortho * pOrtho, Camera *pCamera, int32 hDC, jeBoolean bColorOveride );
+void Camera_RenderOrtho( const Ortho * pOrtho, Camera *pCamera, int32_t hDC, jeBoolean bColorOveride );
 
 // CALLBACK
 jeBoolean		Camera_ReattachCB( Camera * pCamera, void* lParam );

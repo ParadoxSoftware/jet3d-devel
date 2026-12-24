@@ -113,14 +113,14 @@ public:
    //Selection
    jeBoolean SelectObject( Object * pObject , LEVEL_STATE eState );
    jeBoolean SubSelectgeObject( jeObject * pgeObject, 	LEVEL_STATE eState  );
-   jeBoolean MarkSubSelect( jeObject * pgeObject, int32 flag );
+   jeBoolean MarkSubSelect( jeObject * pgeObject, int32_t flag );
    void SetSelectionName( const char * pName );
-   const char * GetSelectionName( int32 * pnNumber );
+   const char * GetSelectionName( int32_t * pnNumber );
    LEVEL_SEL GetSelType( void );
    jeBoolean RectangleSelect( jeExtBox * pBox, jeBoolean bAppend );
    jeBoolean HasSelections( jeExtBox * pSelBounds );
    jeBoolean HasSubSelections( jeExtBox * pSelBounds );
-   int32	  SubSelXFormModFlags();
+   int32_t	  SubSelXFormModFlags();
    jeBoolean Select( const Ortho * pOrtho, const Point * pViewPt, LEVEL_STATE eState, jeBoolean bControl_Held );
    jeBoolean Select3d( const jeCamera * pCamera, const Point *pViewPt );
    void	  DeselectAllSub();
@@ -173,7 +173,7 @@ public:
    //---------------------------------------------------
    // Added DJT
    //---------------------------------------------------
-  	void SelectAll(jeBoolean UpdatePanel, int32 Mask = OBJECT_KINDALL);
+  	void SelectAll(jeBoolean UpdatePanel, int32_t Mask = OBJECT_KINDALL);
    //---------------------------------------------------
    // End DJT
    //---------------------------------------------------
@@ -404,7 +404,7 @@ public:
     
     jeBitmap *	InitBitmap( WORD Resource );
     jeMaterialSpec *	InitMaterial( WORD Resource );
-    static void			DrawFaceCB(const jeTLVertex *Verts, int32 NumVerts, void *Context);
+    static void			DrawFaceCB(const jeTLVertex *Verts, int32_t NumVerts, void *Context);
     static jeBoolean	SetModelFaceCB( Model *pModel, void * pVoid );
     CView *		GetJetView();
     CRebuild	*RebuildDlg;
@@ -414,7 +414,7 @@ public:
     MODE		m_PrevMode;
     Level *		m_pLevel;
     float		m_LastFOV;
-    jeFloat		m_LastRotateAngle;
+    float		m_LastRotateAngle;
     jeExtBox	m_NewBrushBounds;
 #ifdef _USE_BITMAPS  //krouer: tempory use of bitmap
     jeBitmap *	LightBitmap;
@@ -431,7 +431,7 @@ public:
     jeBoolean	m_Anim_State;					// Added JH 7.3.2000
     void		AlignObjects (DOC_ALIGN_MODE Align_Mode );  // Added JH 11.3.2000
     CProperties	*PropsDialog;					// Added JH 16.3.2000
-    void		RotateObjects (jeFloat Angle ); // Added JH 24.3.2000
+    void		RotateObjects (float Angle ); // Added JH 24.3.2000
     void		ObjectsToFront();	// Added JH 25.3.2000
 public:
     afx_msg void OnFileClose();

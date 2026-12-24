@@ -223,7 +223,7 @@ JETAPI jeBoolean JETCC jePtrMgr_PushPtr(jePtrMgr *PtrMgr, void *Ptr)
 //========================================================================================
 //	jePtrMgr_WritePtr
 //========================================================================================
-JETAPI jeBoolean JETCC jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *Ptr, uint32 *Count)
+JETAPI jeBoolean JETCC jePtrMgr_WritePtr(jePtrMgr *PtrMgr, jeVFile *VFile, void *Ptr, uint32_t *Count)
 {
 	jePtrMgr_Header		Header;
 	jePtrMgr_SEntry		*SEntry;
@@ -284,7 +284,7 @@ JETAPI void JETCC jePtrMgr_PopPtr(jePtrMgr *PtrMgr, void *Ptr)
 //========================================================================================
 //	jePtrMgr_GetPtrCount
 //========================================================================================
-JETAPI jeBoolean JETCC jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32 *PtrCount)
+JETAPI jeBoolean JETCC jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32_t *PtrCount)
 {
 	*PtrCount = PtrMgr->StackLoc;		// Ptr count is current stack loc...
 
@@ -294,7 +294,7 @@ JETAPI jeBoolean JETCC jePtrMgr_GetPtrCount(const jePtrMgr *PtrMgr, int32 *PtrCo
 //========================================================================================
 //	jePtrMgr_GetPtrRefs
 //========================================================================================
-JETAPI jeBoolean JETCC jePtrMgr_GetPtrRefs(const jePtrMgr *PtrMgr, int32 *PtrRefs)
+JETAPI jeBoolean JETCC jePtrMgr_GetPtrRefs(const jePtrMgr *PtrMgr, int32_t *PtrRefs)
 {
 	*PtrRefs = PtrMgr->TotalPtrRefs;
 
@@ -310,7 +310,7 @@ static jePtrMgr_SEntry *PushSEntry(jePtrMgr *PtrMgr)
 	
 	if (PtrMgr->StackLoc >= PtrMgr->StackSize)
 	{
-		uint32		NewSize;
+		uint32_t		NewSize;
 
 		if (PtrMgr->StackSize >= JE_PTRMGR_MAX_STACK_SIZE)
 			return NULL;		// No room to grow anymore...
@@ -348,7 +348,7 @@ static jePtrMgr_SEntry *PushSEntry(jePtrMgr *PtrMgr)
 //========================================================================================
 static jePtrMgr_Index FindIndexFromPtr(const jePtrMgr *PtrMgr, void *Ptr)
 {
-	uint32				i;
+	uint32_t				i;
 	jePtrMgr_SEntry		*SEntry;
 
 	assert(jePtrMgr_IsValid(PtrMgr) == JE_TRUE);

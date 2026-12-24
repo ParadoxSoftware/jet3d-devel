@@ -124,8 +124,8 @@ JETAPI void JETCC jeMaterialSpec_Destroy(jeMaterialSpec **MaterialSpec)
 }
 
 #define MAKEFOURCC(ch0, ch1, ch2, ch3)                              \
-		((uint32)(uint8)(ch0) | ((uint32)(uint8)(ch1) << 8) |   \
-		((uint32)(uint8)(ch2) << 16) | ((uint32)(uint8)(ch3) << 24 ))
+		((uint32_t)(uint8_t)(ch0) | ((uint32_t)(uint8_t)(ch1) << 8) |   \
+		((uint32_t)(uint8_t)(ch2) << 16) | ((uint32_t)(uint8_t)(ch3) << 24 ))
 
 #define JE_MATSPEC_TAG			MAKEFOURCC('J', 'M', 'A', 'T')		// 'J' 'MAT'erial definition
 #define JE_MATSPEC_VERSION		0x0001
@@ -135,9 +135,9 @@ JETAPI void JETCC jeMaterialSpec_Destroy(jeMaterialSpec **MaterialSpec)
 //========================================================================================
 JETAPI jeMaterialSpec* JETCC jeMaterialSpec_CreateFromFile(jeVFile *VFile, jeEngine* pEngine)
 {
-	uint8 Version;
-	uint16 Flags;
-	uint32 Tag;
+	uint8_t Version;
+	uint16_t Flags;
+	uint32_t Tag;
 	jeRGBA Color;
 	char ShaderName[JE_MATERIAL_MAX_NAME_SIZE];
 	jeMaterialSpec	*MaterialSpec;
@@ -289,7 +289,7 @@ JETAPI jeMaterialSpec* JETCC jeMaterialSpec_CreateFromFile(jeVFile *VFile, jeEng
 			goto ExitInError;
 		}
 		Tag = MaterialSpec->pThumbnail->width*MaterialSpec->pThumbnail->height*3;
-		MaterialSpec->pThumbnail->contents = (uint8 *)JE_RAM_ALLOCATE(Tag);
+		MaterialSpec->pThumbnail->contents = (uint8_t *)JE_RAM_ALLOCATE(Tag);
 		if (!jeVFile_Read(VFile, MaterialSpec->pThumbnail->contents, Tag)) {
 			goto ExitInError;
 		}
@@ -303,14 +303,14 @@ JETAPI jeMaterialSpec* JETCC jeMaterialSpec_CreateFromFile(jeVFile *VFile, jeEng
 
 		pLayer = MaterialSpec->pLayers[0];
 		if (pLayer->Kind == JE_RESOURCE_BITMAP) {
-			MaterialSpec->Width = (uint16) jeBitmap_Width((jeBitmap*)pLayer->pTexture);
-			MaterialSpec->Height = (uint16) jeBitmap_Height((jeBitmap*)pLayer->pTexture);
+			MaterialSpec->Width = (uint16_t) jeBitmap_Width((jeBitmap*)pLayer->pTexture);
+			MaterialSpec->Height = (uint16_t) jeBitmap_Height((jeBitmap*)pLayer->pTexture);
 		} else {
 			jeTexture_Info texInfo;
 			//jeTexture_GetInfo(MaterialSpec->pEngine, pLayer->pTexture, 0, &texInfo);
 			MaterialSpec->pEngine->DriverInfo.RDriver->THandle_GetInfo(pLayer->pTexture, 0, &texInfo);
-			MaterialSpec->Width = (uint16) texInfo.Width;
-			MaterialSpec->Height = (uint16) texInfo.Height;
+			MaterialSpec->Width = (uint16_t) texInfo.Width;
+			MaterialSpec->Height = (uint16_t) texInfo.Height;
 		}
 	}
 
@@ -326,8 +326,8 @@ ExitInError:
 
 JETAPI jeBoolean JETCC jeMaterialSpec_WriteToFile(jeMaterialSpec* MatSpec, jeVFile *VFile)
 {
-	uint8 Version;
-	uint32 Tag;
+	uint8_t Version;
+	uint32_t Tag;
 	assert(MatSpec);
 
 	// Write the JMAT tag
@@ -350,7 +350,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_WriteToFile(jeMaterialSpec* MatSpec, jeVFi
 	}
 
 	// Write the layer count
-	Version = (uint8) MatSpec->LayerCounts;
+	Version = (uint8_t) MatSpec->LayerCounts;
 	if (!jeVFile_Write(VFile, &Version, sizeof(Version))) {
 		return JE_FALSE;
 	}
@@ -448,13 +448,13 @@ JETAPI jeBoolean JETCC jeMaterialSpec_WriteToFile(jeMaterialSpec* MatSpec, jeVFi
 	return JE_TRUE;
 }
 
-JETAPI uint32 JETCC jeMaterialSpec_GetLayerCount(const jeMaterialSpec* MatSpec)
+JETAPI uint32_t JETCC jeMaterialSpec_GetLayerCount(const jeMaterialSpec* MatSpec)
 {
 	assert(MatSpec);
 	return MatSpec->LayerCounts;
 }
 
-JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 layerIndex, int32 Kind, jeMaterialSpec_LayerType layerType, int32 layerMapper, const char* LayerName)
+JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32_t layerIndex, int32_t Kind, jeMaterialSpec_LayerType layerType, int32_t layerMapper, const char* LayerName)
 {
 	jeMaterialSpec_Layer* pLayer;
 	assert(MatSpec);
@@ -475,7 +475,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 la
 		MatSpec->LayerCounts++;
 	}
 	strcpy(pLayer->Name, LayerName);
-	pLayer->Kind = (uint16) Kind;
+	pLayer->Kind = (uint16_t) Kind;
 	jeXForm3d_SetIdentity(&pLayer->XForm);
 
 	//pLayer->pTexture = (jeTexture*) jeResource_GetResource(jeResourceMgr_GetSingleton(), pLayer->Kind, pLayer->Name);
@@ -485,8 +485,8 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 la
 		jeBitmap_CreateRef((jeBitmap*)pLayer->pTexture);
 	}
 
-	pLayer->Type = (uint8) layerType;
-	pLayer->UVMapID = (uint8) layerMapper;
+	pLayer->Type = (uint8_t) layerType;
+	pLayer->UVMapID = (uint8_t) layerMapper;
 
 	if (pLayer->pTexture) {
 		return JE_TRUE;
@@ -494,7 +494,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayer(jeMaterialSpec* MatSpec, int32 la
 	return JE_FALSE;
 }
 
-JETAPI jeBoolean JETCC jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32 layerIndex)
+JETAPI jeBoolean JETCC jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32_t layerIndex)
 {
 	assert(MatSpec);
 
@@ -520,7 +520,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_RemoveLayer(jeMaterialSpec* MatSpec, int32
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeMaterialSpec_SetLayerTransform(jeMaterialSpec* MatSpec, int32 layerIndex, jeXForm3d* LayerXFrom)
+JETAPI jeBoolean JETCC jeMaterialSpec_SetLayerTransform(jeMaterialSpec* MatSpec, int32_t layerIndex, jeXForm3d* LayerXFrom)
 {
 	assert(MatSpec);
 
@@ -557,7 +557,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_SetShader(jeMaterialSpec* MatSpec, jeShade
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeMaterialSpec_SetColor(jeMaterialSpec* MatSpec, int32 ColorIndex, jeRGBA* Color)
+JETAPI jeBoolean JETCC jeMaterialSpec_SetColor(jeMaterialSpec* MatSpec, int32_t ColorIndex, jeRGBA* Color)
 {
 	assert(MatSpec);
 	switch (ColorIndex) {
@@ -606,7 +606,7 @@ JETAPI jeShader* JETCC jeMaterialSpec_GetShader(const jeMaterialSpec* MatSpec)
 	return NULL;
 }
 
-JETAPI jeTexture* JETCC jeMaterialSpec_GetLayerTexture(const jeMaterialSpec* MatSpec, int32 layerIndex)
+JETAPI jeTexture* JETCC jeMaterialSpec_GetLayerTexture(const jeMaterialSpec* MatSpec, int32_t layerIndex)
 {
 	assert(MatSpec);
 
@@ -621,7 +621,7 @@ JETAPI jeTexture* JETCC jeMaterialSpec_GetLayerTexture(const jeMaterialSpec* Mat
 	return NULL;
 }
 
-JETAPI jeBitmap* JETCC jeMaterialSpec_GetLayerBitmap(const jeMaterialSpec* MatSpec, int32 layerIndex)
+JETAPI jeBitmap* JETCC jeMaterialSpec_GetLayerBitmap(const jeMaterialSpec* MatSpec, int32_t layerIndex)
 {
 	assert(MatSpec);
 
@@ -636,7 +636,7 @@ JETAPI jeBitmap* JETCC jeMaterialSpec_GetLayerBitmap(const jeMaterialSpec* MatSp
 	return NULL;
 }
 
-JETAPI jeXForm3d* JETCC jeMaterialSpec_GetLayerTransform(const jeMaterialSpec* MatSpec, int32 layerIndex)
+JETAPI jeXForm3d* JETCC jeMaterialSpec_GetLayerTransform(const jeMaterialSpec* MatSpec, int32_t layerIndex)
 {
 	assert(MatSpec);
 	assert(MatSpec);
@@ -652,7 +652,7 @@ JETAPI jeXForm3d* JETCC jeMaterialSpec_GetLayerTransform(const jeMaterialSpec* M
 	return NULL;
 }
 
-JETAPI jeRGBA* JETCC jeMaterialSpec_GetColor(const jeMaterialSpec* MatSpec, int32 colorIndex)
+JETAPI jeRGBA* JETCC jeMaterialSpec_GetColor(const jeMaterialSpec* MatSpec, int32_t colorIndex)
 {
 	jeMaterialSpec* MS;
 	assert(MatSpec);
@@ -665,9 +665,9 @@ JETAPI jeRGBA* JETCC jeMaterialSpec_GetColor(const jeMaterialSpec* MatSpec, int3
 	return NULL;
 }
 
-JETAPI uint32 JETCC jeMaterialSpec_GetColors(const jeMaterialSpec* MatSpec, jeRGBA* Diffuse, jeRGBA* Specular, jeRGBA* Ambient, jeRGBA* Emissive)
+JETAPI uint32_t JETCC jeMaterialSpec_GetColors(const jeMaterialSpec* MatSpec, jeRGBA* Diffuse, jeRGBA* Specular, jeRGBA* Ambient, jeRGBA* Emissive)
 {
-	uint32 colormask;
+	uint32_t colormask;
 	assert(MatSpec);
 
 	colormask = 0;
@@ -699,7 +699,7 @@ JETAPI jeMaterialSpec_Thumbnail* JETCC jeMaterialSpec_GetThumbnail(const jeMater
 
 JETAPI jeBoolean JETCC jeMaterialSpec_SetThumbnail(jeMaterialSpec* MatSpec, jeMaterialSpec_Thumbnail* pThumb)
 {
-	int32 ThumbSize;
+	int32_t ThumbSize;
 	assert(MatSpec);
 	
 	MatSpec->pThumbnail = JE_RAM_ALLOCATE_STRUCT(jeMaterialSpec_Thumbnail);
@@ -708,7 +708,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_SetThumbnail(jeMaterialSpec* MatSpec, jeMa
 	}
 
 	ThumbSize = pThumb->width*pThumb->height*3;
-	MatSpec->pThumbnail->contents = (uint8 *) JE_RAM_ALLOCATE(ThumbSize);
+	MatSpec->pThumbnail->contents = (uint8_t *) JE_RAM_ALLOCATE(ThumbSize);
 	if (MatSpec->pThumbnail->contents == NULL) {
 		return JE_FALSE;
 	}
@@ -720,7 +720,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_SetThumbnail(jeMaterialSpec* MatSpec, jeMa
 	return JE_TRUE;
 }
 
-JETAPI uint32 JETCC jeMaterialSpec_Height(const jeMaterialSpec* MatSpec)
+JETAPI uint32_t JETCC jeMaterialSpec_Height(const jeMaterialSpec* MatSpec)
 {
 	if (MatSpec->Height == 0 || MatSpec->Width == 0) {
 		jeMaterialSpec_Layer* pLayer;
@@ -730,20 +730,20 @@ JETAPI uint32 JETCC jeMaterialSpec_Height(const jeMaterialSpec* MatSpec)
 
 		pLayer = MatSpec->pLayers[0];
 		if (pLayer->Kind == JE_RESOURCE_BITMAP) {
-			((jeMaterialSpec*)MatSpec)->Width = (uint16) jeBitmap_Width((jeBitmap*)pLayer->pTexture);
-			((jeMaterialSpec*)MatSpec)->Height = (uint16) jeBitmap_Height((jeBitmap*)pLayer->pTexture);
+			((jeMaterialSpec*)MatSpec)->Width = (uint16_t) jeBitmap_Width((jeBitmap*)pLayer->pTexture);
+			((jeMaterialSpec*)MatSpec)->Height = (uint16_t) jeBitmap_Height((jeBitmap*)pLayer->pTexture);
 		} else {
 			jeTexture_Info texInfo;
 			//jeTexture_GetInfo(MatSpec->pEngine, pLayer->pTexture, 0, &texInfo);
 			MatSpec->pEngine->DriverInfo.RDriver->THandle_GetInfo(pLayer->pTexture, 0, &texInfo);
-			((jeMaterialSpec*)MatSpec)->Width = (uint16) texInfo.Width;
-			((jeMaterialSpec*)MatSpec)->Height = (uint16) texInfo.Height;
+			((jeMaterialSpec*)MatSpec)->Width = (uint16_t) texInfo.Width;
+			((jeMaterialSpec*)MatSpec)->Height = (uint16_t) texInfo.Height;
 		}
 	}
 	return MatSpec->Height;
 }
 
-JETAPI uint32 JETCC jeMaterialSpec_Width(const jeMaterialSpec* MatSpec)
+JETAPI uint32_t JETCC jeMaterialSpec_Width(const jeMaterialSpec* MatSpec)
 {
 	if (MatSpec->Height == 0 || MatSpec->Width == 0) {
 		jeMaterialSpec_Layer* pLayer;
@@ -753,20 +753,20 @@ JETAPI uint32 JETCC jeMaterialSpec_Width(const jeMaterialSpec* MatSpec)
 
 		pLayer = MatSpec->pLayers[0];
 		if (pLayer->Kind == JE_RESOURCE_BITMAP) {
-			((jeMaterialSpec*)MatSpec)->Width = (uint16) jeBitmap_Width((jeBitmap*)pLayer->pTexture);
-			((jeMaterialSpec*)MatSpec)->Height = (uint16) jeBitmap_Height((jeBitmap*)pLayer->pTexture);
+			((jeMaterialSpec*)MatSpec)->Width = (uint16_t) jeBitmap_Width((jeBitmap*)pLayer->pTexture);
+			((jeMaterialSpec*)MatSpec)->Height = (uint16_t) jeBitmap_Height((jeBitmap*)pLayer->pTexture);
 		} else {
 			jeTexture_Info texInfo;
 			//jeTexture_GetInfo(MatSpec->pEngine, pLayer->pTexture, 0, &texInfo);
 			MatSpec->pEngine->DriverInfo.RDriver->THandle_GetInfo(pLayer->pTexture, 0, &texInfo);
-			((jeMaterialSpec*)MatSpec)->Width = (uint16) texInfo.Width;
-			((jeMaterialSpec*)MatSpec)->Height = (uint16) texInfo.Height;
+			((jeMaterialSpec*)MatSpec)->Width = (uint16_t) texInfo.Width;
+			((jeMaterialSpec*)MatSpec)->Height = (uint16_t) texInfo.Height;
 		}
 	}
 	return MatSpec->Width;
 }
 
-JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, int32 layerIndex, jeVFile *File, jeBoolean UseColorKey, uint32 ColorKey)
+JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, int32_t layerIndex, jeVFile *File, jeBoolean UseColorKey, uint32_t ColorKey)
 {
 	jeBitmap* bmp;
 
@@ -798,7 +798,7 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromFile(jeMaterialSpec* MatSpec, 
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec, int32 layerIndex, jeBitmap* pBitmap, const char* ResName)
+JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec, int32_t layerIndex, jeBitmap* pBitmap, const char* ResName)
 {
 	if (layerIndex>=JE_MATERIAL_MAX_LAYER || layerIndex<0) {
 		return JE_FALSE;
@@ -822,8 +822,8 @@ JETAPI jeBoolean JETCC jeMaterialSpec_AddLayerFromBitmap(jeMaterialSpec* MatSpec
     // To avoid problem, add a ref on the bitmap
     jeBitmap_CreateRef(pBitmap);
     if (layerIndex == 0) {
-        MatSpec->Width = (uint16)jeBitmap_Width(pBitmap);
-        MatSpec->Height = (uint16)jeBitmap_Height(pBitmap);
+        MatSpec->Width = (uint16_t)jeBitmap_Width(pBitmap);
+        MatSpec->Height = (uint16_t)jeBitmap_Height(pBitmap);
     }
 
 	jeXForm3d_SetIdentity(&MatSpec->pLayers[layerIndex]->XForm);

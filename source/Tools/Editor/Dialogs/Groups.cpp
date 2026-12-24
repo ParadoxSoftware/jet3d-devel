@@ -736,8 +736,8 @@ void CGroups::OnWorldGroupExporttoprefab()
 	CMainFrame*		pMainFrm;
 	CJweDoc	*		pDoc ;
 
-	uint32 Signature = PREFAB_SIGNATURE;
-	uint32 Version = PREFAB_VERSION;
+	uint32_t Signature = PREFAB_SIGNATURE;
+	uint32_t Version = PREFAB_VERSION;
 
 	// Prompt a CFileDialog with default dir : /prefab, def ext *.j3p
 	static char* szFilter = "Jet Prefab Mesh (*.j3p)|*.j3p||";
@@ -970,8 +970,8 @@ void CGroups::OnWorldGroupImportfrom()
 	CMainFrame*	pMainFrm = (CMainFrame*)AfxGetMainWnd();
 	CJweDoc	*	pDoc = pMainFrm->GetCurrentDocument();
 
-	uint32 Signature = PREFAB_SIGNATURE;
-	uint32 Version = PREFAB_VERSION;
+	uint32_t Signature = PREFAB_SIGNATURE;
+	uint32_t Version = PREFAB_VERSION;
 
 	// Prompt a CFileDialog with default dir : /prefab, def ext *.j3p
 	static char* szFilter = "Jet Prefab Mesh (*.j3p)|*.j3p|3DS Meshes (*.3ds)|*.3ds|OBJ Meshes (*.obj)|*.obj||";

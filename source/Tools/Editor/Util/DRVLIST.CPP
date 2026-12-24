@@ -107,7 +107,7 @@ static DriverInfo * Drvlist_Build(
 
 			// locals
 			const char	*ModeName;
-			int32		Width, Height;
+			int32_t		Width, Height;
 			jeBoolean	ValidMode;
 
 			// get mode name and dimensions
@@ -336,7 +336,7 @@ static	BOOL	CALLBACK	DlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 //	Name:			DrvList_GetDriverByName
 //  Description:	Simple Funtion to get Driver and Mode via an Textstring 
 //					Format of Textstring: driver,mode 
-//					Example: (D3D)Primärer Anzeigetreiber,1024x768x8
+//					Example: (D3D)Primï¿½rer Anzeigetreiber,1024x768x8
 //	Author:			JH 7.3.2000
 // 
 //	

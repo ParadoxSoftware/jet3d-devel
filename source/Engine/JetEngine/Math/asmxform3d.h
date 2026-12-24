@@ -27,32 +27,32 @@
 extern "C" {
 #endif
 
-void JETCC jeXForm3d_TransformVecArrayKatmai(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32 Count);
+void JETCC jeXForm3d_TransformVecArrayKatmai(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32_t Count);
 
 void JETCC jeXForm3d_TransformArrayKatmai(const jeXForm3d *XForm,
 										   const jeVec3d *Source,
 										   jeVec3d *Dest,
-										   int32 SourceStride,
-										   int32 DestStride,
-										   int32 Count);
+										   int32_t SourceStride,
+										   int32_t DestStride,
+										   int32_t Count);
 
 void JETCC jeXForm3d_TransformArrayX86(const jeXForm3d *XForm,
 										const jeVec3d *Source,
 										jeVec3d *Dest,
-										int32 SourceStride,
-										int32 DestStride,
-										int32 Count);
+										int32_t SourceStride,
+										int32_t DestStride,
+										int32_t Count);
 
-void JETCC jeXForm3d_TransformVecArrayX86(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32 Count);
+void JETCC jeXForm3d_TransformVecArrayX86(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32_t Count);
 
-void JETCC jeXForm3d_TransformVecArray3DNow(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32 Count);
+void JETCC jeXForm3d_TransformVecArray3DNow(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32_t Count);
 
 void JETCC jeXForm3d_TransformArray3DNow(const jeXForm3d *XForm,
 										  const jeVec3d *Source,
 										  jeVec3d *Dest,
-										  int32 SourceStride,
-										  int32 DestStride,
-										  int32 Count);
+										  int32_t SourceStride,
+										  int32_t DestStride,
+										  int32_t Count);
 
 
 #ifdef __cplusplus

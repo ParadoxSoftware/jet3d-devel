@@ -49,16 +49,16 @@ you should call it like :
 
 JETAPI void JETCC jeTClip_SetupEdges(
 	jeEngine *Engine,
-	jeFloat	LeftEdge, 
-	jeFloat RightEdge,
-	jeFloat TopEdge ,
-	jeFloat BottomEdge,
-	jeFloat BackEdge);
+	float	LeftEdge, 
+	float RightEdge,
+	float TopEdge ,
+	float BottomEdge,
+	float BackEdge);
 
 JETAPI jeBoolean JETCC jeTClip_Push(void);
 JETAPI jeBoolean JETCC jeTClip_Pop(void);
 
-JETAPI jeBoolean JETCC jeTClip_SetTexture(const jeMaterialSpec * Material, int32 RenderFlags);
+JETAPI jeBoolean JETCC jeTClip_SetTexture(const jeMaterialSpec * Material, int32_t RenderFlags);
 JETAPI void JETCC jeTClip_Triangle(const JE_LVertex TriVertex[3]);
 
 #endif

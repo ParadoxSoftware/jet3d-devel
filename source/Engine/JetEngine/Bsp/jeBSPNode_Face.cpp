@@ -27,8 +27,8 @@
 #include "Errorlog.h"
 #include "Ram.h"
 
-static int32 g_ActiveFaces;
-static int32 g_PeekFaces;
+static int32_t g_ActiveFaces;
+static int32_t g_PeekFaces;
 
 //=======================================================================================
 //	jeBSPNode_FaceCreate
@@ -55,7 +55,7 @@ jeBSPNode_Face *jeBSPNode_FaceCreate(void)
 //=======================================================================================
 //	jeBSPNode_FaceCreateFromPortal
 //=======================================================================================
-jeBSPNode_Face *jeBSPNode_FaceCreateFromPortal(jeBSPNode_Portal *p, int32 s)
+jeBSPNode_Face *jeBSPNode_FaceCreateFromPortal(jeBSPNode_Portal *p, int32_t s)
 {
 	jeBSPNode_Face	*Face;
 	jeBSP_TopSide	*Side;
@@ -118,7 +118,7 @@ void jeBSPNode_FaceDestroy(jeBSPNode_Face **Face)
 //=======================================================================================
 //	jeBSPNode_FaceGetActiveCount
 //=======================================================================================
-int32 jeBSPNode_FaceGetActiveCount(void)
+int32_t jeBSPNode_FaceGetActiveCount(void)
 {
 	return g_ActiveFaces;
 }
@@ -126,7 +126,7 @@ int32 jeBSPNode_FaceGetActiveCount(void)
 //=======================================================================================
 //	jeBSPNode_FaceGetPeekCount
 //=======================================================================================
-int32 jeBSPNode_FaceGetPeekCount(void)
+int32_t jeBSPNode_FaceGetPeekCount(void)
 {
 	return g_PeekFaces;
 }
@@ -227,10 +227,10 @@ jeBoolean jeBSPNode_FaceMerge(jeBSPNode_Face *Face1, jeBSPNode_Face *Face2, jeBS
 //====================================================================================
 jeBoolean jeBSPNode_FaceIsValidGeometry(const jeBSPNode_Face *Face, jeBSP *BSP)
 {
-	int32		i, j, NumVerts;
+	int32_t		i, j, NumVerts;
 	jeVec3d		Vect1, *Verts, *V1, *V2, EdgeNormal;
 	jePoly		*Poly;
-	jeFloat		Dist, EdgeDist;
+	float		Dist, EdgeDist;
 	jePlane		Plane;
 	
 	Poly = Face->Poly;
@@ -284,7 +284,7 @@ jeBoolean jeBSPNode_FaceIsValidGeometry(const jeBSPNode_Face *Face, jeBSP *BSP)
 //====================================================================================
 //	jeBSPNode_FaceMergeList
 //====================================================================================
-jeBoolean jeBSPNode_FaceMergeList(jeBSPNode_Face *Faces, jeBSP *BSP, int32 *NumMerged)
+jeBoolean jeBSPNode_FaceMergeList(jeBSPNode_Face *Faces, jeBSP *BSP, int32_t *NumMerged)
 {
 	jeBSPNode_Face	*Face1, *Face2, *End, *Merged;
 	
@@ -365,12 +365,12 @@ static jeBSPNode_Face *NewFaceFromFaceForSplit(jeBSPNode_Face *f)
 //====================================================================================
 //	jeBSPNode_FaceSubdivide
 //====================================================================================
-jeBoolean jeBSPNode_FaceSubdivide(jeBSPNode_Face *Face, jeBSP *BSP, jeBSPNode *Node, jeFloat SubdivideSize, int32 *NumSubdivided)
+jeBoolean jeBSPNode_FaceSubdivide(jeBSPNode_Face *Face, jeBSP *BSP, jeBSPNode *Node, float SubdivideSize, int32_t *NumSubdivided)
 {
-	jeFloat				Mins, Maxs, v;
-	int32				Axis, i;
+	float				Mins, Maxs, v;
+	int32_t				Axis, i;
 	jeVec3d				Temp;
-	jeFloat				Dist;
+	float				Dist;
 	jePoly				*p, *Frontp, *Backp;
 	jePlane				Plane;
 	const jeFaceInfo	*pFaceInfo;

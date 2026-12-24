@@ -54,7 +54,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *);
 jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *);
 
 jeBoolean	JETCC GetPropertyList(void * Instance, jeProperty_List **List);
-jeBoolean	JETCC SetProperty(void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+jeBoolean	JETCC SetProperty(void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
 jeBoolean	JETCC SetXForm(void * Instance,const jeXForm3d *XF);
 jeBoolean JETCC JETCC GetXForm(const void * Instance,jeXForm3d *XF);
 int	JETCC GetXFormModFlags( const void * Instance );
@@ -64,7 +64,7 @@ jeBoolean JETCC RemoveChild(void * Instance,const jeObject * Child);
 
 jeBoolean JETCC EditDialog (void * Instance,HWND Parent);
 
-jeBoolean JETCC MessageFunction (void *Instance,int32 Msg, void * Data);
+jeBoolean JETCC MessageFunction (void *Instance,int32_t Msg, void * Data);
 jeBoolean	JETCC UpdateTimeDelta(void * Instance, float TimeDelta );
 // Icestorm
 jeBoolean	JETCC ChangeBoxCollision(const void *Instance,const jeVec3d *Pos, const jeExtBox *FrontBox, const jeExtBox *BackBox, jeExtBox *ImpactBox, jePlane *Plane);

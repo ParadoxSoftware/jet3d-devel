@@ -35,7 +35,7 @@
 
 #define SNAP_VERT(v)  ( ( v )  = ( float )( ( long )( ( v ) * 16 ) ) / 16.0f )
 
-jeBoolean DRIVERCC RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags)
+jeBoolean DRIVERCC RenderGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags)
 {
 	if(!D3DInfo.RenderingIsOK)
 		return	TRUE;
@@ -49,7 +49,7 @@ jeBoolean DRIVERCC RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 F
 	return TRUE;
 }
 
-jeBoolean DRIVERCC RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags)
+jeBoolean DRIVERCC RenderWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags)
 {
 	if(!D3DInfo.RenderingIsOK)
 	{
@@ -67,7 +67,7 @@ jeBoolean DRIVERCC RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_
 	return TRUE;
 }
 
-jeBoolean DRIVERCC RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+jeBoolean DRIVERCC RenderMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 {
 	if(!D3DInfo.RenderingIsOK)
 	{
@@ -82,10 +82,10 @@ jeBoolean DRIVERCC RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRD
 	return TRUE;
 }
 
-jeBoolean DRIVERCC DrawDecal(jeTexture *THandle, RECT *SRect, int32 x, int32 y)
+jeBoolean DRIVERCC DrawDecal(jeTexture *THandle, RECT *SRect, int32_t x, int32_t y)
 {
 	RECT	SRect2, *pSRect;
-	int32	Width, Height;
+	int32_t	Width, Height;
 	HRESULT	ddrval;
 
 	if(!D3DInfo.RenderingIsOK)

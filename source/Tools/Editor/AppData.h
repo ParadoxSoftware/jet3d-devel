@@ -35,19 +35,19 @@ typedef struct tagAppData AppData ;
 AppData	*		AppData_Create( void ) ;
 void			AppData_Destroy( AppData ** ppAppData ) ;
 
-uint32			AppData_GetHandleCornerBitmap( void ) ;
-uint32			AppData_GetHandleEdgeBitmap( void ) ;
+uint32_t			AppData_GetHandleCornerBitmap( void ) ;
+uint32_t			AppData_GetHandleEdgeBitmap( void ) ;
 
-uint32			AppData_GetHandleRotateTL( void ) ;
-uint32			AppData_GetHandleRotateTR( void ) ;
-uint32			AppData_GetHandleRotateBL( void ) ;
-uint32			AppData_GetHandleRotateBR( void ) ;
+uint32_t			AppData_GetHandleRotateTL( void ) ;
+uint32_t			AppData_GetHandleRotateTR( void ) ;
+uint32_t			AppData_GetHandleRotateBL( void ) ;
+uint32_t			AppData_GetHandleRotateBR( void ) ;
 
-uint32			AppData_GetHandleShearLR( void ) ;
-uint32			AppData_GetHandleShearTB( void ) ;
+uint32_t			AppData_GetHandleShearLR( void ) ;
+uint32_t			AppData_GetHandleShearTB( void ) ;
 
-uint32			AppData_GetVertex( void ) ;
-uint32			AppData_GetSelectedVertex( void ) ;
+uint32_t			AppData_GetVertex( void ) ;
+uint32_t			AppData_GetSelectedVertex( void ) ;
 
 #ifdef __cplusplus
 //}

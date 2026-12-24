@@ -28,7 +28,7 @@ public:
 	jet3d::jeResourceMgr					*m_pResMgr;
 
 	char							m_DriverName[MAX_DRIVER_NAME];
-	int32							m_Width, m_Height, m_BPP;
+	int32_t							m_Width, m_Height, m_BPP;
 
 	jeWorld							*m_pWorld;
 
@@ -44,7 +44,7 @@ public:
 	void							Shutdown();
 
 	void							SetDriver(const char *drivername);
-	jeBoolean						SetDriverMode(int32 w, int32 h, int32 b);
+	jeBoolean						SetDriverMode(int32_t w, int32_t h, int32_t b);
 
 	jeBoolean						LoadWorld(const char *filename);
 

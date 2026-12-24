@@ -23,13 +23,13 @@
 
 #include "BaseType.h"
 
-extern void RGBb_to_YUVb(const uint8 *RGB,uint8 *YUV) noexcept;
-extern void YUVb_to_RGBb(const uint8 *YUV,uint8 *RGB);
-extern void RGBb_to_YUVb_line(const uint8 *RGB,uint8 *YUV,int array);
-extern void YUVb_to_RGBb_line(const uint8 *YUV,uint8 *RGB,int array);
+extern void RGBb_to_YUVb(const uint8_t *RGB,uint8_t *YUV) noexcept;
+extern void YUVb_to_RGBb(const uint8_t *YUV,uint8_t *RGB);
+extern void RGBb_to_YUVb_line(const uint8_t *RGB,uint8_t *YUV,int array);
+extern void YUVb_to_RGBb_line(const uint8_t *YUV,uint8_t *RGB,int array);
 
-extern void RGBb_to_YUVi(const uint8 *RGB,int *Y,int *U,int *V);
-extern void YUVi_to_RGBb(int y,int u,int v,uint8 *RGB);
+extern void RGBb_to_YUVi(const uint8_t *RGB,int *Y,int *U,int *V);
+extern void YUVi_to_RGBb(int y,int u,int v,uint8_t *RGB);
 extern void RGBi_to_YUVi(int R,int G,int B,int *Y,int *U,int *V);
 extern void YUVi_to_RGBi(int y,int u,int v,int *R,int *G,int *B);
 
@@ -40,9 +40,9 @@ extern void YUVi_to_RGBi_line(int *lineY,int *lineU,int *lineV,int len);
 
 void SetupYUV(void);
 
-extern void (*YUVi_to_XRGB_line)(int *lineY,int *lineU,int *lineV,uint8 * bline,int len);
+extern void (*YUVi_to_XRGB_line)(int *lineY,int *lineU,int *lineV,uint8_t * bline,int len);
 
-extern void (*YUVi_to_BGRb_lines)(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8 * BGRptr,int BGRstride);
+extern void (*YUVi_to_BGRb_lines)(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8_t * BGRptr,int BGRstride);
 
 /**************************************************************/
 

@@ -34,7 +34,7 @@
 //=======================================================================================
 //	jePoly_Create
 //=======================================================================================
-jePoly *jePoly_Create(int32 NumVerts)
+jePoly *jePoly_Create(int32_t NumVerts)
 {
 	jePoly	*Poly;
 
@@ -68,7 +68,7 @@ jePoly *jePoly_Create(int32 NumVerts)
 //====================================================================================
 jePoly *jePoly_CreateFromPoly(const jePoly *Poly, jeBoolean Reverse)
 {
-	int32		i;
+	int32_t		i;
 
 	jePoly	*NewPoly;
 
@@ -172,7 +172,7 @@ void jePoly_Destroy(jePoly **Poly)
 //====================================================================================
 float jePoly_Area(const jePoly *Poly)
 {
-	int32		i;
+	int32_t		i;
 	jeVec3d		Vect1, Vect2, Cross;
 	float		Total;
 
@@ -211,14 +211,14 @@ jeBoolean jePoly_ClipEpsilon(jePoly **Poly, float Epsilon, const jePlane *Plane,
 	jePoly	*NewPoly = NULL;
 	jeVec3d	Vert1, Vert2;
 	jeVec3d	*pFrontVert, *Verts;
-	int32	i, NextVert, NewNumVerts = 0;
+	int32_t	i, NextVert, NewNumVerts = 0;
 	float	Scale;
 	jeVec3d	Normal;
 	float	Dist;
-	int32	NumVerts;
-	int32	VSides[MAX_TEMP_VERTS];
+	int32_t	NumVerts;
+	int32_t	VSides[MAX_TEMP_VERTS];
 	float	VDist[MAX_TEMP_VERTS];
-	int32	CountSides[3];
+	int32_t	CountSides[3];
 	jePoly	*pPoly;
 
 	assert(Poly);
@@ -328,16 +328,16 @@ jeBoolean jePoly_SplitEpsilon(jePoly **InPoly, float Epsilon, const jePlane *Pla
 	jePoly		*NewPoly = NULL;
 	jeVec3d		Vert1, Vert2;
 	jeVec3d		*pFrontVert, *pBackVert, *Verts;
-	int32		i, NextVert, NewNumVerts = 0;
+	int32_t		i, NextVert, NewNumVerts = 0;
 	float		Scale;
 	jePoly		*pInPoly;
 
 	jeVec3d		Normal;
 	float		Dist;//, *pDist;
-	int32		NumVerts;
-	int32		VSides[100];
+	int32_t		NumVerts;
+	int32_t		VSides[100];
 	float		VDist[100];
-	int32		CountSides[3];
+	int32_t		CountSides[3];
 
 	assert(InPoly);
 	assert(*InPoly);
@@ -509,10 +509,10 @@ jeBoolean jePoly_SplitEpsilon(jePoly **InPoly, float Epsilon, const jePlane *Pla
 //====================================================================================
 jeBoolean jePoly_IsTiny (const jePoly *Poly)
 {
-	int32	i, j;
+	int32_t	i, j;
 	float	Len;
 	jeVec3d	Delta;
-	int32	Edges;
+	int32_t	Edges;
 
 	Edges = 0;
 
@@ -538,7 +538,7 @@ jeBoolean jePoly_IsTiny (const jePoly *Poly)
 //====================================================================================
 jeBoolean jePoly_IsValid(const jePoly *Poly)
 {
-	int32	i, j;
+	int32_t	i, j;
 
 	if (!Poly)
 		return JE_FALSE;
@@ -551,7 +551,7 @@ jeBoolean jePoly_IsValid(const jePoly *Poly)
 	for (i=0 ; i<Poly->NumVerts ; i++)
 	{
 		jeVec3d	Delta;
-		jeFloat	Len;
+		float	Len;
 
 		j = i == Poly->NumVerts - 1 ? 0 : i+1;
 		
@@ -568,18 +568,18 @@ jeBoolean jePoly_IsValid(const jePoly *Poly)
 //====================================================================================
 //	jePoly_EdgeExist
 //====================================================================================
-jeBoolean jePoly_EdgeExist(const jePoly *Poly, const jeVec3d *v1, const jeVec3d *v2, int32 *i1, int32 *i2)
+jeBoolean jePoly_EdgeExist(const jePoly *Poly, const jeVec3d *v1, const jeVec3d *v2, int32_t *i1, int32_t *i2)
 {
-	int32	i;
+	int32_t	i;
 	jeVec3d	*Verts, *v3, *v4;
-	int32	NumVerts;
+	int32_t	NumVerts;
 
 	Verts = Poly->Verts;
 	NumVerts = Poly->NumVerts;
 
 	for (i=0; i< NumVerts; i++)
 	{
-		int32	Next;
+		int32_t	Next;
 
 		Next = (i+1)%NumVerts;
 
@@ -604,10 +604,10 @@ jeBoolean jePoly_EdgeExist(const jePoly *Poly, const jeVec3d *v1, const jeVec3d 
 jeBoolean jePoly_Merge(const jePoly *Poly1, const jePoly *Poly2, const jeVec3d *Normal, jePoly **Out)
 {
 	jeVec3d		*Verts1, *Verts2;
-	int32		i, k, NumVerts1, NumVerts2, EdgeIndex[2], NumNewVerts;
+	int32_t		i, k, NumVerts1, NumVerts2, EdgeIndex[2], NumNewVerts;
 	jePoly		*NewPoly;
 	jeVec3d		Vec1, Vec2;
-	jeFloat		Dot;
+	float		Dot;
 	jeVec3d		*v1, *v2, Normal2;
 	jeBoolean	Keep1, Keep2;
 
@@ -700,12 +700,12 @@ jeBoolean jePoly_Merge(const jePoly *Poly1, const jePoly *Poly2, const jeVec3d *
 //====================================================================================
 //	jePoly_RemoveDegenerateEdges
 //====================================================================================
-jeBoolean jePoly_RemoveDegenerateEdges(jePoly *Poly, jeFloat Epsilon)
+jeBoolean jePoly_RemoveDegenerateEdges(jePoly *Poly, float Epsilon)
 {
-	int32		i, NumVerts;
+	int32_t		i, NumVerts;
 	jeVec3d		*Verts, *V1, *V2, NVerts[1024], Vec;
 	jeBoolean	Bad;
-	int32		NumNVerts;
+	int32_t		NumNVerts;
 
 	assert(Poly);
 	assert(Poly->NumVerts < 1024);

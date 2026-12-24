@@ -84,7 +84,7 @@ void LightList_Destroy( LightList **ppLightList )
 //
 // ACCESSORS
 //
-int32 LightList_GetNumItems( const LightList * pLightList )
+int32_t LightList_GetNumItems( const LightList * pLightList )
 {
 	assert( pLightList != NULL ) ;
 
@@ -151,7 +151,7 @@ void LightList_DeleteLight( LightList * pLightList, Light * pLight )
 
 // ENUMERATION
 
-int32 LightList_EnumLights( LightList * pLightList, void * pVoid, LightListCB Callback )
+int32_t LightList_EnumLights( LightList * pLightList, void * pVoid, LightListCB Callback )
 {
 	assert( pLightList != NULL ) ;
 
@@ -165,9 +165,9 @@ LightList * LightList_CreateFromFile( jeVFile * pF, jeWorld * pWorld, jePtrMgr *
 {
 	LightList	*	pLightList = NULL ;
 	Light		*	pLight ;
-	int32			i ;
-	int32			nItems ;
-	int32			nVersion ;
+	int32_t			i ;
+	int32_t			nItems ;
+	int32_t			nVersion ;
 	assert( jeVFile_IsValid( pF ) ) ;
 
 	if( !jeVFile_Read( pF, &nVersion, sizeof nVersion ) )
@@ -212,8 +212,8 @@ LightList * LightList_CreateFromFile( jeVFile * pF, jeWorld * pWorld, jePtrMgr *
 
 jeBoolean LightList_WriteToFile( LightList * pList, jeVFile * pF, jePtrMgr * pPtrMgr )
 {
-	int32	nVersion ;
-	int32	nItems ;
+	int32_t	nVersion ;
+	int32_t	nItems ;
 	Light	* pLight;
 	ListIterator pli;
 

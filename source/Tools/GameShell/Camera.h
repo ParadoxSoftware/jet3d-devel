@@ -38,17 +38,17 @@ public:
 	jeRect								m_Rect;
 
 public:
-	void							SetLeft(int32 left)					{ m_Rect.Left = left; }
-	void							SetRight(int32 right)				{ m_Rect.Right = right; }
-	void							SetTop(int32 top)					{ m_Rect.Top = top;	}
-	void							SetBottom(int32 bottom)				{ m_Rect.Bottom = bottom; }
+	void							SetLeft(int32_t left)					{ m_Rect.Left = left; }
+	void							SetRight(int32_t right)				{ m_Rect.Right = right; }
+	void							SetTop(int32_t top)					{ m_Rect.Top = top;	}
+	void							SetBottom(int32_t bottom)				{ m_Rect.Bottom = bottom; }
 
-	int32							GetLeft()							{ return m_Rect.Left; }
-	int32							GetRight()							{ return m_Rect.Right; }
-	int32							GetTop()							{ return m_Rect.Top; }
-	int32							GetBottom()							{ return m_Rect.Bottom; }
+	int32_t							GetLeft()							{ return m_Rect.Left; }
+	int32_t							GetRight()							{ return m_Rect.Right; }
+	int32_t							GetTop()							{ return m_Rect.Top; }
+	int32_t							GetBottom()							{ return m_Rect.Bottom; }
 
-	void SetRect(int32 left, int32 right, int32 top, int32 bottom)
+	void SetRect(int32_t left, int32_t right, int32_t top, int32_t bottom)
 	{
 		m_Rect.Left = left;
 		m_Rect.Right = right;
@@ -73,7 +73,7 @@ public:
 public:
 	void EOSSetLeft()
 	{
-		m_Rect.Left = (int32)exe->pop()->geti(0);
+		m_Rect.Left = (int32_t)exe->pop()->geti(0);
 	}
 
 	void EOSSetRight()

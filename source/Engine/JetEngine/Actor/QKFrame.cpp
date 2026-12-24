@@ -173,7 +173,7 @@ void JETCC jeQKFrame_Modify(
 void JETCC jeQKFrame_LinearInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result)			// put the result in here (jeQuaternion)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -187,8 +187,8 @@ void JETCC jeQKFrame_LinearInterpolation(
 	assert( KF1 != NULL );
 	assert( KF2 != NULL );
 	
-	assert( T >= (jeFloat)0.0f );
-	assert( T <= (jeFloat)1.0f );
+	assert( T >= (float)0.0f );
+	assert( T <= (float)1.0f );
 	
 	if ( KF1 == KF2 )
 		{
@@ -215,7 +215,7 @@ void JETCC jeQKFrame_LinearInterpolation(
 void JETCC jeQKFrame_SlerpInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result)			// put the result in here (jeQuaternion)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -229,8 +229,8 @@ void JETCC jeQKFrame_SlerpInterpolation(
 	assert( KF1 != NULL );
 	assert( KF2 != NULL );
 	
-	assert( T >= (jeFloat)0.0f );
-	assert( T <= (jeFloat)1.0f );
+	assert( T >= (float)0.0f );
+	assert( T <= (float)1.0f );
 	
 	if ( KF1 == KF2 )
 		{
@@ -249,7 +249,7 @@ void JETCC jeQKFrame_SlerpInterpolation(
 void JETCC jeQKFrame_SquadInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result)			// put the result in here (jeQuaternion)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -263,8 +263,8 @@ void JETCC jeQKFrame_SquadInterpolation(
 	assert( KF1 != NULL );
 	assert( KF2 != NULL );
 	
-	assert( T >= (jeFloat)0.0f );
-	assert( T <= (jeFloat)1.0f );
+	assert( T >= (float)0.0f );
+	assert( T <= (float)1.0f );
 	
 	if ( KF1 == KF2 )
 		{
@@ -336,7 +336,7 @@ static void JETCC jeQKFrame_ChooseBestQuat(const jeQuaternion *Q0,jeQuaternion *
 	// adjusts Q1 such that Q1 is the 'closest' of the two choices to Q0.
 {
 	jeQuaternion pLessQ,pPlusQ;
-	jeFloat MagpLessQ,MagpPlusQ;
+	float MagpLessQ,MagpPlusQ;
 
 	assert( Q0 != NULL );
 	assert( Q1 != NULL );
@@ -368,7 +368,7 @@ static void JETCC jeQKFrame_ChooseBestQuat(const jeQuaternion *Q0,jeQuaternion *
 void JETCC jeQKFrame_SquadRecompute(
 	int Looped,				// if keylist has the first key connected to last key
 	jeTKArray *KeyList,		// list of keys to recompute hermite values for
-	jeFloat CutInterval)	// intervals <= CutInterval are to be treated as discontinuous
+	float CutInterval)	// intervals <= CutInterval are to be treated as discontinuous
 	// rebuild precomputed data for keyframe list.
 {
 
@@ -378,7 +378,7 @@ void JETCC jeQKFrame_SquadRecompute(
 	int i;
 	jeQKFrame_Squad *QList=NULL;
 	int count;
-	jeFloat T0,T1,T2;
+	float T0,T1,T2;
 	int Index0,Index1,Index2;
 	assert( KeyList != NULL );
 
@@ -493,12 +493,12 @@ void JETCC jeQKFrame_SlerpRecompute(
 #define HINGE_TOLERANCE (0.0001f)
 #define LINEARTIME_TOLERANCE (0.0001f)
 
-static jeBoolean JETCC jeQKFrame_PathIsHinged(jeTKArray *KeyList, jeFloat Tolerance)
+static jeBoolean JETCC jeQKFrame_PathIsHinged(jeTKArray *KeyList, float Tolerance)
 {
 	int i,Count;
 	jeVec3d Axis;
 	jeVec3d NextAxis;
-	jeFloat Angle; 
+	float Angle; 
 	jeQKFrame_Linear* pLinear;
 
 	assert( KeyList != NULL );
@@ -563,25 +563,25 @@ static int JETCC jeQKFrame_DetermineCompressionType(jeTKArray *KeyList)
 
 
 
-uint32 JETCC jeQKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
+uint32_t JETCC jeQKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
 {
-	uint32 Size=0;
+	uint32_t Size=0;
 	int Count;
 	assert( KeyList != NULL );
 	assert( Compression < 0xFF);
 	
 	Count = jeTKArray_NumElements(KeyList);
 
-	Size += sizeof(uint32);		// flags
-	Size += sizeof(uint32);		// count
+	Size += sizeof(uint32_t);		// flags
+	Size += sizeof(uint32_t);		// count
 
 	if (Compression & QKFRAME_LINEARTIME_COMPRESSION)
 		{
-			Size += sizeof(jeFloat) * 2;
+			Size += sizeof(float) * 2;
 		}
 	else
 		{
-			Size += sizeof(jeFloat) * Count;
+			Size += sizeof(float) * Count;
 		}
 
 	switch (Compression & (~QKFRAME_LINEARTIME_COMPRESSION) )
@@ -590,7 +590,7 @@ uint32 JETCC jeQKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
 				Size += sizeof(jeQuaternion) * Count;
 				break;
 			case QKFRAME_HINGE_COMPRESSION:
-				Size += (sizeof(jeFloat) * 3) + sizeof(jeFloat) * Count;
+				Size += (sizeof(float) * 3) + sizeof(float) * Count;
 				break;
 			default:
 				assert(0);
@@ -602,15 +602,15 @@ jeTKArray *JETCC jeQKFrame_CreateFromFile(
 			jeVFile	*pFile, 
 			jeQKFrame_InterpolationType		*InterpolationType, 
 			int		*Looping,
-			jeFloat	CutInterval)
+			float	CutInterval)
 {
-	uint32 u;
+	uint32_t u;
 	int BlockSize;
 	int Compression;
 	int Count,i;
 	int FieldSize;
 	char *Block;
-	jeFloat *Data;
+	float *Data;
 	jeTKArray *KeyList;
 	jeQKFrame_Linear* pLinear0;
 	jeQKFrame_Linear* pLinear;
@@ -636,11 +636,11 @@ jeTKArray *JETCC jeQKFrame_CreateFromFile(
 			jeErrorLog_Add(JE_ERR_FILEIO_READ,"jeQKFrame_CreateFromFile.");
 			return NULL;
 		}
-	u = *(uint32 *)Block;
+	u = *(uint32_t *)Block;
 	*((int *)InterpolationType) = (u>>16)& 0xFF;
 	Compression = (u>>8) & 0xFF;
 	*Looping           = (u & 0x1);		
-	Count = *(((uint32 *)Block)+1);
+	Count = *(((uint32_t *)Block)+1);
 	
 	if (Compression > 0xFF)
 		{
@@ -673,7 +673,7 @@ jeTKArray *JETCC jeQKFrame_CreateFromFile(
 			return NULL;
 		}
 
-	Data = (jeFloat *)(Block + sizeof(uint32)*2);
+	Data = (float *)(Block + sizeof(uint32_t)*2);
 			
 	pLinear0 = (jeQKFrame_Linear*)jeTKArray_Element(KeyList, 0);
 
@@ -681,9 +681,9 @@ jeTKArray *JETCC jeQKFrame_CreateFromFile(
 
 	if (Compression & QKFRAME_LINEARTIME_COMPRESSION)
 		{
-			jeFloat fi;
-			jeFloat fCount = (jeFloat)Count;
-			jeFloat Time,DeltaTime;
+			float fi;
+			float fCount = (float)Count;
+			float Time,DeltaTime;
 			Time = *(Data++);
 			DeltaTime = *(Data++);
 			for(fi=0.0f;fi<fCount;fi+=1.0f)
@@ -721,7 +721,7 @@ jeTKArray *JETCC jeQKFrame_CreateFromFile(
 			for(i=0;i<Count;i++)
 				{
 					pLinear->Key.Q = *(jeQuaternion *)Data;
-					Data += sizeof(jeQuaternion)/sizeof(jeFloat);
+					Data += sizeof(jeQuaternion)/sizeof(float);
 					pLinear = (jeQKFrame_Linear *)  ( ((char *)pLinear) + FieldSize );
 				}
 		}
@@ -747,10 +747,10 @@ jeBoolean JETCC jeQKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 		jeQKFrame_InterpolationType InterpolationType, int Looping)
 {
 	#define WBERREXIT  {jeErrorLog_Add( JE_ERR_FILEIO_WRITE,"jeQKFrame_WriteToFile.");return JE_FALSE;}
-	uint32 u,BlockSize;
+	uint32_t u,BlockSize;
 	int Compression;
 	int Count,i;
-	jeFloat Time,DeltaTime;
+	float Time,DeltaTime;
 	assert( pFile != NULL );
 	assert( InterpolationType < 0xFF);
 	assert( (Looping == 0) || (Looping == 1) );
@@ -761,23 +761,23 @@ jeBoolean JETCC jeQKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 	
 	BlockSize = jeQKFrame_ComputeBlockSize(KeyList,Compression);
 
-	if (jeVFile_Write(pFile, &BlockSize,sizeof(uint32)) == JE_FALSE)
+	if (jeVFile_Write(pFile, &BlockSize,sizeof(uint32_t)) == JE_FALSE)
 		WBERREXIT;
 	
-	if (jeVFile_Write(pFile, &u, sizeof(uint32)) == JE_FALSE)
+	if (jeVFile_Write(pFile, &u, sizeof(uint32_t)) == JE_FALSE)
 		WBERREXIT;
 	
 	Count = jeTKArray_NumElements(KeyList);
-	if (jeVFile_Write(pFile, &Count, sizeof(uint32)) == JE_FALSE)
+	if (jeVFile_Write(pFile, &Count, sizeof(uint32_t)) == JE_FALSE)
 		WBERREXIT;
 	
 	if (Compression & QKFRAME_LINEARTIME_COMPRESSION)
 		{
 			Time = jeTKArray_ElementTime(KeyList, 0);
 			DeltaTime = jeTKArray_ElementTime(KeyList, 1)- Time;
-			if (jeVFile_Write(pFile, &Time,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &Time,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
-			if (jeVFile_Write(pFile, &DeltaTime,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &DeltaTime,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
 		}
 	else
@@ -785,7 +785,7 @@ jeBoolean JETCC jeQKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 			for(i=0;i<Count;i++)
 				{
 					Time = jeTKArray_ElementTime(KeyList, i);
-					if (jeVFile_Write(pFile, &Time,sizeof(jeFloat)) == JE_FALSE)
+					if (jeVFile_Write(pFile, &Time,sizeof(float)) == JE_FALSE)
 						WBERREXIT;
 				}
 		}
@@ -793,23 +793,23 @@ jeBoolean JETCC jeQKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 	if (Compression & QKFRAME_HINGE_COMPRESSION)
 		{
 			jeVec3d Hinge;
-			jeFloat Angle;
+			float Angle;
 
 			jeQKFrame_Linear* pLinear = (jeQKFrame_Linear*)jeTKArray_Element(KeyList, 0);
 			jeQuaternion_GetAxisAngle(&(pLinear->Key.Q),&Hinge,&Angle);
 			jeVec3d_Normalize(&Hinge);
-			if (jeVFile_Write(pFile, &Hinge.X,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &Hinge.X,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
-			if (jeVFile_Write(pFile, &Hinge.Y,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &Hinge.Y,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
-			if (jeVFile_Write(pFile, &Hinge.Z,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &Hinge.Z,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
 
 			for(i=0;i<Count;i++)
 				{
 					jeQKFrame_Linear* pLinear = (jeQKFrame_Linear*)jeTKArray_Element(KeyList, i);
 					jeQuaternion_GetAxisAngle(&(pLinear->Key.Q),&Hinge,&Angle);
-					if (jeVFile_Write(pFile, &Angle,sizeof(jeFloat)) == JE_FALSE)
+					if (jeVFile_Write(pFile, &Angle,sizeof(float)) == JE_FALSE)
 						WBERREXIT;
 				}
 		}

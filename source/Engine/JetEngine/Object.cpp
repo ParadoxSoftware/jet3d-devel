@@ -47,22 +47,22 @@ __inline void ObjectError(const char* str, const jeObject* Obz)
 
 /*}{********************** Manager Functions ******************/
 
-static const uint32 jeObject_Tag = 0x424F4547; //GEOB
+static const uint32_t jeObject_Tag = 0x424F4547; //GEOB
 
 static jeObjectDef	RegisteredDefs[MAX_DEFS];
-static uint32		RegisteredTag[MAX_DEFS];
+static uint32_t		RegisteredTag[MAX_DEFS];
 static int			NumRegisteredDefs = 0;
 
-uint32 __inline jeObject_DefTag(const jeObjectDef * Methods)
+uint32_t __inline jeObject_DefTag(const jeObjectDef * Methods)
 {
-return CRC32_Array((const uint8 *)Methods->Name,strlen(Methods->Name));
+return CRC32_Array((const uint8_t *)Methods->Name,strlen(Methods->Name));
 }
 
 //====================================================================================================
 //====================================================================================================
 JETAPI jeBoolean	JETCC jeObject_RegisterGlobalObjectDef(const jeObjectDef * Methods)
 {
-	uint32 Tag;
+	uint32_t Tag;
 	int i;
 
 	assert(Methods);
@@ -105,7 +105,7 @@ JETAPI jeBoolean	JETCC jeObject_RegisterGlobalObjectDef(const jeObjectDef * Meth
 }
 //====================================================================================================
 //====================================================================================================
-int32 jeObject_FindObjectDef( const char * TypeName  )
+int32_t jeObject_FindObjectDef( const char * TypeName  )
 {
 	int i;
 
@@ -118,7 +118,7 @@ int32 jeObject_FindObjectDef( const char * TypeName  )
 }
 //====================================================================================================
 //====================================================================================================
-JETAPI int32		JETCC jeObject_GetRegisteredN()
+JETAPI int32_t		JETCC jeObject_GetRegisteredN()
 {
 	return( NumRegisteredDefs );
 }
@@ -133,7 +133,7 @@ JETAPI const char*	JETCC jeObject_GetRegisteredDefName( int Index )
 	return( RegisteredDefs[Index].Name );
 }
 
-JETAPI uint32	JETCC jeObject_GetRegisteredFlags( int Index )
+JETAPI uint32_t	JETCC jeObject_GetRegisteredFlags( int Index )
 {
 	assert( Index < NumRegisteredDefs );
 
@@ -155,7 +155,7 @@ JETAPI jeBoolean	JETCC jeObject_GetRegisteredPropertyList(const char * TypeName,
 	return( (*RegisteredDefs[Index].GetGlobalPropertyList)(List) );
 }
 
-JETAPI jeBoolean	JETCC jeObject_SetRegisteredProperty( const char * TypeName, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+JETAPI jeBoolean	JETCC jeObject_SetRegisteredProperty( const char * TypeName, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	int Index;
 
@@ -175,7 +175,7 @@ JETAPI jeBoolean	JETCC jeObject_SetRegisteredProperty( const char * TypeName, in
 JETAPI jeObject *	JETCC jeObject_Create( const char * TypeName )
 {
 	jeObject * Object;
-	int32 Index;
+	int32_t Index;
 
 	Index = jeObject_FindObjectDef( TypeName );
 
@@ -233,7 +233,7 @@ JETAPI jeObject *	JETCC jeObject_Create( const char * TypeName )
 JETAPI jeObject *	JETCC jeObject_Duplicate( jeObject *pObject )
 {
 	jeObject * pObjectCopy;
-	int32 Index;
+	int32_t Index;
 
 	if( pObject->Methods->DuplicateInstance == NULL )
 		return( NULL );
@@ -325,9 +325,9 @@ JETAPI jeObject *	JETCC jeObject_CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr
 {
 	jeObject * Object = NULL;
 	jeVFile * HintsFile = NULL;
-	uint32 Tag;
+	uint32_t Tag;
 	long StartPos = -1;
-	uint32	NameLng;
+	uint32_t	NameLng;
 
 	if (PtrMgr)
 	{
@@ -448,15 +448,15 @@ JETAPI jeBoolean	JETCC jeObject_WriteToFile(const jeObject * Object,jeVFile * Fi
 
 {
 	jeVFile * HintsFile = NULL;
-	uint32 Tag;
+	uint32_t Tag;
 	long StartPos = -1;
-	uint32	NameLng;
+	uint32_t	NameLng;
 
 	assert(Object && Object->Instance && Object->Methods);
 
 	if (PtrMgr)
 	{
-		uint32		Count;
+		uint32_t		Count;
 
 		// writes the pointer header
 		if (!jePtrMgr_WritePtr(PtrMgr, File, (void*)Object, &Count))
@@ -569,7 +569,7 @@ JETAPI jeBoolean	JETCC jeObject_GetPropertyList(const jeObject *Object, jeProper
 //====================================================================================================
 //====================================================================================================
 
-JETAPI jeBoolean	JETCC jeObject_SetProperty(jeObject *Object, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+JETAPI jeBoolean	JETCC jeObject_SetProperty(jeObject *Object, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	assert(Object);
 	assert(Object->Instance);
@@ -584,7 +584,7 @@ JETAPI jeBoolean	JETCC jeObject_SetProperty(jeObject *Object, int32 FieldID, PRO
 //====================================================================================================
 //====================================================================================================
 
-JETAPI jeBoolean	JETCC jeObject_GetProperty(const jeObject *Object, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+JETAPI jeBoolean	JETCC jeObject_GetProperty(const jeObject *Object, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	assert(Object);
 	assert(Object->Instance);
@@ -887,7 +887,7 @@ JETAPI jeBoolean JETCC jeObject_DettachSoundSystem( jeObject *Object, jeSound_Sy
 JETAPI jeBoolean JETCC jeObject_Collision(const jeObject *Object, const jeExtBox *Box, const jeVec3d *Front, const jeVec3d *Back, jeVec3d *Impact, jePlane *Plane, jeObject ** pSubObject)
 {
 jeChain_Link * Link;
-jeFloat Distance,ClosestDistance;
+float Distance,ClosestDistance;
 jeVec3d ClosestImpact;
 jePlane ClosestPlane;
 const jeObject * ClosestObject;
@@ -968,7 +968,7 @@ return JE_FALSE;
 JETAPI jeBoolean JETCC jeObject_ChangeBoxCollision(const jeObject *Object, const jeVec3d *Pos, const jeExtBox *FrontBox, const jeExtBox *BackBox, jeExtBox *ImpactBox, jePlane *Plane, jeObject ** SubObject)
 {
 jeChain_Link * Link;
-jeFloat Distance,ClosestDistance;
+float Distance,ClosestDistance;
 jeExtBox ClosestImpactBox;
 jePlane ClosestPlane;
 const jeObject * ClosestObject;
@@ -1188,7 +1188,7 @@ JETAPI jeBoolean	JETCC jeObject_EditDialog (jeObject * Object,HWND Parent)
 
 //====================================================================================================
 //====================================================================================================
-JETAPI jeBoolean	JETCC jeObject_SendMessage (jeObject * Object,int32 Msg, void * Data)
+JETAPI jeBoolean	JETCC jeObject_SendMessage (jeObject * Object,int32_t Msg, void * Data)
 {
 	assert(Object && Object->Instance && Object->Methods);
 	
@@ -1234,13 +1234,13 @@ static void TestFunc(jeObject * O)
 	jeObject_Free(O);
 }
 
-JETAPI int32 JETCC jeObject_GetContents(const jeObject * Object)
+JETAPI int32_t JETCC jeObject_GetContents(const jeObject * Object)
 {
 	assert(Object != NULL);
 	return Object->Contents;
 }
 
-JETAPI void JETCC jeObject_SetContents(jeObject * Object, int32 Contents)
+JETAPI void JETCC jeObject_SetContents(jeObject * Object, int32_t Contents)
 {
 	assert(Object != NULL);
 	Object->Contents = Contents;
@@ -1254,7 +1254,7 @@ JETAPI void JETCC jeObject_SetRenderNextPass(const jeObject* Object, jeBoolean R
 		Object->Methods->SetRenderNextPass(Object->Instance, RenderNext);
 }
 
-JETAPI uint32 JETCC jeObject_GetFlags(const jeObject * Object)
+JETAPI uint32_t JETCC jeObject_GetFlags(const jeObject * Object)
 {
 	assert(Object != NULL);
 

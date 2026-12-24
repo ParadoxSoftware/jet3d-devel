@@ -49,12 +49,12 @@
 
 struct jeBitmap_Palette
 {
-	int32			LockCount,RefCount;
+	int32_t			LockCount,RefCount;
 	jePixelFormat	Format;
-	int32			Size;
+	int32_t			Size;
 	jeBoolean		HasColorKey;
-	uint32			ColorKey;		// the color which is the colorkey
-	int32			ColorKeyIndex;	// the palette index which is the color;
+	uint32_t			ColorKey;		// the color which is the colorkey
+	int32_t			ColorKeyIndex;	// the palette index which is the color;
 									// Bitmap->CK == Bitmap->Pal->CK_Index
 
 	// we have EITHER Data or DriverHandle
@@ -66,7 +66,7 @@ struct jeBitmap_Palette
 
 typedef struct jeBitmap
 {
-	int32 				RefCount;
+	int32_t 				RefCount;
 	jeBitmap_Info		Info;
 	void *				Data[MAXMIPLEVELS];
 	jeBoolean			Modified[MAXMIPLEVELS];
@@ -74,30 +74,30 @@ typedef struct jeBitmap
 							// modified[0] is ignored
 	jeBitmap *			Alpha;
 
-	int32				LockCount;	// -Nmips for 'write' , > 0 for 'read's
+	int32_t				LockCount;	// -Nmips for 'write' , > 0 for 'read's
 	jeBitmap *			LockOwner;	// this points to our owner and doubles as boolean 'islocked'
 	jeBitmap *			DataOwner;	// if this is set, then my Data is not mine to free
 
 	jePixelFormat		PreferredFormat;	// user's favorite
-	int32				SeekMipCount;		// when we attach to driver, ask for this many mips
+	int32_t				SeekMipCount;		// when we attach to driver, ask for this many mips
 
 		// must support any number of locks for read
 		// a lock for read can be a pointer to my raw bits, or a whole different bitmap
 
 	jeBitmap_Info		DriverInfo;			// all the driver mess..
-	uint32				DriverFlags;
+	uint32_t				DriverFlags;
 	DRV_Driver *		Driver;
 	jeTexture *	DriverHandle;
-	int32				DriverMipBase;
-	int32				DriverMipLock;		// which mip to lock on GetBits
+	int32_t				DriverMipBase;
+	int32_t				DriverMipLock;		// which mip to lock on GetBits
 	jeBoolean			DriverBitsLocked;
 	jeBoolean			DriverDataChanged;	// relative to system copy
-	jeFloat				DriverGamma;
-	jeFloat				DriverGammaLast;
+	float				DriverGamma;
+	float				DriverGammaLast;
 	jeBoolean			DriverGammaSet;
 
 	//jeWavelet *			Wavelet;
-	//int32				WaveletMipLock;
+	//int32_t				WaveletMipLock;
 		// if Format == Wavelet, this is valid and Data & Alpha are NULL
 		//  otherwise it is NULL
 	//jeBoolean			HasWaveletOptions;
@@ -106,7 +106,7 @@ typedef struct jeBitmap
 	jeBoolean			StreamingTHandle;
 
 	jeBoolean			HasAverageColor;
-	uint32				AverageR,AverageG,AverageB;
+	uint32_t				AverageR,AverageG,AverageB;
 
 	jeBoolean			Persistable;
 	const jeVFile *		PersistBaseFS;
@@ -122,35 +122,35 @@ jeBoolean jeBitmap_IsValid(const jeBitmap *Bmp);
 jeBoolean jeBitmap_Info_IsValid(const jeBitmap_Info *Info);
 jeBoolean jeBitmap_Palette_IsValid(const jeBitmap_Palette *Pal);
 
-jeBoolean jeBitmap_BlitMipRect(const jeBitmap * Src, int32 SrcMip, int32 SrcX,int32 SrcY,
-									 jeBitmap * Dst, int32 DstMip, int32 DstX,int32 DstY,
-							int32 SizeX,int32 SizeY);
+jeBoolean jeBitmap_BlitMipRect(const jeBitmap * Src, int32_t SrcMip, int32_t SrcX,int32_t SrcY,
+									 jeBitmap * Dst, int32_t DstMip, int32_t DstX,int32_t DstY,
+							int32_t SizeX,int32_t SizeY);
 
-jeBitmap * jeBitmap_CreateLock_CopyInfo(jeBitmap *BmpSrc,int32 LockCnt,int32 mip);
-jeBitmap * jeBitmap_CreateLockFromMip(jeBitmap *Src,int32 mip,
-	jePixelFormat Format,jeBoolean HasColorKey,uint32 ColorKey,int32 LockCnt);
-jeBitmap * jeBitmap_CreateLockFromMipSystem(jeBitmap *Src,int32 mip,int32 LockCnt);
-jeBitmap * jeBitmap_CreateLockFromMipOnDriver(jeBitmap *Src,int32 mip,int32 LockCnt);
+jeBitmap * jeBitmap_CreateLock_CopyInfo(jeBitmap *BmpSrc,int32_t LockCnt,int32_t mip);
+jeBitmap * jeBitmap_CreateLockFromMip(jeBitmap *Src,int32_t mip,
+	jePixelFormat Format,jeBoolean HasColorKey,uint32_t ColorKey,int32_t LockCnt);
+jeBitmap * jeBitmap_CreateLockFromMipSystem(jeBitmap *Src,int32_t mip,int32_t LockCnt);
+jeBitmap * jeBitmap_CreateLockFromMipOnDriver(jeBitmap *Src,int32_t mip,int32_t LockCnt);
 
 jeBoolean jeBitmap_UnLock_NoChange(jeBitmap *Bmp);
-jeBoolean jeBitmap_UnLockArray_NoChange(jeBitmap **Locks,int32 Size);
+jeBoolean jeBitmap_UnLockArray_NoChange(jeBitmap **Locks,int32_t Size);
 
 jeBoolean jeBitmap_Update_SystemToDriver(jeBitmap *Bmp);
 jeBoolean jeBitmap_Update_DriverToSystem(jeBitmap *Bmp);
 
-jeBoolean jeBitmap_MakeSystemMips(jeBitmap *Bmp,int32 low,int32 high);
+jeBoolean jeBitmap_MakeSystemMips(jeBitmap *Bmp,int32_t low,int32_t high);
 jeBoolean jeBitmap_UpdateMips_Data(	jeBitmap_Info * FmInfo,void * FmBits,
 									jeBitmap_Info * ToInfo,void * ToBits);
-jeBoolean jeBitmap_UpdateMips_System(jeBitmap *Bmp,int32 fm,int32 to);
+jeBoolean jeBitmap_UpdateMips_System(jeBitmap *Bmp,int32_t fm,int32_t to);
 
 jeBoolean jeBitmap_UsesColorKey(const jeBitmap * Bmp);
 
-void	  jeBitmap_MakeMipInfo(  jeBitmap_Info *Src,int32 mip,jeBitmap_Info *Into);
-jeBoolean jeBitmap_MakeDriverLockInfo(jeBitmap *Bmp,int32 mip,jeBitmap_Info *Into);
+void	  jeBitmap_MakeMipInfo(  jeBitmap_Info *Src,int32_t mip,jeBitmap_Info *Into);
+jeBoolean jeBitmap_MakeDriverLockInfo(jeBitmap *Bmp,int32_t mip,jeBitmap_Info *Into);
 					// MakeDriverLockInfo also doesn't full out the full info, so it must be a valid info first!
 					// Bmp also gets some crap written into him.
 
-jeBoolean jeBitmap_AllocSystemMip(jeBitmap *Bmp,int32 mip);
+jeBoolean jeBitmap_AllocSystemMip(jeBitmap *Bmp,int32_t mip);
 jeBoolean jeBitmap_AllocPalette(jeBitmap *Bmp,jePixelFormat Format,DRV_Driver * Driver);
 
 jeBoolean jeBitmap_ReadInfo( jeBitmap *Bmp,jeVFile * F);
@@ -160,7 +160,7 @@ jeBoolean jeBitmap_WaitForUnLock(const jeBitmap *Bmp);
 jeBoolean jeBitmap_WaitReady(const jeBitmap *Bmp);
 jeBoolean jeBitmap_PeekReady(const jeBitmap *Bmp);
 
-jeBoolean			jeBitmap_FixDriverFlags(uint32 *pFlags);
+jeBoolean			jeBitmap_FixDriverFlags(uint32_t *pFlags);
 
 /*}{ ************* end *****************/
 

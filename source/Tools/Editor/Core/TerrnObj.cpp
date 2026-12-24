@@ -61,7 +61,7 @@ typedef struct tagTerrain
 	int					nSignature ;
 #endif
 	jeWorld				*	pWorld ; //Not mine do not destroy
-	int32				Flags;
+	int32_t				Flags;
 	jeExtBox			WorldBounds ;
 	jeTerrain		*	TerrainData ;
 	jeObject		*	jeObjectData;
@@ -78,7 +78,7 @@ static void Terrain_SetData( Terrain * pTerrain )
 	pTerrain;
 }
 
-static void Terrain_SizeEdge( Terrain * pTerrain, const jeVec3d * pStillEdge, const jeFloat fScale, ORTHO_AXIS Axis )
+static void Terrain_SizeEdge( Terrain * pTerrain, const jeVec3d * pStillEdge, const float fScale, ORTHO_AXIS Axis )
 {
 	float	fTemp;
 
@@ -96,7 +96,7 @@ static jeBitmap* Terrain_CreateDefaultMap( )
 	jeBitmap * Lock;
 	jeBoolean success;
 	jeBitmap_Info Info;
-	uint8 *bits,*bptr;
+	uint8_t *bits,*bptr;
 	int x,y;
 
 	pHeightMap = jeBitmap_Create(TERRAIN_DEFAULT_WIDTH, TERRAIN_DEFAULT_HEIGHT, 1, JE_PIXELFORMAT_8BIT ); 
@@ -138,7 +138,7 @@ static jeBitmap* Terrain_CreateDefaultMap( )
 		for(x=0; x < Info.Width; x++)
 		{
 
-			*bptr++ = (uint8)(sin( sqrt(x*x + y*y)*JE_PI/16.0 )*127 + 127);
+			*bptr++ = (uint8_t)(sin( sqrt(x*x + y*y)*JE_PI/16.0 )*127 + 127);
 		}
 
 		bptr += Info.Stride -  Info.Width;
@@ -153,7 +153,7 @@ static jeBitmap* Terrain_CreateDefaultMap( )
 }
 
 // CREATORS
-Terrain *	Terrain_Create( jeWorld	* pWorld, Group * pGroup, const char * const pszName, int32 nNumber, jeBitmap *HeightMap, jeBitmap * TerrainMap )
+Terrain *	Terrain_Create( jeWorld	* pWorld, Group * pGroup, const char * const pszName, int32_t nNumber, jeBitmap *HeightMap, jeBitmap * TerrainMap )
 {
 	Terrain	*	pTerrain;
 	assert( pszName );
@@ -198,7 +198,7 @@ Terrain *	Terrain_Create( jeWorld	* pWorld, Group * pGroup, const char * const p
 }// Terrain_Create
 
 
-Terrain *	Terrain_Copy( Terrain *	pTerrain, int32 nNumber )
+Terrain *	Terrain_Copy( Terrain *	pTerrain, int32_t nNumber )
 {
 	Terrain *pNewTerrain;
 
@@ -243,7 +243,7 @@ Terrain *	Terrain_Copy( Terrain *	pTerrain, int32 nNumber )
 	return( pNewTerrain );
 }
 
-Terrain *	Terrain_FromTemplate( char * pszName, Group * pGroup, Terrain *	pTerrain, int32 nNumber )
+Terrain *	Terrain_FromTemplate( char * pszName, Group * pGroup, Terrain *	pTerrain, int32_t nNumber )
 {
 	Terrain *pNewTerrain;
 
@@ -337,7 +337,7 @@ void Terrain_Move( Terrain * pTerrain, const jeVec3d * pWorldDistance )
 
 }// Terrain_Move
 
-void Terrain_Size( Terrain * pTerrain, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+void Terrain_Size( Terrain * pTerrain, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	assert( pTerrain != NULL ) ;
 	assert( SIGNATURE == pTerrain->nSignature ) ;
@@ -478,7 +478,7 @@ jeBoolean Terrain_SelectClosest( Terrain * pTerrain, FindInfo	*	pFindInfo )
 {
 	int					i ; 
 	Point				points[5] ;
-	jeFloat				DistSq ;
+	float				DistSq ;
 	const jeExtBox *	Bounds ;
 
 

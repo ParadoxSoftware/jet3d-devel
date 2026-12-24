@@ -190,11 +190,11 @@ jeBoolean jeXForm3d_Compare(const jeXForm3d* pM1, const jeXForm3d* pM2)
 
 // TKArray cannot handle two keys with the same time, so keep incrementing the
 // time by a little bit until an empty hole is found or reach the LimitDistance
-jeBoolean KEYMotion_InsertEventNoDuplicateTime(jeMotion* pMotion, jeFloat tKey, const char* String, jeFloat LimitDistance)
+jeBoolean KEYMotion_InsertEventNoDuplicateTime(jeMotion* pMotion, float tKey, const char* String, float LimitDistance)
 {
-	jeFloat TimeOffset;
-	jeFloat KeyTime;
-	jeFloat InsertKeyTime;
+	float TimeOffset;
+	float KeyTime;
+	float InsertKeyTime;
 	const char* pEventString;
 
 #define JE_TKA_TIME_TOLERANCE (0.00001f)
@@ -655,7 +655,7 @@ ReturnCode MkMotion_DoMake(MkMotion_Options* options,MkUtil_Printf Printf)
 		{
 			int NumNotes, note, noteframe;
 			unsigned int linelen;
-			jeFloat notetime;
+			float notetime;
 			const char* notestring;
 
 			NumNotes = jeStrBlock_GetCount(pKeyInfo[k].pEvents);

@@ -42,17 +42,17 @@ typedef struct jeMaterialSpec_Layer
 		jeTexture* pTexture;
 		jeBitmap*  pBitmap;
 	};
-	uint16 Kind;
-	uint8 Type;
-	uint8 UVMapID;
+	uint16_t Kind;
+	uint8_t Type;
+	uint8_t UVMapID;
 } jeMaterialSpec_Layer;
 
 // Add a specification of a material (multilayered or not)
 typedef struct jeMaterialSpec
 {
-	uint32 RefCnt;
-	uint16 Flags;
-	int16  LayerCounts;
+	uint32_t RefCnt;
+	uint16_t Flags;
+	int16_t  LayerCounts;
 	jeRGBA Diffuse;
 	jeRGBA Specular;
 	jeRGBA Ambient;
@@ -61,8 +61,8 @@ typedef struct jeMaterialSpec
 	jeMaterialSpec_Layer* pLayers[JE_MATERIAL_MAX_LAYER];
 	jeEngine* pEngine;
 	jeMaterialSpec_Thumbnail* pThumbnail;
-	uint16 Width;
-	uint16 Height;
+	uint16_t Width;
+	uint16_t Height;
 } jeMaterialSpec;
 
 //=======================================================================================

@@ -41,8 +41,8 @@
 //	ID3DXFont						*pFont;
 //} jeFont;
 
-static jeBoolean PrepPolyVerts(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers,void *LMapCBContext);
-static void FillLMapSurface(jeTLVertex *Pnts,int32 NumPoints,jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum);
+static jeBoolean PrepPolyVerts(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers,void *LMapCBContext);
+static void FillLMapSurface(jeTLVertex *Pnts,int32_t NumPoints,jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum);
 
 //inline DWORD FtoDW( FLOAT f ) { return *((DWORD*)&f); }
 
@@ -66,16 +66,16 @@ jeBoolean DRIVERCC D3D9Drv_EnumModes(S32 Driver, char *DriverName, DRV_ENUM_MODE
 {
 	/*HRESULT							hres;
 	D3DFORMAT						fmt[] = { D3DFMT_X8R8G8B8, D3DFMT_R5G6B5 };
-	int32							y = 0, numModes = 0;
+	int32_t							y = 0, numModes = 0;
 	
 	if (LOG_LEVEL > 1)
 		LOG("Function Call:  EnumModes()");
 	else
 		REPORT("Function Call:  EnumModes()");
 
-	for (int32 x = 0; x < 2; x++)
+	for (int32_t x = 0; x < 2; x++)
 	{
-		int32 modecount = pD3D->GetAdapterModeCount(D3DADAPTER_DEFAULT, fmt[x]);
+		int32_t modecount = pD3D->GetAdapterModeCount(D3DADAPTER_DEFAULT, fmt[x]);
 		for (y = 0; y < modecount; y++)
 		{
 			D3DDISPLAYMODE			mode;
@@ -90,7 +90,7 @@ jeBoolean DRIVERCC D3D9Drv_EnumModes(S32 Driver, char *DriverName, DRV_ENUM_MODE
 			if (mode.Width <= 2048 && mode.Height <= 1024 && mode.RefreshRate == 60)
 			{
 				char				modename[32];
-				int32				bpp;
+				int32_t				bpp;
 
 				if (mode.Format == D3DFMT_X8R8G8B8)
 					bpp = 32;
@@ -119,8 +119,8 @@ jeBoolean DRIVERCC D3D9Drv_Init(DRV_DriverHook *hook)
 {
 	//HRESULT						hres;
 	////D3DPRESENT_PARAMETERS		d3dpp;
-	//int32						bpp;
-	//int32						dummy;
+	//int32_t						bpp;
+	//int32_t						dummy;
 	//const char					*modename = NULL;
 	//int							w, h;
 
@@ -358,9 +358,9 @@ jeBoolean DRIVERCC D3D9Drv_EnumPixelFormats(DRV_ENUM_PFORMAT_CB *Cb, void *Conte
 
 jeBoolean DRIVERCC D3D9Drv_EnumPixelFormats(DRV_ENUM_PFORMAT_CB *Cb, void *Context)
 {
-	//int32			i;
+	//int32_t			i;
 	//jePixelFormat	Format3d, Format2d;
-	//uint32			CurrentBpp;
+	//uint32_t			CurrentBpp;
 	//D3DDISPLAYMODE	mode;
 
 	//pDevice->GetDisplayMode(0, &mode);
@@ -621,7 +621,7 @@ jeBoolean DRIVERCC D3D9Drv_EndBatch()
 	return g_pRender->EndBatch();
 }
 
-jeBoolean DRIVERCC D3D9Drv_RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags)
+jeBoolean DRIVERCC D3D9Drv_RenderGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags)
 {
 	/*if (LOG_LEVEL > 1)
 		LOG("Function Call:  RenderGouraudPoly()");
@@ -641,7 +641,7 @@ jeBoolean DRIVERCC D3D9Drv_RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, 
 	return g_pRender->RenderGouraudPoly(Pnts, NumPoints, Flags);
 }
 
-jeBoolean DRIVERCC D3D9Drv_RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags)
+jeBoolean DRIVERCC D3D9Drv_RenderWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags)
 {
 	/*if (LOG_LEVEL > 1)
 		LOG("Function Call:  RenderWorldPoly()");
@@ -681,7 +681,7 @@ typedef struct
 #define JE_RENDER_FLAG_BILINEAR_FILTER		(1<<10) // Enable bilinear filtering
 */
 
-jeBoolean DRIVERCC D3D9Drv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+jeBoolean DRIVERCC D3D9Drv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 {
 	/*if (LOG_LEVEL > 1)
 		LOG("Function Call:  RenderMiscTexturePoly()");
@@ -701,7 +701,7 @@ jeBoolean DRIVERCC D3D9Drv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoin
 	return g_pRender->RenderMiscTexturePoly(Pnts, NumPoints, Layers, NumLayers, Flags);
 }
 
-jeBoolean DRIVERCC D3D9Drv_DrawDecal(jeTexture *Handle, RECT *SrcRect, int32 x, int32 y)
+jeBoolean DRIVERCC D3D9Drv_DrawDecal(jeTexture *Handle, RECT *SrcRect, int32_t x, int32_t y)
 {
 	/*HRESULT						hres;
 
@@ -791,9 +791,9 @@ jeBoolean DRIVERCC D3D9Drv_Screenshot(const char *filename)
 	return g_pRender->ScreenShot(filename);
 }
 
-//uint32 DRIVERCC D3D9Drv_CreateStaticMesh(jeHWVertex *Points, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+//uint32_t DRIVERCC D3D9Drv_CreateStaticMesh(jeHWVertex *Points, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 //{
-//	uint32						id;
+//	uint32_t						id;
 //
 //	if (LOG_LEVEL > 1)
 //		LOG("Function Call:  CreateStaticMesh()");
@@ -810,7 +810,7 @@ jeBoolean DRIVERCC D3D9Drv_Screenshot(const char *filename)
 //	return id;
 //}
 //
-//jeBoolean DRIVERCC D3D9Drv_RemoveStaticMesh(uint32 id)
+//jeBoolean DRIVERCC D3D9Drv_RemoveStaticMesh(uint32_t id)
 //{
 //	if (LOG_LEVEL > 1)
 //		LOG("Function Call:  RemoveStaticMesh()");
@@ -826,7 +826,7 @@ jeBoolean DRIVERCC D3D9Drv_Screenshot(const char *filename)
 //	return g_pPolyCache->RemoveStaticBuffer(id);
 //}
 //
-//jeBoolean DRIVERCC D3D9Drv_RenderStaticMesh(uint32 id, int32 StartVertex, int32 NumPolys, jeXForm3d *XForm)
+//jeBoolean DRIVERCC D3D9Drv_RenderStaticMesh(uint32_t id, int32_t StartVertex, int32_t NumPolys, jeXForm3d *XForm)
 //{
 //	if (LOG_LEVEL > 1)
 //		LOG("Function Call:  RenderStaticMesh()");
@@ -842,7 +842,7 @@ jeBoolean DRIVERCC D3D9Drv_Screenshot(const char *filename)
 //	return g_pPolyCache->RenderStaticBuffer(id, StartVertex, NumPolys, XForm);
 //}
 
-//jeBoolean DRIVERCC D3D9Drv_SetMatrix(uint32 Type, jeXForm3d *Matrix)
+//jeBoolean DRIVERCC D3D9Drv_SetMatrix(uint32_t Type, jeXForm3d *Matrix)
 //{
 //	D3DTRANSFORMSTATETYPE				t;
 //	D3DMATRIX							out;
@@ -879,7 +879,7 @@ jeBoolean DRIVERCC D3D9Drv_Screenshot(const char *filename)
 //	return JE_TRUE;
 //}
 //
-//jeBoolean DRIVERCC D3D9Drv_GetMatrix(uint32 Type, jeXForm3d *Matrix)
+//jeBoolean DRIVERCC D3D9Drv_GetMatrix(uint32_t Type, jeXForm3d *Matrix)
 //{
 //	D3DTRANSFORMSTATETYPE				t;
 //	D3DMATRIX							out;
@@ -926,11 +926,11 @@ jeBoolean DRIVERCC D3D9Drv_Screenshot(const char *filename)
 //	return JE_TRUE;
 //}
 
-jeFont * DRIVERCC D3D9Drv_CreateFont(int32 Height, int32 Width, uint32 Weight, jeBoolean Italic, const char *facename)
+jeFont * DRIVERCC D3D9Drv_CreateFont(int32_t Height, int32_t Width, uint32_t Weight, jeBoolean Italic, const char *facename)
 {
 	/*jeFont					*font = NULL;
 	HRESULT					hres;
-	uint32					w;
+	uint32_t					w;
 
 	if (LOG_LEVEL > 1)
 		LOG("Function Call:  CreateFont()");
@@ -966,7 +966,7 @@ jeFont * DRIVERCC D3D9Drv_CreateFont(int32 Height, int32 Width, uint32 Weight, j
 	return g_pRender->CreateFont(Height, Width, Weight, Italic, facename);
 }
 
-jeBoolean DRIVERCC D3D9Drv_DrawFont(jeFont *Font, int32 x, int32 y, uint32 Color, const char *text)
+jeBoolean DRIVERCC D3D9Drv_DrawFont(jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *text)
 {
 	/*RECT						r;
 
@@ -1014,7 +1014,7 @@ jeBoolean DRIVERCC D3D9Drv_DestroyFont(jeFont **Font)
 	return g_pRender->DestroyFont(Font);
 }
 
-jeBoolean DRIVERCC D3D9Drv_SetRenderState(uint32 state, uint32 value)
+jeBoolean DRIVERCC D3D9Drv_SetRenderState(uint32_t state, uint32_t value)
 {
 	/*HRESULT								hres;
 	DWORD								val;
@@ -1260,7 +1260,7 @@ jeBoolean DRIVERCC D3D9Drv_SetRenderState(uint32 state, uint32 value)
 	return g_pRender->SetRenderState(state, value);
 }
 
-jeBoolean DRIVERCC D3D9Drv_DrawText(char *text, int x, int y, uint32 color)
+jeBoolean DRIVERCC D3D9Drv_DrawText(char *text, int x, int y, uint32_t color)
 {
 	/*RECT							r;
 
@@ -1409,13 +1409,13 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 //====================================================================================
 //	PrepPolyVerts
 //====================================================================================
-//static jeBoolean PrepPolyVerts(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers,void *LMapCBContext)
+//static jeBoolean PrepPolyVerts(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers,void *LMapCBContext)
 //{
 //	float			InvScale, u, v;
 //	float			ShiftU, ShiftV, ScaleU, ScaleV;
 //	jeTLVertex		*TempVerts,*pTVerts, *pVerts;
 //	//float			du, dv, dx, dy, MipScale;
-//	int32			j;
+//	int32_t			j;
 ////	D3DSURFACE_DESC				desc;
 //
 //	float				InvScale2, ShiftU2, ShiftV2;
@@ -1483,10 +1483,10 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 ////	Log2
 ////	Return the log of a size
 ////=====================================================================================
-//uint32 Log2(uint32 P2)
+//uint32_t Log2(uint32_t P2)
 //{
-//	uint32		p = 0;
-//	int32		i = 0;
+//	uint32_t		p = 0;
+//	int32_t		i = 0;
 //	
 //	for (i = P2; i > 0; i>>=1)
 //		p++;
@@ -1498,7 +1498,7 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 ////	SnapToPower2
 ////	Snaps a number to a power of 2
 ////=====================================================================================
-//int32 SnapToPower2(int32 Width)
+//int32_t SnapToPower2(int32_t Width)
 //{
 //		 if (Width <= 1) return 1;
 //	else if (Width <= 2) return 2;
@@ -1519,9 +1519,9 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 ////=====================================================================================
 ////	Return the max log of a (power of 2) width and height
 ////=====================================================================================
-//int32 GetLog(int32 Width, int32 Height)
+//int32_t GetLog(int32_t Width, int32_t Height)
 //{
-//	int32	LWidth = SnapToPower2(max(Width, Height));
+//	int32_t	LWidth = SnapToPower2(max(Width, Height));
 //	
 //	return Log2(LWidth);
 //}
@@ -1529,13 +1529,13 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 ////=====================================================================================
 ////	FillLMapSurface
 ////=====================================================================================
-//static void FillLMapSurface(jeTLVertex *Pnts,int32 NumPoints,jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32 LNum)
+//static void FillLMapSurface(jeTLVertex *Pnts,int32_t NumPoints,jeTexture *THandle, jeRDriver_LMapCBInfo *Info, int32_t LNum)
 //{
 //	U16					*pTempBits,*pTempBits2;
-//	int32				w, h, Width, Height, Size;
+//	int32_t				w, h, Width, Height, Size;
 //	U8					*pBitPtr;
 //	RGB_LUT				*Lut;
-//	int32				Extra;
+//	int32_t				Extra;
 //	//U8					PrevR,PrevG,PrevB;
 //
 //	pBitPtr = (U8*)Info->RGBLight[LNum];
@@ -1576,8 +1576,8 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 //
 //void BuildRGBGammaTables(float Gamma)
 //{
-//	int32				i, Val;
-//	int32				GammaTable[256];
+//	int32_t				i, Val;
+//	int32_t				GammaTable[256];
 //	DWORD			R_Left, G_Left, B_Left; //, A_Left;
 //	DWORD			R_Right, G_Right, B_Right; //, A_Right;
 //
@@ -1599,7 +1599,7 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 //		if (RGB > 255.0f)
 //			RGB = 255.0f;
 //
-//		GammaTable[i] = (int32)RGB;
+//		GammaTable[i] = (int32_t)RGB;
 //	}
 //
 //
@@ -1619,10 +1619,10 @@ extern "C" DRIVERAPI BOOL DriverHook(DRV_Driver **Driver)
 //
 //		Val = GammaTable[i];
 //
-//		Lut1.R[i] = (((uint32)Val >> R_Right) << R_Left) & 0xF800;
-//		Lut1.G[i] = (((uint32)Val >> G_Right) << G_Left) & 0x7E0;
-//		Lut1.B[i] = (((uint32)Val >> B_Right) << B_Left) & 0x1F;
-//		//D3DInfo.Lut1.A[i] = (((uint32)  i >> A_Right) << A_Left) & 0x00;
+//		Lut1.R[i] = (((uint32_t)Val >> R_Right) << R_Left) & 0xF800;
+//		Lut1.G[i] = (((uint32_t)Val >> G_Right) << G_Left) & 0x7E0;
+//		Lut1.B[i] = (((uint32_t)Val >> B_Right) << B_Left) & 0x1F;
+//		//D3DInfo.Lut1.A[i] = (((uint32_t)  i >> A_Right) << A_Left) & 0x00;
 //
 //		//Lut1.R[i] = (i<<11) & 0xF800;
 //		//Lut1.G[i] = (i<<5) &	0x7E0;

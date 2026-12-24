@@ -80,7 +80,7 @@ BEGIN_MESSAGE_MAP(CProperties, CDialog)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// Behandlungsroutinen für Nachrichten CProperties 
+// Behandlungsroutinen fï¿½r Nachrichten CProperties 
 
 CProperties::~CProperties()
 { 
@@ -206,7 +206,7 @@ BOOL CProperties::OnInitDialog()
 	EnableAddUpdateCheckButton	();
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX-Eigenschaftenseiten sollten FALSE zurückgeben
+	              // EXCEPTION: OCX-Eigenschaftenseiten sollten FALSE zurï¿½ckgeben
 }
 
 
@@ -219,7 +219,7 @@ void CProperties::OnDestroy()
 {
 	CDialog::OnDestroy();
 	
-	// TODO: Code für die Behandlungsroutine für Nachrichten hier einfügen
+	// TODO: Code fï¿½r die Behandlungsroutine fï¿½r Nachrichten hier einfï¿½gen
 	if (pPropertiesIconTab)
 		delete pPropertiesIconTab;
 }
@@ -403,7 +403,7 @@ void CProperties::EnableAddUpdateCheckButton()
 //
 void CProperties::OnClickPropValuelist(NMHDR* pNMHDR, LRESULT* pResult) 
 {
-	// TODO: Code für die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfügen
+	// TODO: Code fï¿½r die Behandlungsroutine der Steuerelement-Benachrichtigung hier einfï¿½gen
 	CString		cText;	
 
 	CListCtrl *pListCtrl = (CListCtrl *) GetDlgItem(IDC_PROP_VALUELIST);
@@ -576,8 +576,8 @@ jeBoolean CProperties::Properties_ReadFromFile( /*Level * pLevel,*/ jeVFile * pF
 	char	*sText=NULL;
 	char	sHeader[5];
 	char	sLength[11];
-	int32	iLength;
-	int32	ActKeyNum=0;
+	int32_t	iLength;
+	int32_t	ActKeyNum=0;
 
 	sHeader[4]='\0';
 	sLength[10]='\0';

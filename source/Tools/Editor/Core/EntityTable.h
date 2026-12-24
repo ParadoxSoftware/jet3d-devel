@@ -46,7 +46,7 @@ jeBoolean			EntityTable_EnumFields( jeSymbol_Table * pST, const char * pszType, 
 jeSymbol *			EntityTable_FindSymbol( jeSymbol_Table * pST, const char * pszType, const char * pszName ) ;
 jeSymbol *			EntityTable_GetField( jeSymbol_Table * pST, jeSymbol * pEntity, const char * pszName ) ;
 jeBoolean			EntityTable_InitDefault( jeSymbol_Table * pSymbols ) ;
-int32				EntityTable_ListGetNumItems( jeSymbol_List * pList ) ;
+int32_t				EntityTable_ListGetNumItems( jeSymbol_List * pList ) ;
 void				EntityTable_RemoveDefaultEntityField( jeSymbol_Table * pST, jeSymbol * pSymbol ) ;
 void				EntityTable_RemoveEntityAndInstances( jeSymbol_Table * pST, jeSymbol * pEntityDef ) ;
 jeBoolean			EntityTable_SetDefaultValue( jeSymbol_Table *pST, jeSymbol *pFieldSym, void *DefaultValue ) ;

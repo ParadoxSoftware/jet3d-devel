@@ -60,8 +60,8 @@ typedef struct EffectManager
 typedef struct
 {
 	int			Type;				// type of effect
-	int32		EffectCount;		// how many individual effects make up this effect
-	int32		*EffectList;		// id list of those effects
+	int32_t		EffectCount;		// how many individual effects make up this effect
+	int32_t		*EffectList;		// id list of those effects
 	float		TimeDelta;			// seconds elapsed since last update
 	void		*Custom;			// custom data
 	jeBoolean	Terminate;			// termination flag

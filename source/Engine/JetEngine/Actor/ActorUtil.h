@@ -95,7 +95,7 @@ static jeBoolean Util_ResetActorMaterialToDefault(
 	jeBoolean	Result = JE_FALSE;
 	const char	*MaterialName = nullptr;
 	jeMaterialSpec	*Bitmap = nullptr;
-	jeFloat		Red = 0, Green = 0, Blue = 0;
+	float		Red = 0, Green = 0, Blue = 0;
 	jeUVMapper	Mapper = { 0 };
 
 	// ensure valid data

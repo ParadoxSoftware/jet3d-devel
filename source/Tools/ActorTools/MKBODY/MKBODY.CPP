@@ -1165,17 +1165,17 @@ ReturnCode V2ReadAndAddMesh(MkBody_Options* options, FILE* fp, jeBody* pBody, VP
 	jeVec3d* pVertices1 = NULL;
 	jeVec3d* pNormals1 = NULL;
 	int* pBones1 = NULL;
-	jeFloat* pWeights1 = NULL;
+	float* pWeights1 = NULL;
 	int AllocSize2 = 0;
 	jeVec3d* pVertices2 = NULL;
 	jeVec3d* pNormals2 = NULL;
 	int* pBones2 = NULL;
-	jeFloat* pWeights2 = NULL;
+	float* pWeights2 = NULL;
 	int AllocSize3 = 0;
 	jeVec3d* pVertices3 = NULL;
 	jeVec3d* pNormals3 = NULL;
 	int* pBones3 = NULL;
-	jeFloat* pWeights3 = NULL;
+	float* pWeights3 = NULL;
 
 #define V2RAAM_SAFE_FGETS													\
 if(fgets(line, LINE_LENGTH, fp) == NULL)									\
@@ -1500,7 +1500,7 @@ if(fgets(line, LINE_LENGTH, fp) == NULL)									\
 					Printf("ERROR: Could not realloc weight array for weighted face for mesh '%s' in '%s' NFO file\n", name, options->NFOFile);
 					goto ReadMeshClean;
 				}
-				pWeights1 = (jeFloat*)pTemp;
+				pWeights1 = (float*)pTemp;
 
 				for(j=0;j<pVertGroups[ pFaces[i].v[0] ].NumVerts;j++)
 				{
@@ -1579,7 +1579,7 @@ if(fgets(line, LINE_LENGTH, fp) == NULL)									\
 					Printf("ERROR: Could not realloc weight array for weighted face for mesh '%s' in '%s' NFO file\n", name, options->NFOFile);
 					goto ReadMeshClean;
 				}
-				pWeights2 = (jeFloat*)pTemp;
+				pWeights2 = (float*)pTemp;
 
 				for(j=0;j<pVertGroups[ pFaces[i].v[1] ].NumVerts;j++)
 				{
@@ -1658,7 +1658,7 @@ if(fgets(line, LINE_LENGTH, fp) == NULL)									\
 					Printf("ERROR: Could not realloc weight array for weighted face for mesh '%s' in '%s' NFO file\n", name, options->NFOFile);
 					goto ReadMeshClean;
 				}
-				pWeights3 = (jeFloat*)pTemp;
+				pWeights3 = (float*)pTemp;
 
 				for(j=0;j<pVertGroups[ pFaces[i].v[2] ].NumVerts;j++)
 				{

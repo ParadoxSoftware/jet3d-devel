@@ -67,18 +67,18 @@ typedef struct
 // Temp hack structure of all mothers
 typedef struct
 {
-	int32			NumObjects;
-	int32			NumRenders;
-	int32			NumPortals;
-	int32			NumDLights;
+	int32_t			NumObjects;
+	int32_t			NumRenders;
+	int32_t			NumPortals;
+	int32_t			NumDLights;
 
-	int32			NumTransformedPolys;
-	int32			NumRenderedPolys;
-	int32			NumActorPolys;
-	int32			NumNodes;
-	int32			NumLeaves;
+	int32_t			NumTransformedPolys;
+	int32_t			NumRenderedPolys;
+	int32_t			NumActorPolys;
+	int32_t			NumNodes;
+	int32_t			NumLeaves;
 
-	int32			NumVisibleAreas;
+	int32_t			NumVisibleAreas;
 } jeWorld_DebugInfo;
 
 #define MAX_VISIBLE_DLIGHTS			32			// Max 32 visible dlights in the frustum
@@ -154,7 +154,7 @@ JETAPI jeBoolean	JETCC jeWorld_SetEngine(jeWorld *World, jeEngine *Engine);
 JETAPI jeBoolean	JETCC jeWorld_SetRenderOptions(jeWorld *World, jeBSP_RenderMode RenderMode);
 #endif
 
-JETAPI	int32		JETCC jeWorld_GetRenderRecursion( const jeWorld *World );
+JETAPI	int32_t		JETCC jeWorld_GetRenderRecursion( const jeWorld *World );
 JETAPI jeBoolean	JETCC jeWorld_Render(jeWorld *World, jeCamera *Camera, jeFrustum *CameraSpaceFrustum);
 
 // Lights
@@ -213,10 +213,10 @@ JETAPI jeBoolean	JETCC jeWorld_CanCollide(const jeWorld *World, const char* Type
 JETAPI jeBoolean	JETCC jeWorld_EnableCollision(jeWorld *World, const char* Type);
 JETAPI jeBoolean  JETCC jeWorld_DisableCollision(jeWorld *World, const char *Type);
 JETAPI char * JETCC jeWorld_GetNextCollisionExclusion(const jeWorld *World, const char *Start);
-//JETAPI void jeWorld_SetCollisionOptions(jeWorld* World, int32 Level, const char *Include, const char *Exclude);
+//JETAPI void jeWorld_SetCollisionOptions(jeWorld* World, int32_t Level, const char *Include, const char *Exclude);
 //JETAPI void jeWorld_ResetCollisionOptions(jeWorld* World);
-JETAPI int32 JETCC jeWorld_GetCollisionLevel(const jeWorld* World);
-JETAPI void JETCC jeWorld_SetCollisionLevel(jeWorld* World, int32 Level);
+JETAPI int32_t JETCC jeWorld_GetCollisionLevel(const jeWorld* World);
+JETAPI void JETCC jeWorld_SetCollisionLevel(jeWorld* World, int32_t Level);
 //========================================================================================
 
 #endif

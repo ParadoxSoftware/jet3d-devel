@@ -54,7 +54,7 @@ jeBoolean		Select_IsCorner( SELECT_HANDLE SelectHandle ) ;
 jeBoolean		Select_IsPointOverVertex( const Ortho * pOrtho, const Point * pViewPt, Level * pLevel ) ;
 
 SELECT_RESULT	Select_ClosestThing( Level * pLevel, const Ortho * pOrtho, const Point * pViewPt, LEVEL_STATE eState, jeExtBox * pWorldBounds, MODE eMode, jeBoolean bControl_Held ) ;
-jeBoolean		Select_Face(Level * pLevel, const jeCamera * pCamera,  const Point * pViewPt, uint32 *c1, uint32 *c2 ) ;
+jeBoolean		Select_Face(Level * pLevel, const jeCamera * pCamera,  const Point * pViewPt, uint32_t *c1, uint32_t *c2 ) ;
 jeBoolean		Select_CreateModel( Level * pLevel, const char * pszName ) ;
 jeBoolean		Select_CreateSelectedUndo( Level * pLevel, UNDO_TYPES Type ) ;
 jeBoolean		Select_Delete( Level * pLevel, jeExtBox * pWorldBounds ) ;
@@ -76,35 +76,35 @@ jeBoolean		Select_AllFaces( Level * pLevel );
 void			Select_NextFace( Level * pLevel );
 void			Select_PrevFace( Level * pLevel );
 void			Select_ApplyCurMaterial( Level * pLevel );
-jeBoolean		Select_GetEntityField( Level * pLevel, jeSymbol *FieldSymbol, void *pData, int32 DataSize );
-void			Select_GetFaceInfo( Level * pLevel, jeFaceInfo *pFaceInfo, int32 *BlankFieldFlag );
-void			Select_GetLightInfo( Level * pLevel, LightInfo *LightInfo, int32 *pBlankFieldFlag  );
+jeBoolean		Select_GetEntityField( Level * pLevel, jeSymbol *FieldSymbol, void *pData, int32_t DataSize );
+void			Select_GetFaceInfo( Level * pLevel, jeFaceInfo *pFaceInfo, int32_t *BlankFieldFlag );
+void			Select_GetLightInfo( Level * pLevel, LightInfo *LightInfo, int32_t *pBlankFieldFlag  );
 //	Goes through the selection 
 //  If the selection has differet types returns NULL
 //	If the selection has same types but different names return NULL
 //  If the selection has same type with same name return the name but nNumber set to SELECT_INVALID_NNUMBER
 //  If the selctiion has only one thing it returns the name and the nNumber
-const char  *	Select_GetName( Level * pLevel, int32 *nNumber );
+const char  *	Select_GetName( Level * pLevel, int32_t *nNumber );
 SELECT_HANDLE	Select_NearestCornerHandle( Ortho * pOrtho, Point * pViewPt, jeExtBox * pWorldBox ) ;
-jeBoolean		Select_Rectangle( Level * pLevel, jeExtBox *pSelBox, jeBoolean bSelEncompeses, int32 Mask, jeExtBox *Bounds ); 
-void			Select_SetFaceInfo( Level * pLevel, jeFaceInfo *pFaceInfo, int32 BlankFieldFlag );
-void			Select_SetLightInfo( Level * pLevel, LightInfo *pLightInfo, int32 BlankFieldFlag );
-void			Select_SetEntityField( Level * pLevel, jeSymbol *FieldSymbol, void *pData, int32 DataSize );
+jeBoolean		Select_Rectangle( Level * pLevel, jeExtBox *pSelBox, jeBoolean bSelEncompeses, int32_t Mask, jeExtBox *Bounds ); 
+void			Select_SetFaceInfo( Level * pLevel, jeFaceInfo *pFaceInfo, int32_t BlankFieldFlag );
+void			Select_SetLightInfo( Level * pLevel, LightInfo *pLightInfo, int32_t BlankFieldFlag );
+void			Select_SetEntityField( Level * pLevel, jeSymbol *FieldSymbol, void *pData, int32_t DataSize );
 void			Select_SetName( Level * pLevel, const char * Name ) ;
 jeBoolean		Select_VertsInRectangle( Level * pLevel, jeExtBox *pSelBox, jeBoolean bSelEncompeses, jeExtBox *Bounds ) ;
 SELECT_HANDLE	Select_ViewPointHandle( Ortho * pOrtho, Point * pViewPt, jeExtBox * pWorldBox ) ;
 const char	*   Select_GetFirstEntityType( Level * pLevel );
 jeBoolean		Select_IsEdge( SELECT_HANDLE SelectHandle );
-void			Select_GetBrushInfo( Level * pLevel, uint32 *Contents, int32 *pBlankFieldFlag );
-void			Select_SetBrushInfo( Level * pLevel, uint32 Contents, int32 FieldFlag );
+void			Select_GetBrushInfo( Level * pLevel, uint32_t *Contents, int32_t *pBlankFieldFlag );
+void			Select_SetBrushInfo( Level * pLevel, uint32_t Contents, int32_t FieldFlag );
 jeProperty_List * Select_BuildDescriptor( Level * pLevel );
 void			Select_SetProperty( int DataId, int DataType, jeProperty_Data * pData );
 
 //---------------------------------------------------
 // Added DJT
 //---------------------------------------------------
-jeBoolean       Select_All(Level * pLevel, int32 Mask, jeExtBox *Bounds);
-int32           Select_KindsSelected(Level * pLevel);
+jeBoolean       Select_All(Level * pLevel, int32_t Mask, jeExtBox *Bounds);
+int32_t           Select_KindsSelected(Level * pLevel);
 //---------------------------------------------------
 // End DJT
 //---------------------------------------------------

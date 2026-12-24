@@ -67,14 +67,14 @@ int NumObjectsPortalled = 0;
 
 struct jeVisObject
 {
-	uint32		VisFrame;	// you set these up
+	uint32_t		VisFrame;	// you set these up
 	jeFrustum	VisFrustum;
 	jeBoolean	VisHasFrustum;	// if ! HasFrustum, use the whole camera frustum
 	jeBoolean	InOneArea;
-	uint32		AreaUID;
+	uint32_t		AreaUID;
 
 	jeVisObjectList * MyOwner;
-	uint32		PrepFrame,FrustumCount;
+	uint32_t		PrepFrame,FrustumCount;
 	jeObject	Object;	
 	jeVisObject * VisList;	
 	HashNode	* MyHashNode;
@@ -88,7 +88,7 @@ struct jeVisObjectList
 	int NumObjects;
 	MemPool * VisObjectPool;
 
-	uint32		VisFrame;	// this stuff was set on this frame :
+	uint32_t		VisFrame;	// this stuff was set on this frame :
 	jeEngine *	Engine;
 	jeCamera *	Camera;
 	jeFrustum	CamFrustum;
@@ -165,7 +165,7 @@ jeVisObject * VO;
 	assert( Obj);
 	assert( jeVisObjectList_IsValid(List) );
 
-	if ( Hash_Get(List->ObjectHash,(uint32)Obj->Instance,NULL) )
+	if ( Hash_Get(List->ObjectHash,(uint32_t)Obj->Instance,NULL) )
 	{
 		jeErrorLog_AddString(-1,"VisObjectList_CreateObject : Object already in list !",NULL);
 		return NULL;
@@ -182,9 +182,9 @@ jeVisObject * VO;
 
 	assert( Hash_NumMembers(List->ObjectHash) == List->NumObjects );
 
-	VO->MyHashNode = Hash_Add(List->ObjectHash,(uint32)Obj->Instance,(uint32)VO);
+	VO->MyHashNode = Hash_Add(List->ObjectHash,(uint32_t)Obj->Instance,(uint32_t)VO);
 
-	assert( HashNode_Data(VO->MyHashNode) == (uint32)VO );
+	assert( HashNode_Data(VO->MyHashNode) == (uint32_t)VO );
 
 	List->NumObjects ++;
 
@@ -203,7 +203,7 @@ jeVisObject * VO;
 
 	assert( jeVisObjectList_IsValid(List) );
 
-	if ( ! Hash_Get(List->ObjectHash,(uint32)Obj->Instance,(uint32 *)&VO) )
+	if ( ! Hash_Get(List->ObjectHash,(uint32_t)Obj->Instance,(uint32_t *)&VO) )
 		return NULL;
 
 return VO;
@@ -214,7 +214,7 @@ void jeVisObjectList_DestroyObject(jeVisObjectList * List,jeVisObject *VO)
 	assert( VO );
 	assert( jeVisObjectList_IsValid(List) );
 
-	assert( HashNode_Data(VO->MyHashNode) == (uint32)VO );
+	assert( HashNode_Data(VO->MyHashNode) == (uint32_t)VO );
 	assert( Hash_NumMembers(List->ObjectHash) == List->NumObjects );
 	assert( List->NumObjects > 0 );
 
@@ -223,7 +223,7 @@ void jeVisObjectList_DestroyObject(jeVisObjectList * List,jeVisObject *VO)
 	jeVisObject * VO2;
 	HashNode * hn;
 
-		if ( ! (hn = Hash_Get(List->ObjectHash,(uint32)(VO->Object.Instance),(uint32 *)&VO2)) )
+		if ( ! (hn = Hash_Get(List->ObjectHash,(uint32_t)(VO->Object.Instance),(uint32_t *)&VO2)) )
 			assert("object not in hash!" == NULL);
 
 		assert(hn == VO->MyHashNode);
@@ -244,7 +244,7 @@ void jeVisObjectList_DestroyObject(jeVisObjectList * List,jeVisObject *VO)
 }
 
 void jeVisObjectList_RenderStart(jeVisObjectList * List, const jeEngine *Engine, 
-							const jeCamera *Camera, uint32 VisFrame)
+							const jeCamera *Camera, uint32_t VisFrame)
 {
 	assert( jeVisObjectList_IsValid(List) );
 
@@ -256,7 +256,7 @@ void jeVisObjectList_RenderStart(jeVisObjectList * List, const jeEngine *Engine,
 	List->VisFrame = VisFrame;
 }
 
-void jeVisObject_RenderInternal(const jeVisObjectList * List,const jeVisObject * VO,uint32 VisFrame)
+void jeVisObject_RenderInternal(const jeVisObjectList * List,const jeVisObject * VO,uint32_t VisFrame)
 {
 	assert(List->VisFrame == VisFrame);
 	if ( VisFrame == VO->VisFrame )
@@ -284,7 +284,7 @@ void jeVisObject_RenderInternal(const jeVisObjectList * List,const jeVisObject *
 	}
 }
 
-void jeVisObject_Render(jeVisObject *VO,const jeFrustum *Frustum,uint32 VisFrame)
+void jeVisObject_Render(jeVisObject *VO,const jeFrustum *Frustum,uint32_t VisFrame)
 {
 
 #ifdef DO_RENDER_IMMEDIATE
@@ -327,13 +327,13 @@ void jeVisObject_Render(jeVisObject *VO,const jeFrustum *Frustum,uint32 VisFrame
 	}
 }
 
-void jeVisObject_MarkVis(jeVisObject *VO,uint32 VisFrame)
+void jeVisObject_MarkVis(jeVisObject *VO,uint32_t VisFrame)
 {
 	VO->VisFrame = VisFrame;
 	VO->VisHasFrustum = JE_FALSE;
 }
 
-void jeVisObjectList_RenderAll(const jeVisObjectList * List,uint32 VisFrame)
+void jeVisObjectList_RenderAll(const jeVisObjectList * List,uint32_t VisFrame)
 {
 HashNode * hn;
 DEBUG(int ObjsWalked=0);
@@ -410,7 +410,7 @@ const jeObject *	jeVisObject_Object(const jeVisObject *VO)
 	return &(VO->Object);
 }
 
-void				jeVisObject_AddArea(jeVisObject *VO,uint32 AreaUID)
+void				jeVisObject_AddArea(jeVisObject *VO,uint32_t AreaUID)
 {
 	if ( AreaUID == 0 )
 	{

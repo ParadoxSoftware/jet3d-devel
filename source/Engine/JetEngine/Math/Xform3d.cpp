@@ -96,15 +96,15 @@ JETAPI void JETCC jeXForm3d_SetIdentity(jeXForm3d *M)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthonormal(M) == JE_TRUE );
 }
 	
-JETAPI void JETCC jeXForm3d_SetXRotation(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_SetXRotation(jeXForm3d *M,float RadianAngle)
 	// sets up a transform that rotates RadianAngle about X axis
 {
-	jeFloat Cos,Sin;
+	float Cos,Sin;
 	assert( M != NULL );
 	assert( RadianAngle * RadianAngle >= 0.0f );
 
-	Cos = (jeFloat)cos(RadianAngle);
-	Sin = (jeFloat)sin(RadianAngle);
+	Cos = (float)cos(RadianAngle);
+	Sin = (float)sin(RadianAngle);
 	M->BY =  Cos;
 	M->BZ = -Sin;
 	M->CY =  Sin;
@@ -117,15 +117,15 @@ JETAPI void JETCC jeXForm3d_SetXRotation(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthonormal(M) == JE_TRUE );
 }  
 	
-JETAPI void JETCC jeXForm3d_SetYRotation(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_SetYRotation(jeXForm3d *M,float RadianAngle)
 	// sets up a transform that rotates RadianAngle about Y axis
 {
-	jeFloat Cos,Sin;
+	float Cos,Sin;
 	assert( M != NULL );
 	assert( RadianAngle * RadianAngle >= 0.0f );
 
-	Cos = (jeFloat)cos(RadianAngle);
-	Sin = (jeFloat)sin(RadianAngle);
+	Cos = (float)cos(RadianAngle);
+	Sin = (float)sin(RadianAngle);
 	
 	M->AX =  Cos;
 	M->AZ =  Sin;
@@ -139,15 +139,15 @@ JETAPI void JETCC jeXForm3d_SetYRotation(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthonormal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_SetZRotation(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_SetZRotation(jeXForm3d *M,float RadianAngle)
 	// sets up a transform that rotates RadianAngle about Z axis
 {
-	jeFloat Cos,Sin;
+	float Cos,Sin;
 	assert( M != NULL );
 	assert( RadianAngle * RadianAngle >= 0.0f );
 
-	Cos = (jeFloat)cos(RadianAngle);
-	Sin = (jeFloat)sin(RadianAngle);
+	Cos = (float)cos(RadianAngle);
+	Sin = (float)sin(RadianAngle);
 	
 	M->AX =  Cos;
 	M->AY = -Sin;
@@ -161,7 +161,7 @@ JETAPI void JETCC jeXForm3d_SetZRotation(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthonormal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_SetTranslation(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z)
+JETAPI void JETCC jeXForm3d_SetTranslation(jeXForm3d *M,float x, float y, float z)
 	// sets up a transform that translates x,y,z
 {
 	assert( M != NULL );
@@ -180,7 +180,7 @@ JETAPI void JETCC jeXForm3d_SetTranslation(jeXForm3d *M,jeFloat x, jeFloat y, je
 	jeXForm3d_Assert ( jeXForm3d_IsOrthonormal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_SetScaling(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z)
+JETAPI void JETCC jeXForm3d_SetScaling(jeXForm3d *M,float x, float y, float z)
 	// sets up a transform that scales by x,y,z
 {
 	assert( M != NULL );
@@ -214,7 +214,7 @@ JETAPI void JETCC jeXForm3d_SetScaling(jeXForm3d *M,jeFloat x, jeFloat y, jeFloa
 	}
 }
 
-JETAPI void JETCC jeXForm3d_RotateX(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_RotateX(jeXForm3d *M,float RadianAngle)
 	// Rotates M by RadianAngle about X axis
 {
 	jeXForm3d R;
@@ -227,7 +227,7 @@ JETAPI void JETCC jeXForm3d_RotateX(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_RotateY(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_RotateY(jeXForm3d *M,float RadianAngle)
 	// Rotates M by RadianAngle about Y axis
 {
 	jeXForm3d R;
@@ -241,7 +241,7 @@ JETAPI void JETCC jeXForm3d_RotateY(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_RotateZ(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_RotateZ(jeXForm3d *M,float RadianAngle)
 	// Rotates M by RadianAngle about Z axis
 {
 	jeXForm3d R;
@@ -255,7 +255,7 @@ JETAPI void JETCC jeXForm3d_RotateZ(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_PostRotateX(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_PostRotateX(jeXForm3d *M,float RadianAngle)
 	// Rotates M by RadianAngle about X axis
 {
 	jeXForm3d R;
@@ -268,7 +268,7 @@ JETAPI void JETCC jeXForm3d_PostRotateX(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_PostRotateY(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_PostRotateY(jeXForm3d *M,float RadianAngle)
 	// Rotates M by RadianAngle about Y axis
 {
 	jeXForm3d R;
@@ -282,7 +282,7 @@ JETAPI void JETCC jeXForm3d_PostRotateY(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_PostRotateZ(jeXForm3d *M,jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_PostRotateZ(jeXForm3d *M,float RadianAngle)
 	// Rotates M by RadianAngle about Z axis
 {
 	jeXForm3d R;
@@ -296,7 +296,7 @@ JETAPI void JETCC jeXForm3d_PostRotateZ(jeXForm3d *M,jeFloat RadianAngle)
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_Translate(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z)
+JETAPI void JETCC jeXForm3d_Translate(jeXForm3d *M,float x, float y, float z)
 	// Translates M by x,y,z
 {
 	jeXForm3d T;
@@ -309,7 +309,7 @@ JETAPI void JETCC jeXForm3d_Translate(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat
 	jeXForm3d_Assert ( jeXForm3d_IsOrthogonal(M) == JE_TRUE );
 }
 
-JETAPI void JETCC jeXForm3d_Scale(jeXForm3d *M,jeFloat x, jeFloat y, jeFloat z)
+JETAPI void JETCC jeXForm3d_Scale(jeXForm3d *M,float x, float y, float z)
 	// Scales M by x,y,z
 {
 	jeXForm3d S;
@@ -401,10 +401,10 @@ JETAPI void JETCC jeXForm3d_Transform(
 }
 
 
-typedef void (JETCC *XFMVECARRAY)(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32 Count);
+typedef void (JETCC *XFMVECARRAY)(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32_t Count);
 static	XFMVECARRAY	XFormVecArray	=NULL;	//does this guarantee first time null?
 
-typedef void (JETCC *XFMARRAY)(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32 SourceStride, int32 DestStride, int32 Count);
+typedef void (JETCC *XFMARRAY)(const jeXForm3d *XForm, const jeVec3d *Source, jeVec3d *Dest, int32_t SourceStride, int32_t DestStride, int32_t Count);
 static	XFMARRAY	XFormArray	=NULL;	//does this guarantee first time null?
 
 /*JETAPI	jeBoolean	JETCC	jeXForm3d_UsingKatmai(void) 
@@ -435,7 +435,7 @@ static	XFMARRAY	XFormArray	=NULL;	//does this guarantee first time null?
 //	Calls the correct version (if no flags are set goes to x86)
 //========================================================================================
 // JETAPI void JETCC jeXForm3d_TransformVecArray(const jeXForm3d *XForm, 
-// 	const jeVec3d *Source, jeVec3d *Dest, int32 Count)
+// 	const jeVec3d *Source, jeVec3d *Dest, int32_t Count)
 // {
 
 // #if 0 // @@
@@ -473,10 +473,10 @@ static	XFMARRAY	XFormArray	=NULL;	//does this guarantee first time null?
 //========================================================================================
 //JETAPI void JETCC jeXForm3d_TransformArray(const jeXForm3d *XForm,
 //												   const jeVec3d *Source,
-//													   int32 SourceStride,
+//													   int32_t SourceStride,
 //												   jeVec3d *Dest,
-//													   int32 DestStride,
-//												   int32 Count)
+//													   int32_t DestStride,
+//												   int32_t Count)
 //{
 //	if(XFormArray)
 //	{
@@ -853,7 +853,7 @@ JETAPI void JETCC jeXForm3d_Copy(
 JETAPI void JETCC jeXForm3d_GetEulerAngles(const jeXForm3d *M, jeVec3d *Angles)
 	// order of angles z,y,x
 {
-	jeFloat AZ;
+	float AZ;
 	assert( M      != NULL );
 	assert( Angles != NULL );
 
@@ -869,16 +869,16 @@ JETAPI void JETCC jeXForm3d_GetEulerAngles(const jeXForm3d *M, jeVec3d *Angles)
 	if (AZ < -1.0f) 
 		AZ = -1.0f;
 
-	Angles->Y = -(jeFloat)asin(-AZ);
+	Angles->Y = -(float)asin(-AZ);
 
 	if ( cos(Angles->Y) != 0 )
 	{
-		Angles->X = -(jeFloat)atan2(M->BZ, M->CZ);
-		Angles->Z = -(jeFloat)atan2(M->AY, M->AX);
+		Angles->X = -(float)atan2(M->BZ, M->CZ);
+		Angles->Z = -(float)atan2(M->AY, M->AX);
 	}
 	else
 	{
-		Angles->X = -(jeFloat)atan2(M->BX, M->BY);
+		Angles->X = -(float)atan2(M->BX, M->BY);
 		Angles->Z = 0.0f;
 	}
 	assert( jeVec3d_IsValid(Angles)!=JE_FALSE);
@@ -910,7 +910,7 @@ JETAPI jeBoolean JETCC jeXForm3d_IsOrthonormal(const jeXForm3d *M)
 	// (if the rows and columns are all normalized (transform has no scaling or shearing)
 	// and is orthogonal (row1 cross row2 = row3 & col1 cross col2 = col3)
 {
-#define ORTHONORMAL_TOLERANCE ((jeFloat)(0.001f))
+#define ORTHONORMAL_TOLERANCE ((float)(0.001f))
 	jeVec3d Col1,Col2,Col3;
 	jeVec3d Col1CrossCol2;
 	jeBoolean IsOrthonormal;
@@ -1003,7 +1003,7 @@ JETAPI jeBoolean JETCC jeXForm3d_IsOrthogonal(const jeXForm3d *M)
 	// returns JE_TRUE if M is orthogonal
 	// (row1 cross row2 = row3 & col1 cross col2 = col3)
 {
-#define ORTHOGONAL_TOLERANCE ((jeFloat)(0.001f))
+#define ORTHOGONAL_TOLERANCE ((float)(0.001f))
 	jeVec3d Col1,Col2,Col3;
 	jeVec3d Col1CrossCol2;
 	jeBoolean IsOrthogonal;
@@ -1133,7 +1133,7 @@ JETAPI void JETCC jeXForm3d_LookAt (jeXForm3d* M, const jeVec3d *Target)
 
 }
 
-JETAPI void JETCC jeXForm3d_RotateAboutLeft (jeXForm3d* M, jeFloat RadianAngle)
+JETAPI void JETCC jeXForm3d_RotateAboutLeft (jeXForm3d* M, float RadianAngle)
 {
      jeVec3d Angles, Pos;
 

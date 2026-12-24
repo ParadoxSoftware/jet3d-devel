@@ -30,9 +30,9 @@ typedef struct PCache_PolyList				PCache_PolyList;
 //====================================================================================
 void PCache_BeginScene(void);
 void PCache_InitStaticsAndGlobals(void);
-jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32 NumVerts, uint32 Flags);
-jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags);
-jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32 NumVerts, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
+jeBoolean PCache_InsertGouraudPoly(jeTLVertex *Verts, int32_t NumVerts, uint32_t Flags);
+jeBoolean PCache_InsertWorldPoly(jeTLVertex *Verts, int32_t NumVerts, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags);
+jeBoolean PCache_InsertMiscPoly(jeTLVertex *Verts, int32_t NumVerts, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
 jeBoolean DRIVERCC PCache_BeginBatch(void);
 jeBoolean DRIVERCC PCache_EndBatch(void);
 jeBoolean PCache_FlushALLBatches(void);

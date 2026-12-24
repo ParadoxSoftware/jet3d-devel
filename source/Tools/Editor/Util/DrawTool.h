@@ -30,13 +30,13 @@
 
 typedef struct jwePen jwePen;
 
-jwePen  *	Pen_SelectColor( int32 hDC, int32 R, int32 G, int32 B );
-jwePen	*	Pen_SelectSelectedColor( int32 hDC ) ;
-jwePen	*	Pen_SelectSubtractBrushColor( int32 hDC ) ;
-jwePen	*	Pen_SelectAddBrushColor( int32 hDC ) ;
-jwePen	*	Pen_SelectSelectedFaceColor( int32 hDC ) ;
-void		Pen_Release( jwePen * pPen, int32 hDC );
-jeBoolean	Pen_Polyline( int32 hDC, Point * pPoints, int32 nPoints ) ;
+jwePen  *	Pen_SelectColor( int32_t hDC, int32_t R, int32_t G, int32_t B );
+jwePen	*	Pen_SelectSelectedColor( int32_t hDC ) ;
+jwePen	*	Pen_SelectSubtractBrushColor( int32_t hDC ) ;
+jwePen	*	Pen_SelectAddBrushColor( int32_t hDC ) ;
+jwePen	*	Pen_SelectSelectedFaceColor( int32_t hDC ) ;
+void		Pen_Release( jwePen * pPen, int32_t hDC );
+jeBoolean	Pen_Polyline( int32_t hDC, Point * pPoints, int32_t nPoints ) ;
 
 
 #ifdef __cplusplus

@@ -51,7 +51,7 @@ void arithFree(arithInfo * ari)
 }
 
 
-void arithEncodeInit(arithInfo * ari,uint8 *outBuf)
+void arithEncodeInit(arithInfo * ari,uint8_t *outBuf)
 {
 
 ari->code  = 0;
@@ -63,7 +63,7 @@ ari->outBuf = ari->outPtr = outBuf;
 
 }
 
-void arithEncodeReInit(arithInfo * ari,uint8 *outBuf)
+void arithEncodeReInit(arithInfo * ari,uint8_t *outBuf)
 {
 
 ari->code  = 0;
@@ -76,9 +76,9 @@ ari->outPtr = outBuf;
 
 }
 
-void ARITHCC arithEncode(arithInfo * ari,uint32 symlow,uint32 symhigh,uint32 symtot)
+void ARITHCC arithEncode(arithInfo * ari,uint32_t symlow,uint32_t symhigh,uint32_t symtot)
 {
-uint32 code,range;
+uint32_t code,range;
 
 code    = ari->code;
 range   = ari->range;
@@ -91,7 +91,7 @@ range   = ari->range;
 	***/
 
 #ifdef FAST_ENCODE
-	/*#*/ { uint32 r;
+	/*#*/ { uint32_t r;
 
 	r = range / symtot;
 
@@ -100,7 +100,7 @@ range   = ari->range;
 
 	/*#*/ }
 #else
-	/*#*/ { uint32 lowincr,r;
+	/*#*/ { uint32_t lowincr,r;
 
 	r = range / symtot;
 
@@ -113,7 +113,7 @@ range   = ari->range;
 #endif
 
 	while( range <= MinRange ) {
-		uint32 byte;
+		uint32_t byte;
 		byte = code >> SHIFT_BITS;
 	
 		if ( byte == 0xFF ) {
@@ -123,7 +123,7 @@ range   = ari->range;
 
 			ari->overflow_bytes++;
 		} else {
-			uint32 carry;
+			uint32_t carry;
 			carry = code>>CODE_BITS;	
 
 				/* carry == 1 or 0 : is the top bit on ?
@@ -137,8 +137,8 @@ range   = ari->range;
 			*(ari->outPtr)++ = (ari->queue) + carry;	// propagate the carry.
 			// send the queue
 			if ( ari->overflow_bytes ) {
-				*(ari->outPtr)++ = (uint8)(0xFF + carry);
-				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8)(0xFF + carry);
+				*(ari->outPtr)++ = (uint8_t)(0xFF + carry);
+				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8_t)(0xFF + carry);
 			}
 			ari->queue = byte;
 		}
@@ -152,7 +152,7 @@ ari->range = range;
 }
 
 
-uint32 arithEncodeDone(arithInfo * ari)
+uint32_t arithEncodeDone(arithInfo * ari)
 {
 
 	/*****
@@ -195,9 +195,9 @@ uint32 arithEncodeDone(arithInfo * ari)
 return ari->outPtr - ari->outBuf;
 }
 
-void arithDecodeInit(arithInfo * ari,uint8 *outBuf)
+void arithDecodeInit(arithInfo * ari,uint8_t *outBuf)
 {
-uint8 byte;
+uint8_t byte;
 
 	ari->outBuf = ari->outPtr = outBuf;
 
@@ -216,9 +216,9 @@ uint8 byte;
 	ari->range = 1 << EXTRA_BITS;
 }
 
-void arithDecodeReInit(arithInfo * ari,uint8 *outBuf)
+void arithDecodeReInit(arithInfo * ari,uint8_t *outBuf)
 {
-uint32 byte;
+uint32_t byte;
 
 	// ari->outBuf
 	ari->outPtr = outBuf + 1;
@@ -228,11 +228,11 @@ uint32 byte;
 }
 
 /** save a repeated divide computation between arithGet and arithDecode **/
-static uint32 dec_range_over_symtot;
+static uint32_t dec_range_over_symtot;
 
-uint32 ARITHCC arithGet(arithInfo * ari,uint32 symtot)
+uint32_t ARITHCC arithGet(arithInfo * ari,uint32_t symtot)
 {
-uint32 ret,range,code;
+uint32_t ret,range,code;
 
 	range = ari->range;
 	code = ari->code;
@@ -261,7 +261,7 @@ ari->code  = code;
 return ret;
 }
 
-void ARITHCC arithDecode(arithInfo * ari,uint32 symlow,uint32 symhigh,uint32 symtot)
+void ARITHCC arithDecode(arithInfo * ari,uint32_t symlow,uint32_t symhigh,uint32_t symtot)
 {
 
 #ifdef FAST_ENCODE
@@ -271,7 +271,7 @@ void ARITHCC arithDecode(arithInfo * ari,uint32 symlow,uint32 symhigh,uint32 sym
 
 #else
 
-uint32 lowincr;
+uint32_t lowincr;
 
 	lowincr = dec_range_over_symtot * symlow;
 	ari->code -= lowincr;
@@ -286,28 +286,28 @@ void arithDecodeDone(arithInfo * ari)
 {
 }
 
-uint32 arithTellEncPos(arithInfo * ari)
+uint32_t arithTellEncPos(arithInfo * ari)
 {
-uint32 ret;
+uint32_t ret;
 
 	ret = ari->outPtr - ari->outBuf;
 	ret += 1 + ari->overflow_bytes;	// # of bytes in the queue
 	ret += 2;	// flush bytes
 return ret;
 }
-uint32 arithTellDecPos(arithInfo * ari)
+uint32_t arithTellDecPos(arithInfo * ari)
 {
-uint32 ret;
+uint32_t ret;
 	ret = ari->outPtr - ari->outBuf;
 	ret -= CODE_BYTES;
 	ret += 2;
 return ret;
 }
 
-uint32 arithEncodeFlush(arithInfo * ari)
+uint32_t arithEncodeFlush(arithInfo * ari)
 {
-uint32 ret;
-uint8 *saveBuf;
+uint32_t ret;
+uint8_t *saveBuf;
 ret = arithEncodeDone(ari);
 saveBuf = ari->outBuf;
 arithEncodeInit(ari,saveBuf+ret);
@@ -315,9 +315,9 @@ ari->outBuf = saveBuf;
 return ret;
 }
 
-void arithDecodeRestart(arithInfo * ari,uint32 pos)
+void arithDecodeRestart(arithInfo * ari,uint32_t pos)
 {
-uint8 *saveBuf;
+uint8_t *saveBuf;
 arithDecodeDone(ari);
 saveBuf = ari->outBuf;
 arithDecodeInit(ari,saveBuf+pos);
@@ -325,17 +325,17 @@ ari->outBuf = saveBuf;
 }
 
 
-void  arithEncByteRaw(arithInfo * ari,uint32 byte)
+void  arithEncByteRaw(arithInfo * ari,uint32_t byte)
 {
 	assert(byte >= 0 && byte < 256);
 	arithEncode(ari,byte,byte+1,256);
 }
 
-uint32 arithDecByteRaw(arithInfo * ari)
+uint32_t arithDecByteRaw(arithInfo * ari)
 {
-uint32 got;
-uint32 range,code;
-//uint32 dec_range_over_symtot;
+uint32_t got;
+uint32_t range,code;
+//uint32_t dec_range_over_symtot;
 
 	range = ari->range;
 	code = ari->code;
@@ -359,7 +359,7 @@ uint32 range,code;
 #else
 
 {
-uint32 lowincr;
+uint32_t lowincr;
 
 	lowincr = dec_range_over_symtot * got;
 	code -= lowincr;
@@ -375,14 +375,14 @@ ari->code  = code;
 return got;
 }
 
-void arithEncBit(arithInfo * ari,uint32 mid,uint32 tot,jeBoolean bit)
+void arithEncBit(arithInfo * ari,uint32_t mid,uint32_t tot,jeBoolean bit)
 {
-uint32 code,range;
+uint32_t code,range;
 
 code    = ari->code;
 range   = ari->range;
 
-	/*#*/ { uint32 r;
+	/*#*/ { uint32_t r;
 
 	r = (range / tot) * mid;
 
@@ -397,20 +397,20 @@ range   = ari->range;
 /** the same flush as normal Encode **/
 
 	while( range <= MinRange ) {
-		uint32 byte;
+		uint32_t byte;
 		byte = code >> SHIFT_BITS;
 	
 		if ( byte == 0xFF ) {
 			ari->overflow_bytes++;
 		} else {
-			uint32 carry;
+			uint32_t carry;
 			carry = code>>CODE_BITS;	
 			*(ari->outPtr)++ = (ari->queue) + carry;
 			ari->queue = byte;
 
 			if ( ari->overflow_bytes ) {
-				*(ari->outPtr)++ = (uint8)(0xFF + carry);
-				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8)(0xFF + carry);
+				*(ari->outPtr)++ = (uint8_t)(0xFF + carry);
+				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8_t)(0xFF + carry);
 			}
 		}
 
@@ -422,10 +422,10 @@ ari->code  = code;
 ari->range = range;
 }
 
-jeBoolean arithDecBit(arithInfo * ari,uint32 mid,uint32 tot)
+jeBoolean arithDecBit(arithInfo * ari,uint32_t mid,uint32_t tot)
 {
 jeBoolean bit;
-uint32 range,code,r;
+uint32_t range,code,r;
 
 	range = ari->range;
 	code = ari->code;
@@ -467,15 +467,15 @@ return bit;
 #define BITMODEL_TOTMAX 5000
 #define BITMODEL_INC	30
 
-void arithModelEncBit(arithInfo * ari,uint32 *p0,uint32 *pt,jeBoolean bit)
+void arithModelEncBit(arithInfo * ari,uint32_t *p0,uint32_t *pt,jeBoolean bit)
 {
-uint32 code,range;
+uint32_t code,range;
 
 code    = ari->code;
 range   = ari->range;
 
 	do {
-	uint32 r;
+	uint32_t r;
 
 		r = (range / (*pt)) * (*p0);
 
@@ -497,20 +497,20 @@ range   = ari->range;
 /** the same flush as normal Encode **/
 
 	while( range <= MinRange ) {
-		uint32 byte;
+		uint32_t byte;
 		byte = code >> SHIFT_BITS;
 	
 		if ( byte == 0xFF ) {
 			ari->overflow_bytes++;
 		} else {
-			uint32 carry;
+			uint32_t carry;
 			carry = code>>CODE_BITS;	
 			*(ari->outPtr)++ = (ari->queue) + carry;
 			ari->queue = byte;
 
 			if ( ari->overflow_bytes ) {
-				*(ari->outPtr)++ = (uint8)(0xFF + carry);
-				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8)(0xFF + carry);
+				*(ari->outPtr)++ = (uint8_t)(0xFF + carry);
+				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8_t)(0xFF + carry);
 			}
 		}
 
@@ -522,10 +522,10 @@ ari->code  = code;
 ari->range = range;
 }
 
-jeBoolean arithModelDecBit(arithInfo * ari,uint32 *p0,uint32 *pt)
+jeBoolean arithModelDecBit(arithInfo * ari,uint32_t *p0,uint32_t *pt)
 {
 jeBoolean bit;
-uint32 range,code,r;
+uint32_t range,code,r;
 
 	range = ari->range;
 	code = ari->code;
@@ -563,7 +563,7 @@ return bit;
 
 void ARITHCC arithEncBitRaw(arithInfo * ari,jeBoolean bit)
 {
-uint32 code,range;
+uint32_t code,range;
 
 code    = ari->code;
 range   = ari->range;
@@ -576,20 +576,20 @@ range   = ari->range;
 	}
 
 	while( range <= MinRange ) {
-		uint32 byte;
+		uint32_t byte;
 		byte = code >> SHIFT_BITS;
 	
 		if ( byte == 0xFF ) {
 			ari->overflow_bytes++;
 		} else {
-			uint32 carry;
+			uint32_t carry;
 			carry = code>>CODE_BITS;	
 			*(ari->outPtr)++ = (ari->queue) + carry;
 			ari->queue = byte;
 
 			if ( ari->overflow_bytes ) {
-				*(ari->outPtr)++ = (uint8)(0xFF + carry);
-				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8)(0xFF + carry);
+				*(ari->outPtr)++ = (uint8_t)(0xFF + carry);
+				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8_t)(0xFF + carry);
 			}
 		}
 
@@ -604,7 +604,7 @@ ari->range = range;
 jeBoolean ARITHCC arithDecBitRaw(arithInfo * ari)
 {
 jeBoolean bit;
-uint32 range,code,r;
+uint32_t range,code,r;
 
 	range = ari->range;
 	code = ari->code;

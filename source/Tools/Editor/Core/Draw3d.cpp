@@ -39,7 +39,7 @@ static jeBoolean Draw3d_BrushDragDraw( Object * pObject, void * lParam )
 	BrushDragInfo	*	pbdi = (BrushDragInfo*)lParam ;
 	Brush			*	pBrush ;
 	OBJECT_KIND			Kind ;
-//	static uint32		UID;
+//	static uint32_t		UID;
 #pragma message ("What does this UID do?")
 
 	assert( pObject != NULL ) ;

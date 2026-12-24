@@ -45,18 +45,18 @@ Ortho *			Ortho_Create( void ) ;
 void			Ortho_Destroy( Ortho ** ppOrtho ) ;
 
 // ACCESSORS
-jeFloat			Ortho_GetGridDistance( const Ortho * pOrtho ) ;
+float			Ortho_GetGridDistance( const Ortho * pOrtho ) ;
 long			Ortho_GetHeight( const Ortho * pOrtho ) ;
 ORTHO_AXIS		Ortho_GetHorizontalAxis( const Ortho * pOrtho ) ;
 const char *	Ortho_GetName( const Ortho * pOrtho ) ;
 ORTHO_AXIS		Ortho_GetOrthogonalAxis( const Ortho * pOrtho ) ;
-jeFloat			Ortho_GetRotationFromView(const Ortho * pOrtho, Point *pMousePt, Point *pAnchor, Point * pSelCenter ) ;
+float			Ortho_GetRotationFromView(const Ortho * pOrtho, Point *pMousePt, Point *pAnchor, Point * pSelCenter ) ;
 ORTHO_AXIS		Ortho_GetVerticalAxis( const Ortho * pOrtho ) ;
 Ortho_ViewType	Ortho_GetViewType( const Ortho * pOrtho ) ;
-int32			Ortho_GetViewSelectThreshold( Ortho * pOrtho ) ;
+int32_t			Ortho_GetViewSelectThreshold( Ortho * pOrtho ) ;
 long			Ortho_GetWidth( const Ortho * pOrtho ) ;
-jeFloat			Ortho_GetWorldHandleSelectThreshold( const Ortho * pOrtho ) ;
-jeFloat			Ortho_GetWorldSelectThreshold( const Ortho * pOrtho ) ;
+float			Ortho_GetWorldHandleSelectThreshold( const Ortho * pOrtho ) ;
+float			Ortho_GetWorldSelectThreshold( const Ortho * pOrtho ) ;
 
 // IS
 jeBoolean		Ortho_IsViewPointInWorldBox( const Ortho * pOrtho, const int x, const int y, const jeExtBox * pWorldBox ) ;
@@ -66,14 +66,14 @@ void			Ortho_MoveCamera( Ortho * pOrtho, const jeVec3d * pDelta ) ;
 void			Ortho_ResetSettings( Ortho * pOrtho, long vx, long vy ) ;
 void			Ortho_ResizeView( Ortho * pOrtho, long vx, long vy ) ;
 void			Ortho_SetAngles( Ortho * pOrtho, const jeVec3d * pAngles ) ;
-void			Ortho_SetAnglesRPY( Ortho * pOrtho, jeFloat roll, jeFloat pitch, jeFloat yaw ) ;
+void			Ortho_SetAnglesRPY( Ortho * pOrtho, float roll, float pitch, float yaw ) ;
 void			Ortho_SetBoxOrthogonalToMax( const Ortho * pOrtho, jeExtBox * pBox ) ;
 void			Ortho_SetCameraPos( Ortho * pOrtho, const jeVec3d * pPos ) ;
 void			Ortho_SetSelectThreshold( Ortho * pOrtho, const int nPixels ) ;
 void			Ortho_SetViewType( Ortho * pOrtho, const Ortho_ViewType vt ) ;
-void			Ortho_SetZoom( Ortho * pOrtho, const jeFloat zf ) ;
+void			Ortho_SetZoom( Ortho * pOrtho, const float zf ) ;
 void			Ortho_UpdateWorldBounds( Ortho * pOrtho ) ;
-void			Ortho_ZoomChange( Ortho * pOrtho, const jeFloat fFactor ) ;
+void			Ortho_ZoomChange( Ortho * pOrtho, const float fFactor ) ;
 
 
 // COORDINATES AND TRANSLATION

@@ -566,7 +566,7 @@ static	jeBoolean	JETCC FSDos_Close(void *Handle)
 								  MemoryContext.DataLength,
 								  &BytesWritten,
 								  NULL);
-						if	(BytesWritten == (uint32)MemoryContext.DataLength)
+						if	(BytesWritten == (uint32_t)MemoryContext.DataLength)
 						{
 							WriteFile(File->FileHandle, CopyBuff, FileSize, &BytesWritten, NULL);
 							if	(BytesWritten == FileSize)
@@ -730,7 +730,7 @@ static	jeBoolean	JETCC FSDos_BytesAvailable(void *Handle, long *Count)
 	return JE_TRUE;
 }
 
-static	jeBoolean	JETCC FSDos_Read(void *Handle, void *Buff, uint32 Count)
+static	jeBoolean	JETCC FSDos_Read(void *Handle, void *Buff, uint32_t Count)
 {
 	DosFile *	File;
 	DWORD		BytesRead;
@@ -876,7 +876,7 @@ static	jeBoolean	JETCC FSDos_Size(const void *Handle, long *Size)
 	assert(File->FileHandle != INVALID_HANDLE_VALUE);
 
 	*Size = GetFileSize(File->FileHandle, NULL);
-	if	(*Size == (uint32)0xffffffff)
+	if	(*Size == (uint32_t)0xffffffff)
 		return JE_FALSE;
 
 	*Size -= File->TrueFileBase; 

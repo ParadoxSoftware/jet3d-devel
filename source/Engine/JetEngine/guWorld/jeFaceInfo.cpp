@@ -105,7 +105,7 @@ JETAPI jeBoolean JETCC jeFaceInfo_NeedsLightmap(const jeFaceInfo *pFaceInfo)
 //=======================================================================================
 //	jeFaceInfo_ArrayCreate
 //=======================================================================================
-JETAPI jeFaceInfo_Array * JETCC jeFaceInfo_ArrayCreate(int32 StartFaces)
+JETAPI jeFaceInfo_Array * JETCC jeFaceInfo_ArrayCreate(int32_t StartFaces)
 {
 	return (jeFaceInfo_Array*)jeGArray_Create(StartFaces, sizeof(jeFaceInfo));
 }
@@ -180,7 +180,7 @@ JETAPI jeFaceInfo_ArrayIndex JETCC jeFaceInfo_ArrayShareFaceInfo(jeFaceInfo_Arra
 {
 	jeFaceInfo			*pFaceInfo;
 	jeGArray_RefType	*pRef;
-	int32				i;
+	int32_t				i;
 
 	pFaceInfo = (jeFaceInfo*)jeGArray_GetElements((jeGArray*)Array);
 	pRef = jeGArray_GetRefCounts((jeGArray*)Array);

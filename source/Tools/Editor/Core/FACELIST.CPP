@@ -74,7 +74,7 @@ jeBrush_Face* FaceList_GetNextFace( FaceList * pList, FaceIterator * pMI )
 	return pFace ;
 }// FaceList_GetNextID
 
-int32 FaceList_GetNumFace( FaceList * pList )
+int32_t FaceList_GetNumFace( FaceList * pList )
 {
 	return( List_GetNumItems( pList ) );
 }// FaceList_GetNumFace

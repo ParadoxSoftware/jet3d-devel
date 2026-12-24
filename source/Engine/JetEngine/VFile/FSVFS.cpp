@@ -554,7 +554,7 @@ static	jeBoolean	JETCC FSVFS_Close(void *Handle)
 	return Result;
 }
 
-static	uint32			ClampOperationSize(const VFSFile *File, int Size)
+static	uint32_t			ClampOperationSize(const VFSFile *File, int Size)
 {
 	assert(!File->Directory);
 	assert(File->CurrentRelPos >= 0);
@@ -673,14 +673,14 @@ static	jeBoolean	JETCC FSVFS_BytesAvailable(void *Handle, long *Count)
 
 jeVFile * Hack_VFS_File = NULL;
 
-static	jeBoolean	JETCC FSVFS_Read(void *Handle, void *Buff, uint32 Count)
+static	jeBoolean	JETCC FSVFS_Read(void *Handle, void *Buff, uint32_t Count)
 {
 	VFSFile *	File;
 	jeBoolean	Res;
 	long		CurPos;
 #ifndef	NDEBUG
 	int			CurRelPos;
-	uint32 A,B;
+	uint32_t A,B;
 #endif
 
 	assert(Buff);
@@ -757,7 +757,7 @@ static	jeBoolean	JETCC FSVFS_Read(void *Handle, void *Buff, uint32 Count)
 	assert( B == (A + Count) );
 
 	UpdateFilePos(File);
-	assert(File->CurrentRelPos - CurRelPos == (int32)Count);
+	assert(File->CurrentRelPos - CurRelPos == (int32_t)Count);
 
 	jeVFile_Seek(File->RWOps,CurPos,JE_VFILE_SEEKSET);
 

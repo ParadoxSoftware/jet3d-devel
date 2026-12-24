@@ -117,7 +117,7 @@ jeBitmap_Palette * createPalette(const jeBitmap_Info * Info,const void * Bits)
 		case JE_PIXELFORMAT_8BIT_GRAY :
 		{
 		jeBitmap_Palette * Pal;
-		uint8 GrayPal[256];
+		uint8_t GrayPal[256];
 		int i;
 			Pal = jeBitmap_Palette_Create(JE_PIXELFORMAT_8BIT_GRAY,256);
 			if ( ! Pal ) return NULL;
@@ -152,7 +152,7 @@ jeBitmap_Palette * Pal;
 
 	if ( Pal && Optimize )
 	{
-	uint8 paldata[768];
+	uint8_t paldata[768];
 
 		if ( ! jeBitmap_Palette_GetData(Pal,paldata,JE_PIXELFORMAT_24BIT_RGB,256) )
 			assert(0);
@@ -179,7 +179,7 @@ struct octNode
 	int R,G,B;
 
 	// for the pruner:
-	uint32 cutCost;	// this could overflow in the upper root nodes
+	uint32_t cutCost;	// this could overflow in the upper root nodes
 	octNode *prev,*next; // sorted linked list of leaves
 };
 
@@ -197,10 +197,10 @@ static void gatherLeaves(octNode *node,octNode *** leavesPtrPtr,int minCount);
 static void gatherLeavesCutting(octNode *node,octNode *** leavesPtrPtr);
 static int leafCompareCount(const void *a,const void *b);
 static int leafCompareCost(const void *a,const void *b);
-int findClosest(int R,int G,int B,uint8 *palette,int palEntries,int *foundPalPtr);
+int findClosest(int R,int G,int B,uint8_t *palette,int palEntries,int *foundPalPtr);
 void computeOctRGBs(octNode *node);
 void computeCutCosts(octNode *node);
-void readLeavesToPal(octNode **leaves,int gotLeaves,uint8 *palette,int palEntries);
+void readLeavesToPal(octNode **leaves,int gotLeaves,uint8_t *palette,int palEntries);
 void insertRadix(octNode * radix,octNode *leaf);
 
 /*}{*************************************************/
@@ -238,7 +238,7 @@ jeBitmap_Palette * createPaletteFast(const jeBitmap_Info * Info,const void * Bit
 octNode * root;
 int nLeaves,minCount,gotLeaves;
 octNode ** leaves,**leavesPtr;
-uint8 palette[768];
+uint8_t palette[768];
 int palEntries = 256;
 jeBitmap_Palette * Pal;
 
@@ -263,7 +263,7 @@ jeBitmap_Palette * Pal;
 	{
 		leavesPtr = leaves;
 		gatherLeaves(root,&leavesPtr,minCount);
-		gotLeaves = ((uint32)leavesPtr - (uint32)leaves)/sizeof(octNode *);
+		gotLeaves = ((uint32_t)leavesPtr - (uint32_t)leaves)/sizeof(octNode *);
 	}
 
 	// sort the leaves by count
@@ -305,7 +305,7 @@ int nLeaves,i,gotLeaves,radixN;
 octNode ** leaves,**leavesPtr;
 octNode *leaf,*node;
 octNode *radix;
-uint8 palette[768],*palPtr;
+uint8_t palette[768],*palPtr;
 int palEntries = 256;
 jeBitmap_Palette * Pal;
 jeBoolean DoYUV;
@@ -348,7 +348,7 @@ jeBoolean DoYUV;
 
 	leavesPtr = leaves;
 	gatherLeavesCutting(root,&leavesPtr);
-	gotLeaves = ((uint32)leavesPtr - (uint32)leaves)/sizeof(octNode *);
+	gotLeaves = ((uint32_t)leavesPtr - (uint32_t)leaves)/sizeof(octNode *);
 
 	// if gotLeaves < palEntries, just exit asap
 	if ( gotLeaves < palEntries )
@@ -462,7 +462,7 @@ octNode *insertAt;
 	insertAt->next->prev = insertAt;
 }
 
-int findClosest(int R,int G,int B,uint8 *palette,int palEntries,int *foundPalPtr)
+int findClosest(int R,int G,int B,uint8_t *palette,int palEntries,int *foundPalPtr)
 {
 int i,d,bestD,bestP;
 	bestD = 99999999; bestP = -1;
@@ -627,10 +627,10 @@ void computeOctRGBs(octNode *node)
 	}
 }
 
-void readLeavesToPal(octNode **leaves,int gotLeaves,uint8 *palette,int palEntries)
+void readLeavesToPal(octNode **leaves,int gotLeaves,uint8_t *palette,int palEntries)
 {
 octNode **leavesPtr;
-uint8 *palPtr;
+uint8_t *palPtr;
 int R,G,B;
 int i,palGot;
 int distance,minDistance;
@@ -696,8 +696,8 @@ jePixelFormat_Decomposer Decompose;
 				return JE_FALSE;
 			case 1:
 			{
-			const uint8 *ptr;
-				ptr = (uint8*)Bits;
+			const uint8_t *ptr;
+				ptr = (uint8_t*)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -712,9 +712,9 @@ jePixelFormat_Decomposer Decompose;
 			}
 			case 2:
 			{
-			const uint16 *ptr;
-			uint32 R,G,B,A;
-				ptr = (uint16 *)Bits;
+			const uint16_t *ptr;
+			uint32_t R,G,B,A;
+				ptr = (uint16_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -730,10 +730,10 @@ jePixelFormat_Decomposer Decompose;
 
 			case 3:
 			{
-			const uint8 *ptr;
-			uint32 R,G,B,A,Pixel;
+			const uint8_t *ptr;
+			uint32_t R,G,B,A,Pixel;
 
-				ptr = (uint8*)Bits;
+				ptr = (uint8_t*)Bits;
 				xtra *= 3;
 
 				switch(Format)
@@ -784,9 +784,9 @@ jePixelFormat_Decomposer Decompose;
 
 			case 4:
 			{
-			const uint32 *ptr;
-			uint32 R,G,B,A;
-				ptr = (uint32 *)Bits;
+			const uint32_t *ptr;
+			uint32_t R,G,B,A;
+				ptr = (uint32_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -810,8 +810,8 @@ jePixelFormat_Decomposer Decompose;
 				return JE_FALSE;
 			case 1:
 			{
-			const uint8 *ptr;
-				ptr = (uint8*)Bits;
+			const uint8_t *ptr;
+				ptr = (uint8_t*)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -825,9 +825,9 @@ jePixelFormat_Decomposer Decompose;
 			}
 			case 2:
 			{
-			const uint16 *ptr;
-			uint32 R,G,B,A;
-				ptr = (uint16 *)Bits;
+			const uint16_t *ptr;
+			uint32_t R,G,B,A;
+				ptr = (uint16_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -842,10 +842,10 @@ jePixelFormat_Decomposer Decompose;
 
 			case 3:
 			{
-			const uint8 *ptr;
-			uint32 R,G,B,A,Pixel;
+			const uint8_t *ptr;
+			uint32_t R,G,B,A,Pixel;
 
-				ptr = (uint8*)Bits;
+				ptr = (uint8_t*)Bits;
 				xtra *= 3;
 
 				switch(Format)
@@ -894,9 +894,9 @@ jePixelFormat_Decomposer Decompose;
 
 			case 4:
 			{
-			const uint32 *ptr;
-			uint32 R,G,B,A;
-				ptr = (uint32 *)Bits;
+			const uint32_t *ptr;
+			uint32_t R,G,B,A;
+				ptr = (uint32_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)

@@ -42,27 +42,27 @@
 
 long MaxIn(long *Array,long Len); /* find max utility */
 
-jeBoolean HuffArray(uint8 *RawArray,uint32 RawLen,
-		 uint8 *HuffArray,uint32 * HuffArrayLenPtr,int Type);
+jeBoolean HuffArray(uint8_t *RawArray,uint32_t RawLen,
+		 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,int Type);
 
-jeBoolean O0HuffArray(uint8 *RawArray,uint32 RawLen,
-		 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag);
+jeBoolean O0HuffArray(uint8_t *RawArray,uint32_t RawLen,
+		 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag);
 
-jeBoolean O0HuffArrayNoBlock(uint8 *RawArray,uint32 RawLen,
-							 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag);
+jeBoolean O0HuffArrayNoBlock(uint8_t *RawArray,uint32_t RawLen,
+							 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag);
 
-jeBoolean O0HuffArrayBII_RT(uint8 *rawArray,uint32 rawLen,struct LBitIOInfo * BII,jeBoolean cFlag);
-jeBoolean O0HuffArrayBII(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
-jeBoolean O0HuffArrayBII_block(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
-jeBoolean O0HuffArrayBII_noblock(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
+jeBoolean O0HuffArrayBII_RT(uint8_t *rawArray,uint32_t rawLen,struct LBitIOInfo * BII,jeBoolean cFlag);
+jeBoolean O0HuffArrayBII(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
+jeBoolean O0HuffArrayBII_block(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
+jeBoolean O0HuffArrayBII_noblock(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
 
-jeBoolean O1HuffArray(uint8 *RawArray,uint32 RawLen,
-							 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag);
+jeBoolean O1HuffArray(uint8_t *RawArray,uint32_t RawLen,
+							 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag);
 
 /*********************** choose order 0 or 1 or raw ***********/
 
-jeBoolean HuffArray(uint8 *RawArray,uint32 RawLen,
-		 uint8 *HuffArray,uint32 * HuffArrayLenPtr,int Type)
+jeBoolean HuffArray(uint8_t *RawArray,uint32_t RawLen,
+		 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,int Type)
 {
 char * HuffExitMess = 0;
 
@@ -70,8 +70,8 @@ if ( RawLen == 0 ) return JE_TRUE;
 
 if ( Type == HUFFA_TYPE_BEST )
 	{
-	uint8 *TypePtr;
-	uint32 BestLen,CurLen;
+	uint8_t *TypePtr;
+	uint32_t BestLen,CurLen;
 
 	TypePtr = HuffArray++;
 
@@ -164,8 +164,8 @@ else
 
 #define HUFF_MINLEN 8
 
-jeBoolean O0HuffArray(uint8 *RawArray,uint32 RawLen,
-							 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag)
+jeBoolean O0HuffArray(uint8_t *RawArray,uint32_t RawLen,
+							 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag)
 {
 struct LBitIOInfo * BII;
 jeBoolean ret;
@@ -193,8 +193,8 @@ LBitIO_CleanUp(BII);
 return(ret);
 }
 
-jeBoolean O0HuffArrayNoBlock(uint8 *RawArray,uint32 RawLen,
-							 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag)
+jeBoolean O0HuffArrayNoBlock(uint8_t *RawArray,uint32_t RawLen,
+							 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag)
 {
 struct LBitIOInfo * BII;
 jeBoolean ret;
@@ -224,13 +224,13 @@ return(ret);
 
 /** kind of a cheezy way to do the _RT **/
 
-jeBoolean O0HuffArrayBII_RT(uint8 *rawArray,uint32 rawLen,struct LBitIOInfo * BII,jeBoolean cFlag)
+jeBoolean O0HuffArrayBII_RT(uint8_t *rawArray,uint32_t rawLen,struct LBitIOInfo * BII,jeBoolean cFlag)
 {
-uint8 *runArray;
-uint32 runLen;
+uint8_t *runArray;
+uint32_t runLen;
 jeBoolean ret;
 
-	if ( (runArray = (uint8*)JE_RAM_ALLOCATE(rawLen + (rawLen>>3) + 1024)) == NULL )
+	if ( (runArray = (uint8_t*)JE_RAM_ALLOCATE(rawLen + (rawLen>>3) + 1024)) == NULL )
 		return JE_FALSE;
 
 	if ( cFlag ) {
@@ -263,7 +263,7 @@ return ret;
 #define DOBLOCK_MINLEN 1024
 #define DOBLOCK_DIVISOR 4
 
-jeBoolean O0HuffArrayBII(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag)
+jeBoolean O0HuffArrayBII(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag)
 {
 
 if ( RawLen == 0 ) return JE_TRUE;
@@ -307,7 +307,7 @@ return(0);
 /** this is the core routine of it all, the only one that
 		actually does huffman: **/
 
-jeBoolean O0HuffArrayBII_noblock(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag)
+jeBoolean O0HuffArrayBII_noblock(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag)
 {
 struct Huff2Info * HI = NULL;
 long * CharCounts = NULL;
@@ -411,19 +411,19 @@ else
   }
 }
 
-jeBoolean O0HuffArrayBII_block(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag)
+jeBoolean O0HuffArrayBII_block(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag)
 {
 long * CharCounts = NULL;
 char * HuffExitMess = NULL;
-uint8 * BlockArray = NULL;
-uint8 * LitArray = NULL;
-uint32 BlockLen,NumLits;
-uint8 MPS0,MPS1,MPS2;
+uint8_t * BlockArray = NULL;
+uint8_t * LitArray = NULL;
+uint32_t BlockLen,NumLits;
+uint8_t MPS0,MPS1,MPS2;
 
 if ( RawLen == 0 ) return JE_TRUE;
 
 BlockLen = ((RawLen-1)/4) + 1;
-if ( (BlockArray = (uint8*)JE_RAM_ALLOCATE(BlockLen)) == NULL )
+if ( (BlockArray = (uint8_t*)JE_RAM_ALLOCATE(BlockLen)) == NULL )
 	CleanUp("block jeRam_Allocate failed");
 
 if ( ! CompressFlag )
@@ -450,7 +450,7 @@ if ( ! CompressFlag )
 
 	if ( NumLits > 0 )
 		{
-		if ( (LitArray = (uint8*)JE_RAM_ALLOCATE(NumLits)) == NULL )
+		if ( (LitArray = (uint8_t*)JE_RAM_ALLOCATE(NumLits)) == NULL )
 			CleanUp("lits jeRam_Allocate failed");
 
 		if (! O0HuffArrayBII_noblock(LitArray,NumLits,BII,0) )
@@ -484,7 +484,7 @@ else //Encode
 	{
 	long bi,bcnt,v,li,ri,c;
 
-	if ( (LitArray = (uint8*)JE_RAM_ALLOCATE(RawLen)) == NULL )
+	if ( (LitArray = (uint8_t*)JE_RAM_ALLOCATE(RawLen)) == NULL )
 		CleanUp("jeRam_Allocate failed");
 
 	if ( (CharCounts = (long *)JE_RAM_ALLOCATE_CLEAR(256*sizeof(long))) == NULL )
@@ -554,7 +554,7 @@ else
 
 #define BASEC ' '
 
-void o1len_write(struct LBitIOInfo * BII,uint32 len)
+void o1len_write(struct LBitIOInfo * BII,uint32_t len)
 {
 if ( len == 0 )
 	{
@@ -562,7 +562,7 @@ if ( len == 0 )
 	}
 else
 	{
-	uint32 nbits,mask;
+	uint32_t nbits,mask;
 
 	LBitIO_WriteBit(BII,1);
 	len--;
@@ -582,10 +582,10 @@ else
 return;
 }
 
-uint32 o1len_read(struct LBitIOInfo *BII)
+uint32_t o1len_read(struct LBitIOInfo *BII)
 {
-uint32 readval;
-uint32 len;
+uint32_t readval;
+uint32_t len;
 
 LBitIO_ReadBit(BII,readval);
 if ( readval == 0 )
@@ -594,7 +594,7 @@ if ( readval == 0 )
 	}
 else
 	{
-	uint32 nbits,mask;
+	uint32_t nbits,mask;
 
 	len = 1;
 
@@ -613,38 +613,38 @@ else
 
 }
 
-jeBoolean O1HuffArray(uint8 *RawArray,uint32 RawLen,
-							 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag)
+jeBoolean O1HuffArray(uint8_t *RawArray,uint32_t RawLen,
+							 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag)
 {
 struct LBitIOInfo * BII = NULL;
 char * HuffExitMess = NULL;
-uint8 ** o1Arrays = NULL;
-uint8 ** o1ArrayPtrs = NULL;
-uint32 * o1ArrayLens = NULL;
+uint8_t ** o1Arrays = NULL;
+uint8_t ** o1ArrayPtrs = NULL;
+uint32_t * o1ArrayLens = NULL;
 int lc;
-uint32 len;
-uint8 *mergePtr;
+uint32_t len;
+uint8_t *mergePtr;
 
 if ( RawLen == 0 ) return JE_TRUE;
 
 if ( (BII = LBitIO_Init(HuffArray)) == NULL )
 	CleanUp("LBitIO_Init failed!");
 
-if ( (o1Arrays = (uint8**)JE_RAM_ALLOCATE(257*sizeof(void*))) == NULL )
+if ( (o1Arrays = (uint8_t**)JE_RAM_ALLOCATE(257*sizeof(void*))) == NULL )
 	CleanUp("jeRam_Allocate failed!");
 for(lc=0;lc<257;lc++) o1Arrays[lc] = NULL;
 
-if ( (o1ArrayPtrs = (uint8**)JE_RAM_ALLOCATE(257*sizeof(void*))) == NULL )
+if ( (o1ArrayPtrs = (uint8_t**)JE_RAM_ALLOCATE(257*sizeof(void*))) == NULL )
 	CleanUp("jeRam_Allocate failed!");
 
-if ( (o1ArrayLens = (uint32*)JE_RAM_ALLOCATE(257*sizeof(uint32))) == NULL )
+if ( (o1ArrayLens = (uint32_t*)JE_RAM_ALLOCATE(257*sizeof(uint32_t))) == NULL )
 	CleanUp("jeRam_Allocate failed!");
 
 for(lc=0;lc<257;lc++) o1ArrayLens[lc] = 0;
 
 if ( ! CompressFlag )
 	{
-	uint32 totlen=0;
+	uint32_t totlen=0;
 
 	LBitIO_InitRead(BII);
 
@@ -655,7 +655,7 @@ if ( ! CompressFlag )
 			{
 			if ( lc != 256 ) totlen += len;
 
-			if ( (o1Arrays[lc] = (uint8*)JE_RAM_ALLOCATE(len)) == NULL )
+			if ( (o1Arrays[lc] = (uint8_t*)JE_RAM_ALLOCATE(len)) == NULL )
 				CleanUp("jeRam_Allocate failed!");
 			o1ArrayPtrs[lc] = o1Arrays[lc];
 
@@ -676,7 +676,7 @@ if ( ! CompressFlag )
 		{
 		if ( o1ArrayLens[lc] < MERJE_LEN )
 			{
-			uint8 * aPtr;
+			uint8_t * aPtr;
 			len = o1ArrayLens[lc];
 			totlen -= len;
 			aPtr = o1Arrays[lc];
@@ -694,8 +694,8 @@ if ( ! CompressFlag )
   }
 else //Encode
 	{
-	uint32 i;
-	uint8 * CurArray;
+	uint32_t i;
+	uint8_t * CurArray;
 
 	lc=BASEC;
 	for(i=0;i<RawLen;i++) { o1ArrayLens[lc]++; lc = RawArray[i]; }
@@ -705,7 +705,7 @@ else //Encode
 		{
 		if ( o1ArrayLens[lc] > 0 )
 			{
-			if ( (o1Arrays[lc] = (uint8*)JE_RAM_ALLOCATE(o1ArrayLens[lc])) == NULL )
+			if ( (o1Arrays[lc] = (uint8_t*)JE_RAM_ALLOCATE(o1ArrayLens[lc])) == NULL )
 				CleanUp("jeRam_Allocate failed!");
 			}
 		o1ArrayPtrs[lc] = o1Arrays[lc];

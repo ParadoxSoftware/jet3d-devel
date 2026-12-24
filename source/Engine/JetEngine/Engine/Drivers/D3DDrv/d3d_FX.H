@@ -31,8 +31,8 @@
 
 void D3DFx_InitStaticsAndGlobals(void);
 
-void D3DSetTexture(int32 Stage, LPDIRECTDRAWSURFACE7 Texture);
-void D3DTexturedPoly(void *Pnts, int32 NumPoints);
+void D3DSetTexture(int32_t Stage, LPDIRECTDRAWSURFACE7 Texture);
+void D3DTexturedPoly(void *Pnts, int32_t NumPoints);
 
 void D3DBilinearFilter(D3DTEXTUREFILTER Min, D3DTEXTUREFILTER Mag);
 void D3DBlendEnable(BOOL Enable);

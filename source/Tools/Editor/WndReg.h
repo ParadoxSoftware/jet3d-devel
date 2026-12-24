@@ -34,9 +34,9 @@ extern "C" {
 WindowRegister *WndReg_Create();
 void WndReg_Destroy( WindowRegister *hWndReg );
 
-jeBoolean WndReg_RegisterWindow(  HWND pHwnd, int32 Signiture );
-int32 WndReg_GetSigniture(  HWND pHwnd );
-HWND  WndReg_GetWindow( int32 Signiture );
+jeBoolean WndReg_RegisterWindow(  HWND pHwnd, int32_t Signiture );
+int32_t WndReg_GetSigniture(  HWND pHwnd );
+HWND  WndReg_GetWindow( int32_t Signiture );
 
 #ifdef __cplusplus
 }

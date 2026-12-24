@@ -283,12 +283,12 @@ JETAPI int JETCC jeStrBlock_GetCount(const jeStrBlock *SB)
 typedef struct
 {
 	int Count;
-	uint32 Size;
+	uint32_t Size;
 } jeStrBlock_FileHeader;
 
 JETAPI jeStrBlock* JETCC jeStrBlock_CreateFromFile(jeVFile* pFile)
 {
-	int32 u;
+	int32_t u;
 	jeStrBlock *SB;
 	jeStrBlock_FileHeader Header;
 
@@ -332,7 +332,7 @@ JETAPI jeStrBlock* JETCC jeStrBlock_CreateFromFile(jeVFile* pFile)
 
 JETAPI jeBoolean JETCC jeStrBlock_WriteToFile(const jeStrBlock *SB,jeVFile *pFile)
 {
-	uint32 u;
+	uint32_t u;
 	jeStrBlock_FileHeader Header;
 
 	assert( SB != NULL );

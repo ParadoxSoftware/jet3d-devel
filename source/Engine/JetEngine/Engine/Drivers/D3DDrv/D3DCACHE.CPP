@@ -115,7 +115,7 @@ space.  There can be overflows that are not due to full texture overflow. Exampl
 
 #include "mempool.h"
 
-extern uint32	Scene_CurrentFrame;
+extern uint32_t	Scene_CurrentFrame;
 
 // tweakable config for the cache balancing :
 #define MAX_BALANCES_PER_FRAME	(12)
@@ -145,35 +145,35 @@ typedef struct D3DCache_Slot
 
 	LPDIRECTDRAWSURFACE7	Surface;					// The DD surface for this slot
 
-	uint32					LRU;						// Current LRU for cache slot
+	uint32_t					LRU;						// Current LRU for cache slot
 						
 	THandle_MipData			*MipData;					// whose data do I have?		
 } D3DCache_Slot;
 
 typedef struct D3DCache_Type
 {
-	int32					Log;
-	int32					Width;						// Width/Height
-	int32					Height;
-	int32					NumMipLevels;
-	int32					Stage;
-	int32					RefCount;					// How many references to this cache_type
+	int32_t					Log;
+	int32_t					Width;						// Width/Height
+	int32_t					Height;
+	int32_t					NumMipLevels;
+	int32_t					Stage;
+	int32_t					RefCount;					// How many references to this cache_type
 														// {} when refcount is zero, nothing is set up
 														// RefCount is the number of thandles of this type
-	int32					Size;						// in bytes
+	int32_t					Size;						// in bytes
 
 	DDSURFACEDESC2			ddsd;						// DD surface description
 
 	D3DCache_Slot *			SlotPtrs[D3DCACHE_MAX_CACHE_SLOTS];		// Cache slots for this Cache type
-	int32					NumSlots;					// number of slots allocated
+	int32_t					NumSlots;					// number of slots allocated
 
 	D3DCache_Type			*SelfCheck;
 	D3DCache				*Cache;
 
-	int32					Misses,FreshMisses,Uses,AddedCountdown;
-	int32					OverflowMax,OverflowHistory[HISTORY_SIZE],OverflowHistoryI;
-	//int32					MissesMax,FreshMissesMax,UsesMax;
-	int32					SlotNeedRating;
+	int32_t					Misses,FreshMisses,Uses,AddedCountdown;
+	int32_t					OverflowMax,OverflowHistory[HISTORY_SIZE],OverflowHistoryI;
+	//int32_t					MissesMax,FreshMissesMax,UsesMax;
+	int32_t					SlotNeedRating;
 } D3DCache_Type;
 
 typedef struct D3DCache
@@ -190,7 +190,7 @@ typedef struct D3DCache
 
 	D3DCache_Type			CacheTypes[D3DCACHE_MAX_CACHE_TYPES];	// CacheTypes
 
-	int32					SoughtMem,AvailMem,CardMem;
+	int32_t					SoughtMem,AvailMem,CardMem;
 
 	float					StoreMipBias[BIAS_HISTORY_SIZE];
 	int						StoreMipBiasI;
@@ -199,7 +199,7 @@ typedef struct D3DCache
 
 	jeBoolean				DoMipBias;
 
-	int32					TotNumSlots;
+	int32_t					TotNumSlots;
 
 } D3DCache;
 
@@ -231,7 +231,7 @@ void	D3DCache_InitStaticsAndGlobals(void)
 {
 }
 
-int32		D3DCache_SetupSlot(D3DCache *Cache, D3DCache_Slot *Slot, int32 Width, int32 Height, const DDSURFACEDESC2 *SurfDesc, jeBoolean UseStage, int32 Stage);
+int32_t		D3DCache_SetupSlot(D3DCache *Cache, D3DCache_Slot *Slot, int32_t Width, int32_t Height, const DDSURFACEDESC2 *SurfDesc, jeBoolean UseStage, int32_t Stage);
 jeBoolean	D3DCache_FreeAllSlots(D3DCache *Cache);
 void D3DCache_Balance(D3DCache *Cache);
 jeBoolean D3DCache_TypeAddSlot(D3DCache_Type *pCacheType);
@@ -393,9 +393,9 @@ void D3DCache_TypeUsed(D3DCache_Type *CacheType)
 
 void D3DCache_Update(D3DCache *Cache)
 {
-int32			i;
+int32_t			i;
 D3DCache_Type	*pCacheType;
-int32			SlotMemNonEssential,SlotMemEssential,SoughtMemExcess;
+int32_t			SlotMemNonEssential,SlotMemEssential,SoughtMemExcess;
 
 #ifdef DO_LOG
 tsc_type tsc1,tsc2;
@@ -542,8 +542,8 @@ tsc_type tsc1,tsc2;
 
 	#if 1 // <> quantize it to multiples of 0.25
 		{
-		int32 q;
-			q = (int32)(PCache_MipBias * 4 + 0.5f);
+		int32_t q;
+			q = (int32_t)(PCache_MipBias * 4 + 0.5f);
 			PCache_MipBias = q * 0.25f;
 		}
 	#endif
@@ -580,7 +580,7 @@ tsc_type tsc1,tsc2;
 
 void D3DCache_Balance(D3DCache *Cache)
 {
-int32			i,ChoseMissSizeMax,FailedSize,Creations;
+int32_t			i,ChoseMissSizeMax,FailedSize,Creations;
 D3DCache_Type	*pCacheType,*ChoseCacheType;
 
 	assert(D3DCache_IsValid(Cache));
@@ -635,8 +635,8 @@ D3DCache_Type	*pCacheType,*ChoseCacheType;
 
 		for (pCacheType = Cache->CacheTypes, i=0; i< D3DCACHE_MAX_CACHE_TYPES; i++, pCacheType++)
 		{
-		int32 MissSizeMax;
-		int32 overflow;
+		int32_t MissSizeMax;
+		int32_t overflow;
 
 			pCacheType->SlotNeedRating = 0;
 
@@ -648,15 +648,15 @@ D3DCache_Type	*pCacheType,*ChoseCacheType;
 			// overflow is a much higher priority than fresh misses
 			/*
 			if ( pCacheType->OverflowMax > 0.1f )
-				MissSizeMax = (int32)(pCacheType->Size * pCacheType->OverflowMax * 256.0f);
+				MissSizeMax = (int32_t)(pCacheType->Size * pCacheType->OverflowMax * 256.0f);
 			else if ( pCacheType->FreshMissesMax > 0.1f )
-				MissSizeMax = (int32)(pCacheType->Size * pCacheType->FreshMissesMax);
+				MissSizeMax = (int32_t)(pCacheType->Size * pCacheType->FreshMissesMax);
 			*/
 
 			overflow = pCacheType->OverflowMax;
 			overflow = min(overflow,AvailSlots);
 
-			MissSizeMax = (int32)(pCacheType->Size * overflow);
+			MissSizeMax = (int32_t)(pCacheType->Size * overflow);
 
 			pCacheType->SlotNeedRating = MissSizeMax;
 
@@ -709,7 +709,7 @@ D3DCache_Type	*pCacheType,*ChoseCacheType;
 //========================================================================================================
 jeBoolean D3DCache_EvictAllSurfaces(D3DCache *Cache) // called by THandle_EvictAll, from Main_RestoreAll
 {
-	int32			i;
+	int32_t			i;
 	D3DCache_Type	*pCacheType;
 
 	assert(D3DCache_IsValid(Cache));
@@ -717,7 +717,7 @@ jeBoolean D3DCache_EvictAllSurfaces(D3DCache *Cache) // called by THandle_EvictA
 	for (pCacheType = Cache->CacheTypes, i=0; i< D3DCACHE_MAX_CACHE_TYPES; i++, pCacheType++)
 	{
 		D3DCache_Slot		*pSlot;
-		int32				s;
+		int32_t				s;
 
 		assert(D3DCache_TypeIsValid(pCacheType));
 
@@ -735,9 +735,9 @@ jeBoolean D3DCache_EvictAllSurfaces(D3DCache *Cache) // called by THandle_EvictA
 
 //========================================================================================================
 //========================================================================================================
-static D3DCache_Type *D3DCache_FindCacheType(D3DCache *Cache, int32 Width, int32 Height, int32 NumMipLevels, int32 Stage, const DDSURFACEDESC2 *ddsd)
+static D3DCache_Type *D3DCache_FindCacheType(D3DCache *Cache, int32_t Width, int32_t Height, int32_t NumMipLevels, int32_t Stage, const DDSURFACEDESC2 *ddsd)
 {
-	int32			i;
+	int32_t			i;
 	D3DCache_Type	*pCacheType;
 
 	assert(D3DCache_IsValid(Cache));
@@ -775,9 +775,9 @@ static D3DCache_Type *D3DCache_FindCacheType(D3DCache *Cache, int32 Width, int32
 
 //========================================================================================================
 //========================================================================================================
-static D3DCache_Type *D3DCache_InsertCacheType(D3DCache *Cache, int32 Width, int32 Height, int32 NumMipLevels, int32 Stage, const DDSURFACEDESC2 *ddsd)
+static D3DCache_Type *D3DCache_InsertCacheType(D3DCache *Cache, int32_t Width, int32_t Height, int32_t NumMipLevels, int32_t Stage, const DDSURFACEDESC2 *ddsd)
 {
-	int32			i;
+	int32_t			i;
 	D3DCache_Type	*pCacheType;
 
 	assert(D3DCache_IsValid(Cache));
@@ -828,7 +828,7 @@ static D3DCache_Type *D3DCache_InsertCacheType(D3DCache *Cache, int32 Width, int
 
 //========================================================================================================
 //========================================================================================================
-D3DCache_Type *D3DCache_TypeCreate(D3DCache *Cache, int32 Width, int32 Height, int32 NumMipLevels, int32 Stage, const DDSURFACEDESC2 *ddsd)
+D3DCache_Type *D3DCache_TypeCreate(D3DCache *Cache, int32_t Width, int32_t Height, int32_t NumMipLevels, int32_t Stage, const DDSURFACEDESC2 *ddsd)
 {
 	D3DCache_Type		*CacheType;
 
@@ -916,7 +916,7 @@ void D3DCache_TypeDestroy(D3DCache_Type *CacheType)
 	// henever you rebuild the bsp, it destroys all lightmaps then remakes them
 	//	we'd like to not destroy the type, just let it hang around,
 
-	int32			k,ns;
+	int32_t			k,ns;
 
 	OutputDebugString("D3DCache_TypeDestroy : no textures of this type left, freeing slots\n");
 
@@ -958,7 +958,7 @@ jeBoolean D3DCache_TypeIsValid(D3DCache_Type *Type)
 //========================================================================================================
 jeBoolean D3DCache_RemoveOldestSlot(D3DCache *Cache,D3DCache_Type *NotType,jeBoolean Critical)
 {
-int32			i,OldestIndex;
+int32_t			i,OldestIndex;
 D3DCache_Type	*pCacheType,*OldestType;
 D3DCache_Slot	*OldestSlot;
 
@@ -971,7 +971,7 @@ D3DCache_Slot	*OldestSlot;
 	for (pCacheType	= Cache->CacheTypes, i=0; i< D3DCACHE_MAX_CACHE_TYPES; i++, pCacheType++)
 	{
 		D3DCache_Slot	*pSlot;
-		int32			k;
+		int32_t			k;
 
 		if ( pCacheType == NotType )
 			continue;
@@ -1024,7 +1024,7 @@ D3DCache_Slot	*OldestSlot;
 		for (pCacheType	= Cache->CacheTypes, i=0; i< D3DCACHE_MAX_CACHE_TYPES; i++, pCacheType++)
 		{
 			D3DCache_Slot	*pSlot;
-			int32			k;
+			int32_t			k;
 
 			if ( pCacheType == NotType )
 				continue;
@@ -1064,7 +1064,7 @@ D3DCache_Slot	*OldestSlot;
 			for (pCacheType	= Cache->CacheTypes, i=0; i< D3DCACHE_MAX_CACHE_TYPES; i++, pCacheType++)
 			{
 				D3DCache_Slot	*pSlot;
-				int32			k;
+				int32_t			k;
 
 				if ( pCacheType == NotType )
 					continue;
@@ -1136,7 +1136,7 @@ return JE_TRUE;
 //========================================================================================================
 jeBoolean D3DCache_FreeAllSlots(D3DCache *Cache) // never called externally
 {
-int32			i;
+int32_t			i;
 D3DCache_Type	*pCacheType;
 
 	assert(D3DCache_IsValid(Cache));
@@ -1150,7 +1150,7 @@ D3DCache_Type	*pCacheType;
 	for (pCacheType = Cache->CacheTypes, i=0; i< D3DCACHE_MAX_CACHE_TYPES; i++, pCacheType++)
 	{
 	D3DCache_Slot	*pSlot;
-	int32			k,ns;
+	int32_t			k,ns;
 
 		if ( pCacheType->RefCount == 0 && pCacheType->NumSlots == 0 )
 			continue; // nothing here!
@@ -1237,7 +1237,7 @@ void D3DCacheLog_WriteToFile(void)
 jeBoolean D3DCache_TypeAddSlot(D3DCache_Type *pCacheType)
 {
 	D3DCache_Slot	*pSlot;
-	uint32			Result;
+	uint32_t			Result;
 
 	// allocates a new slot for this type
 	//	returns true if actually did an alloc
@@ -1347,7 +1347,7 @@ jeBoolean D3DCache_SlotIsValid(D3DCache_Slot *Slot)
 //	Returns 0 on out of memory
 //	Returns 1 on success
 //=====================================================================================
-int32 D3DCache_SetupSlot(D3DCache *Cache, D3DCache_Slot *Slot, int32 Width, int32 Height, const DDSURFACEDESC2 *SurfDesc, jeBoolean UseStage, int32 Stage)
+int32_t D3DCache_SetupSlot(D3DCache *Cache, D3DCache_Slot *Slot, int32_t Width, int32_t Height, const DDSURFACEDESC2 *SurfDesc, jeBoolean UseStage, int32_t Stage)
 {
 	LPDIRECTDRAWSURFACE7 Surface;
 	DDSURFACEDESC2		ddsd;
@@ -1445,7 +1445,7 @@ void		D3DCache_TypeMissed(D3DCache_Type *CacheType,int KickFrame)
 D3DCache_Slot *D3DCache_TypeFindSlot(D3DCache_Type *CacheType)
 {
 	D3DCache_Slot	*pBestSlot, *pSlot;
-	int32			i;
+	int32_t			i;
 
 	assert(D3DCache_TypeIsValid(CacheType));
 
@@ -1528,7 +1528,7 @@ THandle_MipData *D3DCache_SlotGetMipData(D3DCache_Slot *Slot)
 //========================================================================================================
 //	D3DCache_SlotSetLRU
 //========================================================================================================
-void D3DCache_SlotSetLRU(D3DCache_Slot *Slot, uint32 LRU)
+void D3DCache_SlotSetLRU(D3DCache_Slot *Slot, uint32_t LRU)
 {
 	assert(D3DCache_SlotIsValid(Slot));
 
@@ -1538,7 +1538,7 @@ void D3DCache_SlotSetLRU(D3DCache_Slot *Slot, uint32 LRU)
 //========================================================================================================
 //	D3DCache_SlotGetLRU
 //========================================================================================================
-uint32 D3DCache_SlotGetLRU(D3DCache_Slot *Slot)
+uint32_t D3DCache_SlotGetLRU(D3DCache_Slot *Slot)
 {
 	assert(D3DCache_SlotIsValid(Slot));
 

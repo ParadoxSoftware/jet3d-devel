@@ -55,9 +55,9 @@ typedef struct jeResourceMgr
 typedef struct
 {
 	char	*Name;
-    uint32  Type;
+    uint32_t  Type;
 	void	*Data;
-	int32	RefCount;
+	int32_t	RefCount;
 	jeBoolean OpenDir;	// [MLB-ICE] Added by Icestorm
 
 } jeResource;
@@ -128,7 +128,7 @@ JETAPI jeEngine* JETCC jeResourceMgr_GetEngine(const jeResourceMgr *ResourceMgr)
 //	Increment a resource managers ref count.
 //
 ////////////////////////////////////////////////////////////////////////////////////////
-JETAPI int32 JETCC jeResource_MgrIncRefcount(jeResourceMgr *ResourceMgr )	// manager whose ref count will be incremented
+JETAPI int32_t JETCC jeResource_MgrIncRefcount(jeResourceMgr *ResourceMgr )	// manager whose ref count will be incremented
 {
 	// ensure valid data
 	assert( ResourceMgr != NULL );
@@ -256,12 +256,12 @@ JETAPI void JETCC jeResource_MgrDestroy(
 ////////////////////////////////////////////////////////////////////////////////////////
 static jeChain_Link * jeResource_GetNode(
 	jeResourceMgr	*ResourceMgr,	// resource list to get it from
-    uint32          Type,           // resource type
+    uint32_t          Type,           // resource type
 	char			*Name )			// resource name
 {
 
 	// locals
-	uint32			Count;
+	uint32_t			Count;
 	jeChain_Link	*CurNode;
 
 	if (g_pSingleResource == NULL) {
@@ -321,7 +321,7 @@ static jeChain_Link * jeResource_GetNode(
 JETAPI jeBoolean JETCC jeResource_Add(
 	jeResourceMgr	*ResourceMgr,	// resource list to add it to
 	char			*Name,			// name
-    uint32          Type,           // type
+    uint32_t          Type,           // type
 	void			*Data )			// data
 {
 	// locals
@@ -820,7 +820,7 @@ JETAPI jeResourceMgr* JETCC jeResource_MgrCreateDefault(jeEngine* pEngine)
 ////////////////////////////////////////////////////////////////////////////////////////
 JETAPI void * JETCC jeResource_GetResource(
 	jeResourceMgr	*ResourceMgr,	// resource list to get it from
-	int32			Type,			// resource kind
+	int32_t			Type,			// resource kind
 	char			*Name )			// resource name
 {
 	// locals
@@ -1006,7 +1006,7 @@ JETAPI void * JETCC jeResource_GetResource(
 } // jeResource_GetResource()
 
 // export to jet 3D bitmap format
-JETAPI void JETCC jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name, void* Data)
+JETAPI void JETCC jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name, void* Data)
 {
 	// locals
 	jeChain_Link	*CurNode;
@@ -1039,7 +1039,7 @@ JETAPI void JETCC jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32 Ty
 
 // Krouer 08/16/2005
 // release identified resource
-JETAPI jeBoolean JETCC jeResource_ReleaseResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name)
+JETAPI jeBoolean JETCC jeResource_ReleaseResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name)
 {
 	// locals
 	jeChain_Link	*CurNode;
@@ -1097,13 +1097,13 @@ jeResourceMgr_Impl::~jeResourceMgr_Impl()
 	shutdown();
 }
 
-uint32 jeResourceMgr_Impl::AddRef()
+uint32_t jeResourceMgr_Impl::AddRef()
 {
 	m_iRefCount++;
 	return m_iRefCount;
 }
 
-uint32 jeResourceMgr_Impl::Release()
+uint32_t jeResourceMgr_Impl::Release()
 {
 	m_iRefCount--;
 	if (m_iRefCount == 0)
@@ -1137,7 +1137,7 @@ void jeResourceMgr_Impl::shutdown()
 	jeEngine_Destroy(&m_pEngine, __FILE__, __LINE__);
 }
 
-bool jeResourceMgr_Impl::add(const std::string &strName, uint32 iType, void *pvData)
+bool jeResourceMgr_Impl::add(const std::string &strName, uint32_t iType, void *pvData)
 {
 	std::string temp = "jeResourceMgr_add() - Adding resource " + strName;
 	jetLog->logMessage(jet3d::jeLogger::LogThreshold::LogInfo, temp);
@@ -1236,7 +1236,7 @@ bool jeResourceMgr_Impl::openDirectory(const std::string &strDirName, const std:
 	return true;
 }
 
-void *jeResourceMgr_Impl::createResource(const std::string &strName, uint32 iType)
+void *jeResourceMgr_Impl::createResource(const std::string &strName, uint32_t iType)
 {
 	ResourceMapItr i = m_Resources.find(strName);
 	if (i != m_Resources.end())
@@ -1372,7 +1372,7 @@ bool jeResourceMgr_Impl::initializeWithDefaults()
 	return clean;
 }
 
-jeResource_Impl::jeResource_Impl(const std::string &strName, uint32 iType, void *pvData, jeBoolean bOpenDir)
+jeResource_Impl::jeResource_Impl(const std::string &strName, uint32_t iType, void *pvData, jeBoolean bOpenDir)
 {
 	m_strName = strName;
 	m_iType = iType;
@@ -1417,13 +1417,13 @@ jeResource_Impl::~jeResource_Impl()
 	m_pvData = nullptr;
 }
 
-uint32 jeResource_Impl::AddRef() noexcept
+uint32_t jeResource_Impl::AddRef() noexcept
 {
 	m_iRefCount++;
 	return m_iRefCount;
 }
 
-uint32 jeResource_Impl::Release() noexcept
+uint32_t jeResource_Impl::Release() noexcept
 {
 	m_iRefCount--;
 	if (m_iRefCount == 0)

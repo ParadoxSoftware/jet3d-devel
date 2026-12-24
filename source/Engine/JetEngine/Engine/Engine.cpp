@@ -74,8 +74,8 @@ typedef struct jeEngine_ChangeDriverCB
 //=====================================================================================
 //=====================================================================================
 static jeBoolean Engine_EnumSubDrivers(jeEngine *Engine, Engine_DriverInfo *DriverInfo, const char *DriverDirectory);
-static jeBoolean Engine_EnumSubDriversCB(int32 DriverId, char *Name, void *Context);
-static jeBoolean Engine_EnumModesCB(int32 ModeId, char *Name, int32 Width, int32 Height, int32 Bpp, void *Context);
+static jeBoolean Engine_EnumSubDriversCB(int32_t DriverId, char *Name, void *Context);
+static jeBoolean Engine_EnumModesCB(int32_t ModeId, char *Name, int32_t Width, int32_t Height, int32_t Bpp, void *Context);
 
 static jeBoolean Engine_InitDriver(	jeEngine		*Engine, 
 									HWND			hWnd,
@@ -91,9 +91,9 @@ static void SubLarge(LARGE_INTEGER *start, LARGE_INTEGER *end, LARGE_INTEGER *de
 
 
 // extern data for stats purpose - Krouer
-extern int32 NumMakeFaces;
-extern int32 NumMergedFaces;
-extern int32 NumSubdividedFaces;
+extern int32_t NumMakeFaces;
+extern int32_t NumMergedFaces;
+extern int32_t NumSubdividedFaces;
 
 extern jet3d::jeFileLoggerPtr jetLog;
 
@@ -107,7 +107,7 @@ extern jet3d::jeFileLoggerPtr jetLog;
 JETAPI jeEngine * JETCC jeEngine_Create(HWND hWnd, const char *AppName, const char *DriverDirectory)
 {
 	jeEngine	*Engine = nullptr;
-	int32		i = 0;//, Length = 0;
+	int32_t		i = 0;//, Length = 0;
 
 	assert(AppName);
 	assert(hWnd);
@@ -168,7 +168,7 @@ JETAPI jeEngine * JETCC jeEngine_Create(HWND hWnd, const char *AppName, const ch
 
 	// Build the wavetable
 	for (i = 0; i < 20; i++)
-		Engine->WaveTable[i] = (int16)(((i * 65)%200) + 50);
+		Engine->WaveTable[i] = (int16_t)(((i * 65)%200) + 50);
 
 	// Be flexible if they didn't want us to load any driver DLLs
 	if	(DriverDirectory)
@@ -212,7 +212,7 @@ JETAPI jeEngine * JETCC jeEngine_Create(HWND hWnd, const char *AppName, const ch
 
 #if 0
 	// @@ impolite !!
-	jeAssert_SetCriticalShutdownCallback( (jeAssert_CriticalShutdownCallback)jeEngine_ShutdownDriver , (uint32)Engine,
+	jeAssert_SetCriticalShutdownCallback( (jeAssert_CriticalShutdownCallback)jeEngine_ShutdownDriver , (uint32_t)Engine,
 											nullptr, nullptr);
 #endif	
 
@@ -440,7 +440,7 @@ JETAPI jeBoolean JETCC jeEngine_Activate(jeEngine *Engine, jeBoolean bActive)
 	return	JE_TRUE;
 }
 
-static int32 UpdateWindowRecursion = 0;
+static int32_t UpdateWindowRecursion = 0;
 //====================================================================================
 //	jeEngine_UpdateWindow
 //		this call updates the drivers with a new rect to blit to
@@ -622,7 +622,7 @@ static jeBoolean IsKeyDown(int KeyCode, HWND hWnd) noexcept
 //===================================================================================
 //	jeEngine_GetFPS
 //===================================================================================
-JETAPI jeFloat JETCC jeEngine_GetFPS(jeEngine *Engine)
+JETAPI float JETCC jeEngine_GetFPS(jeEngine *Engine)
 {
 	return Engine->Fps;
 }
@@ -683,7 +683,7 @@ JETAPI jeBoolean JETCC jeEngine_EndFrame(jeEngine *Engine)
 	float AverageFps = 0.0f;
 	DRV_CacheInfo	*pCacheInfo = nullptr;
 	static float		FpsArray[AVERAGE_FPS_HISTORY];
-	static int32		NumFps = 0, i;
+	static int32_t		NumFps = 0, i;
 
 		// Changed Average Fps to go accross last n frames, JP...
 		FpsArray[(NumFps++) % AVERAGE_FPS_HISTORY] = Fps;
@@ -746,7 +746,7 @@ JETAPI jeBoolean JETCC jeEngine_EndFrame(jeEngine *Engine)
 #if 0
 	if (IsKeyDown(VK_F12, Engine->hWnd))
 	{
-		int32		i;
+		int32_t		i;
 		FILE		*f;
 		char		Name[256];
 
@@ -787,7 +787,7 @@ JETAPI jeBoolean JETCC jeEngine_ScreenShot(jeEngine *Engine, const char *FileNam
 //=====================================================================================
 //	jeEngine_DrawDDText
 //=====================================================================================
-JETAPI jeBoolean JETCC jeEngine_DrawText(jeEngine *Engine, char *text, int x,int y,uint32 color)
+JETAPI jeBoolean JETCC jeEngine_DrawText(jeEngine *Engine, char *text, int x,int y,uint32_t color)
 {
 	assert( jeEngine_IsValid(Engine) );
    
@@ -937,7 +937,7 @@ JETAPI jeBoolean JETCC jeEngine_GetGamma(jeEngine *Engine, float *Gamma)
 JETAPI void JETCC jeEngine_UpdateGamma(jeEngine *Engine)
 {
 	DRV_Driver * RDriver = nullptr;
-	jeFloat LastBitmapGamma = 0.0f;
+	float LastBitmapGamma = 0.0f;
 
 	assert( jeEngine_IsValid(Engine) );
 
@@ -1149,8 +1149,8 @@ JETAPI jeBoolean JETCC jeEngine_RemoveBitmap(jeEngine *Engine, jeBitmap *Bitmap)
 
 	jeTexture *pTex = Engine->DriverInfo.RDriver->THandle_Create(Image->GetWidth(), Image->GetHeight(), 1, &PFormat);
 	
-	uint8 *texdata = nullptr;
-	int32 size = Image->GetWidth() * Image->GetHeight() * Image->GetBPP();
+	uint8_t *texdata = nullptr;
+	int32_t size = Image->GetWidth() * Image->GetHeight() * Image->GetBPP();
 
 	Engine->DriverInfo.RDriver->THandle_Lock(pTex, 0, (void**)texdata);
 	memcpy(texdata, Image->GetBits(), size);
@@ -1189,7 +1189,7 @@ JETAPI jeBoolean JETCC jeEngine_RemoveImage(jeEngine *Engine, jeImage *Image)
 //================================================================================
 JETAPI jeBoolean JETCC jeEngine_DrawImage(const jeEngine *Engine,
 	jeImage *Image,
-	const jeRect * Source, uint32 x, uint32 y)
+	const jeRect * Source, uint32_t x, uint32_t y)
 {
 	jeTexture			*TH;
 	jeBoolean			Ret;
@@ -1237,7 +1237,7 @@ JETAPI jeBoolean JETCC jeEngine_DrawImage(const jeEngine *Engine,
 //	jeEngine_DrawBitmap3D
 //================================================================================
 JETAPI jeBoolean JETCC jeEngine_DrawImage3D(const jeEngine *Engine,
-	jeImage *Image, const jeRect * pRect, uint32 x, uint32 y)
+	jeImage *Image, const jeRect * pRect, uint32_t x, uint32_t y)
 {
 	jeTexture			*TH = nullptr;
 	jeBoolean			Ret;
@@ -1327,7 +1327,7 @@ JETAPI jeBoolean JETCC jeEngine_DrawImage3D(const jeEngine *Engine,
 //	jeEngine_RenderPoly
 //================================================================================
 JETAPI void JETCC jeEngine_RenderPoly(const jeEngine *Engine,
-	const jeTLVertex *Points, int NumPoints, const jeMaterialSpec *Texture, uint32 Flags)
+	const jeTLVertex *Points, int NumPoints, const jeMaterialSpec *Texture, uint32_t Flags)
 {
 	jeBoolean	Ret = JE_FALSE;
 
@@ -1364,7 +1364,7 @@ JETAPI void JETCC jeEngine_RenderPoly(const jeEngine *Engine,
 }
 
 JETAPI void JETCC jeEngine_RenderPolyArray(const jeEngine *Engine, const jeTLVertex ** pPoints, int * pNumPoints, int NumPolys, 
-								const jeMaterialSpec *Texture, uint32 Flags)
+								const jeMaterialSpec *Texture, uint32_t Flags)
 {
 	jeBoolean		Ret = JE_FALSE;
 	int				pn = 0;
@@ -1414,7 +1414,7 @@ JETAPI void JETCC jeEngine_RenderPolyArray(const jeEngine *Engine, const jeTLVer
 //================================================================================
 JETAPI jeBoolean JETCC jeEngine_DrawBitmap(const jeEngine *Engine,
 	const jeBitmap *Bitmap,
-	const jeRect * Source, uint32 x, uint32 y)
+	const jeRect * Source, uint32_t x, uint32_t y)
 {
 	jeTexture			*TH = nullptr;
 	jeBoolean			Ret = JE_FALSE;
@@ -1491,7 +1491,7 @@ JETAPI void JETCC jeEngine_DestroyTexture(const jeEngine *Engine, jeTexture *Tex
 	Engine->DriverInfo.RDriver->THandle_Destroy(Texture);
 }
 
-JETAPI jeBoolean JETCC jeEngine_DrawTexture(const jeEngine *Engine, const jeTexture *Texture, int32 x, int32 y)
+JETAPI jeBoolean JETCC jeEngine_DrawTexture(const jeEngine *Engine, const jeTexture *Texture, int32_t x, int32_t y)
 {
 	return Engine->DriverInfo.RDriver->DrawDecal((jeTexture*)Texture, nullptr, x, y);
 }
@@ -1500,7 +1500,7 @@ JETAPI jeBoolean JETCC jeEngine_DrawTexture(const jeEngine *Engine, const jeText
 //	jeEngine_DrawBitmap3D
 //================================================================================
 JETAPI jeBoolean JETCC jeEngine_DrawBitmap3D(const jeEngine *Engine,
-	const jeBitmap *Bitmap, const jeRect * pRect, uint32 x, uint32 y)
+	const jeBitmap *Bitmap, const jeRect * pRect, uint32_t x, uint32_t y)
 {
 	jeTexture	*TH = nullptr;
 	jeBoolean			Ret = JE_FALSE;
@@ -1676,15 +1676,15 @@ extern unsigned char splash_bmp[];
 extern int splash_bmp_Length;
 static	jeBoolean	jeEngine_DoSplashScreen(jeEngine *Engine, jeDriver_Mode *DriverMode)
 {
-	int32					Width = 0, Height = 0;
+	int32_t					Width = 0, Height = 0;
 	jeRect 					Rect = { 0 };
 	jeBitmap *				Bitmap = nullptr;
 	jeTexture				*Texture = nullptr;
 	jeTexture_Info			Info = { 0 };
 	jeVFile *				MemFile = nullptr;
 	jeVFile_MemoryContext	Context = { 0 };
-	int32					ImageWidth = 0, ImageHeight = 0;
-	int32					X = 0, Y = 0;
+	int32_t					ImageWidth = 0, ImageHeight = 0;
+	int32_t					X = 0, Y = 0;
 	jeBoolean				UseJeBitmap = JE_FALSE;
 
 	jeDriver_ModeGetWidthHeight(DriverMode, &Width, &Height);
@@ -1894,7 +1894,7 @@ JETAPI jeBoolean JETCC jeEngine_ShutdownDriver(jeEngine *Engine)
 	}
 
 	DrvInfo->RDriver = nullptr;
-	DrvInfo->DriverHandle = (int32)nullptr;
+	DrvInfo->DriverHandle = (int32_t)nullptr;
 
 	return JE_TRUE;
 }
@@ -2176,7 +2176,7 @@ static jeBoolean Engine_InitDriver(	jeEngine		*Engine,
 	{
 		assert(!Engine->DriverDirectory.empty());
 		jetLog->logMessage(jet3d::jeLogger::LogThreshold::LogInfo, Driver->FileName);
-		DrvInfo->DriverHandle = (int32)jeEngine_LoadLibrary(Driver->FileName, Engine->DriverDirectory.c_str());
+		DrvInfo->DriverHandle = (int32_t)jeEngine_LoadLibrary(Driver->FileName, Engine->DriverDirectory.c_str());
 	
 		if (!DrvInfo->DriverHandle)
 		{
@@ -2291,7 +2291,7 @@ JETAPI jeBoolean JETCC jeEngine_FlushScene(jeEngine *Engine)
 //===================================================================================
 static void Engine_Tick(jeEngine *Engine)
 {
-	for (int32 i=0; i< 20; i++)
+	for (int32_t i=0; i< 20; i++)
 	{
 		if (Engine->WaveDir[i] == 1)
 			Engine->WaveTable[i] += 14;
@@ -2318,11 +2318,11 @@ static void Engine_Tick(jeEngine *Engine)
 static void Engine_DrawFontBuffer(jeEngine *Engine)
 {
 	//jeRect			Rect;
-	int32			i = 0, x = 0, y = 0, size = 0, StrLength = 0;
-	//int32           w, r,g,b;
+	int32_t			i = 0, x = 0, y = 0, size = 0, StrLength = 0;
+	//int32_t           w, r,g,b;
 	Engine_FontInfo	*Fi = nullptr;
 	char			*Str = nullptr;
-	int32			FontWidth = 0, FontHeight = 0;
+	int32_t			FontWidth = 0, FontHeight = 0;
 
 	assert(jeEngine_IsValid(Engine));
 	assert(Engine->FrameState == FrameState_Begin);
@@ -2340,7 +2340,7 @@ static void Engine_DrawFontBuffer(jeEngine *Engine)
 		
 	for (i=0; i< Fi->NumStrings; i++)
 	{
-		uint32					color;
+		uint32_t					color;
 
 		x = Fi->ClientStrings[i].x;
 		y = Fi->ClientStrings[i].y;
@@ -2417,7 +2417,7 @@ static void SubLarge(LARGE_INTEGER *start, LARGE_INTEGER *end, LARGE_INTEGER *de
 //===================================================================================
 // jeEngine_Puts
 //===================================================================================
-jeBoolean jeEngine_Puts(jeEngine *Engine, jeFont *Font, int32 x, int32 y, uint32 Color, const char *String)
+jeBoolean jeEngine_Puts(jeEngine *Engine, jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *String)
 {
 	Engine_FontInfo	*Fi = nullptr;
 
@@ -2446,7 +2446,7 @@ jeBoolean jeEngine_Puts(jeEngine *Engine, jeFont *Font, int32 x, int32 y, uint32
 //========================================================================================
 //	jeEngine_Printf
 //========================================================================================
-JETAPI jeBoolean JETCC jeEngine_Printf(jeEngine *Engine, jeFont *Font, int32 x, int32 y, uint32 Color, const char *String, ...)
+JETAPI jeBoolean JETCC jeEngine_Printf(jeEngine *Engine, jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *String, ...)
 {
 	va_list			ArgPtr;
     char			TempStr[1024];
@@ -2462,7 +2462,7 @@ JETAPI jeBoolean JETCC jeEngine_Printf(jeEngine *Engine, jeFont *Font, int32 x, 
 }
 
 
-jeBoolean jeEngine_DebugPrintf(jeEngine *Engine, uint32 Color, const char *String, ...)
+jeBoolean jeEngine_DebugPrintf(jeEngine *Engine, uint32_t Color, const char *String, ...)
 {
 	jeBoolean ret;
 	va_list			ArgPtr;
@@ -2572,7 +2572,7 @@ JETAPI jeBoolean JETCC jeDriver_ModeGetName(const jeDriver_Mode *Mode, const cha
 //=====================================================================================
 //	jeDriver_ModeGetWidthHeight
 //=====================================================================================
-JETAPI jeBoolean JETCC jeDriver_ModeGetWidthHeight(const jeDriver_Mode *Mode, int32 *pWidth, int32 *pHeight)
+JETAPI jeBoolean JETCC jeDriver_ModeGetWidthHeight(const jeDriver_Mode *Mode, int32_t *pWidth, int32_t *pHeight)
 {
 	assert(Mode);
 	assert(pWidth);
@@ -2584,7 +2584,7 @@ JETAPI jeBoolean JETCC jeDriver_ModeGetWidthHeight(const jeDriver_Mode *Mode, in
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean	JETCC jeDriver_ModeGetAttributes(const jeDriver_Mode *Mode, int32 *pWidth, int32 *pHeight, int32 *pBpp)
+JETAPI jeBoolean	JETCC jeDriver_ModeGetAttributes(const jeDriver_Mode *Mode, int32_t *pWidth, int32_t *pHeight, int32_t *pBpp)
 {
 	assert(Mode);
 	assert(pWidth);
@@ -2600,7 +2600,7 @@ JETAPI jeBoolean	JETCC jeDriver_ModeGetAttributes(const jeDriver_Mode *Mode, int
 //===================================================================================
 //	EnumSubDriversCB
 //===================================================================================
-static jeBoolean Engine_EnumSubDriversCB(int32 DriverId, char *Name, void *Context)
+static jeBoolean Engine_EnumSubDriversCB(int32_t DriverId, char *Name, void *Context)
 {
 	Engine_DriverInfo	*DriverInfo = (Engine_DriverInfo*)Context;
 	DRV_Driver		*RDriver = nullptr;
@@ -2636,7 +2636,7 @@ static jeBoolean Engine_EnumSubDriversCB(int32 DriverId, char *Name, void *Conte
 //===================================================================================
 //	EnumModesCB
 //===================================================================================
-static jeBoolean Engine_EnumModesCB(int32 ModeId, char *Name, int32 Width, int32 Height, int32 Bpp, void *Context)
+static jeBoolean Engine_EnumModesCB(int32_t ModeId, char *Name, int32_t Width, int32_t Height, int32_t Bpp, void *Context)
 {
 	Engine_DriverInfo	*DriverInfo = nullptr;
 	jeDriver		*Driver = nullptr;
@@ -2818,7 +2818,7 @@ JETAPI jeBoolean JETCC jeEngine_GetDeviceCaps(jeEngine *pEngine, jeDeviceCaps *D
 //===================================================================================
 //	jeEngine_GetDefaultRenderFlags
 //===================================================================================
-JETAPI jeBoolean JETCC jeEngine_GetDefaultRenderFlags(jeEngine *pEngine, uint32 *RenderFlags)
+JETAPI jeBoolean JETCC jeEngine_GetDefaultRenderFlags(jeEngine *pEngine, uint32_t *RenderFlags)
 {
 	*RenderFlags = pEngine->DefaultRenderFlags;
 
@@ -2829,7 +2829,7 @@ JETAPI jeBoolean JETCC jeEngine_GetDefaultRenderFlags(jeEngine *pEngine, uint32 
 //===================================================================================
 //	jeEngine_SetDefaultRenderFlags
 //===================================================================================
-JETAPI jeBoolean JETCC jeEngine_SetDefaultRenderFlags(jeEngine *pEngine, uint32 RenderFlags )
+JETAPI jeBoolean JETCC jeEngine_SetDefaultRenderFlags(jeEngine *pEngine, uint32_t RenderFlags )
 {
 	pEngine->DefaultRenderFlags = RenderFlags;
 
@@ -2939,7 +2939,7 @@ ERROR_INITOBJECTS:
 }
 
 // BSP stats accessor
-JETAPI jeBoolean JETCC jeEngine_GetBSPDebugInfo(jeEngine *Engine, int32 *pNumMakeFaces, int32 *pNumMergedFaces, int32 *pNumSubdividedFaces, int32 *pNumDrawFaces)
+JETAPI jeBoolean JETCC jeEngine_GetBSPDebugInfo(jeEngine *Engine, int32_t *pNumMakeFaces, int32_t *pNumMergedFaces, int32_t *pNumSubdividedFaces, int32_t *pNumDrawFaces)
 {
    if (pNumMakeFaces)
 	   *pNumMakeFaces = NumMakeFaces;
@@ -2954,7 +2954,7 @@ JETAPI jeBoolean JETCC jeEngine_GetBSPDebugInfo(jeEngine *Engine, int32 *pNumMak
 }
 
 // Engine render mode
-JETAPI jeBoolean JETCC jeEngine_SetRenderMode(jeEngine *Engine, int32 RenderMode)
+JETAPI jeBoolean JETCC jeEngine_SetRenderMode(jeEngine *Engine, int32_t RenderMode)
 {
    if (Engine) {
       Engine->RenderMode = RenderMode;
@@ -3023,7 +3023,7 @@ JETAPI void JETCC jeEngine_FillRect(jeEngine *Engine, const jeRect *Rect, const 
 // END - Bug Fix - jeEngine_FillRect() not implemented - paradoxnj
 
 // BEGIN - Hardware T&L - paradoxnj 6/8/2005
-//JETAPI jeBoolean JETCC jeEngine_SetMatrix(jeEngine *Engine, uint32 Type, jeXForm3d *Matrix)
+//JETAPI jeBoolean JETCC jeEngine_SetMatrix(jeEngine *Engine, uint32_t Type, jeXForm3d *Matrix)
 //{
 //	if (Engine->DriverInfo.RDriver->SetMatrix)
 //		return Engine->DriverInfo.RDriver->SetMatrix(Type, Matrix);
@@ -3031,7 +3031,7 @@ JETAPI void JETCC jeEngine_FillRect(jeEngine *Engine, const jeRect *Rect, const 
 //	return JE_FALSE;
 //}
 //
-//JETAPI jeBoolean JETCC jeEngine_GetMatrix(jeEngine *Engine, uint32 Type, jeXForm3d *Matrix)
+//JETAPI jeBoolean JETCC jeEngine_GetMatrix(jeEngine *Engine, uint32_t Type, jeXForm3d *Matrix)
 //{
 //	if (Engine->DriverInfo.RDriver->GetMatrix)
 //		return Engine->DriverInfo.RDriver->GetMatrix(Type, Matrix);
@@ -3048,7 +3048,7 @@ JETAPI void JETCC jeEngine_FillRect(jeEngine *Engine, const jeRect *Rect, const 
 //}
 // END - Hardware T&L - paradoxnj 6/8/2005
 
-JETAPI jeFont * JETCC jeEngine_CreateFont(jeEngine *Engine, int32 Height, int32 Width, uint32 Weight, jeBoolean Italic, const char *facename)
+JETAPI jeFont * JETCC jeEngine_CreateFont(jeEngine *Engine, int32_t Height, int32_t Width, uint32_t Weight, jeBoolean Italic, const char *facename)
 {
 	assert(Engine != nullptr);
 	

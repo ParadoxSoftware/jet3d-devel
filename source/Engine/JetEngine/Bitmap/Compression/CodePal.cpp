@@ -96,19 +96,19 @@ int bmult,bscale,blen,zOutLen;
 
 jeBoolean codePal_Write(const jeBitmap_Palette * P,jeVFile * F,int *pWroteLen)
 {
-int32 Size;
+int32_t Size;
 jePixelFormat Format;
 void *Data;
 int R,G,B,A;
 int Ya[256],Ua[256],Va[256],Aa[256];
 int *Yp,*Up,*Vp,*Ap;
-uint8 * DataPtr;
+uint8_t * DataPtr;
 int s,i,scale,max;
-uint8 OutBuf[2048];
+uint8_t OutBuf[2048];
 arithInfo * ari;
 jeBoolean HasAlpha;
 int WroteLen;
-uint16 OutLen;
+uint16_t OutLen;
 #ifdef OZERO
 ozero * oz;
 #endif
@@ -122,7 +122,7 @@ ozero * oz;
 
 	HasAlpha = jePixelFormat_HasAlpha(Format);
 
-	DataPtr = (uint8*)Data;
+	DataPtr = (uint8_t*)Data;
 	Yp = Ya; Up = Ua; Vp = Va; Ap = Aa;
 	for(s=Size;s--;)
 	{
@@ -150,10 +150,10 @@ ozero * oz;
 	assert( JE_ISINRANGE(Ua[0],0,255) );
 	assert( JE_ISINRANGE(Va[0],0,255) );
 	assert( JE_ISINRANGE(Aa[0],0,255) );
-	OutBuf[0] = (uint8) Ya[0];
-	OutBuf[1] = (uint8) Ua[0];
-	OutBuf[2] = (uint8) Va[0];
-	OutBuf[3] = (uint8) Aa[0];
+	OutBuf[0] = (uint8_t) Ya[0];
+	OutBuf[1] = (uint8_t) Ua[0];
+	OutBuf[2] = (uint8_t) Va[0];
+	OutBuf[3] = (uint8_t) Aa[0];
 	if ( HasAlpha )
 	{
 		if ( ! jeVFile_Write(F,OutBuf,4) )
@@ -193,7 +193,7 @@ ozero * oz;
 
 #ifdef HUFF //{
 	{
-	uint8 WorkBuf[1024],*WorkPtr;
+	uint8_t WorkBuf[1024],*WorkPtr;
 	int WorkLen,z;
 
 	WorkLen = 0;
@@ -276,7 +276,7 @@ ozero * oz;
 	ozeroFree(oz);
 #endif
 
-	OutLen = (uint16)arithEncodeDone(ari);
+	OutLen = (uint16_t)arithEncodeDone(ari);
 
 	arithFree(ari);
 
@@ -298,17 +298,17 @@ return JE_TRUE;
 
 jeBoolean codePal_Read(jeBitmap_Palette * P,jeVFile * F)
 {
-int32 Size;
+int32_t Size;
 jePixelFormat Format;
 void *Data;
 jeBitmap_Info Info;
 int R,G,B;
 int Ya[256],Ua[256],Va[256],Aa[256];
 int *Yp,*Up,*Vp,*Ap;
-uint8 * DataPtr;
+uint8_t * DataPtr;
 int s,i,scale,max;
-uint8 OutBuf[2048];
-uint16 OutLen;
+uint8_t OutBuf[2048];
+uint16_t OutLen;
 arithInfo * ari;
 jeBoolean HasAlpha;
 
@@ -394,7 +394,7 @@ jeBoolean HasAlpha;
 	if ( ! jeBitmap_Palette_Lock((jeBitmap_Palette *)P,&Data,&Format,&Size) )
 		return JE_FALSE;
 
-	DataPtr = (uint8*)Data;
+	DataPtr = (uint8_t*)Data;
 	Yp = Ya; Up = Ua; Vp = Va; Ap = Aa;
 	for(s=Size;s--;)
 	{

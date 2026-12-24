@@ -32,8 +32,8 @@ typedef struct jeExtBox
 
 // Set the values in a box
 JETAPI void JETCC jeExtBox_Set (  jeExtBox *B,
-				  jeFloat X1,	  jeFloat Y1,	  jeFloat Z1,
-				  jeFloat X2,	  jeFloat Y2,	  jeFloat Z2 );
+				  float X1,	  float Y1,	  float Z1,
+				  float X2,	  float Y2,	  float Z2 );
 
 // Test a box for validity ( non NULL and max >= min )
 JETAPI jeBoolean JETCC jeExtBox_IsValid(  const jeExtBox *B );
@@ -64,7 +64,7 @@ JETAPI jeBoolean JETCC jeExtBox_ContainsPoint ( const jeExtBox *B, const jeVec3d
 // CB note : there are some really bad names in here.  GetTranslation ? Scaling ? what?
 JETAPI void JETCC jeExtBox_GetTranslation ( const jeExtBox *B,       jeVec3d *pCenter );
 JETAPI void JETCC jeExtBox_SetTranslation (       jeExtBox *B, const jeVec3d *pCenter );
-JETAPI void JETCC jeExtBox_Translate      (       jeExtBox *B, jeFloat DX, jeFloat DY, jeFloat DZ );
+JETAPI void JETCC jeExtBox_Translate      (       jeExtBox *B, float DX, float DY, float DZ );
 
 // Icestorm Begin
 
@@ -82,7 +82,7 @@ JETAPI void JETCC jeExtBox_TranslateAndMoveToOrigin( jeExtBox *B, const jeVec3d 
 
 JETAPI void JETCC jeExtBox_GetScaling     ( const jeExtBox *B,       jeVec3d *pScale );
 JETAPI void JETCC jeExtBox_SetScaling     (       jeExtBox *B, const jeVec3d *pScale );
-JETAPI void JETCC jeExtBox_Scale          (       jeExtBox *B, jeFloat DX, jeFloat DY,jeFloat DZ );
+JETAPI void JETCC jeExtBox_Scale          (       jeExtBox *B, float DX, float DY,float DZ );
 
 //  Creates a box that encloses the entire area of a box that moves along linear path
 JETAPI void JETCC jeExtBox_LinearSweep(	const jeExtBox *BoxToSweep, 
@@ -96,7 +96,7 @@ JETAPI void JETCC jeExtBox_LinearSweep(	const jeExtBox *BoxToSweep,
 //       if T is non-NULL, T is returned as 0..1 where 0 is a collision at Start, and 1 is a collision at End
 //       if Normal is non-NULL, Normal is the surface normal of the box where the collision occured.
 JETAPI jeBoolean JETCC jeExtBox_RayCollision( const jeExtBox *B, const jeVec3d *Start, const jeVec3d *End, 
-								jeFloat *T, jeVec3d *Normal );
+								float *T, jeVec3d *Normal );
 
 JETAPI void JETCC jeExtBox_GetPoint( const jeExtBox *B, const int iPoint, jeVec3d *vPoint);
 
@@ -111,7 +111,7 @@ JETAPI void JETCC jeExtBox_GetPoint( const jeExtBox *B, const int iPoint, jeVec3
 //       if Normal is non-NULL, Normal is the surface normal of the box where the collision occured.
 JETAPI jeBoolean JETCC jeExtBox_Collision(	const jeExtBox *B, const jeExtBox *MovingBox,
 											const jeVec3d *Start, const jeVec3d *End, 
-											jeFloat *T, jeVec3d *Normal );
+											float *T, jeVec3d *Normal );
 
 // Added by Icestorm
 // ----------------------------------------
@@ -124,7 +124,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(	const jeExtBox *B, const jeExtBox *Mo
 //       if Point is non-NULL, Point is a point of the surface where the collision occured.
 JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(	const jeExtBox *B, const jeVec3d *Pos,
 													const jeExtBox *StartBox, const jeExtBox *EndBox,
-													jeFloat *T, jeVec3d *Normal, jeVec3d *Point );
+													float *T, jeVec3d *Normal, jeVec3d *Point );
 
 #endif
 		

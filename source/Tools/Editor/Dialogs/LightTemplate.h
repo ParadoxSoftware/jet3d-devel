@@ -86,7 +86,7 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 private:
-	void UpdateTemplate( LightInfo *pLightInfo, int32 BlankFieldFlag );
+	void UpdateTemplate( LightInfo *pLightInfo, int32_t BlankFieldFlag );
 	void GetFields( LightInfo * pLightInfo );
 };
 

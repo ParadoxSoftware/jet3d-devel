@@ -77,7 +77,7 @@ JETAPI jeBoolean JETCC jePath_GetCutMode(jePath *P);
 JETAPI jeBoolean JETCC jePath_InsertKeyframe(
 	jePath *P, 
 	int ChannelMask, 
-	jeFloat Time, 
+	float Time, 
 	const jeXForm3d *Matrix); 
 	// inserts a keyframe at a specific time.
 	
@@ -89,8 +89,8 @@ JETAPI jeBoolean JETCC jePath_DeleteKeyframe(
 
 JETAPI jeBoolean JETCC jePath_GetTimeExtents(
 	const jePath *P,
-	jeFloat *StartTime, 
-	jeFloat *EndTime);
+	float *StartTime, 
+	float *EndTime);
 	// gets the time for the first and last keys in the path (ignoring looping)
 	// if there are no keys, return JE_FALSE and times are not set.
 	// returns JE_TRUE if there are keys.
@@ -100,31 +100,31 @@ JETAPI void JETCC jePath_GetKeyframe(
 	const jePath *P, 
 	int Index,				// gets keyframe[index]
 	int Channel,			// for this channel
-	jeFloat *Time,			// returns the time of the keyframe
+	float *Time,			// returns the time of the keyframe
 	jeXForm3d *Matrix);		// returns the matrix of the keyframe
 	// retrieves keyframe[index], and it's time
 
 JETAPI int JETCC jePath_GetKeyframeCount(const jePath *P,int Channel);
 	// retrieves count of keyframes for a specific channel
 
-JETAPI int JETCC jePath_GetKeyframeIndex(const jePath *P, int Channel, jeFloat Time);
+JETAPI int JETCC jePath_GetKeyframeIndex(const jePath *P, int Channel, float Time);
 	// retrieves the index of the keyframe at a specific time for a specific channel
 
 //----------------- sampling a path  (time based)
-JETAPI void JETCC jePath_Sample(const jePath *P, jeFloat Time,jeXForm3d *Matrix);
+JETAPI void JETCC jePath_Sample(const jePath *P, float Time,jeXForm3d *Matrix);
 	// returns a transform matrix sampled at 'Time'.
 	// p is not const because information is cached in p for next sample
 
 JETAPI void JETCC jePath_SampleChannels(
 	const jePath *P, 
-	jeFloat Time, 
+	float Time, 
 	jeQuaternion *Rotation, 
 	jeVec3d *Translation);
 	// returns a rotation and a translation for the path at 'Time'
 	// p is not const because information is cached in p for next sample
 
 JETAPI jeBoolean JETCC jePath_OffsetTimes(jePath *P, 
-	int StartingIndex, int ChannelMask, jeFloat TimeOffset );
+	int StartingIndex, int ChannelMask, float TimeOffset );
 		// slides all samples in path starting with StartingIndex down by TimeOffset
 
 JETAPI jeBoolean JETCC jePath_ModifyKeyframe(

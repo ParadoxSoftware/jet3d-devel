@@ -33,13 +33,13 @@ static void SetUpFrustumBBox(jeFrustum *Info);
 //================================================================================
 JETAPI void JETCC jeFrustum_SetFromCamera(jeFrustum *Frustum, const jeCamera *Camera)
 {
-    jeFloat	s, c;
+    float	s, c;
     jeVec3d	Normal;
-	int32	i;
+	int32_t	i;
 
 	// BEGIN - Far clip plane - paradoxnj 2/9/2005
 	jeBoolean		ZFarEnable;
-	jeFloat			ZFar;
+	float			ZFar;
 	// END - Far clip plane - paradoxnj 2/9/2005
 
     jeCamera_GetViewAngleXSinCos(Camera,&s,&c);
@@ -120,13 +120,13 @@ JETAPI void JETCC jeFrustum_SetWorldSpaceFromCamera(jeFrustum *pFrustum, const j
 //	jeFrustum_SetFromVerts
 //	Create a frustum looking through a poly (from the POV)
 //================================================================================
-JETAPI jeBoolean JETCC jeFrustum_SetFromVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeVec3d *Verts, int32 NumVerts)
+JETAPI jeBoolean JETCC jeFrustum_SetFromVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeVec3d *Verts, int32_t NumVerts)
 {
-	int32			NextVert;
+	int32_t			NextVert;
 	const jeVec3d	*Vert1, *Vert2;
 	jeVec3d			Vect1, Vect2;
 	jePlane			*Planes;
-	int32			i;
+	int32_t			i;
 
 	if (NumVerts >= JE_FRUSTUM_MAX_PLANES)
 		return JE_FALSE;		// Too many planes!!!
@@ -169,13 +169,13 @@ JETAPI jeBoolean JETCC jeFrustum_SetFromVerts(jeFrustum *Frustum, const jeVec3d 
 //	jeFrustum_SetFromVerts2
 //	Create a frustum looking through a poly (from the origin)
 //================================================================================
-JETAPI jeBoolean JETCC jeFrustum_SetFromVerts2(jeFrustum *Frustum, const jeVec3d *Verts, int32 NumVerts)
+JETAPI jeBoolean JETCC jeFrustum_SetFromVerts2(jeFrustum *Frustum, const jeVec3d *Verts, int32_t NumVerts)
 {
-	int32			NextVert;
+	int32_t			NextVert;
 	const jeVec3d	*pVert1, *pVert2;
 	jeVec3d			Vect;
 	jePlane			*Planes;
-	int32			i;
+	int32_t			i;
 
 	if (NumVerts >= JE_FRUSTUM_MAX_PLANES)
 		return JE_FALSE;		// Too many planes!!!
@@ -218,13 +218,13 @@ JETAPI jeBoolean JETCC jeFrustum_SetFromVerts2(jeFrustum *Frustum, const jeVec3d
 //	jeFrustum_SetFromLVerts
 //	Create a frustum looking through a poly (from the POV)
 //================================================================================
-JETAPI jeBoolean JETCC jeFrustum_SetFromLVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeLVertex *Verts, int32 NumVerts)
+JETAPI jeBoolean JETCC jeFrustum_SetFromLVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeLVertex *Verts, int32_t NumVerts)
 {
-	int32			NextVert;
+	int32_t			NextVert;
 	jeVec3d			*Vert1, *Vert2;
 	jeVec3d			Vect1, Vect2;
 	jePlane			*Planes;
-	int32			i;
+	int32_t			i;
 
 	if (NumVerts >= JE_FRUSTUM_MAX_PLANES)
 		return JE_FALSE;		// Too many planes!!!
@@ -269,13 +269,13 @@ JETAPI jeBoolean JETCC jeFrustum_SetFromLVerts(jeFrustum *Frustum, const jeVec3d
 //	jeFrustum_SetFromLVerts2
 //	Create a frustum looking through a poly (from the origin)
 //================================================================================
-JETAPI jeBoolean JETCC jeFrustum_SetFromLVerts2(jeFrustum *Frustum, const jeLVertex *Verts, int32 NumVerts, jeBoolean Flip)
+JETAPI jeBoolean JETCC jeFrustum_SetFromLVerts2(jeFrustum *Frustum, const jeLVertex *Verts, int32_t NumVerts, jeBoolean Flip)
 {
-	int32			NextVert;
+	int32_t			NextVert;
 	const jeVec3d	*pVert1, *pVert2;
 	jeVec3d			Vect;
 	jePlane			*Planes;
-	int32			i;
+	int32_t			i;
 
 	if (NumVerts >= JE_FRUSTUM_MAX_PLANES)
 		return JE_FALSE;		// Too many planes!!!
@@ -343,7 +343,7 @@ JETAPI jeBoolean JETCC jeFrustum_AddPlane(jeFrustum *Frustum, const jePlane *Src
 //================================================================================
 JETAPI void JETCC jeFrustum_RotateToWorldSpace(const jeFrustum *In, const jeCamera *Camera, jeFrustum *Out)
 {
-    int32			i;
+    int32_t			i;
 	const jePlane	*InPlane;
 	jePlane			*OutPlane;
 	const jeXForm3d	*InvXForm;
@@ -377,7 +377,7 @@ JETAPI void JETCC jeFrustum_RotateToWorldSpace(const jeFrustum *In, const jeCame
 //================================================================================
 JETAPI void JETCC jeFrustum_TransformToWorldSpace(const jeFrustum *In, const jeCamera *Camera, jeFrustum *Out)
 {
-    int32			i;
+    int32_t			i;
 	const jePlane	*InPlane;
 	jePlane			*OutPlane;
 	const jeXForm3d	*InvXForm;
@@ -416,7 +416,7 @@ JETAPI void JETCC jeFrustum_TransformToWorldSpace(const jeFrustum *In, const jeC
 //================================================================================
 JETAPI void JETCC jeFrustum_Rotate(const jeFrustum *In, const jeXForm3d *XForm, jeFrustum *Out)
 {
-    int32			i;
+    int32_t			i;
 	const jePlane	*InPlane;
 	jePlane			*OutPlane;
 
@@ -445,7 +445,7 @@ JETAPI void JETCC jeFrustum_Rotate(const jeFrustum *In, const jeXForm3d *XForm, 
 //================================================================================
 JETAPI void JETCC jeFrustum_Transform(const jeFrustum *In, const jeXForm3d *XForm, jeFrustum *Out)
 {
-    int32			i;
+    int32_t			i;
 	const jePlane	*InPlane;
 	jePlane			*OutPlane;
 
@@ -481,7 +481,7 @@ JETAPI void JETCC jeFrustum_Transform(const jeFrustum *In, const jeXForm3d *XFor
 //================================================================================
 JETAPI void JETCC jeFrustum_TransformRenorm(const jeFrustum *In, const jeXForm3d *XForm, jeFrustum *Out)
 {
-    int32			i;
+    int32_t			i;
 	const jePlane	*InPlane;
 	jePlane			*OutPlane;
 
@@ -510,7 +510,7 @@ JETAPI void JETCC jeFrustum_TransformRenorm(const jeFrustum *In, const jeXForm3d
 //================================================================================
 JETAPI void JETCC jeFrustum_TransformAnchored(jeFrustum *F, const jeXForm3d *XForm, const jeVec3d * Anchor)
 {
-int32			i;
+int32_t			i;
 jePlane			*Plane;
 
 	Plane = F->Planes;
@@ -535,7 +535,7 @@ jePlane			*Plane;
 //================================================================================
 static void SetUpFrustumBBox(jeFrustum *Info)
 {
-	int32		i, *Index;
+	int32_t		i, *Index;
 
 	Index = Info->FrustumBBoxIndexes;
 
@@ -580,19 +580,19 @@ static void SetUpFrustumBBox(jeFrustum *Info)
 //================================================================================
 //	jeFrustum_SetClipFlagsFromBBox
 //================================================================================
-JETAPI jeBoolean JETCC jeFrustum_SetClipFlagsFromExtBox(const jeFrustum *Frustum,const jeExtBox *BBox,uint32 ClipFlags,uint32 *pClipFlags)
+JETAPI jeBoolean JETCC jeFrustum_SetClipFlagsFromExtBox(const jeFrustum *Frustum,const jeExtBox *BBox,uint32_t ClipFlags,uint32_t *pClipFlags)
 {
-const jeFloat *MinMaxs;
-int32		*Index, p;
-uint32		mask;
-jeFloat		Dist2;
+const float *MinMaxs;
+int32_t		*Index, p;
+uint32_t		mask;
+float		Dist2;
 jeVec3d		Pnt;
 const jePlane *pPlane;
 
 	assert(Frustum);
 	assert(BBox);
 
-	MinMaxs = (const jeFloat *)&(BBox->Min);
+	MinMaxs = (const float *)&(BBox->Min);
 
 	for (pPlane = Frustum->Planes, p=0; ; p++, pPlane++)
 	{
@@ -640,9 +640,9 @@ const jePlane *pPlane;
 //================================================================================
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUV(	const jePlane *pPlane, 
 											const jeLVertex *pIn, jeLVertex *pOut,
-											int32 NumVerts, int32 *OutVerts)
+											int32_t NumVerts, int32_t *OutVerts)
 {
-    int32			i, CurIn, NextIn;
+    int32_t			i, CurIn, NextIn;
     float			CurDot, NextDot, Scale;
     const jeLVertex	*pIn2, *pNext;
 	jeLVertex		*pOut2;
@@ -708,9 +708,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUV(	const jePlane *pPlane,
 //================================================================================
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGB(	const jePlane *pPlane, 
 												const jeLVertex *pIn, jeLVertex *pOut,
-												int32 NumVerts, int32 *OutVerts)
+												int32_t NumVerts, int32_t *OutVerts)
 {
-    int32			i, CurIn, NextIn;
+    int32_t			i, CurIn, NextIn;
     float			CurDot, NextDot, Scale;
     const jeLVertex	*pIn2, *pNext;
 	jeLVertex		*pOut2;
@@ -775,9 +775,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGB(	const jePlane *pPlan
 //================================================================================
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGBA(	const jePlane *pPlane, 
 												const jeLVertex *pIn, jeLVertex *pOut,
-												int32 NumVerts, int32 *OutVerts)
+												int32_t NumVerts, int32_t *OutVerts)
 {
-    int32			i, CurIn, NextIn;
+    int32_t			i, CurIn, NextIn;
     float			CurDot, NextDot, Scale;
     const jeLVertex	*pIn2, *pNext;
 	jeLVertex		*pOut2;
@@ -843,9 +843,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGBA(	const jePlane *pPla
 //================================================================================
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGBAS(const jePlane *pPlane, 
 												const jeLVertex *pIn, jeLVertex *pOut,
-												int32 NumVerts, int32 *OutVerts)
+												int32_t NumVerts, int32_t *OutVerts)
 {
-    int32			i, CurIn, NextIn;
+    int32_t			i, CurIn, NextIn;
     float			CurDot, NextDot, Scale;
     const jeLVertex	*pIn2, *pNext;
 	jeLVertex		*pOut2;
@@ -916,9 +916,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGBAS(const jePlane *pPla
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUV(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo)
 {
 	jeLVertex		*pSrc, *pDst;
-	int32			NumVerts, i;
+	int32_t			NumVerts, i;
 	const jePlane	*pPlane;
-	uint32			ClipFlags;
+	uint32_t			ClipFlags;
 
 	assert(Frustum);
 	assert(ClipInfo);
@@ -970,9 +970,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUV(const jeFrustum *Frustum, jeFru
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGB(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo)
 {
 	jeLVertex		*pSrc, *pDst;
-	int32			NumVerts, i;
+	int32_t			NumVerts, i;
 	const jePlane	*pPlane;
-	uint32			ClipFlags;
+	uint32_t			ClipFlags;
 
 	assert(Frustum);
 	assert(ClipInfo);
@@ -1024,9 +1024,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGB(const jeFrustum *Frustum, je
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGBA(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo)
 {
 	jeLVertex		*pSrc, *pDst;
-	int32			NumVerts, i;
+	int32_t			NumVerts, i;
 	const jePlane	*pPlane;
-	uint32			ClipFlags;
+	uint32_t			ClipFlags;
 
 	assert(Frustum);
 	assert(ClipInfo);
@@ -1078,9 +1078,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGBA(const jeFrustum *Frustum, j
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGBAS(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo)
 {
 	jeLVertex		*pSrc, *pDst;
-	int32			NumVerts, i;
+	int32_t			NumVerts, i;
 	const jePlane	*pPlane;
-	uint32			ClipFlags;
+	uint32_t			ClipFlags;
 
 	assert(Frustum);
 	assert(ClipInfo);
@@ -1131,9 +1131,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGBAS(const jeFrustum *Frustum, 
 //================================================================================
 JETAPI jeBoolean JETCC jeFrustum_ClipVertsToPlane(	const jePlane *pPlane, 
 										const jeVec3d *pIn, jeVec3d *pOut,
-										int32 NumVerts, int32 *OutVerts)
+										int32_t NumVerts, int32_t *OutVerts)
 {
-    int32			i, CurIn, NextIn;
+    int32_t			i, CurIn, NextIn;
     float			CurDot, NextDot, Scale;
     const jeVec3d	*pIn2, *pNext;
 	jeVec3d			*pOut2;
@@ -1194,7 +1194,7 @@ JETAPI jeBoolean JETCC jeFrustum_ClipVertsToPlane(	const jePlane *pPlane,
 JETAPI jeBoolean JETCC jeFrustum_ClipVerts(const jeFrustum *Frustum, jeFrustum_ClipInfo *ClipInfo)
 {
 	jeVec3d			*pSrc, *pDst;
-	int32			i, NumVerts;
+	int32_t			i, NumVerts;
 	const jePlane	*pPlane;
 
 	assert(Frustum);
@@ -1242,9 +1242,9 @@ JETAPI jeBoolean JETCC jeFrustum_ClipVerts(const jeFrustum *Frustum, jeFrustum_C
 //================================================================================
 //	jeFrustum_PointCollision
 //================================================================================
-JETAPI jeBoolean JETCC jeFrustum_PointCollision(const jeFrustum *Frustum, const jeVec3d *Point, jeFloat Radius)
+JETAPI jeBoolean JETCC jeFrustum_PointCollision(const jeFrustum *Frustum, const jeVec3d *Point, float Radius)
 {
-	int32			i;
+	int32_t			i;
 	const jePlane	*pPlane;
 
 	for (pPlane = Frustum->Planes, i=0; i< Frustum->NumPlanes; i++, pPlane++)

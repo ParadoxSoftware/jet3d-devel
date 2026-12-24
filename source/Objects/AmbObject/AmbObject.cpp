@@ -765,7 +765,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 {
 	AmbObj * pAmbObj;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 
 	pAmbObj = JE_RAM_ALLOCATE_STRUCT( AmbObj );
 	memset(pAmbObj, 0, sizeof(*pAmbObj));
@@ -850,7 +850,7 @@ jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrM
 {
 	AmbObj *pAmbObj = (AmbObj*)Instance;
 	BYTE Version = AMBOBJ_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	assert( Instance );
 
@@ -944,7 +944,7 @@ jeBoolean	JETCC GetPropertyList(void * Instance, jeProperty_List **List)
 }
 
 
-jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC SetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	AmbObj *pAmbObj = (AmbObj*)Instance;
 
@@ -1082,7 +1082,7 @@ jeBoolean JETCC EditDialog (void * Instance,HWND Parent)
 }
 
 
-jeBoolean JETCC MessageFunction (void * Instance, int32 Msg, void * Data)
+jeBoolean JETCC MessageFunction (void * Instance, int32_t Msg, void * Data)
 {
 	AmbObj *pAmbObj = (AmbObj*)Instance;
 

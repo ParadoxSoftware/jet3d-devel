@@ -30,10 +30,10 @@
 //	Typedefs/#defines
 //========================================================================================
 typedef struct	jeGArray			jeGArray;
-typedef			uint16				jeGArray_Index;
+typedef			uint16_t				jeGArray_Index;
 									
 typedef			void				jeGArray_Element;
-typedef			uint16				jeGArray_RefType;
+typedef			uint16_t				jeGArray_RefType;
 
 typedef			jeBoolean			jeGArray_IOFunc(jeVFile *File, jeGArray_Element *Element, void *Context);
 
@@ -50,7 +50,7 @@ typedef			jeBoolean			jeGArray_IOFunc(jeVFile *File, jeGArray_Element *Element, 
 //========================================================================================
 //	Function prototypes
 //========================================================================================
-jeGArray	*jeGArray_Create(int32 StartElements, int32 ElementSize);
+jeGArray	*jeGArray_Create(int32_t StartElements, int32_t ElementSize);
 
 
 jeBoolean	jeGArray_WriteToFile(const jeGArray *Array, jeVFile *VFile, jeGArray_IOFunc *IOFunc, void *IOFuncContext, jePtrMgr *PtrMgr);
@@ -62,7 +62,7 @@ jeBoolean	jeGArray_IsValid(const jeGArray *Array);
 jeGArray_Index jeGArray_AddElement(jeGArray *Array, const jeGArray_Element *Element);
 jeBoolean	jeGArray_RefElement(jeGArray *Array, jeGArray_Index Index);
 void		jeGArray_RemoveElement(jeGArray *Array, jeGArray_Index *Index);
-int32		jeGArray_GetSize(const jeGArray *Array);
+int32_t		jeGArray_GetSize(const jeGArray *Array);
 jeGArray_Element *jeGArray_GetElements(const jeGArray *Array);
 jeGArray_RefType *jeGArray_GetRefCounts(const jeGArray *Array);
 const		jeGArray_RefType jeGArray_GetElementRefCountByIndex(const jeGArray *Array, jeGArray_Index Index);

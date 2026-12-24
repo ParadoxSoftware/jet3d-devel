@@ -44,16 +44,16 @@ typedef struct jeMemAllocInfoFileChain	jeMemAllocInfoFileChain;
 typedef struct jeMemAllocInfoPtr
 {
 	char						*NamePtr;
-	uint32						LNr;
+	uint32_t						LNr;
 	jeMemAllocInfoChain			*Data;
-	uint32						Pad;
+	uint32_t						Pad;
 } jeMemAllocInfoPtr;
 
 typedef struct jeMemAllocInfoChain
 {
 	char						*AllocFileName;
 	int							AllocLineNr;
-	uint32						CurrCallNr;
+	uint32_t						CurrCallNr;
 	jeBoolean					GlobalBreak;
 	jeBoolean					IsActive;
 	jeMemAllocInfoBPCallChain   *BreakPoints;
@@ -64,17 +64,17 @@ typedef struct jeMemAllocInfoChain
 
 typedef struct jeMemAllocInfoBPCallChain
 {
-	uint32						CallNr;
+	uint32_t						CallNr;
 	jeMemAllocInfoBPCallChain	*Next;
 } jeMemAllocInfoBPCallChain;
 
 typedef struct jeMemAllocInfoDataChain
 {
-	uint32						CallNr;
-	int32						AllocSize;
+	uint32_t						CallNr;
+	int32_t						AllocSize;
 	
 	int							ReAllocLineNr;
-	int32						ReAllocSize;
+	int32_t						ReAllocSize;
 	char						*ReAllocFileName;
 
 	int							FreeLineNr;
@@ -91,7 +91,7 @@ typedef struct jeMemAllocInfoBreakPoint
 {
 	char						*AllocFileName;
 	int							AllocLineNr;
-	uint32						CallNr;
+	uint32_t						CallNr;
 	jeMemAllocInfoBreakPoint	*Next;
 	jeMemAllocInfoBreakPoint	*Prev;
 } jeMemAllocInfoBreakPoint;
@@ -99,7 +99,7 @@ typedef struct jeMemAllocInfoBreakPoint
 typedef struct jeMemAllocInfoFileChain
 {
 	char						*FileName;
-	uint32						Flags;
+	uint32_t						Flags;
 	jeMemAllocInfoFileChain		*Next;
 	jeMemAllocInfoFileChain		*Prev;
 } jeMemAllocInfoFileChain;
@@ -119,13 +119,13 @@ static void JETCC jeMemAllocInfo_KillFileChain(jeMemAllocInfoFileChain **FChain)
 static void JETCC jeMemAllocInfo_KillBreakPoints(jeMemAllocInfoBreakPoint **BChain);
 
 // Breakpoints
-static void JETCC jeMemAllocInfo_AddBreakpoint(const char *FileName, int LineNr, uint32 CallNr);
+static void JETCC jeMemAllocInfo_AddBreakpoint(const char *FileName, int LineNr, uint32_t CallNr);
 static void JETCC jeMemAllocInfo_LoadBreakpoints();
 static void JETCC jeMemAllocInfo_UpdateAllBreakPoints();
 static void JETCC jeMemAllocInfo_UpdateBreakPoints(jeMemAllocInfoChain *InfoChain);
 
 // Include/Exclude-Files
-static void JETCC jeMemAllocInfo_AddFile(const char *FileName, uint32 Flags);
+static void JETCC jeMemAllocInfo_AddFile(const char *FileName, uint32_t Flags);
 static void JETCC jeMemAllocInfo_LoadActiveFileFlags();
 static void JETCC jeMemAllocInfo_UpdateAllActiveFlags();
 static void JETCC jeMemAllocInfo_UpdateFileFlags(jeMemAllocInfoChain *InfoChain);
@@ -133,12 +133,12 @@ static void JETCC jeMemAllocInfo_UpdateFileFlags(jeMemAllocInfoChain *InfoChain)
 // Report
 static void JETCC jeMemAllocInfo_Report(jeBoolean FreedMemoryReport);
 static void JETCC jeMemAllocInfo_InfoReport_(FILE *fp, jeMemAllocInfoChain *InfoChain, jeBoolean ShowFreed,
-											 uint32 *PtrNum, uint32 *PtrMem);
+											 uint32_t *PtrNum, uint32_t *PtrMem);
 
 // Misc
 static void JETCC jeMemAllocInfo_LoadFlags();
 static void JETCC jeMemAllocInfo_LoadFileNames();
-static jeMemAllocInfoPtr *jMAI_pushPtrChain_x86(uint32 MoveNum);
-static jeMemAllocInfoPtr *jMAI_pushPtrChain_mmx(uint32 MoveNum);
+static jeMemAllocInfoPtr *jMAI_pushPtrChain_x86(uint32_t MoveNum);
+static jeMemAllocInfoPtr *jMAI_pushPtrChain_mmx(uint32_t MoveNum);
 
 #endif

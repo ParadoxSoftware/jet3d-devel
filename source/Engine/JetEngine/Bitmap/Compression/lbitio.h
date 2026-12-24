@@ -39,19 +39,19 @@
 
 struct LBitIOInfo
   {
-  uint32 BitBuffer;
+  uint32_t BitBuffer;
   int BitsToGo;
-  uint8 *BitArray;
-  uint8 *BitArrayPtr;
+  uint8_t *BitArray;
+  uint8_t *BitArrayPtr;
   };
 
 //externs in LBitIO.c :
 
-extern uint8 * LBitIO_GetArray(struct LBitIOInfo * BII);
-extern  struct LBitIOInfo * LBitIO_Init(uint8 *Array);
+extern uint8_t * LBitIO_GetArray(struct LBitIOInfo * BII);
+extern  struct LBitIOInfo * LBitIO_Init(uint8_t *Array);
 extern  void LBitIO_CleanUp(struct LBitIOInfo * BII);
 extern  long LBitIO_FlushWrite(struct LBitIOInfo * BII); //returns length of data
-extern  void LBitIO_ResetArray(struct LBitIOInfo * BII,uint8 *Array);             
+extern  void LBitIO_ResetArray(struct LBitIOInfo * BII,uint8_t *Array);             
 extern  long LBitIO_GetPos(struct LBitIOInfo * BII);
 extern  long LBitIO_GetPosD(struct LBitIOInfo * BII);
 
@@ -63,13 +63,13 @@ BII = (struct LBitIOInfo * BII)
 
 void LBitIO_StepArray(struct LBitIOInfo * BII,int step);
 void LBitIO_WriteZeroBits(BII,long BitStrgLen);
-void LBitIO_WriteBits(BII,uint32 BitStrg,long BitStrgLen);
-void LBitIO_WriteBit(BII,uint32 Bit);
+void LBitIO_WriteBits(BII,uint32_t BitStrg,long BitStrgLen);
+void LBitIO_WriteBit(BII,uint32_t Bit);
 void LBitIO_WriteZeroBit(BII);
 void LBitIO_InitRead(BII);
 void LBitIO_ReadBit(BII,jeBoolean Bit); //fills out Bit
-void LBitIO_ReadBits(BII,uint32 BitStrg,long BitStrgLen); //fills out BitStrg
-void LBitIO_PeekBits(BII,uint32 BitStrg,long BitStrgLen); //fills out BitStrg
+void LBitIO_ReadBits(BII,uint32_t BitStrg,long BitStrgLen); //fills out BitStrg
+void LBitIO_PeekBits(BII,uint32_t BitStrg,long BitStrgLen); //fills out BitStrg
 void LBitIO_SkipBits(BII,long BitStrgLen);
 
 */
@@ -121,7 +121,7 @@ else                                              \
 
 /*
  *  Write <BitStrgLen> number of bits from BitStrg into the BII
- *  params: struct LBitIOInfo * BII,uint32 BitStrg,long BitStrgLen
+ *  params: struct LBitIOInfo * BII,uint32_t BitStrg,long BitStrgLen
  *
  */
 #define LBitIO_WriteBits(BII,BitStrg,BitStrgLen) do { \
@@ -151,7 +151,7 @@ else                                              \
 
 /*
  *  Write a Bit to the BII - Bit may be True or False (need not be 0 or 1)
- *  params: struct LBitIOInfo * BII,uint32 Bit
+ *  params: struct LBitIOInfo * BII,uint32_t Bit
  *
  */
 #define LBitIO_WriteBit(BII,Bit)   			do {\
@@ -186,7 +186,7 @@ if ( ! BII->BitsToGo )               		    \
 BII->BitsToGo = 32; } while(0)
 /* End LBitIO_InitRead */
 
-extern const uint32 LBitIOReadBitMask;
+extern const uint32_t LBitIOReadBitMask;
 
 /*
  *  Read a bit from BII into (jeBoolean Bit)
@@ -210,7 +210,7 @@ if ( BII->BitsToGo == 0 )                         \
 
 /*
  *  Read <BitStrgLen> number of bits into BitStrg from the BII
- *  params: struct LBitIOInfo * BII,uint32 BitStrg,long BitStrgLen
+ *  params: struct LBitIOInfo * BII,uint32_t BitStrg,long BitStrgLen
  *
  *  fills out BitStrg given BitStrgLen
  *  BitStrgLen must be less than 32
@@ -243,7 +243,7 @@ else                                                                  \
 
 /*
  *  Read <BitStrgLen> number of bits into BitStrg from the BII
- *  params: struct LBitIOInfo * BII,uint32 BitStrg,long BitStrgLen
+ *  params: struct LBitIOInfo * BII,uint32_t BitStrg,long BitStrgLen
  *
  *  fills out BitStrg given BitStrgLen
  *  BitStrgLen must be less than 32
@@ -256,7 +256,7 @@ else                                                                  \
 BitStrg = BII->BitBuffer >> ( 32 - BitStrgLen );										  \
 if ( BII->BitsToGo < BitStrgLen )                                     \
 	{																																		\
-	uint32 PeekBitBuf = (BII->BitArrayPtr[0]<<24)+(BII->BitArrayPtr[1]<<16)+(BII->BitArrayPtr[2]<<8)+(BII->BitArrayPtr[3]);	\
+	uint32_t PeekBitBuf = (BII->BitArrayPtr[0]<<24)+(BII->BitArrayPtr[1]<<16)+(BII->BitArrayPtr[2]<<8)+(BII->BitArrayPtr[3]);	\
   BitStrg += ( PeekBitBuf >> ( 32 - BitStrgLen + BII->BitsToGo ));		} } while(0)
 /* End LBitIO_PeekBits */
 
@@ -290,8 +290,8 @@ else                                                                  \
 /************ now LOCAL versions ***********/
 
 #define LocalLBitIO_Variables()					\
-uint32 LocalBitBuffer; int LocalBitsToGo;		\
-uint8 *LocalBitArray,*LocalBitArrayPtr;			/***/
+uint32_t LocalBitBuffer; int LocalBitsToGo;		\
+uint8_t *LocalBitArray,*LocalBitArrayPtr;			/***/
 
 #define LocalLBitIO_PutState(BII) do {				\
 BII->BitBuffer 		= LocalBitBuffer;				\
@@ -351,7 +351,7 @@ else                                              \
 
 /*
  *  Write <BitStrgLen> number of bits from BitStrg into the BII
- *  params: struct LocalLBitIOInfo * BII,uint32 BitStrg,long BitStrgLen
+ *  params: struct LocalLBitIOInfo * BII,uint32_t BitStrg,long BitStrgLen
  *
  */
 #define LocalLBitIO_WriteBits(BitStrg,BitStrgLen) do { \
@@ -381,7 +381,7 @@ else                                              \
 
 /*
  *  Write a Bit to the BII - Bit may be True or False (need not be 0 or 1)
- *  params: struct LocalLBitIOInfo * BII,uint32 Bit
+ *  params: struct LocalLBitIOInfo * BII,uint32_t Bit
  *
  */ 
 #define LocalLBitIO_WriteBit(Bit)   			do { \
@@ -415,7 +415,7 @@ if ( ! LocalBitsToGo )               				\
 #define LocalLBitIO_InitRead() do { LocalLBitIO_ReadBuf(); LocalBitsToGo = 32;	} while(0)
 /* End LocalLBitIO_InitRead */
 
-extern const uint32 LBitIOReadBitMask;
+extern const uint32_t LBitIOReadBitMask;
 
 /*
  *  Read a bit from BII into (jeBoolean Bit)
@@ -439,7 +439,7 @@ if ( LocalBitsToGo == 0 )                         \
 
 /*
  *  Read <BitStrgLen> number of bits into BitStrg from the BII
- *  params: struct LocalLBitIOInfo * BII,uint32 BitStrg,long BitStrgLen
+ *  params: struct LocalLBitIOInfo * BII,uint32_t BitStrg,long BitStrgLen
  *
  *  fills out BitStrg given BitStrgLen
  *  BitStrgLen must be less than 32
@@ -472,7 +472,7 @@ else                                                                  \
 
 /*
  *  Read <BitStrgLen> number of bits into BitStrg from the BII
- *  params: struct LocalLBitIOInfo * BII,uint32 BitStrg,long BitStrgLen
+ *  params: struct LocalLBitIOInfo * BII,uint32_t BitStrg,long BitStrgLen
  *
  *  fills out BitStrg given BitStrgLen
  *  BitStrgLen must be less than 32
@@ -485,7 +485,7 @@ else                                                                  \
 BitStrg = LocalBitBuffer >> ( 32 - BitStrgLen );					\
 if ( LocalBitsToGo < BitStrgLen )                                   \
 	{																\
-	uint32 PeekBitBuf = (LocalBitArrayPtr[0]<<24)+(LocalBitArrayPtr[1]<<16)+(LocalBitArrayPtr[2]<<8)+(LocalBitArrayPtr[3]);	\
+	uint32_t PeekBitBuf = (LocalBitArrayPtr[0]<<24)+(LocalBitArrayPtr[1]<<16)+(LocalBitArrayPtr[2]<<8)+(LocalBitArrayPtr[3]);	\
 	BitStrg += ( PeekBitBuf >> ( 32 - BitStrgLen + LocalBitsToGo ));\
 	}													} while(0) 
 /* End LocalLBitIO_PeekBits */

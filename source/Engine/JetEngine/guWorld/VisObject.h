@@ -48,21 +48,21 @@ jeVisObject *		jeVisObjectList_GetNext(const jeVisObjectList * List,jeVisObject 
 //-------------------------
 
 void				jeVisObjectList_RenderStart(jeVisObjectList * List, const jeEngine *Engine, 
-							const jeCamera *Camera, uint32 VisFrame);
+							const jeCamera *Camera, uint32_t VisFrame);
 
-void				jeVisObjectList_RenderAll(const jeVisObjectList * List,uint32 VisFrame);
+void				jeVisObjectList_RenderAll(const jeVisObjectList * List,uint32_t VisFrame);
 
 
 //-------------------------
 
-void				jeVisObject_MarkVis(jeVisObject *VO,uint32 VisFrame);
+void				jeVisObject_MarkVis(jeVisObject *VO,uint32_t VisFrame);
 
-void				jeVisObject_Render(jeVisObject *VO,const jeFrustum *Frustum,uint32 VisFrame);
+void				jeVisObject_Render(jeVisObject *VO,const jeFrustum *Frustum,uint32_t VisFrame);
 								// not const, cuz it marks visframe
 
 const jeObject *	jeVisObject_Object(const jeVisObject *VO);
 
-void				jeVisObject_AddArea(jeVisObject *VO,uint32 AreaUID); // use 0 to clear the list
+void				jeVisObject_AddArea(jeVisObject *VO,uint32_t AreaUID); // use 0 to clear the list
 
 //-------------------------
 

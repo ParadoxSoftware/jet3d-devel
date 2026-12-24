@@ -33,7 +33,7 @@
 #include "VFile.h"
 
 typedef struct jeTKEvents jeTKEvents;
-typedef jeFloat jeTKEvents_TimeType;
+typedef float jeTKEvents_TimeType;
 
 jeTKEvents* JETCC jeTKEvents_Create(void);
 	// Creates a new event array.

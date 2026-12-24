@@ -75,8 +75,8 @@
 
 struct Huff2CodeNode
   {
-	uint16 Char;
-	uint16 Count;
+	uint16_t Char;
+	uint16_t Count;
   struct Huff2CodeNode * Up;
   struct Huff2CodeNode * Down;
   };
@@ -91,11 +91,11 @@ struct Huff2Info
 	{
 	long NumSymbols;
 	long GotNumSymbols;
-	uint16 OneChar;
+	uint16_t OneChar;
 	struct LBitIOInfo * BII;
 
 	long MinCodeLen,MaxCodeLen;
-	uint32 * CodePrefixByLen;
+	uint32_t * CodePrefixByLen;
 	long * NumCodesOfLen;
 	long * CodeLenTable;
 	void * EnDe_codeTable;
@@ -103,7 +103,7 @@ struct Huff2Info
 
 	/* FastDecode buffer */
 	long NumCharsWaiting;
-	uint16 CharsWaiting[FD_MAXCHARSMADE_SUBONE];
+	uint16_t CharsWaiting[FD_MAXCHARSMADE_SUBONE];
 
 	/* BuildCodeLen stuff */
 	struct Huff2CodeNode * NodeBase;
@@ -111,7 +111,7 @@ struct Huff2Info
 	struct Huff2CodeNode ** MadeNodeWork;
 	struct Huff2CodeNode * CodeNodeHunk;
 	long CodeNodeHunkI;
-	uint32 * StackArray;
+	uint32_t * StackArray;
 	long SortType;
 	void * SortWork;
 	long MaxCharCount;
@@ -119,9 +119,9 @@ struct Huff2Info
 
 struct FastDecodeItem
 	{
-	uint8 NumBitsUsed;
-	uint8 NumCharsMade;
-	uint16 CharsMade[FD_MAXCHARSMADE];
+	uint8_t NumBitsUsed;
+	uint8_t NumCharsMade;
+	uint16_t CharsMade[FD_MAXCHARSMADE];
 	};
 
 #define HUFF2_SORT_NONE  1 // data must be pre-sorted !
@@ -140,10 +140,10 @@ extern jeBoolean Huff2_BuildEncodeTable(struct Huff2Info *HI);
 extern jeBoolean Huff2_BuildDecodeTable(struct Huff2Info *HI);
 extern jeBoolean Huff2_BuildFastDecodeTable(struct Huff2Info *HI);
 
-extern void Huff2_EncodeC(struct Huff2Info *HI,uint16 C);
-extern uint16 Huff2_DecodeC(struct Huff2Info *HI);
-extern uint16 Huff2_FastDecodeC(struct Huff2Info *HI);
-extern jeBoolean Huff2_FastDecodeArray(struct Huff2Info *HI,uint8 * Array,long ArrayLen);
+extern void Huff2_EncodeC(struct Huff2Info *HI,uint16_t C);
+extern uint16_t Huff2_DecodeC(struct Huff2Info *HI);
+extern uint16_t Huff2_FastDecodeC(struct Huff2Info *HI);
+extern jeBoolean Huff2_FastDecodeArray(struct Huff2Info *HI,uint8_t * Array,long ArrayLen);
 
 extern void Huff2_SetMinMaxCodeLen(struct Huff2Info *HI);
 
@@ -162,15 +162,15 @@ extern void Huff2_UnPackCodeLens_Delta(struct Huff2Info *HI,long * LastCodeLens)
 
 #define Huff2_EncodeC_Macro_Init(HI)                                       \
 {                                                                 	       \
-register uint32 * CharToCodeTable;                                 	       \
+register uint32_t * CharToCodeTable;                                 	       \
 register long * CodeLenTable;                                     	       \
 register struct LBitIOInfo * BII;                                 	       \
-register uint32 CurCode;                                           	       \
+register uint32_t CurCode;                                           	       \
 register long CurCodeLen;                                         	       \
 jeBoolean docoding=JE_TRUE;                                                        \
 BII = HI->BII;                                                    	       \
 CodeLenTable = HI->CodeLenTable;                                  	       \
-CharToCodeTable = (uint32 *)HI->EnDe_codeTable;                    	       \
+CharToCodeTable = (uint32_t *)HI->EnDe_codeTable;                    	       \
 if ( HI->GotNumSymbols < 2) docoding = JE_FALSE;
 /* end Huff2_EncodeC_Macro_Init */
 

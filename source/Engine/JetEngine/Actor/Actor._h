@@ -37,12 +37,12 @@ typedef struct ActorObj
 	float			ScaleX, ScaleY, ScaleZ;
 	jeBoolean		UseFillLight;
 	jeVec3d			FillLightNormal;
-	jeFloat			FillLightRed;
-	jeFloat			FillLightGreen;
-	jeFloat			FillLightBlue;
-	jeFloat			AmbientLightRed;
-	jeFloat			AmbientLightGreen;
-	jeFloat			AmbientLightBlue;
+	float			FillLightRed;
+	float			FillLightGreen;
+	float			FillLightBlue;
+	float			AmbientLightRed;
+	float			AmbientLightGreen;
+	float			AmbientLightBlue;
 	jeBoolean		UseAmbientLightFromFloor;
 	int				MaximumDynamicLightsToUse;
 	int				MaximumStaticLightsToUse;
@@ -87,7 +87,7 @@ typedef struct jeActor
 	jeXForm3d Xf;
 	jeBoolean CanFree;
 
-	int32				 RefCount;				// this is the number of owners.
+	int32_t				 RefCount;				// this is the number of owners.
 	jePuppet			*Puppet;
 	jePose				*Pose;
 	jeActor_BlendingType BlendingType;
@@ -109,7 +109,7 @@ typedef struct jeActor
 	char*				LastUsedCollisionBoneName;
 	jeChain_Link		*LastUsedCollisionBone;
 	// Icestorm End
-	uint32				CollisionFlags;  // Added to further control collisions
+	uint32_t				CollisionFlags;  // Added to further control collisions
 	char				*CollidedBone;
 	// Incarnadine End
 
@@ -128,10 +128,10 @@ typedef struct jeActor_Def
 	jeBody				*Body;
 	jeVFile *			 TextureFileContext;
 	
-	int32				 MotionCount;
+	int32_t				 MotionCount;
 	jeMotion		   **MotionArray;
 
-	int32				 RefCount;				// this is the number of owners.
+	int32_t				 RefCount;				// this is the number of owners.
 
 	jeActor_Def			*ValidityCheck;
 } jeActor_Def;

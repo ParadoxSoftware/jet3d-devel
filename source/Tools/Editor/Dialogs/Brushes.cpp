@@ -214,8 +214,8 @@ void CBrushes::OnShowWindow(BOOL bShow, UINT nStatus)
 
 void CBrushes::Update( CJweDoc *pDoc )
 {
-	uint32		Contents ;
-	int32		BlankFieldFlag ;
+	uint32_t		Contents ;
+	int32_t		BlankFieldFlag ;
 	ASSERT( pDoc->IsKindOf( RUNTIME_CLASS(CJweDoc)) ) ;
 
 	pDoc->GetBrushInfo( &Contents, &BlankFieldFlag );
@@ -223,7 +223,7 @@ void CBrushes::Update( CJweDoc *pDoc )
 	FillFields( Contents, BlankFieldFlag );
 }
 
-void CBrushes::FillFields( uint32 Contents, int32 BlankFieldFlag )
+void CBrushes::FillFields( uint32_t Contents, int32_t BlankFieldFlag )
 {
 	UpdateData( true );
 	if( BlankFieldFlag & BRUSH_FIELD_FLOCK ) 
@@ -254,7 +254,7 @@ void CBrushes::FillFields( uint32 Contents, int32 BlankFieldFlag )
 
 void CBrushes::OnCkFlocking() 
 {
-	int32 Contents;
+	int32_t Contents;
 	CJweDoc	*	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument();
 	ASSERT( pDoc ) ;
 
@@ -269,7 +269,7 @@ void CBrushes::OnCkFlocking()
 
 void CBrushes::SetDrawMode()
 {
-	int32 Contents;
+	int32_t Contents;
 	CJweDoc	*	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument();
 	ASSERT( pDoc ) ;
 
@@ -312,7 +312,7 @@ void CBrushes::OnRadioSolid()
 
 void CBrushes::OnCkLocktexture() 
 {
-	int32 Contents;
+	int32_t Contents;
 	CJweDoc	*	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument();
 	ASSERT( pDoc ) ;
 

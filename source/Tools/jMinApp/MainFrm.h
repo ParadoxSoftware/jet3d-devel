@@ -65,7 +65,7 @@ private:
 public:
 
 
-	bool	RenderView(jeFloat fElapsedTime);
+	bool	RenderView(float fElapsedTime);
 	bool	InitializeJet3D();
 private:
 
@@ -124,7 +124,7 @@ private:
 	
 	CPoint		m_ptOldMousePoint;		//	for frame-by-frame comparison
 	jeVec3d		m_vecCameraPos;			//	for tracking camera from frame-to-frame
-	jeFloat		m_fSpeedMultiplier;		//	for adjusting camera speed
+	float		m_fSpeedMultiplier;		//	for adjusting camera speed
 
 	bool		m_bBrowseLevel;			//	to browse or not to browse
 

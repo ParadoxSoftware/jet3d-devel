@@ -43,7 +43,7 @@ typedef struct
 ////////////////////////////////////////////////////////////////////////////////////////
 //	Interface setup
 ////////////////////////////////////////////////////////////////////////////////////////
-static jeBoolean	Snd_Modify( SndResource *Resource, Snd *Data, Snd *NewData, uint32 Flags );
+static jeBoolean	Snd_Modify( SndResource *Resource, Snd *Data, Snd *NewData, uint32_t Flags );
 static void			Snd_Pause( SndResource *Resource, Snd *Data, jeBoolean Pause );
 
 
@@ -70,14 +70,14 @@ static char * Snd_GetName(
 static jeBoolean Snd_Get3dSoundValues(
 	EffectResource	*ExternalResource,	// assorted required external resources
 	Snd				*Data,				// data of effect
-	jeFloat			*Volume,			// where to store the volume
-	jeFloat			*Pan,				// where to store the pan
-	jeFloat			*Frequency )		// where to store the frequency
+	float			*Volume,			// where to store the volume
+	float			*Pan,				// where to store the pan
+	float			*Frequency )		// where to store the frequency
 {
 
 	// locals
 	jeXForm3d	SoundXf;
-	jeFloat			VolDelta, PanDelta;
+	float			VolDelta, PanDelta;
 
 	// ensure valid data
 	assert( ExternalResource != NULL );
@@ -163,9 +163,9 @@ jeBoolean Snd_Process(
 {
 	// locals
 	jeBoolean	Result = JE_FALSE;
-	jeFloat		Volume = 0.0f;
-	jeFloat		Pan = 0.0f;
-	jeFloat		Frequency = 1.0f;
+	float		Volume = 0.0f;
+	float		Pan = 0.0f;
+	float		Frequency = 1.0f;
 
 	// ensure valid data
 	assert( Resource != NULL );
@@ -282,9 +282,9 @@ jeBoolean Snd_Process(
 
 	// locals
 	jeBoolean	Result;
-	jeFloat		Volume;
-	jeFloat		Pan = 0.0f;
-	jeFloat		Frequency = 1.0f;
+	float		Volume;
+	float		Pan = 0.0f;
+	float		Frequency = 1.0f;
 
 	// ensure valid data
 	assert( Resource != NULL );
@@ -296,7 +296,7 @@ jeBoolean Snd_Process(
 	{
 		if (Data->Sound != NULL)
 		{
-			jeFloat	fMute = 0.0f;
+			float	fMute = 0.0f;
 			Result = jeSound_ModifySound(	Resource->Sound,
 				Data->Sound,
 				fMute, Pan, Frequency );
@@ -410,7 +410,7 @@ jeBoolean Snd_Modify(
 	SndResource	*Resource,	// available resources
 	Snd			*Data,		// effect data
 	Snd			*NewData,	// new data
-	uint32		Flags )		// user flags
+	uint32_t		Flags )		// user flags
 {
 
 	// ensure valid data
@@ -431,9 +431,9 @@ jeBoolean Snd_Modify(
 
 			// locals
 			jeBoolean	Result;
-			jeFloat		Volume;
-			jeFloat		Pan;
-			jeFloat		Frequency;
+			float		Volume;
+			float		Pan;
+			float		Frequency;
 
 			// adjust the sound
 			if ( Snd_Get3dSoundValues( Resource->ExternalResource, Data, &Volume, &Pan, &Frequency ) == JE_TRUE )
@@ -496,7 +496,7 @@ void Snd_Pause(
 	{
 
 		// locals
-		jeFloat	Frequency;
+		float	Frequency;
 
 		// play the sound
 		if (	( Data->Sound == NULL ) ||

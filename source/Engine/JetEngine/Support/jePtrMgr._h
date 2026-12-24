@@ -33,7 +33,7 @@ typedef struct jeWorld		jeWorld;
 //typedef struct jeResourceMgr	jeResourceMgr;
 
 // PtrMgr definition - moved from .c file
-typedef uint32						jePtrMgr_Index;
+typedef uint32_t						jePtrMgr_Index;
 #define JE_PTRMGR_NULL_INDEX		(0xFFFFFFFF)
 #define JE_PTRMGR_MAX_STACK_SIZE	(0xFFFFFFFF)
 #define JE_PTRMGR_MAX_REF_COUNTS	(0xFFFFFFFF>>1)		// can't use top bit, because it is signed
@@ -44,7 +44,7 @@ typedef uint32						jePtrMgr_Index;
 typedef struct
 {
 	void			*Ptr;
-	int32			RefCount;
+	int32_t			RefCount;
 
 } jePtrMgr_SEntry;					// Stack entry
 
@@ -54,18 +54,18 @@ typedef struct jePtrMgr
 	jePtrMgr		*Signature1;
 #endif
 
-	int32			RefCount;
+	int32_t			RefCount;
 
-	uint32			StackSize;
-	uint32			StackLoc;
+	uint32_t			StackSize;
+	uint32_t			StackLoc;
 	jePtrMgr_SEntry	*PtrStack;
 
-	int32			TotalPtrRefs;
+	int32_t			TotalPtrRefs;
 
 	// Krouer add few new elements
 	jeWorld*		pWorld;
 	jet3d::jeResourceMgr*	pResMgr;
-	int32			lData;
+	int32_t			lData;
 
 #ifdef _DEBUG
 	jePtrMgr		*Signature2;

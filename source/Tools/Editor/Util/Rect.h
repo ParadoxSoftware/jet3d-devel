@@ -40,10 +40,10 @@ typedef struct
 	union
 	{
 		struct {
-		int32 Left;
-		int32 Top;
-		int32 Right;
-		int32 Bottom;
+		int32_t Left;
+		int32_t Top;
+		int32_t Right;
+		int32_t Bottom;
 		};
 		struct {
 		Point TopLeft;
@@ -52,8 +52,8 @@ typedef struct
 	};
 } Rect;
 
-__inline int32 Rect_Width(const Rect* pRect) { return(pRect->Right - pRect->Left); }
-__inline int32 Rect_Height(const Rect* pRect) { return(pRect->Bottom - pRect->Top); }
+__inline int32_t Rect_Width(const Rect* pRect) { return(pRect->Right - pRect->Left); }
+__inline int32_t Rect_Height(const Rect* pRect) { return(pRect->Bottom - pRect->Top); }
 
 jeBoolean	Rect_Compare(const Rect* pRect1, const Rect* pRect2);
 
@@ -66,8 +66,8 @@ jeBoolean	Rect_IsPointIn( const Rect * pRect, const Point * pPoint ) ;
 jeBoolean	Rect_Intersect( Rect * pIntersectedRect, const Rect * pR1, const Rect * pR2 ) ;
 void		Rect_Normalize( Rect * pRect ) ;
 jeBoolean	Rect_Union( Rect * pDest, const Rect * pR1, const Rect * pR2 ) ;
-void		Rect_Offset( Rect * pRect, int32 dx, int32 dy ) ;
-void		Rect_Inflate( Rect * pRect, int32 dx, int32 dy ) ;
+void		Rect_Offset( Rect * pRect, int32_t dx, int32_t dy ) ;
+void		Rect_Inflate( Rect * pRect, int32_t dx, int32_t dy ) ;
 void		Rect_ExtendToEnclose( Rect * pRect, const Point * pPoint ) ;
 
 

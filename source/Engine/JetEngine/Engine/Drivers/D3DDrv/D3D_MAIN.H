@@ -68,9 +68,9 @@ typedef struct
 
 typedef struct 
 {
-    int32				Width;							// width
-    int32				Height;							// height
-    int32				Bpp;							// bits per pixel 
+    int32_t				Width;							// width
+    int32_t				Height;							// height
+    int32_t				Bpp;							// bits per pixel 
     BOOL				ThisDriverCanDo;				// == TRUE if d3d driver can render into
 } App_Mode;
 
@@ -83,10 +83,10 @@ typedef struct
 
 typedef struct
 {
-	uint32				R[256];
-	uint32				G[256];
-	uint32				B[256];
-	uint32				A[256];
+	uint32_t				R[256];
+	uint32_t				G[256];
+	uint32_t				B[256];
+	uint32_t				A[256];
 } RGB_LUT;
 
 typedef struct
@@ -108,18 +108,18 @@ typedef struct
 	DDSURFACEDESC2		ddsd;
 
 	// Mode that we were in before initializing
-	int32				OldWidth;							// Old screen width
-	int32				OldHeight;
-	int32				OldBpp;
+	int32_t				OldWidth;							// Old screen width
+	int32_t				OldHeight;
+	int32_t				OldBpp;
 
-	int32				CurrentWidth;
-	int32				CurrentHeight;
-	int32				CurrentBpp;
+	int32_t				CurrentWidth;
+	int32_t				CurrentHeight;
+	int32_t				CurrentBpp;
 
-	int32				OldWindowWidth;						// Old client width
-	int32				OldWindowHeight;
-	int32				WindowXOffset;
-	int32				WindowYOffset;
+	int32_t				OldWindowWidth;						// Old client width
+	int32_t				OldWindowHeight;
+	int32_t				WindowXOffset;
+	int32_t				WindowYOffset;
 
 	RECT				OldWindowRect;
 	ULONG				OldGWL_STYLE;
@@ -156,20 +156,20 @@ typedef struct
 	BOOL				FullScreen;
    BOOL           WireFrame;
 	
-	int32				NumModes;
+	int32_t				NumModes;
 	App_Mode			Modes[MAX_APP_MODES];
 
-	int32				NumDrivers;
+	int32_t				NumDrivers;
 	DDMain_D3DDriver	Drivers[DDMAIN_MAX_D3D_DRIVERS];
-	int32				CurrentDriver;
+	int32_t				CurrentDriver;
 	DWORD				dwTextureOpCaps;
 
 	// Surface formats
-	int32				NumSurfFormats;						// Num 2D texture formats avail (from DD4 object)
+	int32_t				NumSurfFormats;						// Num 2D texture formats avail (from DD4 object)
     DDMain_SurfFormat	SurfFormats[DDMAIN_MAX_SURFACE_FORMATS];
 
     // Texture formats
-	int32				NumTextureFormats;					// Num 3D texture formats avail (from device)
+	int32_t				NumTextureFormats;					// Num 3D texture formats avail (from device)
     DDMain_SurfFormat	TextureFormats[DDMAIN_MAX_TEXTURE_FORMATS];
 
 	BOOL				LogToFile;
@@ -186,12 +186,12 @@ typedef struct
 	jeBoolean			CanDoMultiTexture;
 
 	// DD / D3D Flags
-	uint32				Flags;
+	uint32_t				Flags;
 
 	
-	int32				MaxTextureWidth;
-	int32				MaxTextureHeight;
-	int32				MaxSurfaceCount;
+	int32_t				MaxTextureWidth;
+	int32_t				MaxTextureHeight;
+	int32_t				MaxSurfaceCount;
 	FOGI				Fog;
 
 } D3DMain_GlobalInfo;
@@ -212,7 +212,7 @@ extern D3DMain_GlobalInfo	D3DInfo;			// Our global structure that knows all... (
 //================================================================================
 //	Global functions
 //================================================================================
-BOOL				D3DMain_InitD3D(HWND hWnd, const char *DriverName, int32 Width, int32 Height);
+BOOL				D3DMain_InitD3D(HWND hWnd, const char *DriverName, int32_t Width, int32_t Height);
 BOOL				D3DMain_ShutdownD3D(void);
 jeBoolean			D3DMain_Reset(void);
 void				D3DMain_Log(LPSTR Str, ... );
@@ -234,12 +234,12 @@ jeBoolean DRIVERCC	D3DMain_UpdateWindow(void);
 jeBoolean DRIVERCC	D3DMain_SetActive(jeBoolean wParam);
 
 BOOL DRIVERCC EnumSubDrivers(DRV_ENUM_DRV_CB *Cb, void *Context);
-BOOL DRIVERCC EnumModes(int32 Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context);
+BOOL DRIVERCC EnumModes(int32_t Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context);
 
 // utility crap
-uint32 Log2(uint32 P2);
-int32 SnapToPower2(int32 Width);
-int32 GetLog(int32 Width, int32 Height);
+uint32_t Log2(uint32_t P2);
+int32_t SnapToPower2(int32_t Width);
+int32_t GetLog(int32_t Width, int32_t Height);
 
 void Draw_Text(char *text, int x,int y,
                COLORREF color,
@@ -247,7 +247,7 @@ void Draw_Text(char *text, int x,int y,
                HFONT fnt);
 
 // BEGIN - Render state access - paradoxnj 12/25/2005
-jeBoolean DRIVERCC D3DMain_SetRenderState(uint32 state, uint32 value);
+jeBoolean DRIVERCC D3DMain_SetRenderState(uint32_t state, uint32_t value);
 // END - Render state access - paradoxnj 12/25/2005
 
 #endif

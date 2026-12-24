@@ -46,30 +46,30 @@
 //--- Local global statics
 static jeBSP_Logic			g_Logic;
 static jeBSP_LogicBalance	g_LogicBalance;		// (0..10), 0 = Less splits, 10 = Balanced tree
-static int32				NumNonVisNodes;
+static int32_t				NumNonVisNodes;
 
 // extern data for stats purpose - Krouer
-extern int32 NumMakeFaces;
-extern int32 NumMergedFaces;
-extern int32 NumSubdividedFaces;
+extern int32_t NumMakeFaces;
+extern int32_t NumMergedFaces;
+extern int32_t NumSubdividedFaces;
 
 //=======================================================================================
 // Local Static function prototypes (ALL Static functions at BOTTOM of file)
 //=======================================================================================
 static jeBoolean	jeBSP_AddBSPBrush_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush **Brush);
-static jeBoolean	jeBSP_AddBrushInternally(jeBSP *BSPTree, jeBrush *Brush, uint32 Order, jeBoolean AutoLight);
+static jeBoolean	jeBSP_AddBrushInternally(jeBSP *BSPTree, jeBrush *Brush, uint32_t Order, jeBoolean AutoLight);
 static jeBoolean	jeBSP_BuildBSPTree(	jeBSP *BSPTree, 
 										jeBSP_Brush **BrushList, 
 										jeBSP_Logic Logic, 
 										jeBSP_LogicBalance LogicBalance);
 static jeBoolean	jeBSP_BuildBSPTree_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush **Brushes);
-static jePlane_Side jeBSP_TestBrushToPlaneIndex(jeBSP *BSP, jeBSP_Brush *Brush, jePlaneArray_Index Index, int32 *NumSplits, 
-												jeBoolean *HintSplit, int32 *EpsilonBrush);
+static jePlane_Side jeBSP_TestBrushToPlaneIndex(jeBSP *BSP, jeBSP_Brush *Brush, jePlaneArray_Index Index, int32_t *NumSplits, 
+												jeBoolean *HintSplit, int32_t *EpsilonBrush);
 
 static jeBSP_Side	*jeBSP_GetSplitter(jeBSP *BSP, jeBSP_Brush *Brushes, jeBSPNode *Node);
 static jeBoolean	jeBSP_CheckPlaneAgainstVolume(jeBSP *BSP, jePlaneArray_Index Index, jeBSPNode *Node);
 static jeBoolean	jeBSP_CheckPlaneAgainstParents(jePlaneArray_Index Index, jeBSPNode *Node);
-static jeBoolean	jeBSP_FillLeafsFromEntities(jeBSP *Tree, int32 Fill);
+static jeBoolean	jeBSP_FillLeafsFromEntities(jeBSP *Tree, int32_t Fill);
 static jeBoolean	jeBSP_RemoveHiddenLeafs(jeBSP *Tree);
 static jeBoolean	jeBSP_MarkVisibleTopSides(jeBSP *Tree);
 static jeBoolean	jeBSP_CreatePortals(jeBSP *Tree, jeBoolean IncludeDetail);
@@ -78,13 +78,13 @@ static void			jeBSP_MarkVisibleTopSides_r(jeBSP *BSP, jeBSPNode *Node);
 
 #define LIGHT_FRACT			8
 #define CSCALE				(1.0f/195.0f)
-//#define COLOR_TO_FIXED(c)	((int32)(((c)*CSCALE)*(1<<LIGHT_FRACT)))
-#define COLOR_TO_FIXED(c)	((int32)((c)*(1<<LIGHT_FRACT)))
+//#define COLOR_TO_FIXED(c)	((int32_t)(((c)*CSCALE)*(1<<LIGHT_FRACT)))
+#define COLOR_TO_FIXED(c)	((int32_t)((c)*(1<<LIGHT_FRACT)))
 
-static jeBoolean	CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32 *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face);
-static jeBoolean	CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face);
-static void			AddLightType1(int32 *LightDest, uint8 *LightData, int32 Size, int32 Intensity);
-static void			AddLightType2(int32 *LightDest, uint8 *LightData, int32 Size, int32 Intensity);
+static jeBoolean	CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32_t *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face);
+static jeBoolean	CombineDLightWithRGBMap(jeBSP *BSP, int32_t *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face);
+static void			AddLightType1(int32_t *LightDest, uint8_t *LightData, int32_t Size, int32_t Intensity);
+static void			AddLightType2(int32_t *LightDest, uint8_t *LightData, int32_t Size, int32_t Intensity);
 static void	JETCC	jeBSP_SetupLightmap(jeRDriver_LMapCBInfo *Info, void *LMapCBContext);
 static jeBoolean	UpdateDLights(jeBSP *BSP);
 static jeBoolean	UpdateObjects(jeBSP *BSP);
@@ -793,7 +793,7 @@ jeBoolean jeBSP_VisFrame(jeBSP *BSPTree, const jeCamera *Camera, const jeFrustum
 //=======================================================================================
 jeBoolean jeBSP_RenderFrontToBack(jeBSP *Tree, jeCamera *Camera, jeFrustum *CameraSpaceFrustum, jeFrustum *ModelSpaceFrustum, jeXForm3d *ModelToCameraXForm)
 {
-	uint32				ClipFlags;
+	uint32_t				ClipFlags;
 	jeBSPNode_SceneInfo	SceneInfo;
 	DRV_Driver			*Driver;
 
@@ -1055,7 +1055,7 @@ jeBoolean jeBSP_UpdateBrush(jeBSP *BSPTree, jeBrush *Brush, jeBoolean AutoLight)
 {
 	jeBSP_TopBrush		*TopBrush, *NewList, *Next;
 	jeBoolean			Found;
-	uint32				Order;
+	uint32_t				Order;
 
 	assert(BSPTree);
 	assert(Brush);
@@ -1142,7 +1142,7 @@ jeBoolean jeBSP_UpdateBrushFace(jeBSP *BSP, const jeBrush_Face *Face, jeBoolean 
 	//	This is kind of slow, but we could use hash tables if it got out of hand...
 	for (TopBrush = BSP->TopBrushes; TopBrush; TopBrush = TopBrush->Next)
 	{
-		int32			i;
+		int32_t			i;
 		jeBSP_TopSide	*Side;
 
 		if (TopBrush->Original != Original)
@@ -1189,7 +1189,7 @@ jeBoolean jeBSP_PatchLighting(jeBSP *Tree)
 
 		for (TopBrush = Tree->TopBrushes; TopBrush; TopBrush = TopBrush->Next)
 		{
-			int32		i;
+			int32_t		i;
 
 			for (i=0; i< TopBrush->NumSides; i++)
 			{
@@ -1217,7 +1217,7 @@ jeBoolean jeBSP_RebuildLights(jeBSP *Tree)
 
 		for (TopBrush = Tree->TopBrushes; TopBrush; TopBrush = TopBrush->Next)
 		{
-			int32		i;
+			int32_t		i;
 
 			for (i=0; i< TopBrush->NumSides; i++)
 			{
@@ -1232,7 +1232,7 @@ jeBoolean jeBSP_RebuildLights(jeBSP *Tree)
 //=======================================================================================
 //	jeBSP_RebuildLightsFromPoint
 //=======================================================================================
-jeBoolean jeBSP_RebuildLightsFromPoint(jeBSP *Tree, const jeVec3d *Pos, jeFloat Radius)
+jeBoolean jeBSP_RebuildLightsFromPoint(jeBSP *Tree, const jeVec3d *Pos, float Radius)
 {
 	jeVec3d		NewPos;
 
@@ -1358,7 +1358,7 @@ jeBoolean jeBSP_SetBrushFaceCBOnOff(jeBSP *BSP, const jeBrush_Face *Face, jeBool
 	//	This is kind of slow, but we could use hash tables if it got out of hand...
 	for (TopBrush = BSP->TopBrushes; TopBrush; TopBrush = TopBrush->Next)
 	{
-		int32			i;
+		int32_t			i;
 		jeBSP_TopSide	*Side;
 
 		if (TopBrush->Original != Original)
@@ -1366,7 +1366,7 @@ jeBoolean jeBSP_SetBrushFaceCBOnOff(jeBSP *BSP, const jeBrush_Face *Face, jeBool
 
 		for (Side = TopBrush->TopSides, i=0; i< TopBrush->NumSides; i++, Side++)
 		{
-			int32		Num;
+			int32_t		Num;
 
 			if (Side->jeBrushFace != Face)
 				continue;
@@ -1553,7 +1553,7 @@ jeBoolean jeBSP_GetWorldSpaceBox(const jeBSP *BSP, jeExtBox *Box)
 //=====================================================================================
 static void GetSegmentBox(const jeVec3d *Mins, const jeVec3d *Maxs, const jeVec3d *Front, const jeVec3d *Back, jeVec3d *SMins, jeVec3d *SMaxs)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(Mins);
 	assert(Maxs);
@@ -1586,7 +1586,7 @@ jeBoolean jeBSP_Collision(	const jeBSP		*BSP,
 							jeVec3d			*Impact, 
 							jePlane			*Plane)
 {
-	int32			i;
+	int32_t			i;
 	jeVec3d			SegmentMins, SegmentMaxs, Front2, Back2, vPath;
 	jeExtBox		FakeBox;
 	const jeExtBox	*RejectBox;
@@ -1694,7 +1694,7 @@ jeBoolean jeBSP_ChangeBoxCollision(	const jeBSP		*BSP,
 									jeExtBox		*ImpactBox, 
 									jePlane			*Plane)
 {
-	int32			i;
+	int32_t			i;
 	jeVec3d			SegmentMins, SegmentMaxs, Pos2;
 	jeExtBox		RejectBox;
 
@@ -1801,7 +1801,7 @@ const jeBSP_DebugInfo *jeBSP_GetDebugInfo(const jeBSP *BSPTree)
 static jeBoolean jeBSP_AddBSPBrush_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush **Brush)
 {
 	jeBSP_Brush		*Front, *Back, *Brush2;
-	int32			Splits,  EpsilonBrush;
+	int32_t			Splits,  EpsilonBrush;
 	int HintSplit;
 
 	assert(Node);
@@ -1817,7 +1817,7 @@ static jeBoolean jeBSP_AddBSPBrush_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush **
 		// Convert this leaf into a node, and take the brush fragment that landed in this partition, and 
 		// partition it into new leafs starting from the new node (the converted leaf)
 		jeBSPNode_Portal	*p;
-		int32				Side;
+		int32_t				Side;
 		jeBSP_Brush			*BSPBrush;
 
 		assert(Node->Leaf);
@@ -1852,7 +1852,7 @@ static jeBoolean jeBSP_AddBSPBrush_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush **
 
 			if (p->OnNode)
 			{
-				int32		i;
+				int32_t		i;
 
 				for (i=0; i<2; i++)
 				{
@@ -1914,7 +1914,7 @@ static jeBoolean jeBSP_AddBSPBrush_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush **
 //=====================================================================================
 //	jeBSP_AddBrushInternally
 //=====================================================================================
-static jeBoolean jeBSP_AddBrushInternally(jeBSP *BSPTree, jeBrush *Brush, uint32 Order, jeBoolean AutoLight)
+static jeBoolean jeBSP_AddBrushInternally(jeBSP *BSPTree, jeBrush *Brush, uint32_t Order, jeBoolean AutoLight)
 {
 	jeBSP_TopBrush	*TopBrush = NULL;
 	jeBSP_Brush		*BSPBrush = NULL;
@@ -1939,7 +1939,7 @@ static jeBoolean jeBSP_AddBrushInternally(jeBSP *BSPTree, jeBrush *Brush, uint32
 	if (AutoLight)
 	{
 		jeBSP_TopSide		*TopSide;
-		int32				i;
+		int32_t				i;
 
 		for (TopSide = TopBrush->TopSides, i = 0; i< TopBrush->NumSides; i++, TopSide++)
 			TopSide->TopSideFlags |= TOPSIDE_UPDATE_LIGHT;
@@ -2001,8 +2001,8 @@ static jeBoolean jeBSP_AddBrushInternally(jeBSP *BSPTree, jeBrush *Brush, uint32
 }
 
 // FIXME: Remove!!!!
-extern int32	NumAirLeafs;
-extern int32	NumSolidLeafs;
+extern int32_t	NumAirLeafs;
+extern int32_t	NumSolidLeafs;
 
 //=======================================================================================
 //	jeBSP_BuildBSPTree
@@ -2013,9 +2013,9 @@ static jeBoolean jeBSP_BuildBSPTree(jeBSP *BSPTree,
 									jeBSP_LogicBalance LogicBalance)
 {
 	jeBSP_Brush	*b;
-	int32		NumNonVisFaces;
-	int32		i;
-	jeFloat		Volume;
+	int32_t		NumNonVisFaces;
+	int32_t		i;
+	float		Volume;
 	jeBoolean	Set;
 
 	assert(BSPTree->RootNode == NULL);
@@ -2115,7 +2115,7 @@ static jeBoolean jeBSP_BuildBSPTree_r(jeBSP *BSP, jeBSPNode *Node, jeBSP_Brush *
 {
 	jeBSPNode	*NewNode;
 	jeBSP_Side	*BestSide;
-	int32		i;
+	int32_t		i;
 	jeBSP_Brush	*Children[2];
 
 	// find the best plane to use as a splitter
@@ -2209,15 +2209,15 @@ ExitError:
 //=======================================================================================
 //	jeBSP_TestBrushToPlaneIndex
 //=======================================================================================
-static jePlane_Side jeBSP_TestBrushToPlaneIndex(jeBSP *BSP, jeBSP_Brush *Brush, jePlaneArray_Index Index, int32 *NumSplits, 
-												jeBoolean *HintSplit, int32 *EpsilonBrush)
+static jePlane_Side jeBSP_TestBrushToPlaneIndex(jeBSP *BSP, jeBSP_Brush *Brush, jePlaneArray_Index Index, int32_t *NumSplits, 
+												jeBoolean *HintSplit, int32_t *EpsilonBrush)
 {
-	int32			i, j;
+	int32_t			i, j;
 	const jePlane	*pPlane;
 	jePlane_Side	s;
 	jePoly			*p;
-	jeFloat			d, d_front, d_back;
-	int32			Front, Back;
+	float			d, d_front, d_back;
+	int32_t			Front, Back;
 	jeBSP_Side		*pSide;
 
 	*NumSplits = 0;
@@ -2381,15 +2381,15 @@ static jeBoolean jeBSP_CheckPlaneAgainstVolume(jeBSP *BSP, jePlaneArray_Index In
 //=======================================================================================
 static jeBSP_Side *jeBSP_GetSplitter(jeBSP *BSP, jeBSP_Brush *Brushes, jeBSPNode *Node)
 {
-	int32			Value, BestValue;
+	int32_t			Value, BestValue;
 	jeBSP_Brush		*Brush, *Test;
 	jeBSP_Side		*Side, *BestSide;
-	int32			i, j, Pass, NumPasses;
+	int32_t			i, j, Pass, NumPasses;
 	jePlane_Side	s;
-	int32			Front, Back, Both, Facing, Splits;
-	int32			BSplits;
-	int32			BestSplits;
-	int32			EpsilonBrush;
+	int32_t			Front, Back, Both, Facing, Splits;
+	int32_t			BSplits;
+	int32_t			BestSplits;
+	int32_t			EpsilonBrush;
 	jeBoolean		HintSplit;
 
 	if (!Brushes)
@@ -2556,10 +2556,10 @@ static jeBSP_Side *jeBSP_GetSplitter(jeBSP *BSP, jeBSP_Brush *Brushes, jeBSPNode
 //=====================================================================================
 //	jeBSP_FillLeafsFromEntities
 //=====================================================================================
-static jeBoolean jeBSP_FillLeafsFromEntities(jeBSP *Tree, int32 Fill)
+static jeBoolean jeBSP_FillLeafsFromEntities(jeBSP *Tree, int32_t Fill)
 {
 	jeBoolean	Empty;
-	int32		i;
+	int32_t		i;
 
 	assert(Tree);
 
@@ -2600,7 +2600,7 @@ static jeBoolean jeBSP_FillLeafsFromEntities(jeBSP *Tree, int32 Fill)
 	return JE_TRUE;
 }
 
-extern int32 NumFilledLeafs;
+extern int32_t NumFilledLeafs;
 
 //=====================================================================================
 //	jeBSP_RemoveHiddenLeafs
@@ -2626,7 +2626,7 @@ static jeBoolean jeBSP_RemoveHiddenLeafs(jeBSP *Tree)
 //=======================================================================================
 static jeBoolean jeBSP_MarkVisibleTopSides(jeBSP *Tree)
 {
-	int32			j;
+	int32_t			j;
 	jeBSP_TopBrush	*TopBrush;
 
 	Log_Printf("--- jeBSP_MarkVisibleTopSides--- \n");
@@ -2650,7 +2650,7 @@ static jeBoolean jeBSP_MarkVisibleTopSides(jeBSP *Tree)
 static void jeBSP_MarkVisibleTopSides_r(jeBSP *BSP, jeBSPNode *Node)
 {
 	jeBSPNode_Portal	*p;
-	int32				s;
+	int32_t				s;
 
 	// Recurse to leafs 
 	if (!(Node->Flags & NODE_LEAF))
@@ -2742,15 +2742,15 @@ static void jeBSP_DestroyAllPortals(jeBSP *Tree)
 //=====================================================================================
 //	CombineDLightWithRGBMapFastLightingModel
 //=====================================================================================
-static jeBoolean CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32 *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face)
+static jeBoolean CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32_t *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face)
 {
 	jeBoolean			Hit;
-	jeFloat				Radius, Dist;
+	float				Radius, Dist;
 	const jePlane		*pPlane;
 	const jeTexVec		*pTexVec;
-	int32				Sx, Sy, x, y, u, v, Val;
-	int32				ColorR, ColorG, ColorB, Radius2, Dist2;
-	int32				FixedX, FixedY, XStep, YStep;
+	int32_t				Sx, Sy, x, y, u, v, Val;
+	int32_t				ColorR, ColorG, ColorB, Radius2, Dist2;
+	int32_t				FixedX, FixedY, XStep, YStep;
 	jeBSPNode_Lightmap	*Lightmap;
 	
 	assert(LightData);
@@ -2776,12 +2776,12 @@ static jeBoolean CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32 *Lig
 		return JE_FALSE;
 
 	// Calculate where light is projected onto the 2d-plane
-	Sx = (int32)(jeVec3d_DotProduct(&Light->Pos, &pTexVec->VecU));
-	Sy = (int32)(jeVec3d_DotProduct(&Light->Pos, &pTexVec->VecV));
+	Sx = (int32_t)(jeVec3d_DotProduct(&Light->Pos, &pTexVec->VecU));
+	Sy = (int32_t)(jeVec3d_DotProduct(&Light->Pos, &pTexVec->VecV));
 
 	// Align with upper-left of lightmap in 2d space
-	Sx -= (int32)(Lightmap->StartU+Face->FixShiftU);
-	Sy -= (int32)(Lightmap->StartV+Face->FixShiftV);
+	Sx -= (int32_t)(Lightmap->StartU+Face->FixShiftU);
+	Sy -= (int32_t)(Lightmap->StartV+Face->FixShiftV);
 
 	// Scale by the texture scaling (1:21:10 fixed)
 	Sx *= Lightmap->XScale;
@@ -2793,7 +2793,7 @@ static jeBoolean CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32 *Lig
 	ColorG = Light->G;
 	ColorB = Light->B;
 
-	Radius2 = (int32)Radius;
+	Radius2 = (int32_t)Radius;
 	
 	XStep = Lightmap->XStep;
 	YStep = Lightmap->YStep;
@@ -2827,9 +2827,9 @@ static jeBoolean CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32 *Lig
 				
 				Val = (Radius2 - Dist2);
 
-				*LightData++ += (int32)(Val * ColorR);
-				*LightData++ += (int32)(Val * ColorG);
-				*LightData++ += (int32)(Val * ColorB);
+				*LightData++ += (int32_t)(Val * ColorR);
+				*LightData++ += (int32_t)(Val * ColorG);
+				*LightData++ += (int32_t)(Val * ColorB);
 			}
 			else
 				LightData+=3;
@@ -2846,14 +2846,14 @@ static jeBoolean CombineDLightWithRGBMapFastLightingModel(jeBSP *BSP, int32 *Lig
 //=======================================================================================
 //	CombineDLightWithRGBMap
 //=======================================================================================
-static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face)
+static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32_t *LightData, jeBSPNode_Light *Light, jeBSPNode_DrawFace *Face)
 {
-	int32				i, p, NumPoints;
+	int32_t				i, p, NumPoints;
 	jeVec3d				*Points, *pPoint;	
 	jeVec3d				RGB[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH], *pRGB;		// 5k 
 	jeBSPNode_Lightmap	*Lightmap;
 	jePlane				Plane;
-	jeFloat				Dist;
+	float				Dist;
 	jeBoolean			DoubleSided;
 
 	Lightmap = Face->Lightmap;
@@ -2892,7 +2892,7 @@ static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode
 	for (p=0; p< NumPoints; p++, pPoint++, pRGB++)
 	{
 		jeVec3d		Vect;
-		jeFloat		Dist, Angle, Val;
+		float		Dist, Angle, Val;
 
 		jeVec3d_Subtract(&Light->Pos, pPoint, &Vect);
 		Dist = jeVec3d_Normalize(&Vect);
@@ -2902,7 +2902,7 @@ static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode
 		if (Angle <= 0.001f)							
 		{
 			if (DoubleSided)
-				Angle = (jeFloat)fabs(Angle);
+				Angle = (float)fabs(Angle);
 			else 
 				goto Skip;
 		}
@@ -2934,13 +2934,13 @@ static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode
 	for (p=0; p< NumPoints; p++, pRGB++)
 	{
 	#if 0
-		jeFloat		Max, Max2;
+		float		Max, Max2;
 
 		// Clamp light to a min of 1.0f, and find max
 		Max = 0.0f;
 		for (i=0; i<3; i++)
 		{
-			jeFloat		Val;
+			float		Val;
 
 			Val = jeVec3d_GetElement(pRGB, i);
 			if (Val < 1.0f)
@@ -2953,15 +2953,15 @@ static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode
 			
 		// Copy work RGB into real lightmap, clamping to MaxLight
 		for (i=0; i<3; i++)
-			*LightData++ += (uint32)(jeVec3d_GetElement(pRGB, i)*Max2/Max)<<LIGHT_FRACT;
+			*LightData++ += (uint32_t)(jeVec3d_GetElement(pRGB, i)*Max2/Max)<<LIGHT_FRACT;
 	#else	
 		for (i=0; i<3; i++, LightData++)
 		{
-			jeFloat	Val;
+			float	Val;
 			
 			Val = min(jeVec3d_GetElement(pRGB, i), MaxLight);
 
-			(*LightData) += (uint32)(Val*(1<<LIGHT_FRACT));
+			(*LightData) += (uint32_t)(Val*(1<<LIGHT_FRACT));
 		}
 	#endif
 	}
@@ -2972,9 +2972,9 @@ static jeBoolean CombineDLightWithRGBMap(jeBSP *BSP, int32 *LightData, jeBSPNode
 //=====================================================================================
 //	AddLightType1
 //=====================================================================================
-static void AddLightType1(int32 *LightDest, uint8 *LightData, int32 Size, int32 Intensity)
+static void AddLightType1(int32_t *LightDest, uint8_t *LightData, int32_t Size, int32_t Intensity)
 {	
-	int32	h;
+	int32_t	h;
 
 	assert(LightDest != NULL);
 	assert(LightData != NULL);
@@ -2990,9 +2990,9 @@ static void AddLightType1(int32 *LightDest, uint8 *LightData, int32 Size, int32 
 //=====================================================================================
 //	AddLightType2
 //=====================================================================================
-static void AddLightType2(int32 *LightDest, uint8 *LightData, int32 Size, int32 Intensity)
+static void AddLightType2(int32_t *LightDest, uint8_t *LightData, int32_t Size, int32_t Intensity)
 {	
-	int32	h;
+	int32_t	h;
 
 	assert(LightDest != NULL);
 	assert(LightData != NULL);
@@ -3006,7 +3006,7 @@ static void AddLightType2(int32 *LightDest, uint8 *LightData, int32 Size, int32 
 }
 
 DRV_RGB		BlankLight[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH];
-int32		TempRGB32[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH*3];
+int32_t		TempRGB32[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH*3];
 DRV_RGB		FinalRGB[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH];
 
 //=======================================================================================
@@ -3014,13 +3014,13 @@ DRV_RGB		FinalRGB[MAX_LIGHTMAP_WH*MAX_LIGHTMAP_WH];
 //=======================================================================================
 static void JETCC jeBSP_SetupLightmap(jeRDriver_LMapCBInfo *Info, void *LMapCBContext)
 {
-	int32				Intensity;
+	int32_t				Intensity;
 	jeBSPNode_DrawFace	*pFace;
-	int32				i;
+	int32_t				i;
 	jeBSP				*BSP;
-	int32				Size;
+	int32_t				Size;
 	jeBSPNode_Lightmap	*pLightmap;
-	int32				*pRGB1;
+	int32_t				*pRGB1;
 	DRV_RGB				*pRGB2;
 
 	pFace = (jeBSPNode_DrawFace *)LMapCBContext;
@@ -3096,7 +3096,7 @@ static void JETCC jeBSP_SetupLightmap(jeRDriver_LMapCBInfo *Info, void *LMapCBCo
 		else if (Intensity < 0 )
 			Intensity = 0;
 
-		pRGB2->r = (uint8)Intensity;
+		pRGB2->r = (uint8_t)Intensity;
 
 		Intensity = (*pRGB1++) >> LIGHT_FRACT;
 		if (Intensity > 255)
@@ -3104,7 +3104,7 @@ static void JETCC jeBSP_SetupLightmap(jeRDriver_LMapCBInfo *Info, void *LMapCBCo
 		else if (Intensity < 0 )
 			Intensity = 0;
 
-		pRGB2->g = (uint8)Intensity;
+		pRGB2->g = (uint8_t)Intensity;
 
 		Intensity = (*pRGB1++) >> LIGHT_FRACT;
 		if (Intensity > 255)
@@ -3112,7 +3112,7 @@ static void JETCC jeBSP_SetupLightmap(jeRDriver_LMapCBInfo *Info, void *LMapCBCo
 		else if (Intensity < 0 )
 			Intensity = 0;
 
-		pRGB2->b = (uint8)Intensity;
+		pRGB2->b = (uint8_t)Intensity;
 
 		pRGB2++;
 	}
@@ -3154,7 +3154,7 @@ static jeBoolean UpdateDLights(jeBSP *BSP)
 	{
 		jeLight			*Light;
 		jeBSPNode_Light	*BSPLight;
-		jeFloat			Brightness;
+		float			Brightness;
 
 		Light = (jeLight*)jeChain_LinkGetLinkData(Link);
 		BSPLight = &BSP->DLights[BSP->NumDLights];
@@ -3280,7 +3280,7 @@ static jeBoolean jeBSP_UpdateWorldSpaceBox(jeBSP *BSP)
 {
 	jeExtBox	*Box, *WorldSpaceBox;
 	jeVec3d		AxisVecs[3], Center;
-	int32		i;
+	int32_t		i;
 
 	Box = &BSP->Box;
 
@@ -3308,11 +3308,11 @@ static jeBoolean jeBSP_UpdateWorldSpaceBox(jeBSP *BSP)
 #else
 	for(i=0;i < 3;i++)
 	{
-		int32		j;
+		int32_t		j;
 
 		for(j=0;j < 3;j++)
 		{
-			*((int32*)(&AxisVecs[i])+j)	= *((int32*)(&AxisVecs[i])+j) & 0x7fffffff;
+			*((int32_t*)(&AxisVecs[i])+j)	= *((int32_t*)(&AxisVecs[i])+j) & 0x7fffffff;
 		}
 	}
 #endif
@@ -3669,7 +3669,7 @@ static jeBoolean jeBSP_CreateVertexBuffer(jeBSP* Tree)
 	jeVertArray_Index	*pIdxVerts;
 
 	jeVertex* pVertexData = NULL;
-	uint16* pIndexData = NULL;
+	uint16_t* pIndexData = NULL;
 
 	const jeVec3d			*pVert;
 
@@ -3805,7 +3805,7 @@ static jeBoolean jeBSP_CreateVertexBuffer(jeBSP* Tree)
 
 						// now offset the index of the value already set
 						// now copy the index into the index buffer
-						pIndexData[nIndexOffset+IdxVert] = (uint16) (nVertexOffset+IdxVert);
+						pIndexData[nIndexOffset+IdxVert] = (uint16_t) (nVertexOffset+IdxVert);
 	
 						pCurVerts++;
 						pTexVerts++;
@@ -3925,7 +3925,7 @@ static jeBoolean jeBSP_CreateVertexBuffer(jeBSP* Tree)
 
 					// now offset the index of the value already set
 					// now copy the index into the index buffer
-					pIndexData[nIndexOffset+IdxVert] = (uint16) (nVertexOffset+IdxVert);
+					pIndexData[nIndexOffset+IdxVert] = (uint16_t) (nVertexOffset+IdxVert);
 
 					pCurVerts++;
 					pTexVerts++;

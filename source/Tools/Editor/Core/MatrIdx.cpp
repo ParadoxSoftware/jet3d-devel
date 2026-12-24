@@ -32,7 +32,7 @@
 typedef struct MatrIdx_Struct {
 	char					*	Name;
 	jeMaterial_ArrayIndex		MaterialIndex;
-	int32						RefCnt;
+	int32_t						RefCnt;
 } MatrIdx_Struct;
 
 

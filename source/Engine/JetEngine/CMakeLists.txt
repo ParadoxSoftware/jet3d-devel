@@ -15,6 +15,7 @@ target_include_directories(${JETDLL} PUBLIC
     ${DEPENDENCIES_PATH}/vorbis/include
     ${DEPENDENCIES_PATH}/ogg/include
     ${DEPENDENCIES_PATH}/zziplib
+    FileSystem
     World
     Engine
     Particle
@@ -44,6 +45,7 @@ target_link_libraries(${JETDLL} PUBLIC
     vorbis
     vorbisfile
     ogg
+    libzzip
     # FreeImage
 )
 
@@ -72,12 +74,10 @@ if(WIN32)
         dxguid
         ddraw
         dsound
-        libzzip
     )
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     # On Linux, zziplib is usually linked as 'zzip' instead of 'libzzip'
     target_link_libraries(${JETDLL} PUBLIC
-        zzip
         pthread
         dl
     )

@@ -350,7 +350,7 @@ static MK_Boolean WriteBVHHierarchy(FILE* fp, TopDownBody* pTDBody, jeBody* pBod
 		return(MK_FALSE);
 }
 
-static MK_Boolean WriteBVHNodeMotion(FILE* fp, jeFloat KeyTime, TopDownBody* pTDNode, jeBody* pBody, jeMotion* pMotion)
+static MK_Boolean WriteBVHNodeMotion(FILE* fp, float KeyTime, TopDownBody* pTDNode, jeBody* pBody, jeMotion* pMotion)
 {
 	int i;
 	int RChanCount, TChanCount;
@@ -431,8 +431,8 @@ static MK_Boolean WriteBVHNodeMotion(FILE* fp, jeFloat KeyTime, TopDownBody* pTD
 static MK_Boolean WriteBVHMotion(FILE* fp, float FramesPerSecond, TopDownBody* pTDBody, jeBody* pBody, jeMotion* pMotion)
 {
 	int i;
-	jeFloat StartKeyTime, EndKeyTime;
-	jeFloat KeyTime;
+	float StartKeyTime, EndKeyTime;
+	float KeyTime;
 	float SecondsPerFrame;
 
 	assert(FramesPerSecond > 0.00001);

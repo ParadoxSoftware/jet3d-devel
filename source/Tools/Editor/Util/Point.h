@@ -29,8 +29,8 @@ extern "C" {
 
 typedef struct tagPoint
 {
-	int32	X ;
-	int32	Y ;
+	int32_t	X ;
+	int32_t	Y ;
 } Point ;
 
 #ifdef __cplusplus

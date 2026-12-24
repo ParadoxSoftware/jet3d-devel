@@ -59,41 +59,41 @@ jeBoolean								DRIVERCC D3D9Drv_EndScene(void);
 jeBoolean								DRIVERCC D3D9Drv_BeginBatch(void);
 jeBoolean								DRIVERCC D3D9Drv_EndBatch(void);
 
-jeBoolean								DRIVERCC D3D9Drv_RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags);
-jeBoolean								DRIVERCC D3D9Drv_RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags);
-jeBoolean								DRIVERCC D3D9Drv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
+jeBoolean								DRIVERCC D3D9Drv_RenderGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags);
+jeBoolean								DRIVERCC D3D9Drv_RenderWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags);
+jeBoolean								DRIVERCC D3D9Drv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
 
-jeBoolean								DRIVERCC D3D9Drv_DrawDecal(jeTexture *Handle, RECT *SrcRect, int32 x, int32 y);
+jeBoolean								DRIVERCC D3D9Drv_DrawDecal(jeTexture *Handle, RECT *SrcRect, int32_t x, int32_t y);
 
 jeBoolean								DRIVERCC D3D9Drv_Screenshot(const char *filename);
 
 jeBoolean								DRIVERCC D3D9Drv_GetGamma(float *gamma);
 jeBoolean								DRIVERCC D3D9Drv_SetGamma(float gamma);
 
-jeBoolean								DRIVERCC D3D9Drv_SetMatrix(uint32 Type, jeXForm3d *Matrix);
-jeBoolean								DRIVERCC D3D9Drv_GetMatrix(uint32 Type, jeXForm3d *Matrix);
+jeBoolean								DRIVERCC D3D9Drv_SetMatrix(uint32_t Type, jeXForm3d *Matrix);
+jeBoolean								DRIVERCC D3D9Drv_GetMatrix(uint32_t Type, jeXForm3d *Matrix);
 
-uint32									DRIVERCC D3D9Drv_CreateStaticMesh(jeHWVertex *Points, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
-jeBoolean								DRIVERCC D3D9Drv_RemoveStaticMesh(uint32 id);
-jeBoolean								DRIVERCC D3D9Drv_RenderStaticMesh(uint32 id, int32 StartVertex, int32 NumPolys, jeXForm3d *XForm);
+uint32_t									DRIVERCC D3D9Drv_CreateStaticMesh(jeHWVertex *Points, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
+jeBoolean								DRIVERCC D3D9Drv_RemoveStaticMesh(uint32_t id);
+jeBoolean								DRIVERCC D3D9Drv_RenderStaticMesh(uint32_t id, int32_t StartVertex, int32_t NumPolys, jeXForm3d *XForm);
 
-jeFont *								DRIVERCC D3D9Drv_CreateFont(int32 Height, int32 Width, uint32 Weight, jeBoolean Italic, const char *facename);
-jeBoolean								DRIVERCC D3D9Drv_DrawFont(jeFont *Font, int32 x, int32 y, uint32 Color, const char *text);
+jeFont *								DRIVERCC D3D9Drv_CreateFont(int32_t Height, int32_t Width, uint32_t Weight, jeBoolean Italic, const char *facename);
+jeBoolean								DRIVERCC D3D9Drv_DrawFont(jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *text);
 jeBoolean								DRIVERCC D3D9Drv_DestroyFont(jeFont **Font);
 
-jeBoolean								DRIVERCC D3D9Drv_SetRenderState(uint32 state, uint32 value);
-jeBoolean								DRIVERCC D3D9Drv_DrawText(char *text, int x, int y, uint32 color);
+jeBoolean								DRIVERCC D3D9Drv_SetRenderState(uint32_t state, uint32_t value);
+jeBoolean								DRIVERCC D3D9Drv_DrawText(char *text, int x, int y, uint32_t color);
 
 extern "C" DRIVERAPI D3D9Driver			g_D3D9Drv;
 
-//int32 GetLog(int32 Width, int32 Height);
+//int32_t GetLog(int32_t Width, int32_t Height);
 
 //typedef struct RGB_LUT
 //{
-//	uint32				R[256];
-//	uint32				G[256];
-//	uint32				B[256];
-//	uint32				A[256];
+//	uint32_t				R[256];
+//	uint32_t				G[256];
+//	uint32_t				B[256];
+//	uint32_t				A[256];
 //} RGB_LUT;
 //
 //extern RGB_LUT Lut1;

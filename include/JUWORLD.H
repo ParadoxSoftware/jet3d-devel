@@ -66,18 +66,18 @@ typedef struct
 // Temp hack structure of all mothers
 typedef struct
 {
-	int32			NumObjects;
-	int32			NumRenders;
-	int32			NumPortals;
-	int32			NumDLights;
+	int32_t			NumObjects;
+	int32_t			NumRenders;
+	int32_t			NumPortals;
+	int32_t			NumDLights;
 
-	int32			NumTransformedPolys;
-	int32			NumRenderedPolys;
-	int32			NumActorPolys;
-	int32			NumNodes;
-	int32			NumLeaves;
+	int32_t			NumTransformedPolys;
+	int32_t			NumRenderedPolys;
+	int32_t			NumActorPolys;
+	int32_t			NumNodes;
+	int32_t			NumLeaves;
 
-	int32			NumVisibleAreas;
+	int32_t			NumVisibleAreas;
 } juWorld_DebugInfo;
 
 #define MAX_VISIBLE_DLIGHTS			32			// Max 32 visible dlights in the frustum
@@ -142,7 +142,7 @@ JETAPI jeBoolean	juWorld_SetEngine(juWorld *World, jeEngine *Engine);
 JETAPI jeBoolean	juWorld_SetRenderOptions(juWorld *World, jeBSP_RenderMode RenderMode);
 #endif
 
-JETAPI	int32		juWorld_GetRenderRecursion( const juWorld *World );
+JETAPI	int32_t		juWorld_GetRenderRecursion( const juWorld *World );
 JETAPI jeBoolean	juWorld_Render(juWorld *World, jeCamera *Camera, jeFrustum *CameraSpaceFrustum);
 
 // Lights
@@ -176,7 +176,7 @@ JETAPI jeBoolean	juWorld_Collision(	const juWorld *World,
 											const jeExtBox *Box, 
 											const jeVec3d *Front, 
 											const jeVec3d *Back, 
-											const uint32 Flags, // Valid Flags are COLLIDE_WORLD, COLLIDE_ACTORS, COLLIDE_BONES
+											const uint32_t Flags, // Valid Flags are COLLIDE_WORLD, COLLIDE_ACTORS, COLLIDE_BONES
 											jeCollisionInfo *CollisionInfo);
 //External Attachments
 JETAPI jeBoolean	juWorld_AttachSoundSystem(juWorld *World, jeSound_System * pSoundSystem );

@@ -51,7 +51,7 @@ typedef enum
 	Type_Any=6,							// Arbitrary (Any axis)
 } jePlane_Type;
 
-typedef uint8			jePlane_Side;
+typedef uint8_t			jePlane_Side;
 
 // flags for plane on side types
 #define PSIDE_FRONT		(1<<0)
@@ -79,7 +79,7 @@ JETAPI jeBoolean JETCC jePlane_GetAAVectors(const jePlane *Plane, jeVec3d *Xv, j
 float PLANE_CC jePlane_PointDistance(const jePlane *Plane, const jeVec3d *Point);
 float PLANE_CC jePlane_PointDistanceFast(const jePlane *Plane, const jeVec3d *Point);
 
-jePlane_Side	jePlane_BoxSide(const jePlane *Plane, const jeExtBox *Box, jeFloat Epsilon);
+jePlane_Side	jePlane_BoxSide(const jePlane *Plane, const jeExtBox *Box, float Epsilon);
 jeBoolean		jePlane_Compare(const jePlane *Plane1, const jePlane *Plane2, float NEpsilon, float DEpsilon);
 	// NEpsilon = Normal Epsilon, DEpsilon = Dist Epsilon
 

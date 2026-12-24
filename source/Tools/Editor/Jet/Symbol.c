@@ -454,12 +454,12 @@ static	jeBoolean WriteString(jeVFile *File, const char *String)
 	return jeVFile_Write(File, String, Length);
 }
 
-static	jeBoolean WriteFloat(jeVFile *File, jeFloat Float)
+static	jeBoolean WriteFloat(jeVFile *File, float Float)
 {
 	return jeVFile_Write(File, &Float, sizeof(Float));
 }
 
-static	jeBoolean ReadFloat(jeVFile *File, jeFloat *Float)
+static	jeBoolean ReadFloat(jeVFile *File, float *Float)
 {
 	return jeVFile_Read(File, Float, sizeof(*Float));
 }
@@ -817,7 +817,7 @@ static	int	TypeSizes[] =
 {
 	sizeof(int),		//JE_SYMBOL_TYPE_INT
 	sizeof(char *),		//JE_SYMBOL_TYPE_STRING
-	sizeof(jeFloat),	//JE_SYMBOL_TYPE_FLOAT
+	sizeof(float),	//JE_SYMBOL_TYPE_FLOAT
 	sizeof(jeVec3d),	//JE_SYMBOL_TYPE_VEC3D
 	sizeof(jeRGBA),		//JE_SYMBOL_TYPE_COLOR
 	sizeof(jeBoolean),	//JE_SYMBOL_TYPE_BOOLEAN
@@ -1658,8 +1658,8 @@ JETAPI	jeBoolean JETCC jeSymbol_SetProperty(
 	case	JE_SYMBOL_TYPE_FLOAT:
 		if	(DataLength != sizeof(Prop->Value.Float))
 			goto fail;
-		assert(sizeof(Prop->Value.Float) == sizeof(jeFloat));
-		Prop->Value.Float = *(jeFloat *)Data;
+		assert(sizeof(Prop->Value.Float) == sizeof(float));
+		Prop->Value.Float = *(float *)Data;
 		break;
 
 	case	JE_SYMBOL_TYPE_VEC3D:
@@ -1768,8 +1768,8 @@ JETAPI	jeBoolean JETCC jeSymbol_GetProperty(
 	case	JE_SYMBOL_TYPE_FLOAT:
 		if	(DataLength != sizeof(Prop->Value.Float))
 			return JE_FALSE;
-		assert(sizeof(Prop->Value.Float) == sizeof(jeFloat));
-		*(jeFloat *)Data = Prop->Value.Float;
+		assert(sizeof(Prop->Value.Float) == sizeof(float));
+		*(float *)Data = Prop->Value.Float;
 		break;
 
 	case	JE_SYMBOL_TYPE_VEC3D:
@@ -1857,7 +1857,7 @@ JETAPI	jeBoolean JETCC jeSymbol_CopyProperty(
 	switch	(DestProp->Type)
 	{
 		int				Integer;
-		jeFloat			Float;
+		float			Float;
 		jeVec3d			Vector;
 		JE_RGBA			Color;
 		jeSymbol *		Symbol;

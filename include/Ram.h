@@ -32,15 +32,15 @@
 // Heap is created on module startup and destroyed on shutdown
 // NOTE! Do not call release version of API in debug build, use macros instead
 
-JETAPI void * JETCC jeRam_Allocate( uint32 iSize );        // allocate memory
-JETAPI void * JETCC jeRam_AllocateClear( uint32 iSize );   // allocate the ram & clear it. (calloc)
-JETAPI void * JETCC jeRam_Realloc( void *pPtr, uint32 iNewSize );
+JETAPI void * JETCC jeRam_Allocate( uint32_t iSize );        // allocate memory
+JETAPI void * JETCC jeRam_AllocateClear( uint32_t iSize );   // allocate the ram & clear it. (calloc)
+JETAPI void * JETCC jeRam_Realloc( void *pPtr, uint32_t iNewSize );
 JETAPI void   JETCC jeRam_Free( void *pPtr );              // Free an allocated memory block
 
-JETAPI void * JETCC jeRam_DebugAllocate( uint32 iSize, const char* pFile, uint32 iLine );
-JETAPI void * JETCC jeRam_DebugAllocateClear( uint32 iSize, const char* pFile, uint32 iLine );
-JETAPI void * JETCC jeRam_DebugRealloc( void* pPtr, uint32 iSize, const char* pFile, uint32 iLine );
-JETAPI void   JETCC jeRam_DebugFree( void *pPtr, const char* pFile, uint32 iLine );
+JETAPI void * JETCC jeRam_DebugAllocate( uint32_t iSize, const char* pFile, uint32_t iLine );
+JETAPI void * JETCC jeRam_DebugAllocateClear( uint32_t iSize, const char* pFile, uint32_t iLine );
+JETAPI void * JETCC jeRam_DebugRealloc( void* pPtr, uint32_t iSize, const char* pFile, uint32_t iLine );
+JETAPI void   JETCC jeRam_DebugFree( void *pPtr, const char* pFile, uint32_t iLine );
 
 JETAPI void   JETCC jeRam_ShowStats( void *fpFile );
 JETAPI jeBoolean JETCC jeRam_IsValidPtr( void *pPtr );

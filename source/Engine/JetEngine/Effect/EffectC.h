@@ -63,8 +63,8 @@ extern jeBoolean EffectC_IsPointVisible(
 	jeWorld		*World,			// world in which to party
 	jeCamera	*Camera,		// camera location data
 	jeVec3d		*Target,		// target point
-	int32		Leaf,			// target leaf
-	uint32		ClipStyle );	// clipping styles to use
+	int32_t		Leaf,			// target leaf
+	uint32_t		ClipStyle );	// clipping styles to use
 
 //	Get a bones correct transform.
 //

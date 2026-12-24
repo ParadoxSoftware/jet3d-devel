@@ -30,8 +30,8 @@
 #define RENDER_MESHES			2
 #define RENDER_MODELS			3
 
-extern int32 RenderMode;
-extern uint32 Scene_CurrentFrame;
+extern int32_t RenderMode;
+extern uint32_t Scene_CurrentFrame;
 
 BOOL DRIVERCC D3DBeginScene(BOOL Clear, BOOL ClearZ, RECT *WorldRect, jeBoolean Wireframe);
 BOOL DRIVERCC D3DEndScene(void);

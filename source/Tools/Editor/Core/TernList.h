@@ -49,7 +49,7 @@ TerrainIterator	TerrainList_Append( TerrainList * pList, Terrain * pTerrain ) ;
 void			TerrainList_Delete( TerrainList * pTerrainList, Terrain * pTerrain );
 
 // ENUMERATION
-int32				TerrainList_Enum( TerrainList * pList, void * pVoid, TerrainListCB Callback ) ;
+int32_t				TerrainList_Enum( TerrainList * pList, void * pVoid, TerrainListCB Callback ) ;
 
 #ifdef __cplusplus
 }

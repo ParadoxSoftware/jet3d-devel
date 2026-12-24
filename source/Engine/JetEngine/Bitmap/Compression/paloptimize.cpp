@@ -20,7 +20,7 @@
 /****************************************************************************************/
 /*********
 
-our colors are referred to as "uint8" triples, but are actually typically YUV
+our colors are referred to as "uint8_t" triples, but are actually typically YUV
 
 --------
 
@@ -95,17 +95,17 @@ typedef struct
 
 int stepTable[] = { 1009 , 757, 499, 401, 307, 239, 197, 157, 131, 103, 67, 41, 29, 17, 13, 7, 4, 1 };
 
-void paletteOptimize(const jeBitmap_Info * BmInfo,const void * Bits,uint8 *palette,int palEntries,int maxSamples)
+void paletteOptimize(const jeBitmap_Info * BmInfo,const void * Bits,uint8_t *palette,int palEntries,int maxSamples)
 {
 palInfo *palInfo;
 int pal,R,G,B,A;
-uint32 mse,last_mse;
-uint8 *palPtr;
-uint8 savePalette[768];
+uint32_t mse,last_mse;
+uint8_t *palPtr;
+uint8_t savePalette[768];
 int extraStepIndex,extraStepSize,extraStepSizeBytes,samples,totSamples;
 jePixelFormat_ColorGetter GetColor;
 const jePixelFormat_Operations * PixelOps;
-uint8 *ptr,*ptrEnd;
+uint8_t *ptr,*ptrEnd;
 int d;
 palOptInfo optInfo[256];
 
@@ -127,9 +127,9 @@ palOptInfo optInfo[256];
 
 	PixelOps = jePixelFormat_GetOperations(BmInfo->Format);
 	GetColor = PixelOps->GetColor;
-	ptrEnd = (uint8 *)Bits + BmInfo->Stride * BmInfo->Height * PixelOps->BytesPerPel;
+	ptrEnd = (uint8_t *)Bits + BmInfo->Stride * BmInfo->Height * PixelOps->BytesPerPel;
 
-	mse = ~(uint32)0;
+	mse = ~(uint32_t)0;
 	extraStepIndex = 0;
 	extraStepSize = -1;
 	totSamples = 0;
@@ -157,7 +157,7 @@ palOptInfo optInfo[256];
 
 		mse = 0;
 		samples =0;
-		ptr = (uint8 *)Bits;
+		ptr = (uint8_t *)Bits;
 		while( ptr < ptrEnd )
 		{
 			GetColor(&ptr,&R,&G,&B,&A);

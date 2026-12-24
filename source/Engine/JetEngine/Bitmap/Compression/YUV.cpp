@@ -24,13 +24,13 @@
 //#include "Utility.h"
 #include "Cpu.h"
 
-#pragma warning(disable : 4244)	// int -> uint8 conversions abound
+#pragma warning(disable : 4244)	// int -> uint8_t conversions abound
 
 #pragma warning(disable : 4799)	// I know we've got no emms; it's done in wavelet.c
 
 /*}{******* RGB <-> YUV in C ***********/
 
-void RGBb_to_YUVb(const uint8 *RGB,uint8 *YUV) noexcept
+void RGBb_to_YUVb(const uint8_t *RGB,uint8_t *YUV) noexcept
 {
 	assert(RGB != nullptr && YUV != nullptr);
 
@@ -41,7 +41,7 @@ void RGBb_to_YUVb(const uint8 *RGB,uint8 *YUV) noexcept
 	YUV[2] = V_RGB(R,G,B) + 127;
 }
 
-void YUVb_to_RGBb(const uint8 *YUV,uint8 *RGB)
+void YUVb_to_RGBb(const uint8_t *YUV,uint8_t *RGB)
 {
 	assert(RGB != nullptr && YUV != nullptr);
 	
@@ -61,7 +61,7 @@ void YUVb_to_RGBb(const uint8 *YUV,uint8 *RGB)
 }
 
 
-void RGBb_to_YUVb_line(const uint8 *RGB,uint8 *YUV,int len)
+void RGBb_to_YUVb_line(const uint8_t *RGB,uint8_t *YUV,int len)
 {
 int R,G,B;
 
@@ -76,7 +76,7 @@ int R,G,B;
 	}
 }
 
-void YUVb_to_RGBb_line(const uint8 *YUV,uint8 *RGB,int len)
+void YUVb_to_RGBb_line(const uint8_t *YUV,uint8_t *RGB,int len)
 {
 int y,u,v,r,g,b;
 
@@ -97,7 +97,7 @@ int y,u,v,r,g,b;
 }
 
 
-void RGBb_to_YUVi(const uint8 *RGB,int *Y,int *U,int *V)
+void RGBb_to_YUVi(const uint8_t *RGB,int *Y,int *U,int *V)
 {
 int R = RGB[0], G = RGB[1], B = RGB[2];
 
@@ -110,7 +110,7 @@ int R = RGB[0], G = RGB[1], B = RGB[2];
 	assert( JE_ISINRANGE(*V,0,255) );
 }
 
-void YUVi_to_RGBb(int y,int u,int v,uint8 *RGB)
+void YUVi_to_RGBb(int y,int u,int v,uint8_t *RGB)
 {
 int r,g,b;
 
@@ -193,11 +193,11 @@ int y,u,v,r,g,b;
 	}
 }
 
-void YUVi_to_BGRb_line_c(int *iline1,int *iline2,int *iline3,uint8 * ibline,int ilen)
+void YUVi_to_BGRb_line_c(int *iline1,int *iline2,int *iline3,uint8_t * ibline,int ilen)
 {
 int y,u,v,r,g,b,len;
 int *line1,*line2,*line3;
-uint8 * bline;
+uint8_t * bline;
 
 	line1 = iline1;
 	line2 = iline2;
@@ -231,14 +231,14 @@ uint8 * bline;
 	}
 }
 
-void YUVi_to_BGRb_lines_c(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8 * BGRptr,int BGRstride)
+void YUVi_to_BGRb_lines_c(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8_t * BGRptr,int BGRstride)
 {
 int yz;
 	for(yz=0;yz<h;yz++)
 	{	
 	int y,u,v,r,g,b,len;
 	int *line1,*line2,*line3;
-	uint8 * bline;
+	uint8_t * bline;
 
 		line1 = Ylines[yz];
 		line2 = Ulines[yz];
@@ -275,11 +275,11 @@ int yz;
 	}
 }
 
-void YUVi_to_XRGB_line_c(int *iline1,int *iline2,int *iline3,uint8 * ibline,int ilen)
+void YUVi_to_XRGB_line_c(int *iline1,int *iline2,int *iline3,uint8_t * ibline,int ilen)
 {
 int y,u,v,r,g,b,len;
 int *line1,*line2,*line3;
-uint8 * bline;
+uint8_t * bline;
 
 	line1 = iline1;
 	line2 = iline2;
@@ -318,14 +318,14 @@ uint8 * bline;
 static const __int64 Const_V_16 = 0x0000A6462DB50000;
 static const __int64 Const_U_16 = 0x00000000E9FA7168;
 
-/*void YUVi_to_BGRb_lines_mmx(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8 * BGRptr,int BGRstride)
+/*void YUVi_to_BGRb_lines_mmx(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8_t * BGRptr,int BGRstride)
 {
 int yz;
 
 	for(yz=0;yz<h;yz++)
 	{
 	int *line1,*line2,*line3;
-	uint8 * bline;
+	uint8_t * bline;
 
 		line1 = Ylines[yz];
 		line2 = Ulines[yz];
@@ -362,9 +362,9 @@ int yz;
 			//*
 			//*	the multiply coefficients are in 14 bits, then we rshr 16 via mulhw
 			//*
-			//*	mm0 is four V int16's, multiplied by their coefficients (mm3)
-			//*	mm1 is four U int16's, multiplied by their coefficients (mm4)
-			//*	mm2 is four Y int16's
+			//*	mm0 is four V int16_t's, multiplied by their coefficients (mm3)
+			//*	mm1 is four U int16_t's, multiplied by their coefficients (mm4)
+			//*	mm2 is four Y int16_t's
 			//*
 			//*	XRGB = mm0 + mm1 + mm2
 			//*
@@ -494,7 +494,7 @@ int yz;
 	//__asm { emms }	
 }*/
 
-/*void YUVi_to_BGRb_line_mmx2(int *line1,int *line2,int *line3,uint8 * bline,int len)
+/*void YUVi_to_BGRb_line_mmx2(int *line1,int *line2,int *line3,uint8_t * bline,int len)
 {
 	assert(len > 1 );
 
@@ -597,7 +597,7 @@ int yz;
 	}
 }*/
 
-/*void YUVi_to_XRGB_line_mmx(int *line1,int *line2,int *line3,uint8 * bline,int len)
+/*void YUVi_to_XRGB_line_mmx(int *line1,int *line2,int *line3,uint8_t * bline,int len)
 {
 	assert(len > 0 );
 
@@ -679,8 +679,8 @@ int yz;
 
 /*}{******* CPU setup ***********/
 
-void (*YUVi_to_XRGB_line)(int *line1,int *line2,int *line3,uint8 * bline,int len) = NULL;
-void (*YUVi_to_BGRb_lines)(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8 * BGRptr,int BGRstride) = NULL;
+void (*YUVi_to_XRGB_line)(int *line1,int *line2,int *line3,uint8_t * bline,int len) = NULL;
+void (*YUVi_to_BGRb_lines)(int w,int h,int **Ylines,int **Ulines,int **Vlines,uint8_t * BGRptr,int BGRstride) = NULL;
 
 void SetupYUV(void)
 {

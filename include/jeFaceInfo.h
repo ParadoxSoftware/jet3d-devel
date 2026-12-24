@@ -55,15 +55,15 @@ typedef jeGArray_Index					jeFaceInfo_ArrayIndex;
 //========================================================================================
 typedef struct
 {
-	uint32					Flags;			// See flag definitions above
-	jeFloat					Alpha;			// Alpha value (0...255)
-	jeFloat					Rotate;			// (0...PI2)
-	jeFloat					ShiftU;			// Texture shift U
-	jeFloat					ShiftV;			// Texture shift V
-	jeFloat					DrawScaleU;		// Texture scale
-	jeFloat					DrawScaleV;
-	jeFloat					LMapScaleU;		// Lightmap scale
-	jeFloat					LMapScaleV;
+	uint32_t					Flags;			// See flag definitions above
+	float					Alpha;			// Alpha value (0...255)
+	float					Rotate;			// (0...PI2)
+	float					ShiftU;			// Texture shift U
+	float					ShiftV;			// Texture shift V
+	float					DrawScaleU;		// Texture scale
+	float					DrawScaleV;
+	float					LMapScaleU;		// Lightmap scale
+	float					LMapScaleV;
 	jeMaterial_ArrayIndex	MaterialIndex;	// Material for this face
 
 	jeObject				*PortalCamera;
@@ -77,7 +77,7 @@ JETAPI jeBoolean	JETCC jeFaceInfo_Compare(const jeFaceInfo *Face1, const jeFaceI
 JETAPI jeBoolean	JETCC jeFaceInfo_NeedsLightmap(const jeFaceInfo *pFaceInfo);
 
 
-JETAPI jeFaceInfo_Array * JETCC jeFaceInfo_ArrayCreate(int32 StartFaces);
+JETAPI jeFaceInfo_Array * JETCC jeFaceInfo_ArrayCreate(int32_t StartFaces);
 
 
 JETAPI jeBoolean	JETCC jeFaceInfo_ArrayWriteToFile(const jeFaceInfo_Array *Array, jeVFile *VFile, jeGArray_IOFunc *IOFunc, void *IOFuncContext, jePtrMgr *PtrMgr);

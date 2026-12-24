@@ -40,7 +40,7 @@ static HPEN PenSubBrush = NULL; /* CreatePen( PS_SOLID, 1, RGB( 255, 255, 255 ) 
 static HPEN PenAddBrush = NULL; /* CreatePen( PS_SOLID, 1, RGB( 255, 128, 0 ) ) */
 static HPEN PenSelColor = NULL;
 
-jwePen * Pen_SelectColor( int32 hDC, int32 R, int32 G, int32 B )
+jwePen * Pen_SelectColor( int32_t hDC, int32_t R, int32_t G, int32_t B )
 {
 	jwePen *pjwePen;
 
@@ -57,7 +57,7 @@ jwePen * Pen_SelectColor( int32 hDC, int32 R, int32 G, int32 B )
 	return( pjwePen );
 }
 
-jwePen	* Pen_SelectSelectedColor( int32 hDC ) 
+jwePen	* Pen_SelectSelectedColor( int32_t hDC ) 
 {
 	jwePen *pjwePen;
 
@@ -74,7 +74,7 @@ jwePen	* Pen_SelectSelectedColor( int32 hDC )
 	return( pjwePen );
 }
 
-jwePen	*	Pen_SelectSelectedFaceColor( int32 hDC )
+jwePen	*	Pen_SelectSelectedFaceColor( int32_t hDC )
 {
 	jwePen *pjwePen;
 
@@ -91,7 +91,7 @@ jwePen	*	Pen_SelectSelectedFaceColor( int32 hDC )
 	return( pjwePen );
 }
 
-jwePen	* Pen_SelectSubtractBrushColor( int32 hDC )
+jwePen	* Pen_SelectSubtractBrushColor( int32_t hDC )
 {
 	jwePen *pjwePen;
 
@@ -108,7 +108,7 @@ jwePen	* Pen_SelectSubtractBrushColor( int32 hDC )
 	return( pjwePen );
 }
 
-jwePen	* Pen_SelectAddBrushColor( int32 hDC ) 
+jwePen	* Pen_SelectAddBrushColor( int32_t hDC ) 
 {
 	jwePen *pjwePen;
 
@@ -125,14 +125,14 @@ jwePen	* Pen_SelectAddBrushColor( int32 hDC )
 	return( pjwePen );
 }
 
-void Pen_Release( jwePen * pPen, int32 hDC )
+void Pen_Release( jwePen * pPen, int32_t hDC )
 {
 		SelectPen( (HDC)hDC, pPen->hOldPen ) ;
 		//DeletePen( pPen->hPen ) ;
 		JE_RAM_FREE( pPen );
 }
 
-jeBoolean	Pen_Polyline( int32 hDC, Point * pPoints, int32 nPoints )
+jeBoolean	Pen_Polyline( int32_t hDC, Point * pPoints, int32_t nPoints )
 {
 	return Polyline( (HDC)hDC, (POINT*)pPoints, nPoints ) ;
 }

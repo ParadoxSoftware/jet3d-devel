@@ -96,8 +96,8 @@
 
 typedef struct 
 {
-	jeFloat	W;
-	jeFloat   X,Y,Z;
+	float	W;
+	float   X,Y,Z;
 	//jeVec3d   QuatV;
 } jeQuaternion;
 
@@ -107,21 +107,21 @@ typedef struct
 JETAPI jeBoolean JETCC jeQuaternion_IsValid( const jeQuaternion *Q );
 	// return JE_TRUE if Q is non null and for has no NAN's in its components
 
-JETAPI void JETCC jeQuaternion_Set( jeQuaternion *Q, jeFloat W, jeFloat X, jeFloat Y, jeFloat Z);
+JETAPI void JETCC jeQuaternion_Set( jeQuaternion *Q, float W, float X, float Y, float Z);
 	// set quaternion components.  Doesn't normalize
-JETAPI void JETCC jeQuaternion_SetVec3d( jeQuaternion *Q, jeFloat W, const jeVec3d *V);
+JETAPI void JETCC jeQuaternion_SetVec3d( jeQuaternion *Q, float W, const jeVec3d *V);
 	// set quaternion components.  Doesn't normalize
-JETAPI void JETCC jeQuaternion_SetFromAxisAngle(jeQuaternion *Q, const jeVec3d *Axis, jeFloat Theta);
+JETAPI void JETCC jeQuaternion_SetFromAxisAngle(jeQuaternion *Q, const jeVec3d *Axis, float Theta);
 	// set a quaternion from an axis and a rotation around the axis
-JETAPI jeBoolean JETCC jeQuaternion_GetAxisAngle(const jeQuaternion *Q, jeVec3d *Axis, jeFloat *Theta);
+JETAPI jeBoolean JETCC jeQuaternion_GetAxisAngle(const jeQuaternion *Q, jeVec3d *Axis, float *Theta);
 	// gets an axis and angle of rotation around the axis from a quaternion
 	// returns JE_TRUE if there is an axis.  
 	// returns JE_FALSE if there is no axis (and Axis is set to 0,0,0, and Theta is 0)
 
 JETAPI void JETCC jeQuaternion_Get( const jeQuaternion *Q, 
-					jeFloat *W, jeFloat *X, jeFloat *Y, jeFloat *Z);
+					float *W, float *X, float *Y, float *Z);
 	// get quaternion components into W,X,Y,Z
-JETAPI void JETCC jeQuaternion_GetVec3d( const jeQuaternion *Q, jeFloat *W, jeVec3d *V);
+JETAPI void JETCC jeQuaternion_GetVec3d( const jeQuaternion *Q, float *W, jeVec3d *V);
 	// get quaternion components into W and V
 
 JETAPI void JETCC jeQuaternion_FromMatrix(
@@ -139,7 +139,7 @@ JETAPI void JETCC jeQuaternion_ToMatrix(
 JETAPI void JETCC jeQuaternion_Slerp(
 	const jeQuaternion		*Q0, 
 	const jeQuaternion		*Q1, 
-	jeFloat					T,		
+	float					T,		
 	jeQuaternion			*QT) noexcept;
 	// spherical interpolation between q0 and q1.   0<=t<=1 
 	// resulting quaternion is 'between' q0 and q1
@@ -150,7 +150,7 @@ JETAPI void JETCC jeQuaternion_Slerp(
 JETAPI void JETCC jeQuaternion_SlerpNotShortest(
 	const jeQuaternion		*Q0, 
 	const jeQuaternion		*Q1, 
-	jeFloat					T,		
+	float					T,		
 	jeQuaternion			*QT) noexcept;
 	// spherical interpolation between q0 and q1.   0<=t<=1 
 	// resulting quaternion is 'between' q0 and q1
@@ -173,7 +173,7 @@ JETAPI void JETCC jeQuaternion_Rotate(
 JETAPI jeBoolean JETCC jeQuaternion_IsUnit(const jeQuaternion *Q) noexcept;
 	// returns JE_TRUE if q is a unit quaternion.  JE_FALSE otherwise.
 
-JETAPI jeFloat JETCC jeQuaternion_Normalize(jeQuaternion *Q);
+JETAPI float JETCC jeQuaternion_Normalize(jeQuaternion *Q);
 	// normalizes q to be a unit quaternion.  returns original magnitude of q
 
 JETAPI void JETCC jeQuaternion_Copy(const jeQuaternion *QSrc, jeQuaternion *QDst);
@@ -194,7 +194,7 @@ JETAPI void JETCC jeQuaternion_Exp(
 
 JETAPI void JETCC jeQuaternion_Scale(
 	const jeQuaternion *Q,
-	jeFloat Scale,
+	float Scale,
 	jeQuaternion *QScaled);
 	// Q = Q * Scale  (result is not generally a unit quaternion!)
 
@@ -213,10 +213,10 @@ JETAPI void JETCC jeQuaternion_Subtract(
 JETAPI void JETCC jeQuaternion_Inverse(const jeQuaternion *Q, jeQuaternion *QInv);
 	// sets QInv to the inverse of Q.  
 
-JETAPI jeFloat JETCC jeQuaternion_Magnitude(const jeQuaternion *Q);
+JETAPI float JETCC jeQuaternion_Magnitude(const jeQuaternion *Q);
 	// returns Magnitude of Q.  
 
-JETAPI jeBoolean JETCC jeQuaternion_Compare( const jeQuaternion *Q1, const jeQuaternion *Q2, jeFloat Tolerance );
+JETAPI jeBoolean JETCC jeQuaternion_Compare( const jeQuaternion *Q1, const jeQuaternion *Q2, float Tolerance );
 	// return JE_TRUE if quaternions differ elementwise by less than Tolerance.
 
 

@@ -60,7 +60,7 @@ void ModelList_Destroy( ModelList **ppList, ModelList_DestroyCallback DestroyFcn
 
 // ACCESSORS
 
-int32 ModelList_GetNumItems( const ModelList * pList )
+int32_t ModelList_GetNumItems( const ModelList * pList )
 {
 	assert( pList != NULL ) ;
 
@@ -134,7 +134,7 @@ void ModelList_Remove( ModelList * pList, Model * pModel )
 
 // ENUMERATION
 
-int32 ModelList_EnumModels( ModelList * pList, void * pVoid, ModelListCB Callback )
+int32_t ModelList_EnumModels( ModelList * pList, void * pVoid, ModelListCB Callback )
 {
 	assert( pList != NULL ) ;
 
@@ -158,7 +158,7 @@ static jeBoolean ModelList_BrushEnumCB( Model* pModel, void * pVoid )
 	return( Model_EnumBrushes( pModel, pData->pVoid, pData->Callback ) );
 }
 
-int32 ModelList_EnumBrushes( ModelList * pList, void * pVoid, BrushListCB Callback )
+int32_t ModelList_EnumBrushes( ModelList * pList, void * pVoid, BrushListCB Callback )
 {
 	BrushEnumData Data;
 
@@ -172,7 +172,7 @@ int32 ModelList_EnumBrushes( ModelList * pList, void * pVoid, BrushListCB Callba
 
 jeBoolean ModelList_NumberModelsCB( Model * pModel, void * lParam )
 {
-	int32 *Counter = (int32*)lParam;
+	int32_t *Counter = (int32_t*)lParam;
 
 	*Counter += 1;
 	return JE_TRUE ;
@@ -185,9 +185,9 @@ ModelList * ModelList_CreateFromFile( jeVFile * pF, jePtrMgr * pPtrMgr )
 {
 	ModelList	*	pList = NULL ;
 	Model		*	pModel ;
-	int32			i ;
-	int32			nItems ;
-	int32			nVersion ;
+	int32_t			i ;
+	int32_t			nItems ;
+	int32_t			nVersion ;
 	assert( jeVFile_IsValid( pF ) ) ;
 
 	if( !jeVFile_Read( pF, &nVersion, sizeof nVersion ) )
@@ -230,8 +230,8 @@ MLCFF_FAILURE :
 
 jeBoolean ModelList_WriteToFile( ModelList * pList, jeVFile * pF, jePtrMgr * pPtrMgr )
 {
-	int32	nVersion ;
-	int32	nItems ;
+	int32_t	nVersion ;
+	int32_t	nItems ;
 	Brush_WriteInfo WriteInfo;
 
 	// !!FRANK - CREATE A PTRMGR HERE?

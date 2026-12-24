@@ -43,10 +43,10 @@
 //=======================================================================================
 //	jeBSP_TopBrushCreate
 //=======================================================================================
-jeBSP_TopBrush *jeBSP_TopBrushCreate(int32 NumSides, uint32 Order)
+jeBSP_TopBrush *jeBSP_TopBrushCreate(int32_t NumSides, uint32_t Order)
 {
 	jeBSP_TopBrush	*Brush;
-	int32			c, i;
+	int32_t			c, i;
 
 	assert(NumSides < 65535);
 
@@ -61,7 +61,7 @@ jeBSP_TopBrush *jeBSP_TopBrushCreate(int32 NumSides, uint32 Order)
 
 	memset (Brush, 0, c);
 
-	Brush->NumSides = (uint16)NumSides;
+	Brush->NumSides = (uint16_t)NumSides;
 
 	for (i=0; i<NumSides; i++)
 	{
@@ -81,7 +81,7 @@ jeBSP_TopBrush *jeBSP_TopBrushCreate(int32 NumSides, uint32 Order)
 void jeBSP_TopBrushDestroy(jeBSP_TopBrush **Brush, jeBSP *BSP)
 {
 	jeBSP_TopSide		*Side;
-	int32				i;
+	int32_t				i;
 
 	assert(Brush);
 	assert(*Brush);
@@ -129,11 +129,11 @@ void jeBSP_TopBrushDestroyList(jeBSP_TopBrush **Brushes, jeBSP *BSP)
 //	jeBSP_TopBrushCreateFromBrushSheet
 //	Create a special TopBrush that is a sheet
 //=======================================================================================
-static jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrushSheet(jeBrush *Brush, jeBSP *BSP, uint32 Order)
+static jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrushSheet(jeBrush *Brush, jeBSP *BSP, uint32_t Order)
 {
 	jeBrush_Face		*Face;
 	jeBSP_TopSide		*Side;
-	int32				i, v, NumFaces, NumVerts;
+	int32_t				i, v, NumFaces, NumVerts;
 	jeVec3d				Tri[3];
 	jePlane				Plane;
 	jeBSP_TopBrush		*TopBrush;
@@ -224,10 +224,10 @@ static jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrushSheet(jeBrush *Brush, jeBSP 
 	// Create the brush sides from the poly edges
 	for (i=0; i< NumVerts; i++, Side++)
 	{
-		int32				i2;
+		int32_t				i2;
 		jeVec3d				Vert1, Vert2, Vec;
 		jePlane				EdgePlane;
-		jeFloat				Length;
+		float				Length;
 
 		i2 = (i+1 < NumVerts) ? (i+1): 0;
 
@@ -266,11 +266,11 @@ static jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrushSheet(jeBrush *Brush, jeBSP 
 //	It is ok that a list is returned, because jeBSP_TopBrush is ONLY used by jeBSP
 //	module and friends.  It is NOT publicized that there is a next pointer in the jeBSP_TopBrush...
 //=======================================================================================
-jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrush(jeBrush *Brush, jeBSP *BSP, uint32 Order)
+jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrush(jeBrush *Brush, jeBSP *BSP, uint32_t Order)
 {
 	jeBSP_TopBrush	*TopBrush;
 	jeBSP_TopSide	*Side;
-	int32			NumFaces, NeededFaces;
+	int32_t			NumFaces, NeededFaces;
 	jeBrush_Face	*Face;
 
 	assert(Brush);
@@ -308,7 +308,7 @@ jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrush(jeBrush *Brush, jeBSP *BSP, uint32
 	// Copy the polys over
 	while (Face = jeBrush_GetNextFace(Brush, Face))
 	{
-		int32				NumVerts, f;
+		int32_t				NumVerts, f;
 		const jeFaceInfo	*pFaceInfo;
 
 		NumVerts = jeBrush_FaceGetVertCount(Face);
@@ -317,7 +317,7 @@ jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrush(jeBrush *Brush, jeBSP *BSP, uint32
 		// Triangulate the face out just in case it's not planar
 		for (f = 0; f< NumVerts-2; f++)
 		{
-			int32				j;
+			int32_t				j;
 			jePlane				Plane;
 			jeVec3d				Tri[3];
 
@@ -388,10 +388,10 @@ jeBSP_TopBrush *jeBSP_TopBrushCreateFromBrush(jeBrush *Brush, jeBSP *BSP, uint32
 //=======================================================================================
 //	jeBSP_TopBrushCreateListFromBrushChain
 //=======================================================================================
-jeBSP_TopBrush *jeBSP_TopBrushCreateListFromBrushChain(jeChain *BrushChain, jeBSP *BSP, uint32 *Order)
+jeBSP_TopBrush *jeBSP_TopBrushCreateListFromBrushChain(jeChain *BrushChain, jeBSP *BSP, uint32_t *Order)
 {
 	jeBSP_TopBrush	*TopBrushList;
-	int32			BadBrushes;
+	int32_t			BadBrushes;
 	jeBrush			*Brush;
 
 	assert(BrushChain);
@@ -464,7 +464,7 @@ jeBoolean jeBSP_TopBrushSideCalcFaceInfo(jeBSP_TopBrush *TopBrush, jeBSP *BSP, j
 		jeTexVec				TexVec1, TexVec2;
 		jeFaceInfo				FaceInfo;
 		jeFaceInfo_ArrayIndex	FaceInfoIndex;
-		jeFloat					AddU, AddV, Len1, Len2;
+		float					AddU, AddV, Len1, Len2;
 		
 		FaceInfoIndex = jeBrush_FaceGetFaceInfoIndex((jeBrush_Face*)jeFace);
 		

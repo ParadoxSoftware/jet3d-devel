@@ -53,10 +53,10 @@ typedef struct PathObj PathObj;
 static HINSTANCE hInstance;
 
 static jeObject * PathObject_FindObjectFromName(jeWorld *World, char *NameToFind);
-static jeBoolean PathObject_GetPropertyDataIdFromName(jeWorld *World, jeObject *Obj, char *NameToFind, int32 *PropDataId);
-static jeBoolean PathObject_BuildObjectNameList(PathObj *pPathObj, int TimeLineNdx, int32 *NameCount);
-static jeBoolean PathObject_BuildPropertyNameList(PathObj *pPathObj, int TimeLineNdx, int32 *NameCount);
-static jeBoolean PathObject_GetPropertyInfoFromDataId(jeWorld *World, jeObject *Obj, int32 DataId, int32 *Type, jeProperty_Data *Data);
+static jeBoolean PathObject_GetPropertyDataIdFromName(jeWorld *World, jeObject *Obj, char *NameToFind, int32_t *PropDataId);
+static jeBoolean PathObject_BuildObjectNameList(PathObj *pPathObj, int TimeLineNdx, int32_t *NameCount);
+static jeBoolean PathObject_BuildPropertyNameList(PathObj *pPathObj, int TimeLineNdx, int32_t *NameCount);
+static jeBoolean PathObject_GetPropertyInfoFromDataId(jeWorld *World, jeObject *Obj, int32_t DataId, int32_t *Type, jeProperty_Data *Data);
 static jeBoolean PathObject_PutDataIntoChannelObject(PathObj *pPathObj, int TimeLineNdx, jeXForm3d *XF);
 static jeBoolean PathObject_SampleMotion(PathObj *pPathObj, int TimeLineNdx);
 static jeBoolean PathObject_ProcessEvents(PathObj *pPathObj, int TimeLineNdx, float StartTime, float EndTime);
@@ -370,7 +370,7 @@ void TimeEdit_FillDetails(PathObj *pPathObj, jeProperty_List *List, int *ListNdx
 static jeBoolean PathObject_BuildPropertyList(PathObj * pPathObj, jeProperty_List **List, int *PropertyCount)
 {
 	int i;
-	int32 NameCount;
+	int32_t NameCount;
 	int PropertyListIndex;
 	int BaseID;
 	jeVec3d Pos = {0,0,0};
@@ -540,7 +540,7 @@ static jeBoolean PathObject_BuildPropertyList(PathObj * pPathObj, jeProperty_Lis
                 char DescrBuff[256];
                 const char *CurrObjName;
                 const char *CurrPropName;
-                int32 PropertyNameCount, ObjectNameCount;
+                int32_t PropertyNameCount, ObjectNameCount;
 
                 ObjectNameCount = 0;
                 PathObject_BuildObjectNameList(pPathObj, i, &ObjectNameCount);
@@ -726,7 +726,7 @@ static jeObject * PathObject_FindObjectFromName(jeWorld *World, char *NameToFind
 	return NULL;
 }
 
-static jeBoolean PathObject_GetPropertyDataIdFromName(jeWorld *World, jeObject *Obj, char *NameToFind, int32 *PropDataId)
+static jeBoolean PathObject_GetPropertyDataIdFromName(jeWorld *World, jeObject *Obj, char *NameToFind, int32_t *PropDataId)
 {
 	jeProperty_List *List;
 	int i;
@@ -791,7 +791,7 @@ static jeBoolean PathObject_GetPropertyDataIdFromName(jeWorld *World, jeObject *
 }
 
 
-static jeBoolean PathObject_BuildPropertyNameList(PathObj *pPathObj, int TimeLineNdx, int32 *NameCount)
+static jeBoolean PathObject_BuildPropertyNameList(PathObj *pPathObj, int TimeLineNdx, int32_t *NameCount)
 {
 	jeProperty_List *List;
 	int i;
@@ -903,7 +903,7 @@ static jeBoolean PathObject_ObjectHasProperties(PathObj *pPathObj, jeObject *Obj
 	return JE_TRUE;
 }
 
-static jeBoolean PathObject_GetPropertyInfoFromDataId(jeWorld *World, jeObject *Obj, int32 DataId, int32 *Type, jeProperty_Data *Data)
+static jeBoolean PathObject_GetPropertyInfoFromDataId(jeWorld *World, jeObject *Obj, int32_t DataId, int32_t *Type, jeProperty_Data *Data)
 {
 	jeProperty_List *List;
 	int i;
@@ -969,7 +969,7 @@ static jeBoolean PathObject_ValidateObject(PathObj *pPathObj, int ChannelType, j
 	return JE_TRUE;
 }
 
-static jeBoolean PathObject_BuildObjectNameList(PathObj *pPathObj, int TimeLineNdx, int32 *NameCount)
+static jeBoolean PathObject_BuildObjectNameList(PathObj *pPathObj, int TimeLineNdx, int32_t *NameCount)
 {
 	jeObject *CurrObject;
 	char *Name,*TypeName;
@@ -1406,7 +1406,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 	int			ProcCount;
 	int			Ver;
 	BYTE        Version;
-	uint32        Tag;
+	uint32_t        Tag;
 	
 	OutputDebugString("PathObject\n");
 
@@ -1536,7 +1536,7 @@ jeBoolean JETCC WriteToFile(
 	PathObj	*Object;
 	int			i,k;
 	BYTE	Version = PATHOBJ_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 	int     iObjects=0;		// must be same type as Object->TimeLineCount JH
 
 	// ensure valid data
@@ -2052,7 +2052,7 @@ static jeBoolean PathObject_DeleteTimeLine(PathObj *pPathObj, int TimeLineNdx)
 	return (JE_TRUE);
 }
 
-jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC SetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	PathObj *pPathObj = (PathObj*)Instance;
 	int TimeLineNdx, ID;
@@ -2396,14 +2396,14 @@ jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE
 					{
 					    strcpy(Element->ObjectPropertyName, pData->String);
 
-					    if (PathObject_GetPropertyDataIdFromName(pPathObj->World, Element->Obj, pData->String, (int32 *)&Element->PropDataId) == JE_FALSE)
+					    if (PathObject_GetPropertyDataIdFromName(pPathObj->World, Element->Obj, pData->String, (int32_t *)&Element->PropDataId) == JE_FALSE)
 						{
     						return JE_FALSE;
 						}
 
 					    // set the property field type
 					    PathObject_GetPropertyInfoFromDataId(pPathObj->World, Element->Obj, 
-						    Element->PropDataId, (int32 *)&Element->PropFieldType, NULL);
+						    Element->PropDataId, (int32_t *)&Element->PropFieldType, NULL);
 					    PathObject_EnableTimeLine(pPathObj, TimeLineNdx, 1<<CHANNEL_POS|1<<CHANNEL_EVENT);
 
 					    pPathObj->Dirty = JE_TRUE;
@@ -2599,7 +2599,7 @@ jeBoolean PathObject_PutDataIntoChannelObject(PathObj *pPathObj, int TimeLineNdx
 }
 
 
-jeBoolean JETCC MessageFunction (void * Instance, int32 Msg, void * Data)
+jeBoolean JETCC MessageFunction (void * Instance, int32_t Msg, void * Data)
 {
 	PathObj *pPathObj = (PathObj*)Instance;
 

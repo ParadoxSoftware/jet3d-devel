@@ -58,10 +58,10 @@ jeBoolean	jeChain_AddLinkData(jeChain *Chain, void *LinkData);
 jeBoolean	jeChain_InsertLinkData(jeChain *Chain, jeChain_Link *InsertAfter, void *LinkData);
 jeBoolean	jeChain_RemoveLink(jeChain *Chain, jeChain_Link *Link);
 jeBoolean	jeChain_RemoveLinkData(jeChain *Chain, void *LinkData);
-uint32		jeChain_GetLinkCount(const jeChain *Chain);
+uint32_t		jeChain_GetLinkCount(const jeChain *Chain);
 jeChain_Link *jeChain_GetFirstLink(const jeChain *Chain);
-jeChain_Link *jeChain_GetLinkByIndex(const jeChain *Chain, uint32 Index);
-void		*jeChain_GetLinkDataByIndex(const jeChain *Chain, uint32 Index);
+jeChain_Link *jeChain_GetLinkByIndex(const jeChain *Chain, uint32_t Index);
+void		*jeChain_GetLinkDataByIndex(const jeChain *Chain, uint32_t Index);
 void		*jeChain_GetNextLinkData(jeChain *Chain, void *Start);
 jeChain_Link *jeChain_LinkCreate(void *LinkData);
 void		jeChain_LinkDestroy(jeChain_Link **Link);
@@ -70,7 +70,7 @@ void		*jeChain_LinkGetLinkData(const jeChain_Link *Link);
 jeChain_Link *jeChain_LinkGetNext(const jeChain_Link *Link);
 jeChain_Link *jeChain_LinkGetPrev(const jeChain_Link *Link);
 
-uint32		jeChain_LinkDataGetIndex(const jeChain *Chain, void *LinkData);
+uint32_t		jeChain_LinkDataGetIndex(const jeChain *Chain, void *LinkData);
 
 #endif
 

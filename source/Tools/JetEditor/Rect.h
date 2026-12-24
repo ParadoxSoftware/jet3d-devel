@@ -31,7 +31,7 @@ class Rect
 {
 public:
 	Rect();
-	Rect(int32 left, int32 top, int32 right, int32 bottom);
+	Rect(int32_t left, int32_t top, int32_t right, int32_t bottom);
 	Rect(Point &topLeft, Point &bottomRight);
 	virtual ~Rect();
 
@@ -41,10 +41,10 @@ public:
 	union
 	{
 		struct {
-			int32 Left;
-			int32 Top;
-			int32 Right;
-			int32 Bottom;
+			int32_t Left;
+			int32_t Top;
+			int32_t Right;
+			int32_t Bottom;
 		};
 		struct {
 			Point TopLeft;
@@ -53,8 +53,8 @@ public:
 	};
 
 public:
-	__inline int32 Width() { return(Right - Left); }
-	__inline int32 Height() { return(Bottom - Top); }
+	__inline int32_t Width() { return(Right - Left); }
+	__inline int32_t Height() { return(Bottom - Top); }
 
 	jeBoolean	Compare(const Rect& Rect2);
 
@@ -67,8 +67,8 @@ public:
 	jeBoolean	Intersect(Rect &pIntersectedRect, const Rect &pR2);
 	void		Normalize();
 	jeBoolean	Union(Rect &pDest, const Rect &pR2);
-	void		Offset(int32 dx, int32 dy);
-	void		Inflate(int32 dx, int32 dy);
+	void		Offset(int32_t dx, int32_t dy);
+	void		Inflate(int32_t dx, int32_t dy);
 	void		ExtendToEnclose(const Point &pPoint);
 
 	void		SetEmpty();

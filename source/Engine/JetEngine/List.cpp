@@ -142,7 +142,7 @@ return LN;
 struct List
 {
 	List *Next,*Prev;
-	uint32 Data;
+	uint32_t Data;
 };
 
 void	LISTCALL List_Destroy(List * pList)
@@ -171,7 +171,7 @@ List * pNew;
 return pNew;
 }
 
-List *	LISTCALL List_AddTail(List *pList,uint32  Data)
+List *	LISTCALL List_AddTail(List *pList,uint32_t  Data)
 {
 List * pNew;
 
@@ -187,7 +187,7 @@ List * pNew;
 return pNew;
 }
 
-List *	LISTCALL List_AddHead(List *pList,uint32  Data)
+List *	LISTCALL List_AddHead(List *pList,uint32_t  Data)
 {
 List * pNew;
 
@@ -202,10 +202,10 @@ List * pNew;
 return pNew;
 }
 
-uint32 	LISTCALL List_CutHead(List *pList)
+uint32_t 	LISTCALL List_CutHead(List *pList)
 {
 List * pNode;
-uint32  pData;
+uint32_t  pData;
 	pNode = pList->Next;
 	if ( pNode == pList ) return 0;
 	pData = pNode->Data;
@@ -218,10 +218,10 @@ uint32  pData;
 return pData;
 }
 
-uint32 	LISTCALL List_CutTail(List *pList)
+uint32_t 	LISTCALL List_CutTail(List *pList)
 {
 List * pNode;
-uint32  pData;
+uint32_t  pData;
 	pNode = pList->Prev;
 	if ( pNode == pList ) return 0;
 	pData = pNode->Data;
@@ -235,7 +235,7 @@ return pData;
 }
 
 
-uint32 	LISTCALL List_PeekHead(List *pList)
+uint32_t 	LISTCALL List_PeekHead(List *pList)
 {
 List * pNode;
 	pNode = pList->Next;
@@ -243,7 +243,7 @@ List * pNode;
 return pNode->Data;
 }
 
-uint32 	LISTCALL List_PeekTail(List *pList)
+uint32_t 	LISTCALL List_PeekTail(List *pList)
 {
 List * pNode;
 	pNode = pList->Prev;
@@ -271,7 +271,7 @@ void	LISTCALL List_FreeNode(List *pNode)
 	MemPool_FreeHunk(ListPool_g,pNode);
 }
 
-uint32 	LISTCALL List_NodeData(List *pNode)
+uint32_t 	LISTCALL List_NodeData(List *pNode)
 {
 	assert(pNode);
 	return pNode->Data;
@@ -286,7 +286,7 @@ List *	LISTCALL List_Prev(List *pNode)
 	return pNode->Prev;
 }
 
-List *	List_Find(List *pList,uint32 Data)
+List *	List_Find(List *pList,uint32_t Data)
 {
 List *pNode;
 	assert(pList);
@@ -532,7 +532,7 @@ int r;
 	MemFree(pRadixList);
 }
 
-List * RadixList_Add(RadixList *pRadixList,uint32  Data,int Key)
+List * RadixList_Add(RadixList *pRadixList,uint32_t  Data,int Key)
 {
 List * l;
 	assert(pRadixList);
@@ -543,13 +543,13 @@ List * l;
 return l;
 }
 
-uint32  RadixList_CutMax(RadixList *pRadixList,int *pKey)
+uint32_t  RadixList_CutMax(RadixList *pRadixList,int *pKey)
 {
 	assert(pRadixList);
 
 	while ( pRadixList->Max >= 0 )
 	{
-	uint32  Data;
+	uint32_t  Data;
 
 		if ( Data = List_CutHead(pRadixList->Lists[pRadixList->Max]) )
 		{
@@ -563,13 +563,13 @@ uint32  RadixList_CutMax(RadixList *pRadixList,int *pKey)
 return 0;
 }
 
-uint32  RadixList_CutMin(RadixList *pRadixList,int *pKey)
+uint32_t  RadixList_CutMin(RadixList *pRadixList,int *pKey)
 {
 	assert(pRadixList);
 
 	while ( pRadixList->Min < pRadixList->NumLists )
 	{
-	uint32  Data;
+	uint32_t  Data;
 
 		if ( Data = List_CutHead(pRadixList->Lists[pRadixList->Min]) )
 		{
@@ -583,7 +583,7 @@ uint32  RadixList_CutMin(RadixList *pRadixList,int *pKey)
 return 0;
 }
 
-uint32  RadixList_CutKey(RadixList *pRadixList,int Key)
+uint32_t  RadixList_CutKey(RadixList *pRadixList,int Key)
 {
 	assert(pRadixList);
 return List_CutHead(pRadixList->Lists[Key]);
@@ -993,8 +993,8 @@ struct Hash
 
 struct HashNode
 {
-	uint32	Key;
-	uint32	Data;
+	uint32_t	Key;
+	uint32_t	Data;
 };
 
 Hash *	Hash_Create(void)
@@ -1022,7 +1022,7 @@ void Hash_Destroy(Hash *H)
 	destroy(H);
 }	
 
-HashNode *	LISTCALL Hash_Add(Hash *H,uint32 Key,uint32 Data)
+HashNode *	LISTCALL Hash_Add(Hash *H,uint32_t Key,uint32_t Data)
 {
 HashNode * hn;
 	hn = MemPool_GetHunk(HashNodePool_g);
@@ -1069,7 +1069,7 @@ int n;
 	MemPool_FreeHunk(HashNodePool_g,pNode);
 }
 
-HashNode *	LISTCALL Hash_Get(Hash *pHash,uint32 Key,uint32 *pData)
+HashNode *	LISTCALL Hash_Get(Hash *pHash,uint32_t Key,uint32_t *pData)
 {
 int n;
 	for(n=0;n<pHash->NodeCount;n++)
@@ -1135,9 +1135,9 @@ struct Hash
 struct HashNode
 {
 	LinkNode LN;
-	uint32	Key;
-	uint32	Data;
-	uint32	Hash;
+	uint32_t	Key;
+	uint32_t	Data;
+	uint32_t	Hash;
 };
 
 Hash * Hash_Create(void)
@@ -1199,7 +1199,7 @@ void Hash_Destroy(Hash *pHash)
 }
 
 #ifdef _DEBUG
-int Hash_ListLen(Hash *pHash,uint32 H)
+int Hash_ListLen(Hash *pHash,uint32_t H)
 {
 HashNode *hn;
 int Len = 0;
@@ -1216,9 +1216,9 @@ return Len;
 }
 #endif
 
-HashNode * LISTCALL Hash_Add(Hash *pHash,uint32 Key,uint32 Data)
+HashNode * LISTCALL Hash_Add(Hash *pHash,uint32_t Key,uint32_t Data)
 {
-uint32 H;
+uint32_t H;
 HashNode *hn,**pTable,*Node,*Prev;
 Debug( int ListLen1; int ListLen2; int HashLen1; int HashLen2; int WalkLen)
 
@@ -1283,7 +1283,7 @@ return hn;
 void LISTCALL Hash_DeleteNode(Hash *pHash,HashNode *pNode)
 {
 HashNode ** pHead;
-uint32 H;
+uint32_t H;
 Debug( int ListLen1; int ListLen2;int HashLen1; int HashLen2)
 
 	assert(pNode );
@@ -1322,9 +1322,9 @@ Debug( int ListLen1; int ListLen2;int HashLen1; int HashLen2)
 
 }
 
-HashNode * LISTCALL Hash_Get(Hash *pHash,uint32 Key,uint32 *pData)
+HashNode * LISTCALL Hash_Get(Hash *pHash,uint32_t Key,uint32_t *pData)
 {
-uint32 H;
+uint32_t H;
 HashNode *pNode;
 
 	assert(pHash );
@@ -1386,7 +1386,7 @@ return pNext;
 
 int	LISTCALL Hash_NumMembers(Hash *pHash)
 {
-uint32 N;
+uint32_t N;
 HashNode *pNode;
 
 	assert(pHash);
@@ -1400,43 +1400,43 @@ HashNode *pNode;
 	N = 0;
 	while( pNode->Hash < HASH_SIZE )
 	{
-		assert( N < (uint32)pHash->Members );
+		assert( N < (uint32_t)pHash->Members );
 		pNode = (HashNode *)LN_Next(pNode);
 		N ++;
 	}
 
-	assert( N == (uint32)pHash->Members );
+	assert( N == (uint32_t)pHash->Members );
 
 return N;
 }
 
 #endif //}{ hashes
 
-uint32	LISTCALL Hash_StringToKey(const char * String)
+uint32_t	LISTCALL Hash_StringToKey(const char * String)
 {
-return CRC32_Array((const uint8 *)String,strlen(String));
+return CRC32_Array((const uint8_t *)String,strlen(String));
 }
 
-void	LISTCALL HashNode_SetData(HashNode *pNode,uint32 Data)
+void	LISTCALL HashNode_SetData(HashNode *pNode,uint32_t Data)
 {
 	assert(pNode);
 	pNode->Data = Data;
 }
 
-void	LISTCALL HashNode_GetData(HashNode *pNode,uint32 *pKey,uint32 *pData)
+void	LISTCALL HashNode_GetData(HashNode *pNode,uint32_t *pKey,uint32_t *pData)
 {
 	assert(pNode);
 	*pKey	= pNode->Key;
 	*pData	= pNode->Data;
 }
 
-uint32	LISTCALL HashNode_Data(HashNode *pNode)
+uint32_t	LISTCALL HashNode_Data(HashNode *pNode)
 {
 	assert(pNode);
 return pNode->Data;
 }
 
-uint32	LISTCALL HashNode_Key(HashNode *pNode)
+uint32_t	LISTCALL HashNode_Key(HashNode *pNode)
 {
 	assert(pNode);
 return pNode->Key;

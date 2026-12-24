@@ -111,7 +111,7 @@ typedef struct jeVec3d
 		return jeVec3d(-X, -Y, -Z);
 	}
 
-	jeFloat magnitude() {
+	float magnitude() {
 		return sqrtf(dot(*this));
 	}
 
@@ -135,34 +135,34 @@ typedef struct jeVec3d
 } jeVec3d;
 
 #ifndef NDEBUG
-JETAPI	jeFloat JETCC   jeVec3d_GetElement(const jeVec3d *V, int32 Index);
-JETAPI	void JETCC		jeVec3d_SetElement(jeVec3d *V, int32 Index, jeFloat Value);
+JETAPI	float JETCC   jeVec3d_GetElement(const jeVec3d *V, int32_t Index);
+JETAPI	void JETCC		jeVec3d_SetElement(jeVec3d *V, int32_t Index, float Value);
 #else
 	#define jeVec3d_GetElement(Vector,Index)  (* ((&((Vector)->X)) +  (Index) ))
 	#define jeVec3d_SetElement(Vector,Index, Value) ((* ((&((Vector)->X)) +  (Index) )) = Value)
 #endif
 
-JETAPI void JETCC		jeVec3d_Set(jeVec3d *V, jeFloat X, jeFloat Y, jeFloat Z);
-JETAPI void JETCC		jeVec3d_Get(const jeVec3d *V, jeFloat *X, jeFloat *Y, jeFloat *Z);
+JETAPI void JETCC		jeVec3d_Set(jeVec3d *V, float X, float Y, float Z);
+JETAPI void JETCC		jeVec3d_Get(const jeVec3d *V, float *X, float *Y, float *Z);
 
-JETAPI jeFloat JETCC	jeVec3d_DotProduct(const jeVec3d *V1, const jeVec3d *V2);
+JETAPI float JETCC	jeVec3d_DotProduct(const jeVec3d *V1, const jeVec3d *V2);
 JETAPI void JETCC		jeVec3d_CrossProduct(const jeVec3d *V1, const jeVec3d *V2, jeVec3d *VResult);
-JETAPI jeBoolean JETCC	jeVec3d_Compare(const jeVec3d *V1, const jeVec3d *V2,jeFloat tolarance);
-JETAPI jeFloat JETCC	jeVec3d_Normalize(jeVec3d *V1);
+JETAPI jeBoolean JETCC	jeVec3d_Compare(const jeVec3d *V1, const jeVec3d *V2,float tolarance);
+JETAPI float JETCC	jeVec3d_Normalize(jeVec3d *V1);
 JETAPI jeBoolean JETCC 	jeVec3d_IsNormalized(const jeVec3d *V);
-JETAPI void JETCC		jeVec3d_Scale(const jeVec3d *VSrc, jeFloat Scale, jeVec3d *VDst);
-JETAPI jeFloat JETCC	jeVec3d_Length(const jeVec3d *V1); 
-JETAPI jeFloat JETCC	jeVec3d_LengthSquared(const jeVec3d *V1); 
+JETAPI void JETCC		jeVec3d_Scale(const jeVec3d *VSrc, float Scale, jeVec3d *VDst);
+JETAPI float JETCC	jeVec3d_Length(const jeVec3d *V1); 
+JETAPI float JETCC	jeVec3d_LengthSquared(const jeVec3d *V1); 
 JETAPI void JETCC		jeVec3d_Subtract(const jeVec3d *V1, const jeVec3d *V2, jeVec3d *V1MinusV2);
 JETAPI void JETCC		jeVec3d_Add(const jeVec3d *V1, const jeVec3d *V2,  jeVec3d *VSum);
 JETAPI void JETCC		jeVec3d_Copy(const jeVec3d *Vsrc, jeVec3d *Vdst);
 JETAPI void JETCC		jeVec3d_Clear(jeVec3d *V);
 JETAPI void JETCC		jeVec3d_Inverse(jeVec3d *V);
-JETAPI void JETCC		jeVec3d_MA(jeVec3d *V1, jeFloat Scale, const jeVec3d *V2, jeVec3d *V1PlusV2Scaled);
-JETAPI void JETCC		jeVec3d_AddScaled(const jeVec3d *V1, const jeVec3d *V2, jeFloat Scale, jeVec3d *V1PlusV2Scaled);
+JETAPI void JETCC		jeVec3d_MA(jeVec3d *V1, float Scale, const jeVec3d *V2, jeVec3d *V1PlusV2Scaled);
+JETAPI void JETCC		jeVec3d_AddScaled(const jeVec3d *V1, const jeVec3d *V2, float Scale, jeVec3d *V1PlusV2Scaled);
 
-JETAPI jeFloat JETCC	jeVec3d_DistanceBetween(const jeVec3d *V1, const jeVec3d *V2);	// returns length of V1-V2	
-JETAPI jeFloat JETCC	jeVec3d_DistanceBetweenSquared(const jeVec3d *V1, const jeVec3d *V2);
+JETAPI float JETCC	jeVec3d_DistanceBetween(const jeVec3d *V1, const jeVec3d *V2);	// returns length of V1-V2	
+JETAPI float JETCC	jeVec3d_DistanceBetweenSquared(const jeVec3d *V1, const jeVec3d *V2);
 
 JETAPI jeBoolean JETCC jeVec3d_IsValid(const jeVec3d *V);
 

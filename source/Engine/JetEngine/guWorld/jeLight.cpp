@@ -33,19 +33,19 @@
 
 typedef struct jeLight
 {
-	int32		RefCount;
+	int32_t		RefCount;
 
 	jeVec3d		Pos;
 	jeVec3d		Color;
-	jeFloat		Radius;
-	jeFloat		Brightness;
+	float		Radius;
+	float		Brightness;
 
-	uint32		Flags;
+	uint32_t		Flags;
 } jeLight;
 
 #define MAKEFOURCC(ch0, ch1, ch2, ch3)                              \
-		((uint32)(uint8)(ch0) | ((uint32)(uint8)(ch1) << 8) |   \
-		((uint32)(uint8)(ch2) << 16) | ((uint32)(uint8)(ch3) << 24 ))
+		((uint32_t)(uint8_t)(ch0) | ((uint32_t)(uint8_t)(ch1) << 8) |   \
+		((uint32_t)(uint8_t)(ch2) << 16) | ((uint32_t)(uint8_t)(ch3) << 24 ))
 
 #define JE_LIGHT_TAG			MAKEFOURCC('G', 'E', 'L', 'F')		// 'GE' 'L'ight 'F'ile
 #define JE_LIGHT_VERSION		0x0000
@@ -80,8 +80,8 @@ JETAPI jeLight * JETCC jeLight_Create(void)
 JETAPI jeLight * JETCC jeLight_CreateFromFile(jeVFile *VFile, jePtrMgr *PtrMgr)
 {
 	jeLight		*Light;
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	if (PtrMgr)
 	{
@@ -166,12 +166,12 @@ JETAPI jeLight * JETCC jeLight_CreateFromLight(const jeLight *SrcLight)
 //========================================================================================
 JETAPI jeBoolean JETCC jeLight_WriteToFile(const jeLight *Light, jeVFile *VFile, jePtrMgr *PtrMgr)
 {
-	uint32				Tag;
-	uint16				Version;
+	uint32_t				Tag;
+	uint16_t				Version;
 
 	if (PtrMgr)
 	{
-		uint32		Count;
+		uint32_t		Count;
 
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void*)Light, &Count))
 			return JE_FALSE;
@@ -258,9 +258,9 @@ JETAPI jeBoolean JETCC jeLight_IsValid(const jeLight *Light)
 JETAPI jeBoolean JETCC jeLight_SetAttributes(jeLight *Light, 
 								const jeVec3d *Pos, 
 								const jeVec3d *Color, 
-								jeFloat Radius, 
-								jeFloat Brightness, 
-								uint32 Flags)
+								float Radius, 
+								float Brightness, 
+								uint32_t Flags)
 {
 	assert(jeLight_IsValid(Light) == JE_TRUE);
 
@@ -281,9 +281,9 @@ JETAPI jeBoolean JETCC jeLight_SetAttributes(jeLight *Light,
 JETAPI jeBoolean JETCC jeLight_GetAttributes(const jeLight *Light, 
 								jeVec3d *Pos, 
 								jeVec3d *Color, 
-								jeFloat *Radius, 
-								jeFloat *Brightness, 
-								uint32 *Flags)
+								float *Radius, 
+								float *Brightness, 
+								uint32_t *Flags)
 {
 	assert(jeLight_IsValid(Light) == JE_TRUE);
 
@@ -304,7 +304,7 @@ JETAPI jeBoolean JETCC jeLight_GetAttributes(const jeLight *Light,
 //========================================================================================
 //	jeLight_GetFlags
 //========================================================================================
-JETAPI uint32 JETCC jeLight_GetFlags(const jeLight *Light)
+JETAPI uint32_t JETCC jeLight_GetFlags(const jeLight *Light)
 {
 	assert(jeLight_IsValid(Light) == JE_TRUE);
 
@@ -314,7 +314,7 @@ JETAPI uint32 JETCC jeLight_GetFlags(const jeLight *Light)
 //========================================================================================
 //	jeLight_GetRadius
 //========================================================================================
-JETAPI jeFloat JETCC jeLight_GetRadius(const jeLight *Light)
+JETAPI float JETCC jeLight_GetRadius(const jeLight *Light)
 {
 	switch( Light->Flags & JE_LIGHT_FLAG_TYPEMASK )
 	{
@@ -329,7 +329,7 @@ JETAPI jeFloat JETCC jeLight_GetRadius(const jeLight *Light)
 			return Light->Brightness;
 
 		case JE_LIGHT_FLAG_INVERSE_SQUARE_FALLOFF:
-			return jeFloat_Sqrt(Light->Brightness);
+			return sqrtf(Light->Brightness);
 
 		default:
 			jeErrorLog_AddString(-1,"jeLight : unknown type!",NULL);
@@ -343,7 +343,7 @@ JETAPI jeFloat JETCC jeLight_GetRadius(const jeLight *Light)
 JETAPI jeBoolean JETCC jeLight_SetSunLight(jeLight *Light, 
 								const jeVec3d *DirectionToSun, 
 								const jeVec3d *Color, 
-								jeFloat Brightness)
+								float Brightness)
 {
 	assert(jeLight_IsValid(Light) == JE_TRUE);
 
@@ -360,7 +360,7 @@ return JE_TRUE;
 JETAPI jeBoolean JETCC jeLight_SetInverseLight(jeLight *Light, 
 								const jeVec3d *Pos, 
 								const jeVec3d *Color, 
-								jeFloat Brightness)
+								float Brightness)
 {
 	assert(jeLight_IsValid(Light) == JE_TRUE);
 
@@ -377,7 +377,7 @@ return JE_TRUE;
 JETAPI jeBoolean JETCC jeLight_SetInverseSquaredLight(jeLight *Light, 
 								const jeVec3d *Pos, 
 								const jeVec3d *Color, 
-								jeFloat Brightness)
+								float Brightness)
 {
 	assert(jeLight_IsValid(Light) == JE_TRUE);
 
@@ -397,7 +397,7 @@ return JE_TRUE;
 JETAPI jeBoolean	JETCC jeLight_CalculateLighting(const jeLight * Light,const jeVec3d *pPos,const jeVec3d *pNormal,
 													jeRGBA * pColor)
 {
-jeFloat scale;
+float scale;
 
 	assert(jeLight_IsValid(Light));
 
@@ -416,7 +416,7 @@ jeFloat scale;
 	else
 	{
 	jeVec3d v;
-	jeFloat len;
+	float len;
 
 		jeVec3d_Subtract(&(Light->Pos),pPos,&v);
 

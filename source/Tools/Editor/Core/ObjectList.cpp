@@ -43,7 +43,7 @@ void ObjectList_Destroy( ObjectList **ppList, ObjectList_DestroyCallback Destroy
 //
 // ACCESSORS
 //
-int32 ObjectList_GetNumItems( ObjectList * pList )
+int32_t ObjectList_GetNumItems( ObjectList * pList )
 {
 	assert( pList != NULL ) ;
 
@@ -145,7 +145,7 @@ void ObjectList_Remove( ObjectList * pList, Object * pObject )
 
 // ENUMERATION
 
-int32 ObjectList_EnumObjects( ObjectList * pList, void * pVoid, ObjectListCB Callback )
+int32_t ObjectList_EnumObjects( ObjectList * pList, void * pVoid, ObjectListCB Callback )
 {
 	assert( pList != NULL ) ;
 

@@ -155,9 +155,9 @@ jePlane_Type jePlane_TypeFromUnitVector(const jeVec3d *V1)
 //=====================================================================================
 JETAPI jeBoolean JETCC jePlane_GetAAVectors(const jePlane *Plane, jeVec3d *Xv, jeVec3d *Yv)
 {
-	int32	BestAxis;
+	int32_t	BestAxis;
 	float	Dot, Best;
-	int32	i;
+	int32_t	i;
 
 	assert(Plane);
 	assert(Xv);
@@ -262,12 +262,12 @@ float PLANE_CC jePlane_PointDistanceFast(const jePlane *Plane, const jeVec3d *Po
 //=======================================================================================
 //	jePlane_BoxSide
 //=======================================================================================
-jePlane_Side jePlane_BoxSide(const jePlane *Plane, const jeExtBox *Box, jeFloat Epsilon)
+jePlane_Side jePlane_BoxSide(const jePlane *Plane, const jeExtBox *Box, float Epsilon)
 {
 	jePlane_Side	Side;
-	int32			i;
+	int32_t			i;
 	jeVec3d			Corners[2];
-	jeFloat			Dist1, Dist2;
+	float			Dist1, Dist2;
 	jeVec3d			*Mins, *Maxs;
 
 	assert(Plane);

@@ -53,7 +53,7 @@ typedef struct			jeBSPNode_Face		jeBSPNode_Face;		// Node face during constructi
 typedef struct			jeBSPNode_DrawFace	jeBSPNode_DrawFace;	// Face that gets rendered on nodes
 typedef struct			jeBSPNode_Area		jeBSPNode_Area;
 
-typedef void			jeBSPNode_DrawFaceCB(const jeTLVertex *Verts, int32 NumVerts, void *Context);
+typedef void			jeBSPNode_DrawFaceCB(const jeTLVertex *Verts, int32_t NumVerts, void *Context);
 
 typedef enum
 {
@@ -73,12 +73,12 @@ typedef enum
 	RenderMode_TexturedAndLit,			//<! Renders using materials assigned, with lighting applied
 } jeBSP_RenderMode;
 
-typedef int32 jeBSP_LogicBalance;		//<! (0...10), 0 = Less splits, 10 = Balanced tree
+typedef int32_t jeBSP_LogicBalance;		//<! (0...10), 0 = Less splits, 10 = Balanced tree
 
 /*! @typedef jeBSP_Options
 	@brief jeBSP_Options is the type of Options parameters of function jeBSP_RebuildGeometry()<br>
  */
-typedef uint32 jeBSP_Options;
+typedef uint32_t jeBSP_Options;
 
 #define BSP_OPTIONS_MAKE_VIS_AREAS		(1<<0)
 #define BSP_OPTIONS_CSG_BRUSHES			(1<<1)
@@ -86,20 +86,20 @@ typedef uint32 jeBSP_Options;
 
 typedef struct
 {
-	int32			NumBrushes;				// Total brushes in bsp
-	int32			NumVisibleBrushFaces;
-	int32			NumTotalBrushFaces;
-	int32			NumNodes;
-	int32			NumLeafs;
-	int32			NumSplits;
-	int32			NumDrawFaces;
-	int32			NumSubdividedDrawFaces;
-	int32			NumPortals;
-	int32			NumVisPortals;
-	int32			NumAreas;				// Number of VisAreas
-	int32			NumVisibleAreas;	
-	int32			NumMakeFaces;
-	int32			NumMergedFaces;
+	int32_t			NumBrushes;				// Total brushes in bsp
+	int32_t			NumVisibleBrushFaces;
+	int32_t			NumTotalBrushFaces;
+	int32_t			NumNodes;
+	int32_t			NumLeafs;
+	int32_t			NumSplits;
+	int32_t			NumDrawFaces;
+	int32_t			NumSubdividedDrawFaces;
+	int32_t			NumPortals;
+	int32_t			NumVisPortals;
+	int32_t			NumAreas;				// Number of VisAreas
+	int32_t			NumVisibleAreas;	
+	int32_t			NumMakeFaces;
+	int32_t			NumMergedFaces;
 } jeBSP_DebugInfo;
 
 //================================================================================================
@@ -173,7 +173,7 @@ jeBoolean		jeBSP_UpdateBrushFace(jeBSP *BSP, const jeBrush_Face *Face, jeBoolean
 
 jeBoolean		jeBSP_PatchLighting(jeBSP *Tree);
 jeBoolean		jeBSP_RebuildLights(jeBSP *Tree);
-jeBoolean		jeBSP_RebuildLightsFromPoint(jeBSP *Tree, const jeVec3d *Pos, jeFloat Radius);
+jeBoolean		jeBSP_RebuildLightsFromPoint(jeBSP *Tree, const jeVec3d *Pos, float Radius);
 
 jeBoolean		jeBSP_UpdateAll(jeBSP *BSP);
 jeBoolean		jeBSP_RebuildFaces(jeBSP *BSPTree);

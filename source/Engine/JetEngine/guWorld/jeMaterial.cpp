@@ -62,15 +62,15 @@ typedef struct jeMaterial
 
 	jeRGBA		Reflectivity;
 
-	int32		RefCount;
+	int32_t		RefCount;
 
 	// krouer : add a new value in the file
-	int8		ResourceKind;
+	int8_t		ResourceKind;
 } jeMaterial;
 
 typedef struct jeMaterial_Array
 {
-	int32		RefCount;
+	int32_t		RefCount;
 
 	jeEngine	*Engine;
 
@@ -82,8 +82,8 @@ typedef struct jeMaterial_Context
 {
 	jeEngine		*Engine;
 	jet3d::jeResourceMgr	*ResMgr;
-	uint16			Version;
-	uint16			Reserved;
+	uint16_t			Version;
+	uint16_t			Reserved;
 } jeMaterial_Context;
 
 //=======================================================================================
@@ -238,7 +238,7 @@ JETAPI const char * JETCC jeMaterial_GetBitmapName( const jeMaterial *Mat)
 //=======================================================================================
 //	jeMaterial_ArrayCreate
 //=======================================================================================
-JETAPI jeMaterial_Array * JETCC jeMaterial_ArrayCreate(int32 StartSize)
+JETAPI jeMaterial_Array * JETCC jeMaterial_ArrayCreate(int32_t StartSize)
 {
 	jeMaterial_Array	*MArray;
 
@@ -263,8 +263,8 @@ JETAPI jeMaterial_Array * JETCC jeMaterial_ArrayCreate(int32 StartSize)
 }
 
 #define MAKEFOURCC(ch0, ch1, ch2, ch3)                              \
-		((uint32)(uint8)(ch0) | ((uint32)(uint8)(ch1) << 8) |   \
-		((uint32)(uint8)(ch2) << 16) | ((uint32)(uint8)(ch3) << 24 ))
+		((uint32_t)(uint8_t)(ch0) | ((uint32_t)(uint8_t)(ch1) << 8) |   \
+		((uint32_t)(uint8_t)(ch2) << 16) | ((uint32_t)(uint8_t)(ch3) << 24 ))
 
 #define JE_MARRAY_TAG			MAKEFOURCC('G', 'E', 'M', 'A')		// 'GE' 'M'aterial 'A'rray
 #define JE_MARRAY_VERSION		0x0001
@@ -276,7 +276,7 @@ static jeBoolean ReadMaterial(jeVFile *File, void *Element,void *Context)
 {
 	jeMaterial	*Material;
 	jeMaterial_Context* WorldContext = (jeMaterial_Context*) Context;
-	uint16 Version = (uint16) WorldContext->Version;
+	uint16_t Version = (uint16_t) WorldContext->Version;
 
 	assert(Element);
 	//assert(!Context);
@@ -318,12 +318,12 @@ static jeBoolean ReadMaterial(jeVFile *File, void *Element,void *Context)
 		return JE_FALSE;
 
 	if (Version==0) {
-		if (!jeVFile_Read(File, &Material->RefCount, sizeof(int32)))
+		if (!jeVFile_Read(File, &Material->RefCount, sizeof(int32_t)))
 			return JE_FALSE;
 	}
 
 	if (Version>0) {
-		if (!jeVFile_Read(File, &Material->ResourceKind, sizeof(int8)))
+		if (!jeVFile_Read(File, &Material->ResourceKind, sizeof(int8_t)))
 			return JE_FALSE;
 	} else {
 		Material->ResourceKind = JE_RESOURCE_BITMAP;
@@ -371,9 +371,9 @@ static jeBoolean ReadMaterial(jeVFile *File, void *Element,void *Context)
 //=======================================================================================
 JETAPI jeMaterial_Array * JETCC jeMaterial_ArrayCreateFromFile(jeVFile *VFile, jePtrMgr *PtrMgr)
 {
-	uint32				Tag;
-	uint16				Version;
-	uint16				lVersionOffsetSize;
+	uint32_t				Tag;
+	uint16_t				Version;
+	uint16_t				lVersionOffsetSize;
 	jeMaterial_Context	MatCtx;
 	jeMaterial_Array	*Array = NULL;
 
@@ -418,7 +418,7 @@ JETAPI jeMaterial_Array * JETCC jeMaterial_ArrayCreateFromFile(jeVFile *VFile, j
 	lVersionOffsetSize = 0;
 	if (Version == 0) {
 		// Setup the Version 1 structure diff size
-		lVersionOffsetSize = sizeof(int8);
+		lVersionOffsetSize = sizeof(int8_t);
 	}
 
 	Array->Array = jeArray_CreateFromFile(VFile, lVersionOffsetSize, ReadMaterial, &MatCtx);
@@ -462,7 +462,7 @@ static jeBoolean WriteMaterial(jeVFile *File, void *Element,void *Context)
 {
 	jeMaterial	*Material;
 	jePtrMgr* WorldContext = (jePtrMgr*) Context;
-	uint16 Version = (uint16) WorldContext->lData;
+	uint16_t Version = (uint16_t) WorldContext->lData;
 
 	assert(Element);
 
@@ -484,9 +484,9 @@ static jeBoolean WriteMaterial(jeVFile *File, void *Element,void *Context)
 		if (!jeVFile_Write(File, &Material->Bitmap, sizeof(jeBitmap*)))
 			return JE_FALSE;
 #else
-		uint32 val;
+		uint32_t val;
 		val = 0;
-		if (!jeVFile_Write(File, &val, sizeof(uint32)))
+		if (!jeVFile_Write(File, &val, sizeof(uint32_t)))
 			return JE_FALSE;
 #endif
 	}
@@ -501,13 +501,13 @@ static jeBoolean WriteMaterial(jeVFile *File, void *Element,void *Context)
 		return JE_FALSE;
 
 	if (Version==0) {
-		if (!jeVFile_Write(File, &Material->RefCount, sizeof(int32)))
+		if (!jeVFile_Write(File, &Material->RefCount, sizeof(int32_t)))
 			return JE_FALSE;
 	}
 
 	if (Version>0) {
 		Log_Printf("WriteMaterial %s: Kind is %d\n", Material->MatName, Material->ResourceKind); 
-		if (!jeVFile_Write(File, &Material->ResourceKind, sizeof(int8)))
+		if (!jeVFile_Write(File, &Material->ResourceKind, sizeof(int8_t)))
 			return JE_FALSE;
 	}
 
@@ -527,12 +527,12 @@ static jeBoolean WriteMaterial(jeVFile *File, void *Element,void *Context)
 //=======================================================================================
 JETAPI jeBoolean JETCC jeMaterial_ArrayWriteToFile(jeMaterial_Array *MatArray, jeVFile *VFile, jePtrMgr *PtrMgr)
 {
-	uint32				Tag;
-	uint16				Version;
+	uint32_t				Tag;
+	uint16_t				Version;
 
 	if (PtrMgr)	
 	{
-		uint32		Count;
+		uint32_t		Count;
 			
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void*)MatArray, &Count))
 			return JE_FALSE;
@@ -894,35 +894,35 @@ jeBoolean jeMaterial_ArraySetEngine(jeMaterial_Array *Array, jeEngine *Engine)
 
 typedef struct jeMaterial_Layer
 {
-	uint8				Flags;
+	uint8_t				Flags;
 	jeBitmap			*Bitmap;
 
 	// Local ScaleU/ScaleV to this layer only
-	jeFloat				ShiftU;
-	jeFloat				ShiftV;
-	jeFloat				ScaleU;
-	jeFloat				ScaleV;
+	float				ShiftU;
+	float				ShiftV;
+	float				ScaleU;
+	float				ScaleV;
 } jeMaterial_Layer;
 
 #define JE_MATERIAL_FLAG_VIS_PORTAL			(1<<0)
 
 typedef struct jeMaterial
 {
-	uint16				RefCount;
+	uint16_t				RefCount;
 	jeMaterial			*Parent;
 
-	uint32				Flags;
+	uint32_t				Flags;
 
-	uint32				AmbientColor;	// RGBA (8 bits for each component, 0..255)
+	uint32_t				AmbientColor;	// RGBA (8 bits for each component, 0..255)
 
 	// Scale and rotation of all layers
-	jeFloat				BaseShiftU;
-	jeFloat				BaseShiftV;
-	jeFloat				BaseScaleU;
-	jeFloat				BaseScaleV;
-	jeFloat				BaseRotate;
+	float				BaseShiftU;
+	float				BaseShiftV;
+	float				BaseScaleU;
+	float				BaseScaleV;
+	float				BaseRotate;
 
-	uint8				NumLayers;		// Maximum of 255 layers 
+	uint8_t				NumLayers;		// Maximum of 255 layers 
 	jeMaterial_Layer	*Layers;		// Array of allocated layers
 } jeMaterial;
 
@@ -934,38 +934,38 @@ typedef struct jeMaterial
 {
 	jeMaterial_Def			*Def;
 
-	uint16					RefCount;
+	uint16_t					RefCount;
 
-	uint32					Flags;
+	uint32_t					Flags;
 	void					*Data;
 
 } jeMaterial;
 
 typedef struct 
 {
-	jeFloat		ShiftU;
-	jeFloat		ShiftV;
+	float		ShiftU;
+	float		ShiftV;
 } jeMaterial_BaseShiftUV;
 
 typedef struct 
 {
-	jeFloat		ScaleU;
-	jeFloat		ScaleV;
+	float		ScaleU;
+	float		ScaleV;
 } jeMaterial_BaseScaleUV;
 
 typedef struct 
 {
-	jeFloat		Rotate;
+	float		Rotate;
 } jeMaterial_BaseRotate;
 
-uint32 MaterialFieldSizes[] = {
+uint32_t MaterialFieldSizes[] = {
 	sizeof(jeMaterial_BaseScaleUVR),
 };
 
 //=======================================================================================
 //	jeMaterial_GetBaseScaleUV
 //=======================================================================================
-void jeMaterial_GetBaseScaleUV(jeMaterial *Material, jeFloat *ScaleU, jeFloat *ScaleV)
+void jeMaterial_GetBaseScaleUV(jeMaterial *Material, float *ScaleU, float *ScaleV)
 {
 	assert(Material);
 	assert(Material->Def);
@@ -976,9 +976,9 @@ void jeMaterial_GetBaseScaleUV(jeMaterial *Material, jeFloat *ScaleU, jeFloat *S
 
 	if (Flags & JE_MATERIAL_HAS_BASESCALEUVR)
 	{
-		uint8		*Data;
-		int32		i;
-		uint32		Mask;
+		uint8_t		*Data;
+		int32_t		i;
+		uint32_t		Mask;
 
 		Data = Material->Data;
 
@@ -1005,7 +1005,7 @@ void jeMaterial_GetBaseScaleUV(jeMaterial *Material, jeFloat *ScaleU, jeFloat *S
 //=======================================================================================
 //	jeMaterial_GetLayer
 //=======================================================================================
-jeMaterial_Layer *jeMaterial_GetLayer(jeMaterial *Material, uint8 Layer)
+jeMaterial_Layer *jeMaterial_GetLayer(jeMaterial *Material, uint8_t Layer)
 {
 	assert(Material);
 

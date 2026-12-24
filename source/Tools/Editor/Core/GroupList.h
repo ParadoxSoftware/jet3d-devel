@@ -38,7 +38,7 @@ GroupList *		GroupList_Create( void ) ;
 void			GroupList_Destroy( GroupList **ppList, GroupList_DestroyCallback DestroyFcn ) ;
 
 // ACCESSORS
-int32			GroupList_GetNumItems( const GroupList * pList );
+int32_t			GroupList_GetNumItems( const GroupList * pList );
 Group *			GroupList_GetGroup( GroupIterator pGI ) ;
 Group *			GroupList_GetFirst( GroupList * pList, GroupIterator * pGI ) ;
 Group *			GroupList_GetNext( GroupList * pList, GroupIterator * pGI ) ;
@@ -51,7 +51,7 @@ GroupIterator	GroupList_Append( GroupList * pList, Group * pGroup ) ;
 jeBoolean		GroupList_ReattachObject( GroupList * pList, Object * pObject );
 
 // ENUMERATION
-int32 GroupList_EnumGroups( GroupList * pGroupList, void * pVoid, GroupListCB Callback );
+int32_t GroupList_EnumGroups( GroupList * pGroupList, void * pVoid, GroupListCB Callback );
 
 // FILE HANDLING
 

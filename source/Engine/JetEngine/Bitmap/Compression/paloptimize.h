@@ -25,7 +25,7 @@
 #include "Bitmap.h"
 
 extern void paletteOptimize(const jeBitmap_Info * Info,const void * Bits,
-						uint8 *palette,int palEntries,int maxSamples);
+						uint8_t *palette,int palEntries,int maxSamples);
 
 	// use maxIterations == 0 or -1 for infinity
 

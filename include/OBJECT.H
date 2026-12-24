@@ -71,8 +71,8 @@ struct jeObject
 	/*! Collision contents 
 		@author Incarnadine
 	*/
-	int32				Contents;					
-	int32				RefCnt;		//!< The jeObject reference counter
+	int32_t				Contents;					
+	int32_t				RefCnt;		//!< The jeObject reference counter
 	jeObject*			Self;
 };
 
@@ -124,7 +124,7 @@ typedef enum
 	// you should always check >= _UNKNOWN to see if you can't cast it; (never use == _UNKNOWN)
 
 // Render Flags
-typedef uint32											jeObject_RenderFlags;
+typedef uint32_t											jeObject_RenderFlags;
 
 #define JE_OBJECT_RENDER_FLAG_CAMERA_FRUSTUM			(1<<0)
 
@@ -142,13 +142,13 @@ JETAPI jeBoolean	JETCC jeObject_RegisterGlobalObjectDef(const jeObjectDef * Meth
 							//	to be able to make objects of your type.
 							// this means Registering user objects *before* calling jeWorld_Create()
 
-JETAPI int32		JETCC jeObject_GetRegisteredN();
+JETAPI int32_t		JETCC jeObject_GetRegisteredN();
 							// Returns the number of Registered Defs
 
 JETAPI const char*	JETCC jeObject_GetRegisteredDefName( int Index );
-JETAPI uint32		JETCC jeObject_GetRegisteredFlags( int Index );
+JETAPI uint32_t		JETCC jeObject_GetRegisteredFlags( int Index );
 JETAPI jeBoolean	JETCC jeObject_GetRegisteredPropertyList(const char * TypeName, jeProperty_List **List);
-JETAPI jeBoolean	JETCC jeObject_SetRegisteredProperty( const char * TypeName, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+JETAPI jeBoolean	JETCC jeObject_SetRegisteredProperty( const char * TypeName, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
 
 							// Index must be less than the number of Registered Defs 
 /*}{********************** Object Functions ******************/
@@ -167,8 +167,8 @@ JETAPI jeObject_Type	JETCC jeObject_GetType(const jeObject * Object);
 JETAPI const char	*JETCC jeObject_GetTypeName	(const jeObject * Object);
 
 JETAPI jeBoolean	JETCC jeObject_GetPropertyList(const jeObject *Object, jeProperty_List **List);
-JETAPI jeBoolean	JETCC jeObject_SetProperty(jeObject *Object, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
-JETAPI jeBoolean	JETCC jeObject_GetProperty(const jeObject *Object, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+JETAPI jeBoolean	JETCC jeObject_SetProperty(jeObject *Object, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+JETAPI jeBoolean	JETCC jeObject_GetProperty(const jeObject *Object, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
 
 JETAPI void   *		JETCC jeObject_GetInstance( const jeObject *Object );
 JETAPI void			JETCC jeObject_CreateInstanceRef(jeObject * Object);
@@ -206,12 +206,12 @@ JETAPI jeBoolean	JETCC jeObject_AddChild	(jeObject * Object,   jeObject * Child)
 JETAPI jeBoolean	JETCC jeObject_RemoveChild(jeObject * Object, jeObject * Child);
 
 JETAPI jeBoolean	JETCC jeObject_EditDialog (jeObject * Object,HWND Parent);
-JETAPI jeBoolean	JETCC jeObject_SendMessage (jeObject * Object,int32 Msg, void * Data);
+JETAPI jeBoolean	JETCC jeObject_SendMessage (jeObject * Object,int32_t Msg, void * Data);
 
 JETAPI jeBoolean	JETCC jeObject_Frame (jeObject * Object,float TimeDelta );
 
-JETAPI int32 JETCC jeObject_GetContents(const jeObject * Object);
-JETAPI void JETCC jeObject_SetContents(jeObject * Object, int32 Contents);
+JETAPI int32_t JETCC jeObject_GetContents(const jeObject * Object);
+JETAPI void JETCC jeObject_SetContents(jeObject * Object, int32_t Contents);
 
 typedef struct jeCollisionInfo jeCollisionInfo;
 JETAPI jeBoolean JETCC jeObject_MoveCollision(jeObject * Object, 											
@@ -248,13 +248,13 @@ JETAPI jeBoolean	JETCC jeObject_ChangeBoxCollision(const jeObject	*Object,
 */
 JETAPI void			JETCC jeObject_SetRenderNextPass(const jeObject	*Object, jeBoolean RenderNext);
 
-/*! @fn uint32 jeObject_GetFlags(const jeObject * Object);
+/*! @fn uint32_t jeObject_GetFlags(const jeObject * Object);
 	@brief Read the Flag member of the Object
 
     @param[in] Object The object from which to read the flag
 	@return The reading flag
 */
-JETAPI uint32		JETCC jeObject_GetFlags(const jeObject * Object);
+JETAPI uint32_t		JETCC jeObject_GetFlags(const jeObject * Object);
 
 /***
 
@@ -271,7 +271,7 @@ struct jeObjectDef
 {
 	jeObject_Type	Type;
 	const char *	Name;		// Defs MUST have unique names!
-	uint32			Flags;
+	uint32_t			Flags;
 	
 	void	*	( JETCC * CreateInstance)(void);
 	void		( JETCC * CreateRef)	(void * Instance);
@@ -299,8 +299,8 @@ struct jeObjectDef
 	jeBoolean	( JETCC * WriteToFile)	(const void * Instance,jeVFile * File, jePtrMgr *PtrMgr);
 
 	jeBoolean	( JETCC * GetPropertyList)	(void * Instance, jeProperty_List **List);
-	jeBoolean	( JETCC * SetProperty)      (void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
-	jeBoolean	( JETCC * GetProperty )( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+	jeBoolean	( JETCC * SetProperty)      (void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+	jeBoolean	( JETCC * GetProperty )( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
 
 	jeBoolean	( JETCC * SetXForm)	(void * Instance,const jeXForm3d *XF);
 	jeBoolean	( JETCC * GetXForm)	(const void * Instance,jeXForm3d *XF);
@@ -314,7 +314,7 @@ struct jeObjectDef
 	jeBoolean	( JETCC * RemoveChild)	(void * Instance,const jeObject * Child);
 
 	jeBoolean	( JETCC * EditDialog )	(void * Instance, HWND Parent);
-	jeBoolean	( JETCC * SendMessage )	(void * Instance, int32 Msg, void * Data);
+	jeBoolean	( JETCC * SendMessage )	(void * Instance, int32_t Msg, void * Data);
 	jeBoolean	( JETCC * Frame ) (void * Instance, float Time );
 	void *		( JETCC * DuplicateInstance )( void * Instance );
 
@@ -322,7 +322,7 @@ struct jeObjectDef
 	jeBoolean	( JETCC * ChangeBoxCollision )(const void * Instance, const jeVec3d *Pos, const jeExtBox *FrontBox, const jeExtBox *BackBox, jeExtBox *ImpactBox, jePlane *Plane);
 
 	jeBoolean	( JETCC * GetGlobalPropertyList)	(jeProperty_List **List);
-	jeBoolean	( JETCC * SetGlobalProperty)      (int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+	jeBoolean	( JETCC * SetGlobalProperty)      (int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
 
 	// Added by KROUER
 	/*! @brief Enable the draw for the next render pass

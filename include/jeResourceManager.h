@@ -71,7 +71,7 @@ typedef struct jeEngine jeEngine;
 
 namespace jet3d {
 
-class jeResourceNew : virtual public jeUnknown
+class jeResourceNew
 {
 protected:
 	jeResourceNew() {}
@@ -89,7 +89,7 @@ public:
 	virtual bool isDirty() = 0;
 };
 
-class jeResourceFactory : virtual public jeUnknown
+class jeResourceFactory
 {
 protected:
 	jeResourceFactory() {}
@@ -109,7 +109,7 @@ public:
 typedef std::list<jeResourceNew*>				jeResourceList;
 typedef jeResourceList::iterator				jeResourceListItr;
 
-class jeResourceManager : virtual public jeUnknown
+class jeResourceManager
 {
 protected:
 	jeResourceManager() {}
@@ -126,7 +126,7 @@ public:
 	virtual jeResourceNew *create(IVFile *pFile, const std::string &strName) = 0; 
 };
 
-class jeResource : virtual public jeUnknown
+class jeResource
 {
 protected:
 	jeResource() {}
@@ -138,12 +138,12 @@ protected:
 
 public:
 	virtual const std::string &getName() = 0;
-	virtual const uint32 getType() = 0;
+	virtual const uint32_t getType() = 0;
 	virtual void *getData() = 0;
 	virtual jeBoolean isOpenDirectory() = 0;
 };
 
-class jeResourceMgr : virtual public jeUnknown
+class jeResourceMgr
 {
 protected:
 	jeResourceMgr() {};
@@ -157,7 +157,7 @@ public:
 	virtual bool initializeWithDefaults() = 0;
 	virtual void shutdown() = 0;
 
-	virtual bool add(const std::string &strName, uint32 iType, void *pvData) = 0;
+	virtual bool add(const std::string &strName, uint32_t iType, void *pvData) = 0;
 	virtual void *get(const std::string &strName) = 0;
 	virtual bool remove(const std::string &strName) = 0;
 
@@ -167,7 +167,7 @@ public:
 	virtual jeVFile *getVFile(const std::string &strName) = 0;
 	virtual bool removeVFile(const std::string &strName) = 0;
 
-	virtual void *createResource(const std::string &strName, uint32 iType) = 0;
+	virtual void *createResource(const std::string &strName, uint32_t iType) = 0;
 	virtual bool openDirectory(const std::string &strDirName, const std::string &strResourceName) = 0;
 };
 

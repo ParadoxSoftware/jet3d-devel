@@ -30,7 +30,7 @@
 
 namespace jet3d {
 
-class IVFile : virtual public jeUnknown
+class IVFile
 {
 protected:
 	virtual ~IVFile(){}
@@ -46,18 +46,18 @@ public:
 	virtual const std::string &getName() = 0;
 	virtual const std::string &getFullPath() = 0;
 
-	virtual int32 read(void *pvBuffer, int32 iSize) = 0;
-	virtual int32 write(const void *pvBuffer, int32 iSize) = 0;
+	virtual int32_t read(void *pvBuffer, int32_t iSize) = 0;
+	virtual int32_t write(const void *pvBuffer, int32_t iSize) = 0;
 
-	virtual uint32 length() = 0;
-	virtual int32 tell() = 0;
+	virtual uint32_t length() = 0;
+	virtual int32_t tell() = 0;
 
 	virtual void flush() = 0;
-	virtual int32 seek(int32 lOffset, eSeek eOrigin);
+	virtual int32_t seek(int32_t lOffset, eSeek eOrigin);
 	virtual void rewind() = 0;
 };
 
-class IVFileDirectory : virtual public jeUnknown
+class IVFileDirectory
 {
 protected:
 	virtual ~IVFileDirectory(){}
@@ -69,7 +69,7 @@ public:
 	virtual const std::string &getFullPath() = 0;
 };
 
-class IVFileDirectoryFactory : virtual public jeUnknown
+class IVFileDirectoryFactory
 {
 protected:
 	virtual ~IVFileDirectoryFactory(){}
@@ -79,7 +79,7 @@ public:
 	virtual IVFileDirectory *openDirectory(const std::string &strDirName) = 0;
 };
 
-class IVFileManager : virtual public jeUnknown
+class IVFileManager
 {
 protected:
 	virtual ~IVFileManager(){}

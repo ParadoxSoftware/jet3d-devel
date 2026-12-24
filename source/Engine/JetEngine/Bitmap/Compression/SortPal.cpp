@@ -46,8 +46,8 @@
 /******** protos ****************/
 
 palNode * chooseStartPal(palNode *nodes,int size,int *usage);
-palNode * initPal(uint8 * rgb_colors,int size);
-jeBoolean readOutPal(palNode *start_node,int size,uint8 *rgb_colors,int *permutation);
+palNode * initPal(uint8_t * rgb_colors,int size);
+jeBoolean readOutPal(palNode *start_node,int size,uint8_t *rgb_colors,int *permutation);
 
 void greedySort(palNode *start_node,palNode *nodes,int size,int *usage);
 void lazySort(palNode *start_node,palNode *nodes,int size,int *usage);
@@ -61,7 +61,7 @@ int weighted_node_distance(palNode *x,palNode *y,int *usage);
 
 /********************************/
 
-jeBoolean sortPal(int size,uint8 *rgb_colors, int *permutation,int *usage,int flags)
+jeBoolean sortPal(int size,uint8_t *rgb_colors, int *permutation,int *usage,int flags)
 {
 int i;
 palNode *nodes,*start_node;
@@ -367,7 +367,7 @@ palNode *start_node;
 return start_node;
 }
 
-palNode * initPal(uint8 * rgb_colors,int size)
+palNode * initPal(uint8_t * rgb_colors,int size)
 {
 int i;
 palNode *nodes;
@@ -394,7 +394,7 @@ void restoreRGB(palNode *n)
 	undo_RGB_transform( (n->c1) , (n->c2) , (n->c3)  , (n->color));
 }
 
-jeBoolean readOutPal(palNode *start_node,int size,uint8 *rgb_colors,int *permutation)
+jeBoolean readOutPal(palNode *start_node,int size,uint8_t *rgb_colors,int *permutation)
 {
 int i;
 palNode *cur;

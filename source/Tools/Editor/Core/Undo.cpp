@@ -56,9 +56,9 @@ typedef struct tagUndo
 	int						nSignature ;
 #endif
 	UndoTransaction **pUndoStack;
-	int32 nLevels;
-	int32 StackTop;
-	int32 StackBottom;
+	int32_t nLevels;
+	int32_t StackTop;
+	int32_t StackBottom;
 	UndoCallbacks CallbackArray[ UNDO_LAST_CALLBACK ];
 	jeBoolean bBrushLighting;  //Temporary holder for callback
 } Undo ;
@@ -70,7 +70,7 @@ typedef struct tagUndo
 
 
 
-Undo * Undo_Create( const int32 nLevels )
+Undo * Undo_Create( const int32_t nLevels )
 {
 	Undo * pUndo ;
 	
@@ -126,7 +126,7 @@ static jeBoolean Undo_DestroyContext(void *pData, void *lParam)
 	return( JE_TRUE );
 }
 
-void Undo_DeleteTransaction( Undo* pUndo, int32 TransIdx )
+void Undo_DeleteTransaction( Undo* pUndo, int32_t TransIdx )
 {
 	UndoTransaction *pTransaction;
 	
@@ -279,7 +279,7 @@ jeBoolean Undo_AddSubTransaction( Undo *pUndo, UNDO_FUNCTIONS Function, Object *
 	
 }
 
-jeBoolean	Undo_CanUndo( Undo *pUndo, int32* UndoStringID )
+jeBoolean	Undo_CanUndo( Undo *pUndo, int32_t* UndoStringID )
 {
 	UndoTransaction *pTransaction;
 

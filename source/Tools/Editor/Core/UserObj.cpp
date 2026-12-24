@@ -72,7 +72,7 @@ jeBoolean UserObj_AddToObject( UserObj * pUserObj, jeObject * pParent )
 	return( jeObject_AddChild( pParent, pUserObj->pgeObject) );
 }
 
-static jeBoolean UserObj_SizeEdge( UserObj * pUserObj, const jeVec3d * pStillEdge, const jeFloat fScale, ORTHO_AXIS Axis )
+static jeBoolean UserObj_SizeEdge( UserObj * pUserObj, const jeVec3d * pStillEdge, const float fScale, ORTHO_AXIS Axis )
 {
 	float	fTemp;
 	jeXForm3d	XForm;
@@ -110,7 +110,7 @@ static jeBoolean UserObj_SizeEdge( UserObj * pUserObj, const jeVec3d * pStillEdg
 }
 
 // CREATORS
-UserObj *	UserObj_Create( const char * const pszName, Group * pGroup, int32 nNumber, jeObject	* pgeObject )
+UserObj *	UserObj_Create( const char * const pszName, Group * pGroup, int32_t nNumber, jeObject	* pgeObject )
 {
 	UserObj	*	pUserObj;
 	char * CombName;
@@ -162,7 +162,7 @@ char  *	 UserObj_CreateKindName( )
 
 
 
-UserObj *	UserObj_Copy( UserObj *	pUserObj, int32 nNumber )
+UserObj *	UserObj_Copy( UserObj *	pUserObj, int32_t nNumber )
 {
 	UserObj *pNewUserObj;
 	jeObject *pgeObject;
@@ -231,7 +231,7 @@ jeBoolean UserObj_Move( UserObj * pUserObj, const jeVec3d * pWorldDistance )
 
 }// UserObj_Move
 
-jeBoolean UserObj_Size( UserObj * pUserObj, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+jeBoolean UserObj_Size( UserObj * pUserObj, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	jeBoolean bResult = JE_TRUE;
 
@@ -304,7 +304,7 @@ jeBoolean UserObj_Size( UserObj * pUserObj, const jeExtBox * pSelectedBounds, co
 	return( bResult );
 }// UserObj_Size
 
-void UserObj_Rotate( UserObj * pUserObj, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter )
+void UserObj_Rotate( UserObj * pUserObj, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter )
 {
 	jeXForm3d	XForm ;
 	jeXForm3d	OrgXForm;
@@ -345,7 +345,7 @@ void UserObj_Rotate( UserObj * pUserObj, ORTHO_AXIS RAxis, jeFloat RadianAngle, 
 
 }// UserObj_Rotate
 
-jeBoolean UserObj_SendMessage( UserObj * pUserObj, int32 message, void * data )
+jeBoolean UserObj_SendMessage( UserObj * pUserObj, int32_t message, void * data )
 {
 	assert( pUserObj );
 	assert( SIGNATURE == pUserObj->nSignature ) ;
@@ -354,7 +354,7 @@ jeBoolean UserObj_SendMessage( UserObj * pUserObj, int32 message, void * data )
 	return( jeObject_SendMessage(pUserObj->pgeObject, message, data ) );
 }
 
-int32 UserObj_GetXFormModFlag( UserObj * pUserObj )
+int32_t UserObj_GetXFormModFlag( UserObj * pUserObj )
 {
 	assert( pUserObj );
 	assert( SIGNATURE == pUserObj->nSignature ) ;
@@ -482,11 +482,11 @@ jeBoolean UserObj_SelectClosest( UserObj * pUserObj, FindInfo	*	pFindInfo )
 {
 	Point				pt1;
 	Point				pt2;
-	jeFloat				DistSq ;
+	float				DistSq ;
 	jeVec3d			Vert1 ;
 	jeVec3d			Vert2 ;
 	jeExtBox		Bounds;
-	int32			y ;
+	int32_t			y ;
 	jeBrush		*	pgeBrush;
 
 	assert( pUserObj != NULL );
@@ -794,13 +794,13 @@ jeBoolean UserObj_WriteToFile( UserObj * pUserObj, jeVFile * pF, jePtrMgr * pPtr
 
 //DISPLAY
 #define USEROBJ_MAXPOINTSPERFACE (64)
-void UserObj_RenderOrtho( const Ortho * pOrtho, UserObj *pUserObj, int32 hDC, jeBoolean bColorOveride )
+void UserObj_RenderOrtho( const Ortho * pOrtho, UserObj *pUserObj, int32_t hDC, jeBoolean bColorOveride )
 {
 	Point			points[USEROBJ_MAXPOINTSPERFACE];
 	jeVec3d			Vert1 ;
 	jeVec3d			Vert2 ;
 	jeExtBox  Bounds;
-	int32			y ;
+	int32_t			y ;
 	jeXForm3d		XF;
 	HPEN				hOldPen = NULL ;
 	HPEN				hPen ;

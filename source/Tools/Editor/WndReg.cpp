@@ -33,13 +33,13 @@
 typedef struct tagWindowEntry
 {
 	HWND 		pHwnd;
-	int32		Signiture;
+	int32_t		Signiture;
 } WindowEntry;
 
 typedef struct tagWindowRegister 
 {
-	int32	ArraySize;
-	int32	EntryN;
+	int32_t	ArraySize;
+	int32_t	EntryN;
 	WindowEntry * EntryArray;
 } WindowRegister ;
 
@@ -92,7 +92,7 @@ jeBoolean WndReg_EnlargeArray( WindowRegister *pWndReg )
 	return( JE_TRUE );
 }
 
-jeBoolean WndReg_RegisterWindow( HWND pHwnd, int32 Signiture )
+jeBoolean WndReg_RegisterWindow( HWND pHwnd, int32_t Signiture )
 {
 	WindowRegister *pWndReg = ((CJweApp*)AfxGetApp())->m_WndReg;
 	if( pWndReg->EntryN ==  pWndReg->ArraySize )
@@ -107,7 +107,7 @@ jeBoolean WndReg_RegisterWindow( HWND pHwnd, int32 Signiture )
 	return( JE_TRUE );
 }
 
-int32 WndReg_GetSigniture( HWND pHwnd )
+int32_t WndReg_GetSigniture( HWND pHwnd )
 {
 	WindowRegister *pWndReg = ((CJweApp*)AfxGetApp())->m_WndReg;
 	int i;
@@ -121,7 +121,7 @@ int32 WndReg_GetSigniture( HWND pHwnd )
 	return( 0 );
 }
 
-HWND  WndReg_GetWindow( int32 Signiture )
+HWND  WndReg_GetWindow( int32_t Signiture )
 {
 	WindowRegister *pWndReg = ((CJweApp*)AfxGetApp())->m_WndReg;
 	int i;

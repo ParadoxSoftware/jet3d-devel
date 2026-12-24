@@ -27,10 +27,10 @@
 
 //=======================================================================================
 //=======================================================================================
-typedef uint16	jePoly_NumVertType;
+typedef uint16_t	jePoly_NumVertType;
 typedef jeVec3d	jePoly_VertType;
 
-#define JE_POLY_MAX_VERTS	((uint32)1<<(sizeof(jePoly_NumVertType)*8))
+#define JE_POLY_MAX_VERTS	((uint32_t)1<<(sizeof(jePoly_NumVertType)*8))
 
 //=======================================================================================
 //=======================================================================================
@@ -49,7 +49,7 @@ typedef struct jePoly
 //=======================================================================================
 //	Function prototypes
 //=======================================================================================
-jePoly		*jePoly_Create(int32 NumVerts);
+jePoly		*jePoly_Create(int32_t NumVerts);
 jePoly		*jePoly_CreateFromPoly(const jePoly *Poly, jeBoolean Reverse);
 jePoly		*jePoly_CreateFromPlane(const jePlane *Plane, float Scale);
 void		jePoly_Destroy(jePoly **Poly);
@@ -60,8 +60,8 @@ jeBoolean	jePoly_SplitEpsilon(jePoly **InPoly, float Epsilon, const jePlane *Pla
 				// InPoly is freed
 jeBoolean	jePoly_IsTiny (const jePoly *Poly);
 jeBoolean	jePoly_IsValid(const jePoly *Poly);
-jeBoolean	jePoly_EdgeExist(const jePoly *Poly, const jeVec3d *v1, const jeVec3d *v2, int32 *i1, int32 *i2);
+jeBoolean	jePoly_EdgeExist(const jePoly *Poly, const jeVec3d *v1, const jeVec3d *v2, int32_t *i1, int32_t *i2);
 jeBoolean	jePoly_Merge(const jePoly *Poly1, const jePoly *Poly2, const jeVec3d *Normal, jePoly **Out);
-jeBoolean	jePoly_RemoveDegenerateEdges(jePoly *Poly, jeFloat Epsilon);
+jeBoolean	jePoly_RemoveDegenerateEdges(jePoly *Poly, float Epsilon);
 
 #endif

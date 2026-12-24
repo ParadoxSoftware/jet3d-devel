@@ -50,18 +50,18 @@ JETAPI jeUserPoly	* JETCC jeUserPoly_CreateTri(	const jeLVertex		*v1,
 												const jeLVertex		*v2, 
 												const jeLVertex		*v3, 
 												const jeMaterialSpec *Material,
-												uint32				Flags);
+												uint32_t				Flags);
 JETAPI jeUserPoly	* JETCC jeUserPoly_CreateQuad(	const jeLVertex		*v1, 
 												const jeLVertex		*v2, 
 												const jeLVertex		*v3, 
 												const jeLVertex		*v4, 
 												const jeMaterialSpec *Material,
-												uint32				Flags);
+												uint32_t				Flags);
 JETAPI jeUserPoly	* JETCC jeUserPoly_CreateSprite(	const jeLVertex		*v1, 
 												const jeMaterialSpec *Material,
-													jeFloat				Scale,
-													uint32				Flags);
-JETAPI jeUserPoly	* JETCC jeUserPoly_CreateLine(const jeLVertex *v1, const jeLVertex *v2, jeFloat Scale, uint32 Flags);
+													float				Scale,
+													uint32_t				Flags);
+JETAPI jeUserPoly	* JETCC jeUserPoly_CreateLine(const jeLVertex *v1, const jeLVertex *v2, float Scale, uint32_t Flags);
 
 JETAPI jeBoolean	JETCC jeUserPoly_IsValid(const jeUserPoly *Poly);
 JETAPI jeBoolean	JETCC jeUserPoly_CreateRef(jeUserPoly *Poly);
@@ -79,9 +79,9 @@ JETAPI jeBoolean	JETCC jeUserPoly_UpdateQuad(	jeUserPoly *Poly,
 												const jeLVertex *v4, 
 												const jeMaterialSpec *Material);
 
-JETAPI jeBoolean	JETCC jeUserPoly_UpdateSprite(jeUserPoly *Poly, const jeLVertex *v1, const jeMaterialSpec *Material, jeFloat Scale);
+JETAPI jeBoolean	JETCC jeUserPoly_UpdateSprite(jeUserPoly *Poly, const jeLVertex *v1, const jeMaterialSpec *Material, float Scale);
 
-JETAPI jeBoolean	JETCC jeUserPoly_UpdateLine(jeUserPoly *Poly, const jeLVertex *v1, const jeLVertex *v2, jeFloat Scale);
+JETAPI jeBoolean	JETCC jeUserPoly_UpdateLine(jeUserPoly *Poly, const jeLVertex *v1, const jeLVertex *v2, float Scale);
 
 JETAPI jeBoolean	JETCC jeUserPoly_Render(const jeUserPoly *Poly, const jeEngine *Engine, const jeCamera *Camera, const jeFrustum *Frustum);
 

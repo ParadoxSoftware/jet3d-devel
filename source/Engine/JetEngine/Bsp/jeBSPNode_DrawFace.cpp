@@ -92,7 +92,7 @@ void jeBSPNode_DrawFaceDestroy(jeBSPNode_DrawFace **Face, jeBSP *BSP)
 
 	if (DFace->Poly)
 	{
-		int32		v;
+		int32_t		v;
 
 		// Remove all the verts from the global vertarray 
 		for (v=0; v< DFace->Poly->NumVerts; v++)
@@ -160,7 +160,7 @@ jeBoolean jeBSPNode_DrawFaceCreateUVInfo(jeBSPNode_DrawFace *Face, jeBSP *BSP)
 {
 	const jeTexVec		*pTexVec;
 	jeTexVert			*pTVert;
-	int32				v;
+	int32_t				v;
 
 	if (Face->TVerts)
 		JE_RAM_FREE(Face->TVerts);
@@ -189,8 +189,8 @@ jeBoolean jeBSPNode_DrawFaceCreateUVInfo(jeBSPNode_DrawFace *Face, jeBSP *BSP)
 	// Adjust the uv's as close to the origin as possible without effecting their appearance
 	#if 1
 	{
-		jeFloat				ShiftU, ShiftV;
-		int32				Width, Height;
+		float				ShiftU, ShiftV;
+		int32_t				Width, Height;
 		const jeMaterial	*pMaterial;
 		const jeBitmap		*pBitmap;
 #ifndef _USE_BITMAPS
@@ -210,8 +210,8 @@ jeBoolean jeBSPNode_DrawFaceCreateUVInfo(jeBSPNode_DrawFace *Face, jeBSP *BSP)
 			Width = jeBitmap_Width(pBitmap);
 			Height = jeBitmap_Width(pBitmap);
 
-			ShiftU = (jeFloat)(((int32)(Face->TVerts[0].u / (jeFloat)Width))*Width);
-			ShiftV = (jeFloat)(((int32)(Face->TVerts[0].v / (jeFloat)Height))*Height);
+			ShiftU = (float)(((int32_t)(Face->TVerts[0].u / (float)Width))*Width);
+			ShiftV = (float)(((int32_t)(Face->TVerts[0].v / (float)Height))*Height);
 
 			ShiftU *= (pFaceInfo->DrawScaleU/pFaceInfo->LMapScaleU);
 			ShiftV *= (pFaceInfo->DrawScaleV/pFaceInfo->LMapScaleV);
@@ -238,8 +238,8 @@ jeBoolean jeBSPNode_DrawFaceCreateUVInfo(jeBSPNode_DrawFace *Face, jeBSP *BSP)
 					Width = jeBitmap_Width(pBitmap);
 					Height = jeBitmap_Width(pBitmap);
 
-					ShiftU = (jeFloat)(((int32)(Face->TVerts[0].u / (jeFloat)Width))*Width);
-					ShiftV = (jeFloat)(((int32)(Face->TVerts[0].v / (jeFloat)Height))*Height);
+					ShiftU = (float)(((int32_t)(Face->TVerts[0].u / (float)Width))*Width);
+					ShiftV = (float)(((int32_t)(Face->TVerts[0].v / (float)Height))*Height);
 
 					ShiftU *= (pFaceInfo->DrawScaleU/pFaceInfo->LMapScaleU);
 					ShiftV *= (pFaceInfo->DrawScaleV/pFaceInfo->LMapScaleV);
@@ -267,20 +267,20 @@ extern jeBoolean h_LeftHanded;
 //=======================================================================================
 //	jeBSPNode_DrawFaceRender
 //=======================================================================================
-void jeBSPNode_DrawFaceRender(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPNode_SceneInfo *SceneInfo, uint32 ClipFlags)
+void jeBSPNode_DrawFaceRender(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPNode_SceneInfo *SceneInfo, uint32_t ClipFlags)
 {
 	jeIndexPoly			*Poly;
 	jeVertArray_Index	*pIVert;
 	jeLVertex			LVerts1[MAX_TEMP_VERTS], LVerts2[MAX_TEMP_VERTS];
 	jeLVertex			*pLVert;
 	jeTLVertex			TLVerts[MAX_TEMP_VERTS];
-	int32				i, NumVerts1;
+	int32_t				i, NumVerts1;
 	jeTexVert			*pTVert;
 	jeFrustum_LClipInfo	ClipInfo;
 	const jeFaceInfo	*pFaceInfo;
 	const jeMaterial	*pMaterial;
 	const jeBitmap		*pBitmap;
-	uint32				Flags;
+	uint32_t				Flags;
 #ifndef _USE_BITMAPS
 	const jeMaterialSpec*		pMatSpec;
 //	jeTexture*			pTexture;
@@ -429,7 +429,7 @@ void jeBSPNode_DrawFaceRender(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPN
 
 	// Set up the verts
 	{
-		jeFloat		Alpha;
+		float		Alpha;
 
 		if (pFaceInfo->Flags & FACEINFO_TRANSPARENT)
 		{
@@ -448,9 +448,9 @@ void jeBSPNode_DrawFaceRender(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPN
 		for (pLVert = ClipInfo.DstVerts, i=0; i<ClipInfo.NumDstVerts; i++, pLVert++)
 		{
 		#if 0
-			jeFloat			Val;
+			float			Val;
 
-			Val = (jeFloat)(((uint32)Face<<1)&255);
+			Val = (float)(((uint32_t)Face<<1)&255);
 
 			pLVert->r = pLVert->g = pLVert->b = Val;
 		#else
@@ -538,7 +538,7 @@ void jeBSPNode_DrawFaceRender(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPN
 }
 
 
-void jeBSPNode_DrawFaceRenderPortal(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPNode_SceneInfo *SceneInfo, uint32 ClipFlags)
+void jeBSPNode_DrawFaceRenderPortal(const jeBSPNode_DrawFace *Face, jeBSP *BSP, jeBSPNode_SceneInfo *SceneInfo, uint32_t ClipFlags)
 {
 	if (Face->PortalObject)		// Special portal face
 	{

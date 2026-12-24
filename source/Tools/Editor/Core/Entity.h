@@ -43,20 +43,20 @@ extern "C" {
 typedef struct tagEntity Entity ;
 
 // CREATORS
-Entity *			Entity_Create( jeSymbol_Table * pSymbols, Group * pGroup, const char * pszType, const char * pszName, const int32 nNumber );
-Entity *			Entity_Copy( Entity *	pEntity, int32 nNumber );
+Entity *			Entity_Create( jeSymbol_Table * pSymbols, Group * pGroup, const char * pszType, const char * pszName, const int32_t nNumber );
+Entity *			Entity_Copy( Entity *	pEntity, int32_t nNumber );
 void				Entity_Destroy( Entity ** ppEntity ) ;
-Entity *			Entity_FromTemplate( const char * pszName, Group * pGroup, const Entity *	pEntity, int32 nNumber );
+Entity *			Entity_FromTemplate( const char * pszName, Group * pGroup, const Entity *	pEntity, int32_t nNumber );
 Entity *			Entity_CreateTemplate(  const char * const pszType, jeSymbol_Table * pSymbols );
 
 // MODIFIERS
 void				Entity_Move( Entity * pEntity, const jeVec3d * pWorldDistance ) ;
 void				Entity_SetModified( Entity * pEntity ) ;
-void				Entity_Snap( Entity * pEntity, jeFloat fSnapSize ) ;
+void				Entity_Snap( Entity * pEntity, float fSnapSize ) ;
 void				Entity_SetXForm( Entity * pEntity, const jeXForm3d * XForm );
 void				Entity_UpdateBounds( Entity * pEntity ) ;
-void				Entity_Size( Entity * pEntity, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
-void				Enity_SetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32 DataSize );
+void				Entity_Size( Entity * pEntity, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+void				Enity_SetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32_t DataSize );
 
 
 // ACCESSORS
@@ -64,14 +64,14 @@ void				Entity_GetXForm( const Entity * pEntity, jeXForm3d * XForm );
 const jeExtBox	*	Entity_GetWorldAxialBounds( const Entity * pEntity ) ;
 void				Entity_GetWorldDrawBounds( const Entity * pEntity, jeExtBox *DrawBounds );
 const char		*	Entity_GetType( const Entity * pEntity );
-jeBoolean			Entity_GetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32 DataSize, jeBoolean *pDataInited );
+jeBoolean			Entity_GetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32_t DataSize, jeBoolean *pDataInited );
 jeBoolean			Enity_SelectClosest(  Entity * pEntity, FindInfo	*	pFindInfo );
 
 // IS
 jeBoolean			Entity_IsInRect( const Entity * pEntity, jeExtBox *pSelRect, jeBoolean bSelEncompeses );
 
 // FILE
-Entity *			Entity_CreateFromFile( jeVFile * pF, const int32 nVersion, jeSymbol_Table * pEntities ) ;
+Entity *			Entity_CreateFromFile( jeVFile * pF, const int32_t nVersion, jeSymbol_Table * pEntities ) ;
 jeBoolean			Entity_WriteToFile( Entity * pEntity, jeVFile * pF );
 jeBoolean			Entity_Reattach( Entity * pEntity ) ;
 

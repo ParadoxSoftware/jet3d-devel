@@ -70,7 +70,7 @@ typedef struct BSP_Proxy
 	jeBoolean (*UpdateBrushFace)(jeBSP *BSP, const jeBrush_Face *Face, jeBoolean AutoLight);
 	jeBoolean (*PatchLighting)(jeBSP *Tree);
 	jeBoolean (*RebuildLights)(jeBSP *Tree);
-	jeBoolean (*RebuildLightsFromPoint)(jeBSP *Tree, const jeVec3d *Pos, jeFloat Radius);
+	jeBoolean (*RebuildLightsFromPoint)(jeBSP *Tree, const jeVec3d *Pos, float Radius);
 	jeBoolean (*UpdateAll)(jeBSP *BSP);
 	jeBoolean (*RebuildFaces)(jeBSP *BSPTree);
 	jeBoolean (*SetBrushFaceCB)(jeBSP *BSP, jeBSPNode_DrawFaceCB *CB, void *Context);

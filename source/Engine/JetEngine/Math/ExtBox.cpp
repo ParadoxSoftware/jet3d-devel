@@ -59,8 +59,8 @@ JETAPI jeBoolean JETCC jeExtBox_IsValid(  const jeExtBox *B )
 }
 
 JETAPI void JETCC jeExtBox_Set(  jeExtBox *B,
-					jeFloat X1,jeFloat Y1,jeFloat Z1,
-					jeFloat X2,jeFloat Y2,jeFloat Z2)
+					float X1,float Y1,float Z1,
+					float X2,float Y2,float Z2)
 {
 	assert (B != NULL);
 
@@ -194,7 +194,7 @@ JETAPI void JETCC jeExtBox_GetTranslation( const jeExtBox *B, jeVec3d *pCenter )
 				(B->Min.Z + B->Max.Z)/2.0f );
 }
 
-JETAPI void JETCC jeExtBox_Translate(  jeExtBox *B,  jeFloat DX,  jeFloat DY,  jeFloat DZ	)
+JETAPI void JETCC jeExtBox_Translate(  jeExtBox *B,  float DX,  float DY,  float DZ	)
 {
 	jeVec3d VecDelta;
 
@@ -232,7 +232,7 @@ JETAPI void JETCC jeExtBox_SetNewOrigin( jeExtBox *B, const jeVec3d *pOrigin)
 
 JETAPI void JETCC jeExtBox_MoveToOrigin( jeExtBox *B, jeVec3d *OldCenter )
 {
-	jeFloat DX,DY,DZ;
+	float DX,DY,DZ;
 	assert (jeExtBox_IsValid (B) != JE_FALSE);
 
 	DX=(B->Min.X+B->Max.X)*0.5f;
@@ -249,7 +249,7 @@ JETAPI void JETCC jeExtBox_MoveToOrigin( jeExtBox *B, jeVec3d *OldCenter )
 
 JETAPI void JETCC jeExtBox_TranslateAndMoveToOrigin( jeExtBox *B, const jeVec3d *vMove, jeVec3d *MovedCenter )
 {
-	jeFloat DX,DY,DZ;
+	float DX,DY,DZ;
 	assert (jeExtBox_IsValid (B) != JE_FALSE);
 
 	DX=(B->Min.X+B->Max.X)*0.5f;
@@ -277,11 +277,11 @@ JETAPI void JETCC jeExtBox_GetScaling( const jeExtBox *B, jeVec3d *pScale )
 	jeVec3d_Subtract( &(B->Max), &(B->Min), pScale );
 }
 
-JETAPI void JETCC jeExtBox_Scale( jeExtBox *B, jeFloat ScaleX, jeFloat ScaleY, jeFloat ScaleZ )
+JETAPI void JETCC jeExtBox_Scale( jeExtBox *B, float ScaleX, float ScaleY, float ScaleZ )
 {
 	jeVec3d Center;
 	jeVec3d Scale;
-	jeFloat DX,DY,DZ;
+	float DX,DY,DZ;
 
 	assert (jeExtBox_IsValid (B) != JE_FALSE );
 	assert (ScaleX >= 0.0f );
@@ -312,7 +312,7 @@ JETAPI void JETCC jeExtBox_Scale( jeExtBox *B, jeFloat ScaleX, jeFloat ScaleY, j
 JETAPI void JETCC jeExtBox_SetScaling( jeExtBox *B, const jeVec3d *pScale )
 {
 	jeVec3d Center;
-	jeFloat DX,DY,DZ;
+	float DX,DY,DZ;
 
 	assert (jeExtBox_IsValid (B) != JE_FALSE );
 	assert (pScale != NULL );
@@ -387,10 +387,10 @@ JETAPI void JETCC jeExtBox_LinearSweep(	const jeExtBox *BoxToSweep,
 }
 
 static jeBoolean JETCC jeExtBox_XFaceDist(  const jeVec3d *Start, 
-												const jeVec3d *Delta, const jeExtBox *B, jeFloat *T, jeFloat X)
+												const jeVec3d *Delta, const jeExtBox *B, float *T, float X)
 {
-	jeFloat t;
-	jeFloat Y,Z;
+	float t;
+	float Y,Z;
 	assert( Start != NULL );
 	assert( Delta != NULL );
 	assert( B     != NULL );
@@ -413,10 +413,10 @@ static jeBoolean JETCC jeExtBox_XFaceDist(  const jeVec3d *Start,
 	return JE_FALSE;
 }
 
-static jeBoolean JETCC jeExtBox_YFaceDist(  const jeVec3d *Start, const jeVec3d *Delta, const jeExtBox *B, jeFloat *T, jeFloat Y)
+static jeBoolean JETCC jeExtBox_YFaceDist(  const jeVec3d *Start, const jeVec3d *Delta, const jeExtBox *B, float *T, float Y)
 {
-	jeFloat t;
-	jeFloat X,Z;
+	float t;
+	float X,Z;
 	assert( Start != NULL );
 	assert( Delta != NULL );
 	assert( B     != NULL );
@@ -440,10 +440,10 @@ static jeBoolean JETCC jeExtBox_YFaceDist(  const jeVec3d *Start, const jeVec3d 
 }
 
 
-static jeBoolean JETCC jeExtBox_ZFaceDist(  const jeVec3d *Start, const jeVec3d *Delta, const jeExtBox *B, jeFloat *T, jeFloat Z)
+static jeBoolean JETCC jeExtBox_ZFaceDist(  const jeVec3d *Start, const jeVec3d *Delta, const jeExtBox *B, float *T, float Z)
 {
-	jeFloat t;
-	jeFloat X,Y;
+	float t;
+	float X,Y;
 	assert( Start != NULL );
 	assert( Delta != NULL );
 	assert( B     != NULL );
@@ -469,13 +469,13 @@ static jeBoolean JETCC jeExtBox_ZFaceDist(  const jeVec3d *Start, const jeVec3d 
 
 
 JETAPI jeBoolean JETCC jeExtBox_RayCollision( const jeExtBox *B, const jeVec3d *Start, const jeVec3d *End, 
-								jeFloat *T, jeVec3d *Normal )
+								float *T, jeVec3d *Normal )
 {
 	// only detects rays going 'in' to the box
-	jeFloat t;
+	float t;
 	jeVec3d Delta;
 	jeVec3d LocalNormal;
-	jeFloat LocalT;
+	float LocalT;
 
 	assert( B != NULL );
 	assert( Start != NULL );
@@ -599,7 +599,7 @@ JETAPI void JETCC jeExtBox_GetPoint( const jeExtBox *B, const int iPoint, jeVec3
 //			Added more asm code (prevents unnecessary fdiv)
 //			Flipped normals into right direction ;)
 //			Fixed FPU-stack-overflow-bug
-static  jeFloat			JE_EXTBOX_FC_EPSILON = 0.00001f;
+static  float			JE_EXTBOX_FC_EPSILON = 0.00001f;
 #define FSIZE			4
 #define VSIZE			4*FSIZE
 #define _X				+0*FSIZE]
@@ -634,7 +634,7 @@ static  jeFloat			JE_EXTBOX_FC_EPSILON = 0.00001f;
 // __asm	test  ah,41h				/*												*/ \
 // __asm	je    NoCollision			/* !(B->Min._P<=t*vPath->_P+xMovingBox->Max._P) */
 
-// static __inline jeBoolean jeExtBox_asmCollisionTestX_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// static __inline jeBoolean jeExtBox_asmCollisionTestX_(float t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
 // {
 // #ifndef JET64
 // 	__asm
@@ -660,13 +660,13 @@ static  jeFloat			JE_EXTBOX_FC_EPSILON = 0.00001f;
 // }
 
 static inline jeBoolean jeExtBox_CollisionTestX(
-    jeFloat t, 
+    float t, 
     const jeVec3d* vPath, 
     const jeExtBox* B, 
     const jeExtBox* xMovingBox)
 {
     // Test Y-axis overlap at time t
-    jeFloat dY = t * vPath->Y;
+    float dY = t * vPath->Y;
     if ((B->Max.Y - xMovingBox->Min.Y + JE_EXTBOX_FC_EPSILON) < dY) {
         return JE_FALSE;
     }
@@ -675,7 +675,7 @@ static inline jeBoolean jeExtBox_CollisionTestX(
     }
 
     // Test Z-axis overlap at time t
-    jeFloat dZ = t * vPath->Z;
+    float dZ = t * vPath->Z;
     if ((B->Max.Z - xMovingBox->Min.Z + JE_EXTBOX_FC_EPSILON) < dZ) {
         return JE_FALSE;
     }
@@ -686,7 +686,7 @@ static inline jeBoolean jeExtBox_CollisionTestX(
     return JE_TRUE;
 }
 
-// static __inline jeBoolean jeExtBox_asmCollisionTestY_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// static __inline jeBoolean jeExtBox_asmCollisionTestY_(float t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
 // {
 // #ifndef JET64
 // 	_asm
@@ -712,13 +712,13 @@ static inline jeBoolean jeExtBox_CollisionTestX(
 // }
 
 static inline jeBoolean jeExtBox_CollisionTestY(
-    jeFloat t, 
+    float t, 
     const jeVec3d* vPath, 
     const jeExtBox* B, 
     const jeExtBox* xMovingBox)
 {
     // Test X-axis overlap at time t
-    jeFloat dX = t * vPath->X;
+    float dX = t * vPath->X;
     if ((B->Max.X - xMovingBox->Min.X + JE_EXTBOX_FC_EPSILON) < dX) {
         return JE_FALSE;
     }
@@ -727,7 +727,7 @@ static inline jeBoolean jeExtBox_CollisionTestY(
     }
 
     // Test Z-axis overlap at time t
-    jeFloat dZ = t * vPath->Z;
+    float dZ = t * vPath->Z;
     if ((B->Max.Z - xMovingBox->Min.Z + JE_EXTBOX_FC_EPSILON) < dZ) {
         return JE_FALSE;
     }
@@ -738,7 +738,7 @@ static inline jeBoolean jeExtBox_CollisionTestY(
     return JE_TRUE;
 }
 
-// static __inline jeBoolean jeExtBox_asmCollisionTestZ_(jeFloat t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
+// static __inline jeBoolean jeExtBox_asmCollisionTestZ_(float t, jeVec3d *vPath, const jeExtBox *B, jeExtBox *xMovingBox)
 // {
 // #ifndef JET64
 // 	_asm
@@ -764,12 +764,12 @@ static inline jeBoolean jeExtBox_CollisionTestY(
 // }
 
 static inline jeBoolean jeExtBox_asmCollisionTestZ_(
-    jeFloat t, 
+    float t, 
     const jeVec3d* vPath, 
     const jeExtBox* B, 
     const jeExtBox* xMovingBox)
 {
-    jeFloat dX = t * vPath->X;
+    float dX = t * vPath->X;
     if ((B->Max.X - xMovingBox->Min.X + JE_EXTBOX_FC_EPSILON) < dX) {
         return JE_FALSE;
     }
@@ -777,7 +777,7 @@ static inline jeBoolean jeExtBox_asmCollisionTestZ_(
         return JE_FALSE;
     }
 
-    jeFloat dY = t * vPath->Y;
+    float dY = t * vPath->Y;
     if ((B->Max.Y - xMovingBox->Min.Y + JE_EXTBOX_FC_EPSILON) < dY) {
         return JE_FALSE;
     }
@@ -799,10 +799,10 @@ static inline jeBoolean jeExtBox_asmCollisionTestZ_(
 //       if Normal is non-NULL, Normal is the surface normal of the box where the collision occured.
 // JETAPI jeBoolean JETCC jeExtBox_Collision(	const jeExtBox *B, const jeExtBox *MovingBox,
 // 											const jeVec3d *Start, const jeVec3d *End, 
-// 											jeFloat *T, jeVec3d *Normal )
+// 											float *T, jeVec3d *Normal )
 // {
 // #ifndef JET64
-// 	jeFloat t;
+// 	float t;
 // 	jeExtBox xSweepBox,xMovingBox,*xMovingBoxPtr=&xMovingBox;
 // 	jeVec3d vPath,*vPathPtr=&vPath;
 // 	jeBoolean TestB;
@@ -1110,10 +1110,10 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     const jeExtBox* MovingBox,
     const jeVec3d* Start, 
     const jeVec3d* End, 
-    jeFloat* T, 
+    float* T, 
     jeVec3d* Normal)
 {
-    jeFloat t;
+    float t;
     jeExtBox xSweepBox, xMovingBox;
     jeVec3d vPath;
 
@@ -1140,7 +1140,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     // CollisionTest X-Front
     if (vPath.X < 0.0f)
     {
-        jeFloat dist = B->Max.X - xMovingBox.Min.X;
+        float dist = B->Max.X - xMovingBox.Min.X;
         if (dist <= 0.0f && dist >= vPath.X)
         {
             t = dist / vPath.X;
@@ -1155,7 +1155,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     // CollisionTest X-Back
     else if (vPath.X > 0.0f)
     {
-        jeFloat dist = B->Min.X - xMovingBox.Max.X;
+        float dist = B->Min.X - xMovingBox.Max.X;
         if (dist >= 0.0f && dist <= vPath.X)
         {
             t = dist / vPath.X;
@@ -1171,7 +1171,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     // CollisionTest Y-Front
     if (vPath.Y < 0.0f)
     {
-        jeFloat dist = B->Max.Y - xMovingBox.Min.Y;
+        float dist = B->Max.Y - xMovingBox.Min.Y;
         if (dist <= 0.0f && dist >= vPath.Y)
         {
             t = dist / vPath.Y;
@@ -1186,7 +1186,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     // CollisionTest Y-Back
     else if (vPath.Y > 0.0f)
     {
-        jeFloat dist = B->Min.Y - xMovingBox.Max.Y;
+        float dist = B->Min.Y - xMovingBox.Max.Y;
         if (dist >= 0.0f && dist <= vPath.Y)
         {
             t = dist / vPath.Y;
@@ -1202,7 +1202,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     // CollisionTest Z-Front
     if (vPath.Z < 0.0f)
     {
-        jeFloat dist = B->Max.Z - xMovingBox.Min.Z;
+        float dist = B->Max.Z - xMovingBox.Min.Z;
         if (dist <= 0.0f && dist >= vPath.Z)
         {
             t = dist / vPath.Z;
@@ -1217,7 +1217,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
     // CollisionTest Z-Back
     else if (vPath.Z > 0.0f)
     {
-        jeFloat dist = B->Min.Z - xMovingBox.Max.Z;
+        float dist = B->Min.Z - xMovingBox.Max.Z;
         if (dist >= 0.0f && dist <= vPath.Z)
         {
             t = dist / vPath.Z;
@@ -1256,7 +1256,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
 // __asm	je    NoCollision			/* !(B->Min._P<=t*vPath2->_P+xMovingBox->Max._P)*/
 // #endif
 // #ifndef JET64
-// static inline jeBoolean jeExtBox_asmCollisionTestX2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
+// static inline jeBoolean jeExtBox_asmCollisionTestX2_(float t, jeVec3d *vPath, jeVec3d *vPath2,
 // 													   const jeExtBox *B, jeExtBox *xMovingBox)
 // {
 // 	__asm
@@ -1275,7 +1275,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
 // 	}
 // }
 
-// static inline jeBoolean jeExtBox_asmCollisionTestY2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
+// static inline jeBoolean jeExtBox_asmCollisionTestY2_(float t, jeVec3d *vPath, jeVec3d *vPath2,
 // 													   const jeExtBox *B, jeExtBox *xMovingBox)
 // {
 // 	_asm
@@ -1294,7 +1294,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
 // 	}
 // }
 
-// static inline jeBoolean jeExtBox_asmCollisionTestZ2_(jeFloat t, jeVec3d *vPath, jeVec3d *vPath2,
+// static inline jeBoolean jeExtBox_asmCollisionTestZ2_(float t, jeVec3d *vPath, jeVec3d *vPath2,
 // 													   const jeExtBox *B, jeExtBox *xMovingBox)
 // {
 // 	_asm
@@ -1315,7 +1315,7 @@ JETAPI jeBoolean JETCC jeExtBox_Collision(
 // #endif
 
 static inline jeBoolean jeExtBox_asmCollisionTestX2_(
-    jeFloat t, 
+    float t, 
     const jeVec3d* vPath, 
     const jeVec3d* vPath2,
     const jeExtBox* B, 
@@ -1341,7 +1341,7 @@ static inline jeBoolean jeExtBox_asmCollisionTestX2_(
 }
 
 static inline jeBoolean jeExtBox_asmCollisionTestY2_(
-    jeFloat t, 
+    float t, 
     const jeVec3d* vPath, 
     const jeVec3d* vPath2,
     const jeExtBox* B, 
@@ -1367,7 +1367,7 @@ static inline jeBoolean jeExtBox_asmCollisionTestY2_(
 }
 
 static inline jeBoolean jeExtBox_asmCollisionTestZ2_(
-    jeFloat t, 
+    float t, 
     const jeVec3d* vPath, 
     const jeVec3d* vPath2,
     const jeExtBox* B, 
@@ -1404,10 +1404,10 @@ static inline jeBoolean jeExtBox_asmCollisionTestZ2_(
 //       if Point is non-NULL, Point is a point of the surface where the collision occured.
 // JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(	const jeExtBox *B, const jeVec3d *Pos,
 // 													const jeExtBox *StartBox, const jeExtBox *EndBox,
-// 													jeFloat *T, jeVec3d *Normal, jeVec3d *Point )
+// 													float *T, jeVec3d *Normal, jeVec3d *Point )
 // {
 // #ifndef JET64
-// 	jeFloat t;
+// 	float t;
 // 	jeExtBox xStartBox,xChangeBox,*xStartBoxPtr=&xStartBox;
 // 	jeVec3d vPath,vPath2,*vPathPtr=&vPath,*vPathPtr2=&vPath2;
 // 	jeBoolean TestB;
@@ -1719,11 +1719,11 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     const jeVec3d* Pos,
     const jeExtBox* StartBox, 
     const jeExtBox* EndBox,
-    jeFloat* T, 
+    float* T, 
     jeVec3d* Normal, 
     jeVec3d* Point)
 {
-    jeFloat t;
+    float t;
     jeExtBox xStartBox, xChangeBox;
     jeVec3d vPath, vPath2;
 
@@ -1749,7 +1749,7 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     // CollisionTest X-Front
     if (vPath.X < 0.0f)
     {
-        jeFloat dist = B->Max.X - xStartBox.Min.X;
+        float dist = B->Max.X - xStartBox.Min.X;
         if (dist <= 0.0f && dist >= vPath.X)
         {
             t = dist / vPath.X;
@@ -1765,7 +1765,7 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     // CollisionTest X-Back
     if (vPath2.X > 0.0f)
     {
-        jeFloat dist = B->Min.X - xStartBox.Max.X;
+        float dist = B->Min.X - xStartBox.Max.X;
         if (dist >= 0.0f && dist <= vPath2.X)
         {
             t = dist / vPath2.X;
@@ -1782,7 +1782,7 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     // CollisionTest Y-Front
     if (vPath.Y < 0.0f)
     {
-        jeFloat dist = B->Max.Y - xStartBox.Min.Y;
+        float dist = B->Max.Y - xStartBox.Min.Y;
         if (dist <= 0.0f && dist >= vPath.Y)
         {
             t = dist / vPath.Y;
@@ -1798,7 +1798,7 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     // CollisionTest Y-Back
     if (vPath2.Y > 0.0f)
     {
-        jeFloat dist = B->Min.Y - xStartBox.Max.Y;
+        float dist = B->Min.Y - xStartBox.Max.Y;
         if (dist >= 0.0f && dist <= vPath2.Y)
         {
             t = dist / vPath2.Y;
@@ -1815,7 +1815,7 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     // CollisionTest Z-Front
     if (vPath.Z < 0.0f)
     {
-        jeFloat dist = B->Max.Z - xStartBox.Min.Z;
+        float dist = B->Max.Z - xStartBox.Min.Z;
         if (dist <= 0.0f && dist >= vPath.Z)
         {
             t = dist / vPath.Z;
@@ -1831,7 +1831,7 @@ JETAPI jeBoolean JETCC jeExtBox_ChangeBoxCollision(
     // CollisionTest Z-Back
     if (vPath2.Z > 0.0f)
     {
-        jeFloat dist = B->Min.Z - xStartBox.Max.Z;
+        float dist = B->Min.Z - xStartBox.Max.Z;
         if (dist >= 0.0f && dist <= vPath2.Z)
         {
             t = dist / vPath2.Z;

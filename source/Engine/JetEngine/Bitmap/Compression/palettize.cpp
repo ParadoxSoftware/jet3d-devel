@@ -58,7 +58,7 @@ typedef struct palInfo palInfo;
 
 int __inline	closestPalInlineRGB(int R,int G,int B,palInfo *pi);
 int				closestPal(int R,int G,int B,palInfo *pi);
-palInfo *		closestPalInit(uint8 * palette);
+palInfo *		closestPalInit(uint8_t * palette);
 void			closestPalFree(palInfo *info);
 
 /******/
@@ -71,7 +71,7 @@ palInfo *palInfo;
 int x,y,xtra,bpp;
 jePixelFormat Format;
 int R,G,B,A;
-uint8 palette[768],*pSrc,*pDst;
+uint8_t palette[768],*pSrc,*pDst;
 
 	assert( SrcInfo && SrcBits );
 	assert( DstInfo && DstBits );
@@ -98,8 +98,8 @@ uint8 palette[768],*pSrc,*pDst;
 	Format = SrcInfo->Format;
 	bpp = jePixelFormat_BytesPerPel(Format);
 	xtra = (SrcInfo->Stride - SizeX) * bpp;
-	pSrc = (uint8 *)SrcBits;
-	pDst = (uint8*)DstBits;
+	pSrc = (uint8_t *)SrcBits;
+	pDst = (uint8_t*)DstBits;
 
 	if ( DstInfo->HasColorKey )
 	{
@@ -136,7 +136,7 @@ uint8 palette[768],*pSrc,*pDst;
 		}
 		else if ( SrcInfo->HasColorKey )
 		{
-		uint32 SrcCK,Pixel;
+		uint32_t SrcCK,Pixel;
 		jePixelFormat_PixelGetter GetPixel;
 		jePixelFormat_Decomposer DecomposePixel;
 			DecomposePixel = ops->DecomposePixel;
@@ -320,14 +320,14 @@ typedef struct hashNode
 
 struct palInfo 
 {
-	uint8 *palette;
+	uint8_t *palette;
 	octNode *root;
 	hashNode * hash[HASH_SIZE+1];
 };
 
 // internal protos:
 
-int colorDistance(uint8 *ca,uint8 *cb);
+int colorDistance(uint8_t *ca,uint8_t *cb);
 int findClosestPalBrute(int R,int G,int B,palInfo *pi);
 void addOctNode(octNode *root,int R,int G,int B,int palVal);
 void addHash(palInfo *pi,int R,int G,int B,int palVal,int hash);
@@ -363,7 +363,7 @@ void Palettize_Stop(void)
 
 /********************/
 
-palInfo * closestPalInit(uint8 * palette)
+palInfo * closestPalInit(uint8_t * palette)
 {
 palInfo *pi;
 int i;
@@ -486,8 +486,8 @@ int findClosestPalBrute(int R,int G,int B,palInfo *pi)
 {
 int d,p;
 int bestD,bestP;
-uint8 * pal;
-uint8 color[3];
+uint8_t * pal;
+uint8_t color[3];
 
 	// now do a brute-force best-pal search to find the best pal entry
 
@@ -508,7 +508,7 @@ uint8 color[3];
 return bestP;
 }
 
-int colorDistance(uint8 *ca,uint8 *cb)
+int colorDistance(uint8_t *ca,uint8_t *cb)
 {
 int d,x;
 	d = 0;

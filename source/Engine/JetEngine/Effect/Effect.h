@@ -131,7 +131,7 @@ jeBoolean jeEffect_Modify(
 	EffectType		Type,		// type of effect
 	void			*Data,		// new effect data
 	int				ID,			// id of effect to modify
-	uint32			Flags );	// how to use the new data
+	uint32_t			Flags );	// how to use the new data
 
 //	Pause/unpause an effect.
 //

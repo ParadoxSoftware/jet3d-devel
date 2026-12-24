@@ -36,7 +36,7 @@ extern "C" {
 
 typedef struct		jeCSNetMgr	jeCSNetMgr;
 
-typedef uint32		jeCSNetMgr_NetID;
+typedef uint32_t		jeCSNetMgr_NetID;
 
 // Types for messages received from _ReceiveSystemMessage
 typedef enum 
@@ -64,7 +64,7 @@ typedef struct
 		#pragma message("define a jeGUID?.. wouldn't need a windows dependency here...")
 	} jeCSNetMgr_NetSession;
 
-JETAPI jeBoolean		JETCC jeCSNetMgr_FindSession(jeCSNetMgr *M, const char *IPAdress, jeCSNetMgr_NetSession **SessionList, int32 *SessionNum );
+JETAPI jeBoolean		JETCC jeCSNetMgr_FindSession(jeCSNetMgr *M, const char *IPAdress, jeCSNetMgr_NetSession **SessionList, int32_t *SessionNum );
 JETAPI jeBoolean		JETCC jeCSNetMgr_JoinSession(jeCSNetMgr *M, const char *Name, const jeCSNetMgr_NetSession* Session);
 #endif
 
@@ -73,15 +73,15 @@ JETAPI void				JETCC jeCSNetMgr_Destroy(jeCSNetMgr **ppM);
 JETAPI jeCSNetMgr_NetID	JETCC jeCSNetMgr_GetServerID(jeCSNetMgr *M);
 JETAPI jeCSNetMgr_NetID	JETCC jeCSNetMgr_GetOurID(jeCSNetMgr *M);
 JETAPI jeCSNetMgr_NetID	JETCC jeCSNetMgr_GetAllPlayerID(jeCSNetMgr *M);
-JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveFromServer(jeCSNetMgr *M, uint32 *Type, int32 *Size, uint8 **Data);
-JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveFromClient(jeCSNetMgr *M, jeCSNetMgr_NetMsgType *Type, jeCSNetMgr_NetID *IdClient, int32 *Size, uint8 **Data);
+JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveFromServer(jeCSNetMgr *M, uint32_t *Type, int32_t *Size, uint8_t **Data);
+JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveFromClient(jeCSNetMgr *M, jeCSNetMgr_NetMsgType *Type, jeCSNetMgr_NetID *IdClient, int32_t *Size, uint8_t **Data);
 JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveSystemMessage(jeCSNetMgr *M, jeCSNetMgr_NetID IdFor, jeCSNetMgr_NetMsgType *Type, jeCSNetMgr_NetClient *Client);
-JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveAllMessages(jeCSNetMgr *M, jeCSNetMgr_NetID *IdFrom, jeCSNetMgr_NetID *IdTo, jeCSNetMgr_NetMsgType *Type, int32 *Size, uint8 **Data);
+JETAPI jeBoolean JETCC		jeCSNetMgr_ReceiveAllMessages(jeCSNetMgr *M, jeCSNetMgr_NetID *IdFrom, jeCSNetMgr_NetID *IdTo, jeCSNetMgr_NetMsgType *Type, int32_t *Size, uint8_t **Data);
 JETAPI jeBoolean JETCC		jeCSNetMgr_WeAreTheServer(jeCSNetMgr *M);
 JETAPI jeBoolean JETCC		jeCSNetMgr_StartSession(jeCSNetMgr *M, const char *SessionName, const char *PlayerName );
 JETAPI jeBoolean JETCC		jeCSNetMgr_StopSession(jeCSNetMgr *M);
-JETAPI jeBoolean JETCC		jeCSNetMgr_SendToServer(jeCSNetMgr *M, jeBoolean Guaranteed, uint8 *Data, int32 DataSize);
-JETAPI jeBoolean JETCC		jeCSNetMgr_SendToClient(jeCSNetMgr *M, jeCSNetMgr_NetID To, jeBoolean Guaranteed, uint8 *Data, int32 DataSize);
+JETAPI jeBoolean JETCC		jeCSNetMgr_SendToServer(jeCSNetMgr *M, jeBoolean Guaranteed, uint8_t *Data, int32_t DataSize);
+JETAPI jeBoolean JETCC		jeCSNetMgr_SendToClient(jeCSNetMgr *M, jeCSNetMgr_NetID To, jeBoolean Guaranteed, uint8_t *Data, int32_t DataSize);
 
 
 // JET_PRIVATE_APIS

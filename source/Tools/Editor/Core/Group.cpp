@@ -34,7 +34,7 @@
 
 typedef struct tagGroup
 {
-	int32			Kind;
+	int32_t			Kind;
 #ifdef _DEBUG
 	int				nSignature ;
 #endif
@@ -42,9 +42,9 @@ typedef struct tagGroup
 	struct tagGroup	*	Parent ;
 	jeBoolean			bVisible ;
 	jeBoolean			bLocked;
-	int32				nIndex ;
+	int32_t				nIndex ;
 	char			*	pszName ;
-	uint32				Color ;
+	uint32_t				Color ;
 } Group ;
 
 
@@ -130,7 +130,7 @@ ObjectList * Group_GetObjectList( const Group * pGroup )
 	return( pGroup->pObjects );
 }
 
-const uint32 Group_GetColor( const Group * pGroup )
+const uint32_t Group_GetColor( const Group * pGroup )
 {
 	assert( pGroup != NULL ) ;
 	assert( SIGNATURE == pGroup->nSignature ) ;
@@ -162,10 +162,10 @@ jeBoolean Group_IsLocked( const Group * pGroup )
 	return( pGroup->bLocked );
 }
 
-uint32 Group_GetIndexTag( Group * pGroup ) 
+uint32_t Group_GetIndexTag( Group * pGroup ) 
 {
 	if( pGroup == NULL )
-		return( (uint32)-1 );
+		return( (uint32_t)-1 );
 	return( pGroup->nIndex );
 }
 
@@ -208,7 +208,7 @@ void Group_SetLocked( Group * pGroup, jeBoolean bLocked )
 	pGroup->bLocked = bLocked;
 }
 
-void Group_SetIndexTag( Group * pGroup, const uint32 nIndex ) 
+void Group_SetIndexTag( Group * pGroup, const uint32_t nIndex ) 
 {
 	assert( pGroup );
 	
@@ -280,7 +280,7 @@ void Group_Show( Group * pGroup, jeBoolean Visible )
 //FILE
 Group * Group_CreateFromFile( jeVFile * pF )
 {
-	uint32 ParentIdx;
+	uint32_t ParentIdx;
 	Group	*	pGroup = NULL ;
 	char		szName[ 30 ] ;
 
@@ -325,7 +325,7 @@ Group * Group_CreateFromFile( jeVFile * pF )
 
 jeBoolean Group_WriteToFile( const Group * pGroup, jeVFile * pF )
 {
-	uint32 ParentIdx;
+	uint32_t ParentIdx;
 	assert( pGroup != NULL ) ;
 	assert( Group_IsValid( pGroup ) ) ;
 	assert( jeVFile_IsValid( pF ) ) ;

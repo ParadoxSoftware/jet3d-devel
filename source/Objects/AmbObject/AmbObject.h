@@ -47,7 +47,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr);
 jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrMgr);
 
 jeBoolean	JETCC GetPropertyList(void * Instance, jeProperty_List **List);
-jeBoolean	JETCC SetProperty(void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
+jeBoolean	JETCC SetProperty(void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData );
 jeBoolean	JETCC SetXForm(void * Instance,const jeXForm3d *XF);
 jeBoolean JETCC JETCC GetXForm(const void * Instance,jeXForm3d *XF);
 int	JETCC GetXFormModFlags( const void * Instance );
@@ -55,7 +55,7 @@ jeBoolean JETCC GetChildren(const void * Instance,jeObject * Children,int MaxNum
 jeBoolean JETCC AddChild(void * Instance,const jeObject * Child);
 jeBoolean JETCC RemoveChild(void * Instance,const jeObject * Child);
 jeBoolean JETCC EditDialog (void * Instance,HWND Parent);
-jeBoolean JETCC MessageFunction (void *Instance,int32 Msg, void * Data);
+jeBoolean JETCC MessageFunction (void *Instance,int32_t Msg, void * Data);
 jeBoolean	JETCC UpdateTimeDelta(void * Instance, float TimeDelta );
 //Royce
 void * JETCC DuplicateInstance(void * Instance);

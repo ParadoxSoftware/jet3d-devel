@@ -94,12 +94,12 @@ void JETCF jePose_Clear(jePose *P, const jeXForm3d *Transform);
 	// will be used to decide which motion to attach to which joints.
 	// joints that are unaffected are unchanged.
 	// if Transform is non-NULL, it is applied to the Motion
-void JETCF jePose_SetMotion(jePose *P, const jeMotion *M,jeFloat Time,const jeXForm3d *Transform);
+void JETCF jePose_SetMotion(jePose *P, const jeMotion *M,float Time,const jeXForm3d *Transform);
 
 	// optimization:  if this is called, then all pose computations are limited to the BoneIndex'th bone, and
 	// it's parents (including the root bone).  This is true for all queries until an entire motion is set or blended
 	// into the pose.
-void JETCF jePose_SetMotionForABone(jePose *P, const jeMotion *M, jeFloat Time,
+void JETCF jePose_SetMotionForABone(jePose *P, const jeMotion *M, float Time,
 							const jeXForm3d *Transform,int BoneIndex);
 
 
@@ -111,9 +111,9 @@ void JETCF jePose_SetMotionForABone(jePose *P, const jeMotion *M, jeFloat Time,
 	// will be used to decide which motion to attach to which joints.
 	// joints that are unaffected are unchanged.
 	// if Transform is non-NULL, it is applied to the Motion prior to blending
-void JETCF jePose_BlendMotion(jePose *P, const jeMotion *M, jeFloat Time, 
+void JETCF jePose_BlendMotion(jePose *P, const jeMotion *M, float Time, 
 					const jeXForm3d *Transform,
-					jeFloat BlendAmount, jePose_BlendingType BlendingType);
+					float BlendAmount, jePose_BlendingType BlendingType);
 
 	// get a joint's current transform (relative to world space)
 void JETCF jePose_GetJointTransform(const jePose *P, int JointIndex,jeXForm3d *Transform);

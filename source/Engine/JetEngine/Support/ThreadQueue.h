@@ -50,7 +50,7 @@ JETAPI	jeThreadQueue_Job *	JETCC jeThreadQueue_JobCreate(
 	jeThreadQueue_JobFunction		Function,
 	void *		Context,
 	jeErrorLog *ErrorLog,
-	uint32		StackLimit); // <> remove the StackLimit
+	uint32_t		StackLimit); // <> remove the StackLimit
 				// note that when you call this, the job does not actually
 				// start until someone calls a PollJos.
 

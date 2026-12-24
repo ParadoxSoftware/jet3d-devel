@@ -53,7 +53,7 @@
 
 #define new(type)		JE_RAM_ALLOCATE_CLEAR(sizeof(type))
 
-static int intlog2(uint32 x) // !!! // <> do this in assembly for awesome speed
+static int intlog2(uint32_t x) // !!! // <> do this in assembly for awesome speed
 {
 	float xf;
 	//jeCPU_PauseMMX();
@@ -153,7 +153,7 @@ int p;
 
 	if ( im->alpha )
 	{
-	uint8 * aptr;
+	uint8_t * aptr;
 
 		for(y=0;y < fmh; y++)
 		{
@@ -243,10 +243,10 @@ DebugLog(int zeroed = 0);
 return JE_TRUE;
 }
 
-int sample8(uint8 * plane,int s,int x,int y,int z)
+int sample8(uint8_t * plane,int s,int x,int y,int z)
 {
 int A;
-uint8 *row,*ptr;
+uint8_t *row,*ptr;
 	A = 0;
 	row = plane + x + y * s;
 	for(y=0;y<z;y++)
@@ -471,7 +471,7 @@ image * newImageAlpha(int width, int height,int planes,jeBoolean alphaIsBoolean)
 image * im;
 	if ( (im = newImage(width,height,planes)) == NULL ) 
 		return NULL;
-	if ( (im->alpha = (uint8*)JE_RAM_ALLOCATE(im->plane_size)) == NULL )
+	if ( (im->alpha = (uint8_t*)JE_RAM_ALLOCATE(im->plane_size)) == NULL )
 	{
 		freeImage(im);
 		return NULL;
@@ -533,7 +533,7 @@ void zeroImage(image *im)
 		memset((char *)im->alpha, 0, im->plane_size);
 }
 
-void insertImageAlpha(image *im,uint8 *alpha)
+void insertImageAlpha(image *im,uint8_t *alpha)
 {
 	if ( im->alpha )
 	{
@@ -560,7 +560,7 @@ int *fmrow,*torow;
 	}
 	if ( fm->alpha && to->alpha )
 	{
-	uint8 *fmptr,*toptr;
+	uint8_t *fmptr,*toptr;
 	int fmpad,topad;
 
 		fmptr = fm->alpha + (fmy * fm->width) + fmx;

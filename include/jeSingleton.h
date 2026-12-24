@@ -16,33 +16,30 @@
 	The Original Code is Jet3D, released December 12, 1999.
 	Copyright (C) 1996-1999 Eclipse Entertainment, L.L.C. All Rights Reserved
 */
-#pragma once
-
-#include <assert.h>
-#include "BaseType.h"
+#ifndef __JE_SINGLETON_H__
+#define __JE_SINGLETON_H__
 
 namespace jet3d {
 
-template <typename T> class jeSingleton
+template <typename T> class Singleton
 {
 protected:
 	static T* s_Singleton;
 
 public:
-	jeSingleton() noexcept
+	Singleton() noexcept
 	{
-//		assert(!s_Singleton);
-		s_Singleton = dynamic_cast<T*>(this);
+		s_Singleton = static_cast<T*>(this);
 	}
 
-	jeSingleton(const jeSingleton<T>&) = delete;
-	jeSingleton(jeSingleton<T>&&) = delete;
-	jeSingleton& operator=(const jeSingleton<T>&) = delete;
-	jeSingleton& operator=(jeSingleton<T>&&) = delete;
-	virtual ~jeSingleton()
+	Singleton(const Singleton<T>&) = delete;
+	Singleton(Singleton<T>&&) = delete;
+	Singleton& operator=(const Singleton<T>&) = delete;
+	Singleton& operator=(Singleton<T>&&) = delete;
+	virtual ~Singleton()
 	{
 		assert(s_Singleton);
-		s_Singleton = 0;
+		s_Singleton = nullptr;
 	}
 
 	static T& getSingleton()
@@ -57,6 +54,8 @@ public:
 	}
 };
 
-template <typename T> T* jeSingleton<T>::s_Singleton = nullptr;
+template <typename T> T* Singleton<T>::s_Singleton = nullptr;
 
 } // namespace Jet3D
+
+#endif

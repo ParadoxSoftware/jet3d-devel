@@ -38,13 +38,13 @@ void		Transform_MoveSelected( Level * pLevel, const jeVec3d * pWorldDistance, je
 void		Transform_MoveSelectedSub( Level * pLevel, const jeVec3d * pWorldDistance, jeExtBox * pWorldBounds );
 void		Transform_MoveSnapSelected( Level * pLevel, SELECT_HANDLE eCorner, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis, jeExtBox * pWorldBounds, jeVec3d * pSnapDelta ) ;
 void		Transform_PointToGrid( Level * pLevel, const jeVec3d * pPoint, jeVec3d * pGridPoint ) ;
-void		Transform_RotateSelected( Level * pLevel, jeFloat fRadianAngle, ORTHO_AXIS RAxis, jeVec3d *pCenter3d, jeExtBox * pWorldBounds ) ;
-void		Transform_RotateSubSelected( Level * pLevel, jeFloat fRadianAngle, ORTHO_AXIS RAxis, jeExtBox * pWorldBounds ) ;
+void		Transform_RotateSelected( Level * pLevel, float fRadianAngle, ORTHO_AXIS RAxis, jeVec3d *pCenter3d, jeExtBox * pWorldBounds ) ;
+void		Transform_RotateSubSelected( Level * pLevel, float fRadianAngle, ORTHO_AXIS RAxis, jeExtBox * pWorldBounds ) ;
 void		Transform_SizeSelected( Level * pLevel, const jeVec3d * pWorldDistance, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis, jeExtBox * pWorldBounds ) ;
 void		Transform_SizeSnapSelected( Level *	pLevel, SELECT_HANDLE eCorner, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis, jeExtBox * pWorldBounds, jeVec3d * pSnapDelta ) ;
-void		Transform_SnapBounds( const jeExtBox * pBox, const jeFloat fSnapSize, jeVec3d * pDelta ) ;
-void		Transform_SnapPoint( const jeVec3d * pPoint, const jeFloat fSnapSize, jeVec3d * pDelta ) ;
-void		Transform_SnapPointLR( const jeVec3d * pPoint, const jeFloat fSnapSize, jeVec3d * pDelta ) ;
+void		Transform_SnapBounds( const jeExtBox * pBox, const float fSnapSize, jeVec3d * pDelta ) ;
+void		Transform_SnapPoint( const jeVec3d * pPoint, const float fSnapSize, jeVec3d * pDelta ) ;
+void		Transform_SnapPointLR( const jeVec3d * pPoint, const float fSnapSize, jeVec3d * pDelta ) ;
 jeBoolean	Transform_AddSelectedUndo( Level * pLevel, UNDO_TYPES Type  );
 jeBoolean	Transform_AddShearSelectedUndo( Level * pLevel );
 void Transform_ShearSelected( Level * pLevel, const jeVec3d * pWorldDistance,  SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis, jeExtBox * pWorldBounds );

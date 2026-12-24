@@ -47,29 +47,29 @@ rounding in.  We need to make sure this is accurate enough
 
 /*{**** Externs *********************/
 
-uint32	jeCPU_Features = 0;
+uint32_t	jeCPU_Features = 0;
 float	jeCPU_PerformanceFreq = 1.0f;
 float	jeCPU_SecondsPerClock = 1.0f;
-uint32	jeCPU_MHZ = 0;
+uint32_t	jeCPU_MHZ = 0;
 
 /*}{**** Functions ; related to GetInfo *********************/
 
 //=====================================================================================
 //	CPU ID Stuff
 //=====================================================================================
-static uint32	MaxCPUIDVal;
+static uint32_t	MaxCPUIDVal;
 static char	ProcVendorString[16];
 static char	ProcName[48];
-static uint32	ProcType;
-static uint32	ProcFamily;
-static uint32	ProcModel;
-static uint32	ProcStepping;
+static uint32_t	ProcType;
+static uint32_t	ProcFamily;
+static uint32_t	ProcModel;
+static uint32_t	ProcStepping;
 
 #ifndef JET64
 //CPU Identification routines
-static uint32	GetCPUIDEAX(uint32 funcNum)
+static uint32_t	GetCPUIDEAX(uint32_t funcNum)
 {
-	uint32	retval;
+	uint32_t	retval;
 
 	__try
 	{
@@ -87,9 +87,9 @@ static uint32	GetCPUIDEAX(uint32 funcNum)
 	return	retval;
 }
 
-static uint32 GetCPUIDEBX(uint32 funcNum)
+static uint32_t GetCPUIDEBX(uint32_t funcNum)
 {
-   uint32 retval;
+   uint32_t retval;
    
    __try
    {
@@ -107,9 +107,9 @@ static uint32 GetCPUIDEBX(uint32 funcNum)
 	return retval;
 }
 
-static uint32	GetCPUIDEDX(uint32 funcNum)
+static uint32_t	GetCPUIDEDX(uint32_t funcNum)
 {
-	uint32	retval;
+	uint32_t	retval;
 
 	__try
 	{
@@ -127,9 +127,9 @@ static uint32	GetCPUIDEDX(uint32 funcNum)
 	return	retval;
 }
 
-static uint32	GetCPUIDString(uint32 funcNum, char *szId)
+static uint32_t	GetCPUIDString(uint32_t funcNum, char *szId)
 {
-	uint32	retval;
+	uint32_t	retval;
 
 	__try
 	{
@@ -151,9 +151,9 @@ static uint32	GetCPUIDString(uint32 funcNum, char *szId)
 	return	retval;
 }
 
-static void	GetCPUIDStringAMD(uint32 funcNum, char *szId)
+static void	GetCPUIDStringAMD(uint32_t funcNum, char *szId)
 {
-	uint32	retval;
+	uint32_t	retval;
 	
 	__try
 	{
@@ -208,16 +208,16 @@ static __int64	GetRDTSC(void)
 }
 
 
-static uint32	GetRDTSCOverHead(void)
+static uint32_t	GetRDTSCOverHead(void)
 {
-	uint32		elap, MinOverhead	=0xffffff;
+	uint32_t		elap, MinOverhead	=0xffffff;
 	__int64	start;
 	int		x;
 
 	for(x=0;x < 50;x++)
 	{
 		start		=GetRDTSC();
-		elap		=(uint32)(GetRDTSC() - start);
+		elap		=(uint32_t)(GetRDTSC() - start);
 		MinOverhead =min(MinOverhead, elap);
 	}
 	return	MinOverhead;
@@ -225,10 +225,10 @@ static uint32	GetRDTSCOverHead(void)
 
 #if 0 
 
-static uint32	GetMHZ(void)
+static uint32_t	GetMHZ(void)
 {
 	__int64		StartClock, ElapClock;
-	uint32		StartTime, ElapTime, MHZ;
+	uint32_t		StartTime, ElapTime, MHZ;
 	
 	StartClock = GetRDTSC();
 	StartTime  = timeGetTime();
@@ -239,11 +239,11 @@ static uint32	GetMHZ(void)
 	} while( ElapTime < MHZ_MILLIS );
 
 	ElapClock = GetRDTSC() - StartClock;
-	MHZ	= (uint32)(ElapClock/(1000*ElapTime));
+	MHZ	= (uint32_t)(ElapClock/(1000*ElapTime));
 
 	// check for common errors
 	{
-	uint32 Z50,Z83;
+	uint32_t Z50,Z83;
 		Z50 = ((MHZ + 25)/50)*50; // round to the nearest fifty
 		Z83 = (int)((MHZ + 41)*12/1000)*1000/12; // round to the nearest 83.333 == 1000/12
 		if ( abs(Z50 - MHZ) < 7 )
@@ -263,7 +263,7 @@ static uint32	GetMHZ(void)
 
 static __int64 StartClock;
 
-static uint32 StartTime;
+static uint32_t StartTime;
 
 static void StartGetMHZ(void)
 {
@@ -271,21 +271,21 @@ static void StartGetMHZ(void)
 	StartTime  = timeGetTime();	
 }
 
-static uint32	GetMHZ(void)
+static uint32_t	GetMHZ(void)
 {
 	__int64		ElapClock;
-	uint32		ElapTime, MHZ;
+	uint32_t		ElapTime, MHZ;
 	
 	do {
 		ElapTime = timeGetTime() - StartTime;
 	} while( ElapTime < MHZ_MILLIS );
 
 	ElapClock = GetRDTSC() - StartClock;
-	MHZ	= static_cast<uint32>(ElapClock/(1000*(long long)ElapTime));
+	MHZ	= static_cast<uint32_t>(ElapClock/(1000*(long long)ElapTime));
 
 	// check for common errors
 	{
-	uint32 Z50,Z83;
+	uint32_t Z50,Z83;
 		Z50 = ((MHZ + 25)/50)*50; // round to the nearest fifty
 		Z83 = static_cast<int>((MHZ + 41)*12/1000)*1000/12; // round to the nearest 83.333 == 1000/12
 		//	by trilobite	Jan. 2011
@@ -369,7 +369,7 @@ bool HW_AVX512VBMI; //  AVX512 Vector Byte Manipulation Instructions
 
 std::string strCPUName;
 
-uint32 regs[4];
+uint32_t regs[4];
 
 jeBoolean jeCPU_GetInfo(void)
 {
@@ -441,22 +441,22 @@ jeBoolean jeCPU_GetInfo(void)
 	return JE_TRUE;
 }
 
-const uint32 &jeCPU_GetEAX()
+const uint32_t &jeCPU_GetEAX()
 {
 	return regs[0];
 }
 
-const uint32 &jeCPU_GetEBX()
+const uint32_t &jeCPU_GetEBX()
 {
 	return regs[1];
 }
 
-const uint32 &jeCPU_GetECX()
+const uint32_t &jeCPU_GetECX()
 {
 	return regs[2];
 }
 
-const uint32 &jeCPU_GetEDX()
+const uint32_t &jeCPU_GetEDX()
 {
 	return regs[3];
 }
@@ -468,7 +468,7 @@ jeBoolean jeCPU_GetInfo(void)
 	int BrandIdx;
 	static jeBoolean GotInfo = JE_FALSE;
 	char * CPUName = NULL;
-	uint32	TypeFlags;
+	uint32_t	TypeFlags;
 
 	if ( GotInfo )
 		return JE_TRUE;
@@ -627,12 +627,12 @@ jeBoolean jeCPU_GetInfo(void)
 /*}{**** Functions : FloatControl related stuff *********************/
 
 #define STACK_SIZE	(1024)
-static uint16 ControlStack[STACK_SIZE];
+static uint16_t ControlStack[STACK_SIZE];
 static int ControlStackI = 0;
 /*
 void jeCPU_FloatControl_Push(void)
 {
-	uint16 control;
+	uint16_t control;
 	assert(ControlStackI < STACK_SIZE);
 	__asm
 	{
@@ -646,7 +646,7 @@ void jeCPU_FloatControl_Push(void)
 
 void jeCPU_FloatControl_Pop(void)
 {
-	uint16 control;
+	uint16_t control;
 	assert(ControlStackI > 0 );
 	ControlStackI --;
 	control = ControlStack[ControlStackI];
@@ -660,7 +660,7 @@ void jeCPU_FloatControl_Pop(void)
 
 void jeCPU_FloatControl_RoundDown(void)
 {
-	uint16 control;
+	uint16_t control;
 
 	__asm
 	{
@@ -678,7 +678,7 @@ void jeCPU_FloatControl_RoundDown(void)
 
 void jeCPU_FloatControl_RoundNearest(void)
 {
-	uint16 control;
+	uint16_t control;
 	__asm
 	{
 		FNSTCW control
@@ -695,7 +695,7 @@ void jeCPU_FloatControl_RoundNearest(void)
 
 void jeCPU_FloatControl_SinglePrecision(void)
 {
-	uint16 control;
+	uint16_t control;
 
 	__asm
 	{
@@ -712,7 +712,7 @@ void jeCPU_FloatControl_SinglePrecision(void)
 
 void jeCPU_FloatControl_DoublePrecision(void)
 {
-	uint16 control;
+	uint16_t control;
 	__asm
 	{
 		FNSTCW control

@@ -92,10 +92,10 @@ void Trigger_ParseEvent(jeWorld *World, TriggerContext ContextType, void *Contex
 {
 	char *ep;
 	//jeXForm3d XForm;
-	int32 *etype;
+	int32_t *etype;
 	char *semi_ptr = NULL, *bone_ptr = NULL;
 
-	// int32 versions of the id string - reverse characters account for intel endian ordering
+	// int32_t versions of the id string - reverse characters account for intel endian ordering
 	#define PTH		'\0HTP'
 	#define MTA		'\0ATM'
 	#define WAV		'\0VAW'
@@ -126,7 +126,7 @@ void Trigger_ParseEvent(jeWorld *World, TriggerContext ContextType, void *Contex
 	memset(Arg,0, sizeof(Arg));
 	sscanf(ep, "%s %s %s %s %s %s", &Arg[0], &Arg[1], &Arg[2], &Arg[3], &Arg[4], &Arg[5]);
 
-	etype = (int32*)Arg[0];
+	etype = (int32_t*)Arg[0];
 	switch (*etype)
 		{
 		case LSTY:

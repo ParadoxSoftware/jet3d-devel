@@ -153,11 +153,11 @@ jeBoolean				jeEngine_DoSplashScreen(jeEngine *Engine, jeDriver_Mode *DriverMode
 jeBoolean				jeEngine_InitFonts(jeEngine *Engine);
 jeBoolean				jeEngine_ShutdownFonts(jeEngine *Engine);
 // BEGIN - Hardware True Type Fonts - paradoxnj 8/3/2005
-JETAPI jeFont *		JETCC jeEngine_CreateFont(jeEngine *Engine, int32 Height, int32 Width, uint32 Weight, jeBoolean Italic, const char *facename);
+JETAPI jeFont *		JETCC jeEngine_CreateFont(jeEngine *Engine, int32_t Height, int32_t Width, uint32_t Weight, jeBoolean Italic, const char *facename);
 JETAPI jeBoolean	JETCC jeEngine_DestroyFont(jeEngine *Engine, jeFont **Font);
 
-JETAPI jeBoolean	JETCC jeEngine_Printf(jeEngine *Engine, jeFont *Font, int32 x, int32 y, uint32 Color, const char *String, ...);
-jeBoolean			jeEngine_DebugPrintf(jeEngine *Engine, uint32 Color, const char *String, ...);
+JETAPI jeBoolean	JETCC jeEngine_Printf(jeEngine *Engine, jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *String, ...);
+jeBoolean			jeEngine_DebugPrintf(jeEngine *Engine, uint32_t Color, const char *String, ...);
 // END - Hardware True Type Fonts - paradoxnj 8/3/2005
 
 // ------- Built-in drivers (parameters to jeEngine_RegisterDriver)
@@ -175,15 +175,15 @@ JETAPI jeDriver_Mode * JETCC jeDriver_GetNextMode(jeDriver *Driver, jeDriver_Mod
 
 JETAPI jeBoolean	JETCC jeDriver_GetName(const jeDriver *Driver, const char **Name);
 JETAPI jeBoolean	JETCC jeDriver_ModeGetName(const jeDriver_Mode *Mode, const char **Name);
-JETAPI jeBoolean	JETCC jeDriver_ModeGetWidthHeight(const jeDriver_Mode *Mode, int32 *pWidth, int32 *pHeight);
-JETAPI jeBoolean	JETCC jeDriver_ModeGetAttributes(const jeDriver_Mode *Mode, int32 *pWidth, int32 *pHeight, int32 *pBpp);
+JETAPI jeBoolean	JETCC jeDriver_ModeGetWidthHeight(const jeDriver_Mode *Mode, int32_t *pWidth, int32_t *pHeight);
+JETAPI jeBoolean	JETCC jeDriver_ModeGetAttributes(const jeDriver_Mode *Mode, int32_t *pWidth, int32_t *pHeight, int32_t *pBpp);
 							// CB : GetWidthHeight is deprecated ; use GetAttributes instead!
 
 JETAPI jeBoolean 	JETCC jeEngine_RegisterDriver(jeEngine *Engine, void* HookProc);
 
 JETAPI jeBoolean	JETCC jeEngine_GetDeviceCaps(jeEngine *pEngine, jeDeviceCaps *DeviceCaps);
-JETAPI jeBoolean	JETCC jeEngine_GetDefaultRenderFlags(jeEngine *pEngine, uint32 *RenderFlags);
-JETAPI jeBoolean	JETCC jeEngine_SetDefaultRenderFlags(jeEngine *pEngine, uint32 RenderFlags);
+JETAPI jeBoolean	JETCC jeEngine_GetDefaultRenderFlags(jeEngine *pEngine, uint32_t *RenderFlags);
+JETAPI jeBoolean	JETCC jeEngine_SetDefaultRenderFlags(jeEngine *pEngine, uint32_t RenderFlags);
 
 #ifdef WINVER
 JETAPI jeBoolean	JETCC jeEngine_SetDriverAndMode(	jeEngine		*Engine, 
@@ -227,28 +227,28 @@ HINSTANCE				jeEngine_LoadLibrary( const char * lpLibFileName, const char *Drive
 
 JETAPI jeBoolean JETCC jeEngine_DrawBitmap(const jeEngine *Engine,
 	const jeBitmap *Bitmap,	// should have been a TYPE_2D
-	const jeRect * Source, uint32 x, uint32 y);
+	const jeRect * Source, uint32_t x, uint32_t y);
 
 JETAPI jeBoolean JETCC jeEngine_DrawBitmap3D(const jeEngine *Engine,
 	const jeBitmap *Bitmap, // should have been a TYPE_3D
-	const jeRect * pRect, uint32 x, uint32 y);
+	const jeRect * pRect, uint32_t x, uint32_t y);
 
 // BEGIN - jeTexture implementation - paradoxnj 5/12/2005
 JETAPI jeTexture *JETCC jeEngine_CreateTextureFromFile(const jeEngine *Engine, jeVFile *File);
 JETAPI void JETCC jeEngine_DestroyTexture(const jeEngine *Engine, jeTexture *Texture);
 
-JETAPI jeBoolean JETCC jeEngine_DrawTexture(const jeEngine *Engine, const jeTexture *Texture, int32 x, int32 y);
+JETAPI jeBoolean JETCC jeEngine_DrawTexture(const jeEngine *Engine, const jeTexture *Texture, int32_t x, int32_t y);
 // END - jeTexture implementation - paradoxnj 5/12/2005
 
 // foward definition of jeMaterialSpec
 typedef struct jeMaterialSpec jeMaterialSpec;
 
 JETAPI void JETCC jeEngine_RenderPoly(const jeEngine *Engine, const JE_TLVertex *Points, 
-						int NumPoints, const jeMaterialSpec *Texture, uint32 Flags);
+						int NumPoints, const jeMaterialSpec *Texture, uint32_t Flags);
 						// Texture should have been a TYPE_3D
 
 JETAPI void JETCC jeEngine_RenderPolyArray(const jeEngine *Engine, const JE_TLVertex ** pPoints, int * pNumPoints, int NumPolys, 
-								const jeMaterialSpec *Texture, uint32 Flags);
+								const jeMaterialSpec *Texture, uint32_t Flags);
 
 JETAPI void	JETCC jeEngine_FillRect(jeEngine *Engine, const jeRect *Rect, const jeRGBA *Color);
 
@@ -264,18 +264,18 @@ JETAPI jeBoolean JETCC jeEngine_RegisterObjects(char * DllPath);
 
 // Krouer
 // debug BSP info
-JETAPI jeBoolean JETCC jeEngine_GetBSPDebugInfo(jeEngine *Engine, int32 *NumMakeFaces, int32 *NumMergedFaces, int32 *NumSubdividedFaces, int32 *NumDrawFaces);
+JETAPI jeBoolean JETCC jeEngine_GetBSPDebugInfo(jeEngine *Engine, int32_t *NumMakeFaces, int32_t *NumMergedFaces, int32_t *NumSubdividedFaces, int32_t *NumDrawFaces);
 // toggle wireframe rendering for gameshell/BSP object
-JETAPI jeBoolean JETCC jeEngine_SetRenderMode(jeEngine *Engine, int32 RenderMode);
+JETAPI jeBoolean JETCC jeEngine_SetRenderMode(jeEngine *Engine, int32_t RenderMode);
 
 // Cool function from Darkrift
-JETAPI jeFloat JETCC jeEngine_GetFPS(jeEngine *Engine);
-JETAPI jeBoolean JETCC jeEngine_DrawText(jeEngine *Engine, char *text, int x,int y,uint32 color);
+JETAPI float JETCC jeEngine_GetFPS(jeEngine *Engine);
+JETAPI jeBoolean JETCC jeEngine_DrawText(jeEngine *Engine, char *text, int x,int y,uint32_t color);
 JETAPI jeBoolean JETCC jeEngine_SetFog(jeEngine *Engine, float r, float g, float b, float start, float endi, jeBoolean enable);
 
 // BEGIN - Hardware T&L - paradoxnj 6/8/2005
-//JETAPI jeBoolean JETCC jeEngine_SetMatrix(jeEngine *Engine, uint32 Type, jeXForm3d *Matrix);
-//JETAPI jeBoolean JETCC jeEngine_GetMatrix(jeEngine *Engine, uint32 Type, jeXForm3d *Matrix);
+//JETAPI jeBoolean JETCC jeEngine_SetMatrix(jeEngine *Engine, uint32_t Type, jeXForm3d *Matrix);
+//JETAPI jeBoolean JETCC jeEngine_GetMatrix(jeEngine *Engine, uint32_t Type, jeXForm3d *Matrix);
 //JETAPI jeBoolean JETCC jeEngine_SetCamera(jeEngine *Engine, jeCamera *Camera);
 // END - Hardware T&L - paradoxnj 6/8/2005
 
@@ -285,8 +285,8 @@ JETAPI jeBoolean JETCC jeEngine_SetFog(jeEngine *Engine, float r, float g, float
 JETAPI jeBoolean JETCC jeEngine_AddImage(jeEngine *Engine, jeImage *Image);
 JETAPI jeBoolean JETCC jeEngine_RemoveImage(jeEngine *Engine, jeImage *Image);
 
-JETAPI jeBoolean JETCC jeEngine_DrawImage(const jeEngine *Engine, jeImage *Bitmap, const jeRect * Source, uint32 x, uint32 y);
-JETAPI jeBoolean JETCC jeEngine_DrawImage3D(const jeEngine *Engine, jeImage *Bitmap, const jeRect * pRect, uint32 x, uint32 y);
+JETAPI jeBoolean JETCC jeEngine_DrawImage(const jeEngine *Engine, jeImage *Bitmap, const jeRect * Source, uint32_t x, uint32_t y);
+JETAPI jeBoolean JETCC jeEngine_DrawImage3D(const jeEngine *Engine, jeImage *Bitmap, const jeRect * pRect, uint32_t x, uint32_t y);
 */
 
 // New Resource Manager

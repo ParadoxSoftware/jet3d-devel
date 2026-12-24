@@ -41,7 +41,7 @@ ModelList *		ModelList_Create( void ) ;
 void			ModelList_Destroy( ModelList **ppList, ModelList_DestroyCallback DestroyFcn ) ;
 
 // ACCESSORS
-int32			ModelList_GetNumItems( const ModelList * pList ) ;
+int32_t			ModelList_GetNumItems( const ModelList * pList ) ;
 //Model *			ModelList_GetModel( ModelIterator * pMI ) ;
 Model *			ModelList_GetModel( ModelList * pList, ModelIterator * pMI ) ;
 Model *			ModelList_GetFirst( ModelList * pList, ModelIterator * pMI ) ;
@@ -55,8 +55,8 @@ ModelIterator	ModelList_Append( ModelList * pList, Model * pModel ) ;
 void			ModelList_Remove( ModelList * pList, Model * pModel ) ;
 
 // ENUMERATION
-int32			ModelList_EnumModels( ModelList * pList, void * pVoid, ModelListCB Callback ) ;
-int32			ModelList_EnumBrushes( ModelList * pList, void * pVoid, BrushListCB Callback );
+int32_t			ModelList_EnumModels( ModelList * pList, void * pVoid, ModelListCB Callback ) ;
+int32_t			ModelList_EnumBrushes( ModelList * pList, void * pVoid, BrushListCB Callback );
 // CALLBACK
 jeBoolean		ModelList_NumberModelsCB( Model * pModel, void * lParam ) ;
 

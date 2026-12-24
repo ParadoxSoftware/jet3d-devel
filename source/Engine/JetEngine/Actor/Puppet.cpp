@@ -52,7 +52,7 @@
 
 typedef struct jePuppet_Color
 {
-	jeFloat				Red,Green,Blue;
+	float				Red,Green,Blue;
 } jePuppet_Color;
 
 typedef struct jePuppet_Material
@@ -73,8 +73,8 @@ typedef struct
 {
 	jeVec3d			Normal;
 	jePuppet_Color	Color;
-	jeFloat			Distance;
-	jeFloat			Radius;
+	float			Distance;
+	float			Radius;
 } jePuppet_Light;
 
 typedef struct
@@ -115,7 +115,7 @@ typedef struct jePuppet
 	int BoneLightArraySize;
 
 	jeBoolean			 DoShadow;
-	jeFloat				 ShadowScale;
+	float				 ShadowScale;
 	const jeMaterialSpec *ShadowMap;
 	int					 ShadowBoneIndex;
 
@@ -240,7 +240,7 @@ int JETCF jePuppet_GetMaterialCount( jePuppet *P )
 
 jeBoolean     jePuppet_GetMaterial( jePuppet *P, int MaterialIndex,
 									jeMaterialSpec **Bitmap, 
-									jeFloat *Red, jeFloat *Green, jeFloat *Blue, jeUVMapper * pMapper)
+									float *Red, float *Green, float *Blue, jeUVMapper * pMapper)
 {
 	assert( P      );
 	assert( Red    );
@@ -269,7 +269,7 @@ jeBoolean     jePuppet_GetMaterial( jePuppet *P, int MaterialIndex,
 
 
 jeBoolean	jePuppet_SetMaterial(jePuppet *P, int MaterialIndex, jeMaterialSpec *Bitmap, 
-								 jeFloat Red, jeFloat Green, jeFloat Blue, 
+								 float Red, float Green, float Blue, 
 								 jeUVMapper Mapper)
 {
 	assert( P );
@@ -447,20 +447,20 @@ void JETCF jePuppet_Destroy(jePuppet **P)
 void jePuppet_GetLightingOptions(const jePuppet *P,
 	jeBoolean *UseFillLight,
 	jeVec3d *FillLightNormal,
-	jeFloat *FillLightRed,				
-	jeFloat *FillLightGreen,				
-	jeFloat *FillLightBlue,				
-	jeFloat *AmbientLightRed,			
-	jeFloat *AmbientLightGreen,			
-	jeFloat *AmbientLightBlue,			
+	float *FillLightRed,				
+	float *FillLightGreen,				
+	float *FillLightBlue,				
+	float *AmbientLightRed,			
+	float *AmbientLightGreen,			
+	float *AmbientLightBlue,			
 	jeBoolean *UseAmbientLightFromFloor,
-	int32 *MaximumDynamicLightsToUse,
-	int32 *MaximumStaticLightsToUse,
-	int32 *LightReferenceBoneIndex,
+	int32_t *MaximumDynamicLightsToUse,
+	int32_t *MaximumStaticLightsToUse,
+	int32_t *LightReferenceBoneIndex,
 	jeBoolean *PerBoneLighting
 	)
 {
-	jeFloat Scaler;
+	float Scaler;
 	assert( P != NULL);
 	assert( UseFillLight );
 	assert( FillLightNormal );
@@ -497,12 +497,12 @@ void jePuppet_GetLightingOptions(const jePuppet *P,
 void jePuppet_SetLightingOptions(jePuppet *P,
 	jeBoolean UseFillLight,
 	const jeVec3d *FillLightNormal,
-	jeFloat FillLightRed,				// 0 .. 255
-	jeFloat FillLightGreen,				// 0 .. 255
-	jeFloat FillLightBlue,				// 0 .. 255
-	jeFloat AmbientLightRed,			// 0 .. 255
-	jeFloat AmbientLightGreen,			// 0 .. 255
-	jeFloat AmbientLightBlue,			// 0 .. 255
+	float FillLightRed,				// 0 .. 255
+	float FillLightGreen,				// 0 .. 255
+	float FillLightBlue,				// 0 .. 255
+	float AmbientLightRed,			// 0 .. 255
+	float AmbientLightGreen,			// 0 .. 255
+	float AmbientLightBlue,			// 0 .. 255
 	jeBoolean UseAmbientLightFromFloor,
 	int MaximumDynamicLightsToUse,		// 0 for none
 	int MaximumStaticLightsToUse, // 0 for none
@@ -510,7 +510,7 @@ void jePuppet_SetLightingOptions(jePuppet *P,
 	jeBoolean PerBoneLighting
 	)
 {
-	jeFloat Scaler;
+	float Scaler;
 	assert( P!= NULL);
 	assert( FillLightNormal );
 	assert( jeVec3d_IsNormalized(FillLightNormal) );
@@ -563,9 +563,9 @@ static int JETCC jePuppet_PrepDynamicLights(const jePuppet *P,
 		jeVec3d		Position; 
 		jeVec3d		Color;
 		jeVec3d		Normal;
-		jeFloat		Radius; 
-		jeFloat		Brightness;
-		uint32		Flags = 0;
+		float		Radius; 
+		float		Brightness;
+		uint32_t		Flags = 0;
 
 		L = static_cast<jeLight*>(jeChain_LinkGetLinkData(Link));
 
@@ -613,9 +613,9 @@ static int JETCC jePuppet_PrepDynamicLights(const jePuppet *P,
 	// go back and finish setting up closest lights
 	for (i=0; i<cnt; i++)
 		{
-			jeFloat Distance = sqrtf(LP[i].Distance);
-			jeFloat OneOverDistance;
-			jeFloat Scale;
+			float Distance = sqrtf(LP[i].Distance);
+			float OneOverDistance;
+			float Scale;
 			if (Distance < 1.0f)
 				Distance = 1.0f;
 			OneOverDistance = 1.0f / Distance;
@@ -674,9 +674,9 @@ static int JETCC jePuppet_PrepStaticLights(const jePuppet *P,
 		jeVec3d		Position; 
 		jeVec3d		Color;
 		jeVec3d		Normal;
-		jeFloat		Radius; 
-		jeFloat		Brightness;
-		uint32		Flags;
+		float		Radius; 
+		float		Brightness;
+		uint32_t		Flags;
 
 		L = static_cast<jeLight*>(jeChain_LinkGetLinkData(Link));
 
@@ -728,9 +728,9 @@ static int JETCC jePuppet_PrepStaticLights(const jePuppet *P,
 	// go back and finish setting up closest static lights
 	for (i = 0; i < cnt; i ++)
 		{
-			jeFloat Distance = sqrtf(LP[i].Distance);
-			jeFloat OneOverDistance;
-			jeFloat Scale;
+			float Distance = sqrtf(LP[i].Distance);
+			float OneOverDistance;
+			float Scale;
 
 			if (Distance < 1.0f)
 				Distance = 1.0f;
@@ -766,7 +766,7 @@ static void JETCC jePuppet_ComputeAmbientLight(
 	if (P->AmbientLightFromFloor != JE_FALSE)
 		{
 			#define JE_PUPPET_MAX_AMBIENT (0.3f)
-			int32			Node, Plane, i;
+			int32_t			Node, Plane, i;
 			jeVec3d			Pos1, Pos2, Impact;
 			GFX_Node		*GFXNodes;
 			Surf_SurfInfo	*Surf;
@@ -803,7 +803,7 @@ static void JETCC jePuppet_ComputeAmbientLight(
 
 									if (Light_GetLightmapRGB(Surf, &Impact, &RGBA))
 										{
-											jeFloat Scale = 1.0f / 255.0f;
+											float Scale = 1.0f / 255.0f;
 											Ambient->Red   = RGBA.r * Scale;
 											Ambient->Green = RGBA.g * Scale;
 											Ambient->Blue  = RGBA.b * Scale;
@@ -842,8 +842,8 @@ static void JETCC jePuppet_ComputeAmbientLight(
 static void JETCC jePuppet_SetVertexColor(jePuppet* P,
 	jeLVertex *v,int BoneIndex)
 {
-	jeFloat RedIntensity,GreenIntensity,BlueIntensity;
-	jeFloat Color;						
+	float RedIntensity,GreenIntensity,BlueIntensity;
+	float Color;						
 	int l;
 	jeVec3d surfaceNormal;
 
@@ -857,7 +857,7 @@ static void JETCC jePuppet_SetVertexColor(jePuppet* P,
 
 	if (jePuppet_StaticLightGrp.UseFillLight)
 	{
-		jeFloat Intensity;
+		float Intensity;
 		Intensity = jePuppet_StaticLightGrp.FillLightNormal.X * surfaceNormal.X + 
 					jePuppet_StaticLightGrp.FillLightNormal.Y * surfaceNormal.Y + 
 					jePuppet_StaticLightGrp.FillLightNormal.Z * surfaceNormal.Z;
@@ -1101,9 +1101,9 @@ static void JETCC jePuppet_DrawShadow(const jePuppet *P,
 		int steps = 30;
 		int i;
 		jeVec3d V;
-		jeFloat Angle = 0.0f;
-		jeFloat DAngleDStep = -(2.0f * 3.14159f / (jeFloat)steps);
-		jeFloat Radius = P->ShadowScale;
+		float Angle = 0.0f;
+		float DAngleDStep = -(2.0f * 3.14159f / (float)steps);
+		float Radius = P->ShadowScale;
 
 		V = Impact;
 		jeCamera_Transform(Camera,&V,&V);
@@ -1126,8 +1126,8 @@ static void JETCC jePuppet_DrawShadow(const jePuppet *P,
 				v[2] = v[1];
 
 				V = Impact;
-				V.X += (jeFloat)(sin( Angle ) * Radius);
-				V.Z += (jeFloat)(cos( Angle ) * Radius);
+				V.X += (float)(sin( Angle ) * Radius);
+				V.Z += (float)(cos( Angle ) * Radius);
 				jeCamera_Transform(Camera,&V,&V);
 				jeCamera_Project(Camera,&V,&V);
 				v[1].X = V.X;
@@ -1226,7 +1226,7 @@ static void JETCC jePuppet_DrawShadow(const jePuppet *P,
 						jeTClip_Triangle(v);
 					}
 			}
-		assert( ((uint32)List) - ((uint32)G->FaceList) == (uint32)(G->FaceListSize) );
+		assert( ((uint32_t)List) - ((uint32_t)G->FaceList) == (uint32_t)(G->FaceListSize) );
 	}
 #endif
 
@@ -1254,7 +1254,7 @@ jeBoolean jePuppet_RenderThroughFrustum(const jePuppet		*P,
 	//	TOM 05-24-03 This function needs to be rewritten to make it easier to handle
 	//	pointer assignment errors -- especially for local var PM.
 
-	uint32						ClipFlags;
+	uint32_t						ClipFlags;
 	jeVec3d						Scale;
 	const jeXFArray				*JointTransforms = NULL;
 	const jeBodyInst_Geometry	*G = NULL;
@@ -1285,7 +1285,7 @@ jeBoolean jePuppet_RenderThroughFrustum(const jePuppet		*P,
 //#if 1
 	{
 		jePlane		*pPlane = NULL;
-		int32		k;
+		int32_t		k;
 
 		pPlane = ((jeFrustum*)Frustum)->Planes;
 
@@ -1313,13 +1313,13 @@ jeBoolean jePuppet_RenderThroughFrustum(const jePuppet		*P,
 	}
 
 	{
-		int32				NumFaces;
-		int32				i;
+		int32_t				NumFaces;
+		int32_t				i;
 		jeBodyInst_Index	*List = NULL;
 		jeXForm3d			RootTransform;
 		const jeXForm3d		*pActorToWorldXForm = NULL;
 		jeXForm3d			MapperXForm, *pMapperXForm;
-		uint32				RenderFlags;
+		uint32_t				RenderFlags;
 		jeBodyInst_Index	LastMaterial;
 
 		if (h_LeftHanded)
@@ -1447,7 +1447,7 @@ jeBoolean jePuppet_RenderThroughFrustum(const jePuppet		*P,
 		{
 #define MAX_TEMP_VERTS		64		
 
-			int32				v;
+			int32_t				v;
 			jeBodyInst_Index	Command, Material;
 			float				Dist;
 			jeLVertex			LVerts1[MAX_TEMP_VERTS], LVerts2[MAX_TEMP_VERTS], *pLVert;
@@ -1657,7 +1657,7 @@ jeBoolean	jePuppet_Render(const jePuppet	*P,
 
 	const jeBodyInst_Geometry *G;
 //	[MacroArt::Begin]
-	uint32	RenderFlags;
+	uint32_t	RenderFlags;
 //	[MacroArt::End]
 
 	assert( P      );
@@ -1742,10 +1742,10 @@ jeBoolean	jePuppet_Render(const jePuppet	*P,
 
 	Engine->DebugInfo.NumActors++;
 	jeTClip_SetupEdges(Engine,
-						(jeFloat)ClippingRect.Left,
-						(jeFloat)ClippingRect.Right,
-						(jeFloat)ClippingRect.Top,
-						(jeFloat)ClippingRect.Bottom,
+						(float)ClippingRect.Left,
+						(float)ClippingRect.Right,
+						(float)ClippingRect.Top,
+						(float)ClippingRect.Bottom,
 						BACK_EDGE);
 		
 	JointTransforms = jePose_GetAllJointTransforms(Joints);
@@ -2056,7 +2056,7 @@ jeBoolean	jePuppet_Render(const jePuppet	*P,
 			}
 
 		}
-		assert( ((uint32)List) - ((uint32)G->FaceList) == (uint32)(G->FaceListSize) );
+		assert( ((uint32_t)List) - ((uint32_t)G->FaceList) == (uint32_t)(G->FaceListSize) );
 	}
 
 // @@
@@ -2094,7 +2094,7 @@ jeBoolean	jePuppet_Render(const jePuppet	*P,
 }
 
 void jePuppet_SetShadow(jePuppet *P, jeBoolean DoShadow, 
-		jeFloat Scale, const jeMaterialSpec *ShadowMap,
+		float Scale, const jeMaterialSpec *ShadowMap,
 		int BoneIndex)
 {
 	assert( P );

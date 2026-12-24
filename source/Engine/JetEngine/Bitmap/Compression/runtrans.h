@@ -28,23 +28,23 @@
 *
 ******/
 
-extern jeBoolean RunPack(uint8 *Array,uint32 ArrayLen,uint8 * Literals,
-  uint32 * NumLiteralsPtr,uint8 * PackedRunArray,uint32 * NumRunsPtr,
-  uint32 * RunPackedLenPtr);
+extern jeBoolean RunPack(uint8_t *Array,uint32_t ArrayLen,uint8_t * Literals,
+  uint32_t * NumLiteralsPtr,uint8_t * PackedRunArray,uint32_t * NumRunsPtr,
+  uint32_t * RunPackedLenPtr);
 
-extern jeBoolean UnRunPack(uint8 *Array,uint32 ArrayLen,uint8 * Literals,
-  uint8 * PackedRunArray);
+extern jeBoolean UnRunPack(uint8_t *Array,uint32_t ArrayLen,uint8_t * Literals,
+  uint8_t * PackedRunArray);
 
 /**
 * 
-* runTransform is a uint8 <-> uint8 reversible transform
+* runTransform is a uint8_t <-> uint8_t reversible transform
 *
 * both return the len of the comp array
 *
 *****/
 
-extern int doRunTransform(uint8 *raw,int rawLen,uint8 *comp);
-extern int unRunTransform(uint8 *raw,int rawLen,uint8 *comp);
+extern int doRunTransform(uint8_t *raw,int rawLen,uint8_t *comp);
+extern int unRunTransform(uint8_t *raw,int rawLen,uint8_t *comp);
 
 #endif
 

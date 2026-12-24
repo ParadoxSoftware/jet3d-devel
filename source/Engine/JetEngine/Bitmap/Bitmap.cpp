@@ -119,7 +119,7 @@ static int _Bitmap_Debug_ActiveRefs = 0;
 #define Debug(x)
 #endif
 
-static int32 BitmapInit_RefCount = 0;
+static int32_t BitmapInit_RefCount = 0;
 static MemPool * BitmapPool = NULL;
 jeThreadQueue_Semaphore * Bitmap_Gamma_Lock = NULL;
 jeThreadQueue_Semaphore * Bitmap_BlitData_Lock = NULL;
@@ -222,9 +222,9 @@ JETAPI void JETCC	jeBitmap_CreateRef(jeBitmap *Bmp)
 }
 
 JETAPI jeBitmap *	JETCC	jeBitmap_Create(
-	int32					 Width,
-	int32					 Height,
-	int32					 MipCount,
+	int32_t					 Width,
+	int32_t					 Height,
+	int32_t					 MipCount,
 	jePixelFormat Format)
 {
 jeBitmap * Bmp;
@@ -385,7 +385,7 @@ return Bmp;
 }
 #endif
 
-jeBoolean jeBitmap_AllocSystemMip(jeBitmap *Bmp,int32 mip)
+jeBoolean jeBitmap_AllocSystemMip(jeBitmap *Bmp,int32_t mip)
 {
 	if ( ! Bmp )
 	{
@@ -396,7 +396,7 @@ jeBoolean jeBitmap_AllocSystemMip(jeBitmap *Bmp,int32 mip)
 
 	if ( ! Bmp->Data[mip] )
 	{
-	int32 bytes;
+	int32_t bytes;
 		bytes = jeBitmap_MipBytes(Bmp,mip);
 		if ( bytes == 0 )
 		{
@@ -520,7 +520,7 @@ jeBoolean jeBitmap_WaitReady(const jeBitmap *Bmp)
 	if ( Bmp->StreamingStatus >= JE_BITMAP_STREAMING_STARTED )
 	{
 		//assert(Bmp->Wavelet);
-		//ThreadLog_Printf("Wavelet : Waiting %08X Streaming\n",(uint32)(Bmp->Wavelet));
+		//ThreadLog_Printf("Wavelet : Waiting %08X Streaming\n",(uint32_t)(Bmp->Wavelet));
 		//jeWavelet_WaitStreaming(Bmp->Wavelet);
 		((jeBitmap *)Bmp)->StreamingStatus = JE_BITMAP_STREAMING_DATADONE;
 		((jeBitmap *)Bmp)->StreamingTHandle = JE_FALSE;
@@ -559,7 +559,7 @@ jeBoolean jeBitmap_PeekReady(const jeBitmap *Bmp)
 			{
 				if ( jeWavelet_ShouldDecompressStreaming(Bmp->Wavelet) )
 				{
-					ThreadLog_Printf("Wavelet : Decompressing %08X Streaming\n",(uint32)(Bmp->Wavelet));
+					ThreadLog_Printf("Wavelet : Decompressing %08X Streaming\n",(uint32_t)(Bmp->Wavelet));
 					jeBitmap_Update_SystemToDriver((jeBitmap *)Bmp);
 					((jeBitmap *)Bmp)->StreamingStatus = JE_BITMAP_STREAMING_CHANGED;
 					
@@ -646,10 +646,10 @@ return Ret;*/
 JETAPI jeBoolean	JETCC	 jeBitmap_LockForWrite(
 	jeBitmap *			Bmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip)
+	int32_t				MinimumMip,
+	int32_t				MaximumMip)
 {
-int32 mip;
+int32_t mip;
 
 	assert( jeBitmap_IsValid(Bmp) );
 	assert( Target);
@@ -723,11 +723,11 @@ int32 mip;
 JETAPI jeBoolean	JETCC jeBitmap_LockForWriteFormat(
 	jeBitmap *			Bmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip,
+	int32_t				MinimumMip,
+	int32_t				MaximumMip,
 	jePixelFormat 		Format)
 {
-int32 mip;
+int32_t mip;
 
 	assert( jeBitmap_IsValid(Bmp) );
 	assert( Target);
@@ -816,10 +816,10 @@ return JE_TRUE;
 JETAPI jeBoolean JETCC jeBitmap_LockForReadNative(
 	const jeBitmap *	iBmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip)
+	int32_t				MinimumMip,
+	int32_t				MaximumMip)
 {
-int32 mip;
+int32_t mip;
 jeBitmap * Bmp = (jeBitmap *)iBmp;
 
 	assert( jeBitmap_IsValid(Bmp) );
@@ -874,13 +874,13 @@ return JE_TRUE;
 JETAPI jeBoolean	JETCC jeBitmap_LockForRead(
 	const jeBitmap *	iBmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip,
+	int32_t				MinimumMip,
+	int32_t				MaximumMip,
 	jePixelFormat		Format,
 	jeBoolean			HasColorKey,
-	uint32				ColorKey)
+	uint32_t				ColorKey)
 {
-int32 mip;
+int32_t mip;
 jeBitmap * Bmp = (jeBitmap *)iBmp;
 
 	assert( jeBitmap_IsValid(Bmp) );
@@ -911,7 +911,7 @@ jeBitmap * Bmp = (jeBitmap *)iBmp;
 	jeBitmap * Lock;
 	jeBitmap_Info * Infos[MAXMIPLEVELS];
 	void * Bits[MAXMIPLEVELS];
-	int32 i,MipCount;;
+	int32_t i,MipCount;;
 
 		assert(Bmp->Wavelet);
 		assert(jePixelFormat_BytesPerPel(Format) > 0 );
@@ -1001,7 +1001,7 @@ jeBitmap * Bmp = (jeBitmap *)iBmp;
 return JE_TRUE;
 }
 
-jeBoolean jeBitmap_UnLockArray_NoChange(jeBitmap **Locks,int32 Size)
+jeBoolean jeBitmap_UnLockArray_NoChange(jeBitmap **Locks,int32_t Size)
 {
 int i;
 jeBoolean Ret = JE_TRUE;
@@ -1014,7 +1014,7 @@ jeBoolean Ret = JE_TRUE;
 return Ret;
 }
 
-JETAPI jeBoolean	JETCC jeBitmap_UnLockArray(jeBitmap **Locks,int32 Size)
+JETAPI jeBoolean	JETCC jeBitmap_UnLockArray(jeBitmap **Locks,int32_t Size)
 {
 int i;
 jeBoolean Ret = JE_TRUE;
@@ -1193,7 +1193,7 @@ return bits;
 
 /*}{ ************* _CreateLock_#? *********************/
 
-jeBitmap * jeBitmap_CreateLock_CopyInfo(jeBitmap *BmpSrc,int32 LockCnt,int32 mip)
+jeBitmap * jeBitmap_CreateLock_CopyInfo(jeBitmap *BmpSrc,int32_t LockCnt,int32_t mip)
 {
 jeBitmap * Bmp;
 
@@ -1228,7 +1228,7 @@ jeBitmap * Bmp;
 return Bmp;
 }
 
-void jeBitmap_MakeMipInfo(jeBitmap_Info *Src,int32 mip,jeBitmap_Info * Target)
+void jeBitmap_MakeMipInfo(jeBitmap_Info *Src,int32_t mip,jeBitmap_Info * Target)
 {
 	assert( Src && Target );
 	assert( mip >= 0 && mip < MAXMIPLEVELS );
@@ -1240,11 +1240,11 @@ void jeBitmap_MakeMipInfo(jeBitmap_Info *Src,int32 mip,jeBitmap_Info * Target)
 	Target->MinimumMip = Target->MaximumMip = mip;
 }
 
-jeBitmap * jeBitmap_CreateLockFromMip(jeBitmap *Src,int32 mip,
+jeBitmap * jeBitmap_CreateLockFromMip(jeBitmap *Src,int32_t mip,
 	jePixelFormat Format,
 	jeBoolean	HasColorKey,
-	uint32		ColorKey,
-	int32			LockCnt)
+	uint32_t		ColorKey,
+	int32_t			LockCnt)
 {
 jeBitmap * Ret;
 
@@ -1348,7 +1348,7 @@ jeBitmap * Ret;
 return Ret;
 }
 
-jeBitmap * jeBitmap_CreateLockFromMipSystem(jeBitmap *Src,int32 mip,int32 LockCnt)
+jeBitmap * jeBitmap_CreateLockFromMipSystem(jeBitmap *Src,int32_t mip,int32_t LockCnt)
 {
 jeBitmap * Ret;
 
@@ -1403,7 +1403,7 @@ jeBitmap * Ret;
 return Ret;
 }
 
-jeBitmap * jeBitmap_CreateLockFromMipOnDriver(jeBitmap *Src,int32 mip,int32 LockCnt)
+jeBitmap * jeBitmap_CreateLockFromMipOnDriver(jeBitmap *Src,int32_t mip,int32_t LockCnt)
 {
 jeBitmap * Ret;
 
@@ -1462,9 +1462,9 @@ jeRDriver_PixelFormat **pDriverFormatsPtr;
 return JE_TRUE;
 }
 
-static int32 NumBitsOn(uint32 val)
+static int32_t NumBitsOn(uint32_t val)
 {
-uint32 count = 0;
+uint32_t count = 0;
 	while(val)
 	{
 		count += val&1;
@@ -1473,7 +1473,7 @@ uint32 count = 0;
 return count;
 }
 
-static jeBoolean IsInArray(uint32 Val,uint32 *Array,int32 Len)
+static jeBoolean IsInArray(uint32_t Val,uint32_t *Array,int32_t Len)
 {
 	while(Len--)
 	{
@@ -1490,16 +1490,16 @@ jeBoolean jeBitmap_ChooseDriverFormat(
 	jeBoolean		SeekCK,
 	jeBoolean		SeekAlpha,
 	jeBoolean		SeekSeparates,
-	uint32			SeekFlags,
-	jeRDriver_PixelFormat *DriverFormatsArray,int32 ArrayLen,
+	uint32_t			SeekFlags,
+	jeRDriver_PixelFormat *DriverFormatsArray,int32_t ArrayLen,
 	jeRDriver_PixelFormat *pTarget)
 {
-int32 i,rating;
-int32 FormatRating[MAX_DRIVER_FORMATS];
+int32_t i,rating;
+int32_t FormatRating[MAX_DRIVER_FORMATS];
 jeRDriver_PixelFormat * DriverPalFormat;
 jeRDriver_PixelFormat * pf;
 jeBoolean FoundAlpha;
-uint32 SeekMajor,SeekMinor;
+uint32_t SeekMajor,SeekMinor;
 const jePixelFormat_Operations *seekops,*pfops;
 
 	assert(pTarget && DriverFormatsArray && ArrayLen > 0);
@@ -1585,7 +1585,7 @@ const jePixelFormat_Operations *seekops,*pfops;
 		}
 		else if ( jePixelFormat_IsRaw(SeekFormat1) && jePixelFormat_IsRaw(pf->PixelFormat) )
 		{
-		int32 R,G,B,A;
+		int32_t R,G,B,A;
 			// measure similarity
 			R = (seekops->RMask >> seekops->RShift) ^ (pfops->RMask >> pfops->RShift);
 			G = (seekops->GMask >> seekops->GShift) ^ (pfops->GMask >> pfops->GShift);
@@ -1683,16 +1683,16 @@ jeBoolean jeBitmap_ChooseDriverFormat(
 	jeBoolean		SeekCK,
 	jeBoolean		SeekAlpha,
 	jeBoolean		SeekSeparates,
-	uint32			SeekFlags,
-	jeRDriver_PixelFormat *DriverFormatsArray,int32 ArrayLen,
+	uint32_t			SeekFlags,
+	jeRDriver_PixelFormat *DriverFormatsArray,int32_t ArrayLen,
 	jeRDriver_PixelFormat *pTarget)
 {
-int32 i,rating;
-int32 FormatRating[MAX_DRIVER_FORMATS];
+int32_t i,rating;
+int32_t FormatRating[MAX_DRIVER_FORMATS];
 jeRDriver_PixelFormat * DriverPalFormat;
 jeRDriver_PixelFormat * pf;
 jeBoolean FoundAlpha;
-uint32 SeekMajor,SeekMinor;
+uint32_t SeekMajor,SeekMinor;
 const jePixelFormat_Operations *seekops,*pfops;
 
 	assert(pTarget && DriverFormatsArray && ArrayLen > 0);
@@ -1775,7 +1775,7 @@ const jePixelFormat_Operations *seekops,*pfops;
 		}
 		else if ( jePixelFormat_IsRaw(SeekFormat1) && jePixelFormat_IsRaw(pf->PixelFormat) )
 		{
-		int32 R,G,B,A;
+		int32_t R,G,B,A;
 			// measure similarity
 			R = (seekops->RMask >> seekops->RShift) ^ (pfops->RMask >> pfops->RShift);
 			G = (seekops->GMask >> seekops->GShift) ^ (pfops->GMask >> pfops->GShift);
@@ -1851,18 +1851,18 @@ const jePixelFormat_Operations *seekops,*pfops;
 }
 #endif
 
-jeTexture * jeBitmap_CreateTHandle(DRV_Driver *Driver,int32 Width,int32 Height,int32 NumMipLevels,
-			jePixelFormat SeekFormat1,jePixelFormat SeekFormat2,jeBoolean SeekCK,jeBoolean SeekAlpha,jeBoolean SeekSeparates,uint32 DriverFlags)
+jeTexture * jeBitmap_CreateTHandle(DRV_Driver *Driver,int32_t Width,int32_t Height,int32_t NumMipLevels,
+			jePixelFormat SeekFormat1,jePixelFormat SeekFormat2,jeBoolean SeekCK,jeBoolean SeekAlpha,jeBoolean SeekSeparates,uint32_t DriverFlags)
 {
 jeRDriver_PixelFormat DriverFormats[MAX_DRIVER_FORMATS];
 jeRDriver_PixelFormat *DriverFormatsPtr;
-int32 DriverFormatsCount;
+int32_t DriverFormatsCount;
 jeRDriver_PixelFormat DriverFormat;
 jeTexture * Ret;
 
 	DriverFormatsPtr = DriverFormats;
 	Driver->EnumPixelFormats(EnumPFCB,&DriverFormatsPtr);
-	DriverFormatsCount = ((uint32)DriverFormatsPtr - (uint32)DriverFormats)/sizeof(*DriverFormatsPtr);
+	DriverFormatsCount = ((uint32_t)DriverFormatsPtr - (uint32_t)DriverFormats)/sizeof(*DriverFormatsPtr);
 	assert(DriverFormatsCount < MAX_DRIVER_FORMATS && DriverFormatsCount >= 0);
 
 	if ( DriverFormatsCount == 0 )
@@ -1950,7 +1950,7 @@ return JE_FALSE;
 }
 
 jeBoolean	BITMAP_JET_INTERNAL jeBitmap_AttachToDriver(jeBitmap *Bmp, 
-	DRV_Driver * Driver, uint32 DriverFlags)
+	DRV_Driver * Driver, uint32_t DriverFlags)
 {
 
 	/**************
@@ -2020,8 +2020,8 @@ jeBoolean	BITMAP_JET_INTERNAL jeBitmap_AttachToDriver(jeBitmap *Bmp,
 
 	if ( Driver )
 	{
-	int32 NumMipLevels;
-	int32 Width,Height;
+	int32_t NumMipLevels;
+	int32_t Width,Height;
 	jeBoolean WantAlpha;
 	jeTexture * DriverHandle;
 
@@ -2158,9 +2158,9 @@ jeBoolean	BITMAP_JET_INTERNAL jeBitmap_AttachToDriver(jeBitmap *Bmp,
 return JE_TRUE;
 }
 
-jeBoolean jeBitmap_FixDriverFlags(uint32 *pFlags)
+jeBoolean jeBitmap_FixDriverFlags(uint32_t *pFlags)
 {
-uint32 DriverFlags;
+uint32_t DriverFlags;
 	assert(pFlags);
 	DriverFlags = *pFlags;
 	
@@ -2182,7 +2182,7 @@ uint32 DriverFlags;
 return JE_TRUE;
 }
 
-jeBoolean BITMAP_JET_INTERNAL jeBitmap_SetDriverFlags(jeBitmap *Bmp,uint32 Flags)
+jeBoolean BITMAP_JET_INTERNAL jeBitmap_SetDriverFlags(jeBitmap *Bmp,uint32_t Flags)
 {
 	assert( jeBitmap_IsValid(Bmp) );
 	assert(Flags);
@@ -2275,7 +2275,7 @@ jeBoolean Ret = JE_TRUE;
 return Ret;
 }
 
-jeBoolean JETCC jeBitmap_SetGammaCorrection_DontChange(jeBitmap *Bmp,jeFloat Gamma)
+jeBoolean JETCC jeBitmap_SetGammaCorrection_DontChange(jeBitmap *Bmp,float Gamma)
 {
 	assert(jeBitmap_IsValid(Bmp));
 	assert( Gamma > 0.0f );
@@ -2289,7 +2289,7 @@ jeBoolean JETCC jeBitmap_SetGammaCorrection_DontChange(jeBitmap *Bmp,jeFloat Gam
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_SetGammaCorrection(jeBitmap *Bmp,jeFloat Gamma,jeBoolean Apply)
+JETAPI jeBoolean JETCC jeBitmap_SetGammaCorrection(jeBitmap *Bmp,float Gamma,jeBoolean Apply)
 {
 	assert(jeBitmap_IsValid(Bmp));
 	assert( Gamma > 0.0f );
@@ -2383,10 +2383,10 @@ jeBoolean jeBitmap_Update_SystemToDriver(jeBitmap *Bmp)
 {
 jeBitmap * SrcLocks[MAXMIPLEVELS];
 jeBoolean Ret,MipsChanged;
-int32 mip,mipMin,mipMax;
+int32_t mip,mipMin,mipMax;
 jeTexture * SaveDriverHandle;
 jeBitmap * SaveAlpha;
-int32 SaveMaxMip;
+int32_t SaveMaxMip;
 	
 	assert( jeBitmap_IsValid(Bmp) );
 
@@ -2428,7 +2428,7 @@ int32 SaveMaxMip;
 	jeBitmap_Info Infos[MAXMIPLEVELS];
 	jeBitmap_Info * InfoPtrs[MAXMIPLEVELS];
 	void * Bits[MAXMIPLEVELS];
-	int32 i;
+	int32_t i;
 
 		mipMax = Bmp->DriverInfo.MaximumMip;
 		if ( ! jeBitmap_LockForWrite(Bmp,DstLocks,0,mipMax) )
@@ -2662,7 +2662,7 @@ jeBoolean jeBitmap_Update_DriverToSystem(jeBitmap *Bmp)
 {
 jeBitmap *DriverLocks[MAXMIPLEVELS];
 jeBoolean Ret;
-int32 mip;
+int32_t mip;
 	
 	assert( jeBitmap_IsValid(Bmp) );
 	jeBitmap_WaitReady(Bmp);
@@ -2767,7 +2767,7 @@ return Ret;
 
 JETAPI jeBoolean JETCC jeBitmap_RefreshMips(jeBitmap *Bmp)
 {
-int32 mip;
+int32_t mip;
 
 	assert( jeBitmap_IsValid(Bmp) );
 
@@ -2778,7 +2778,7 @@ int32 mip;
 	{
 		if ( Bmp->Data[mip] && !(Bmp->Modified[mip]) )
 		{
-		int32 src;
+		int32_t src;
 			src = mip-1;
 			while( ! Bmp->Data[src] )
 			{
@@ -2799,7 +2799,7 @@ int32 mip;
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_UpdateMips(jeBitmap *Bmp,int32 fm,int32 to)
+JETAPI jeBoolean JETCC jeBitmap_UpdateMips(jeBitmap *Bmp,int32_t fm,int32_t to)
 {
 jeBitmap * Locks[MAXMIPLEVELS];
 void *FmBits,*ToBits;
@@ -2844,7 +2844,7 @@ jeBoolean Ret = JE_FALSE;
 return Ret;
 }
 
-jeBoolean jeBitmap_UpdateMips_System(jeBitmap *Bmp,int32 fm,int32 to)
+jeBoolean jeBitmap_UpdateMips_System(jeBitmap *Bmp,int32_t fm,int32_t to)
 {
 jeBitmap_Info FmInfo,ToInfo;
 jeBoolean Ret;
@@ -2903,7 +2903,7 @@ return Ret;
 jeBoolean jeBitmap_UpdateMips_Data(	jeBitmap_Info * FmInfo,void * FmBits,
 									jeBitmap_Info * ToInfo,void * ToBits)
 {
-int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
+int32_t fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 
 	assert( FmInfo && ToInfo && FmBits && ToBits );
 	assert( FmInfo->Format == ToInfo->Format && FmInfo->HasColorKey == ToInfo->HasColorKey );
@@ -2944,10 +2944,10 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 	jePixelFormat_ColorGetter GetColor;
 	jePixelFormat_ColorPutter PutColor;
 	const jePixelFormat_Operations *ops;
-	uint8 *fmp,*fmp2,*top;
+	uint8_t *fmp,*fmp2,*top;
 
-		fmp = (uint8*)FmBits;
-		top = (uint8*)ToBits;
+		fmp = (uint8_t*)FmBits;
+		top = (uint8_t*)ToBits;
 
 		ops = jePixelFormat_GetOperations(FmInfo->Format);
 		GetColor = ops->GetColor;
@@ -2958,7 +2958,7 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 
 		if ( FmInfo->HasColorKey )
 		{
-		uint32 ck,p1,p2,p3,p4;
+		uint32_t ck,p1,p2,p3,p4;
 		jePixelFormat_PixelGetter GetPixel;
 		jePixelFormat_PixelPutter PutPixel;
 		jePixelFormat_Decomposer DecomposePixel;
@@ -3023,15 +3023,15 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 			}
 		}
 
-		assert( top == (((uint8 *)ToBits) + ToInfo->Stride * ToInfo->Height * bpp ) );
-		assert( fmp == (((uint8 *)FmBits) + FmInfo->Stride * ToInfo->Height * 2 * bpp ) );
+		assert( top == (((uint8_t *)ToBits) + ToInfo->Stride * ToInfo->Height * bpp ) );
+		assert( fmp == (((uint8_t *)FmBits) + FmInfo->Stride * ToInfo->Height * 2 * bpp ) );
 	}
 	else if ( fmstep == 2 && jePixelFormat_HasPalette(FmInfo->Format) )
 	{
-	int32 R,G,B;
-	uint8 *fmp,*fmp2,*top;
-	uint8 paldata[768],*palptr;
-	int32 p;
+	int32_t R,G,B;
+	uint8_t *fmp,*fmp2,*top;
+	uint8_t paldata[768],*palptr;
+	int32_t p;
 	palInfo * PalInfo;
 
 		assert(bpp == 1);
@@ -3043,8 +3043,8 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 		if ( ! (PalInfo = closestPalInit(paldata)) )
 			return JE_FALSE;
 
-		fmp = (uint8*)FmBits;
-		top = (uint8*)ToBits;
+		fmp = (uint8_t*)FmBits;
+		top = (uint8_t*)ToBits;
 
 		// @@ colorkey?
 
@@ -3074,7 +3074,7 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 				B = (B+2)>>2;
 
 				p = closestPal(R,G,B,PalInfo);
-				*top++ = (uint8)p;
+				*top++ = (uint8_t)p;
 			}
 			fmp += fmxtra;
 			top += toxtra;
@@ -3082,8 +3082,8 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 
 		closestPalFree(PalInfo);
 
-		assert( top == (((uint8 *)ToBits) + ToInfo->Stride * ToInfo->Height * bpp ) );
-		assert( fmp == (((uint8 *)FmBits) + FmInfo->Stride * ToInfo->Height * 2 * bpp ) );
+		assert( top == (((uint8_t *)ToBits) + ToInfo->Stride * ToInfo->Height * bpp ) );
+		assert( fmp == (((uint8_t *)FmBits) + FmInfo->Stride * ToInfo->Height * 2 * bpp ) );
 	}
 	else
 	{
@@ -3101,9 +3101,9 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 			}
 			case 1:
 			{
-				uint8 *fmp,*top;
-				fmp = (uint8*)FmBits;
-				top = (uint8*)ToBits;
+				uint8_t *fmp,*top;
+				fmp = (uint8_t*)FmBits;
+				top = (uint8_t*)ToBits;
 				for(y=toh;y--;)
 				{
 					for(x=tow;x--;)
@@ -3118,9 +3118,9 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 			}
 			case 2:
 			{
-				uint16 *fmp,*top;
-				fmp = (uint16*)FmBits;
-				top = (uint16*)ToBits;
+				uint16_t *fmp,*top;
+				fmp = (uint16_t*)FmBits;
+				top = (uint16_t*)ToBits;
 				for(y=toh;y--;)
 				{
 					for(x=tow;x--;)
@@ -3135,9 +3135,9 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 			}
 			case 4:
 			{
-				uint32 *fmp,*top;
-				fmp = (uint32*)FmBits;
-				top = (uint32*)ToBits;
+				uint32_t *fmp,*top;
+				fmp = (uint32_t*)FmBits;
+				top = (uint32_t*)ToBits;
 				for(y=toh;y--;)
 				{
 					for(x=tow;x--;)
@@ -3152,9 +3152,9 @@ int32 fmxtra,tow,toh,toxtra,fmw,fmh,fmstep,x,y,bpp;
 			}
 			case 3:
 			{
-				uint8 *fmp,*top;
-				fmp = (uint8*)FmBits;
-				top = (uint8*)ToBits;
+				uint8_t *fmp,*top;
+				fmp = (uint8_t*)FmBits;
+				top = (uint8_t*)ToBits;
 				fmstep = (fmstep - 1) * 3;
 				fmxtra *= 3;
 				toxtra *= 3;
@@ -3180,7 +3180,7 @@ return JE_TRUE;
 
 JETAPI jeBoolean JETCC jeBitmap_ClearMips(jeBitmap *Bmp)
 {
-int32 mip;
+int32_t mip;
 DRV_Driver * Driver;
 
 	// WARNING ! This destroys any mips!
@@ -3228,7 +3228,7 @@ DRV_Driver * Driver;
 return JE_TRUE;
 }
 
-JETAPI jeBoolean 	JETCC	jeBitmap_SetMipCount(jeBitmap *Bmp,int32 Count)
+JETAPI jeBoolean 	JETCC	jeBitmap_SetMipCount(jeBitmap *Bmp,int32_t Count)
 {
 DRV_Driver * Driver;
 
@@ -3264,9 +3264,9 @@ DRV_Driver * Driver;
 return JE_TRUE;
 }
 
-jeBoolean jeBitmap_MakeSystemMips(jeBitmap *Bmp,int32 low,int32 high)
+jeBoolean jeBitmap_MakeSystemMips(jeBitmap *Bmp,int32_t low,int32_t high)
 {
-int32 mip;
+int32_t mip;
 
 	assert( jeBitmap_IsValid(Bmp) );
 
@@ -3309,9 +3309,9 @@ return JE_TRUE;
 
 /*}{ ******* Miscellany ***********/
 
-JETAPI uint32 JETCC jeBitmap_MipBytes(const jeBitmap *Bmp,int32 mip)
+JETAPI uint32_t JETCC jeBitmap_MipBytes(const jeBitmap *Bmp,int32_t mip)
 {
-uint32 bytes;
+uint32_t bytes;
 	if ( ! Bmp )
 		return 0;
 	bytes = jePixelFormat_BytesPerPel(Bmp->Info.Format) * 
@@ -3341,7 +3341,7 @@ JETAPI jeBoolean JETCC jeBitmap_GetInfo(const jeBitmap *Bmp, jeBitmap_Info *Info
 	return JE_TRUE;
 }
 
-jeBoolean jeBitmap_MakeDriverLockInfo(jeBitmap *Bmp,int32 mip,jeBitmap_Info *Into)
+jeBoolean jeBitmap_MakeDriverLockInfo(jeBitmap *Bmp,int32_t mip,jeBitmap_Info *Into)
 {
 jeTexture_Info TInfo;
 
@@ -3384,21 +3384,21 @@ jeTexture_Info TInfo;
 return JE_TRUE;
 }
 
-JETAPI int32 JETCC	jeBitmap_Width(const jeBitmap *Bmp)
+JETAPI int32_t JETCC	jeBitmap_Width(const jeBitmap *Bmp)
 {
 	assert(Bmp);
 return(Bmp->Info.Width);
 }
 
-JETAPI int32 JETCC	jeBitmap_Height(const jeBitmap *Bmp)
+JETAPI int32_t JETCC	jeBitmap_Height(const jeBitmap *Bmp)
 {
 	assert(Bmp);
 return(Bmp->Info.Height);
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Blit(const jeBitmap *Src, int32 SrcPositionX, int32 SrcPositionY,
-						jeBitmap *Dst, int32 DstPositionX, int32 DstPositionY,
-						int32 SizeX, int32 SizeY )
+JETAPI jeBoolean JETCC jeBitmap_Blit(const jeBitmap *Src, int32_t SrcPositionX, int32_t SrcPositionY,
+						jeBitmap *Dst, int32_t DstPositionX, int32_t DstPositionY,
+						int32_t SizeX, int32_t SizeY )
 {
 	assert( jeBitmap_IsValid(Src) );
 	assert( jeBitmap_IsValid(Dst) );
@@ -3417,7 +3417,7 @@ JETAPI jeBoolean JETCC jeBitmap_BlitBitmap(const jeBitmap * Src, jeBitmap * Dst 
 
 JETAPI jeBoolean JETCC jeBitmap_BlitBestMip(const jeBitmap * Src, jeBitmap * Dst )
 {
-int32 Width,Mip;
+int32_t Width,Mip;
 	assert( jeBitmap_IsValid(Src) );
 	assert( jeBitmap_IsValid(Dst) );
 	assert( Src != Dst );
@@ -3425,21 +3425,21 @@ int32 Width,Mip;
 	return jeBitmap_BlitMipRect(Src,Mip,0,0,Dst,0,0,0,-1,-1);
 }
 
-JETAPI jeBoolean JETCC jeBitmap_BlitMip(const jeBitmap * Src, int32 SrcMip, jeBitmap * Dst, int32 DstMip )
+JETAPI jeBoolean JETCC jeBitmap_BlitMip(const jeBitmap * Src, int32_t SrcMip, jeBitmap * Dst, int32_t DstMip )
 {
 	assert( jeBitmap_IsValid(Src) );
 	assert( jeBitmap_IsValid(Dst) );
 	return jeBitmap_BlitMipRect(Src,SrcMip,0,0,Dst,DstMip,0,0,-1,-1);
 }
 
-jeBoolean jeBitmap_BlitMipRect(const jeBitmap * Src, int32 SrcMip, int32 SrcX,int32 SrcY,
-									 jeBitmap * Dst, int32 DstMip, int32 DstX,int32 DstY,
-							int32 SizeX,int32 SizeY)
+jeBoolean jeBitmap_BlitMipRect(const jeBitmap * Src, int32_t SrcMip, int32_t SrcX,int32_t SrcY,
+									 jeBitmap * Dst, int32_t DstMip, int32_t DstX,int32_t DstY,
+							int32_t SizeX,int32_t SizeY)
 {
 jeBitmap * SrcLock,* DstLock;
 jeBoolean SrcUnLock,DstUnLock;
 jeBitmap_Info *SrcLockInfo,*DstLockInfo;
-uint8 *SrcBits,*DstBits;
+uint8_t *SrcBits,*DstBits;
 	
 	assert(Src && Dst);
 	jeBitmap_PeekReady(Src);
@@ -3502,8 +3502,8 @@ uint8 *SrcBits,*DstBits;
 	else
 		DstLockInfo = &(DstLock->Info);
 
-	if ( ! (SrcBits = (uint8*)jeBitmap_GetBits(SrcLock)) || 
-		 ! (DstBits = (uint8*)jeBitmap_GetBits(DstLock)) )
+	if ( ! (SrcBits = (uint8_t*)jeBitmap_GetBits(SrcLock)) || 
+		 ! (DstBits = (uint8_t*)jeBitmap_GetBits(DstLock)) )
 	{
 		jeErrorLog_AddString(-1,"BlitMipRect : GetBits", NULL);
 		goto fail;
@@ -3556,7 +3556,7 @@ jeBitmap_Palette * Pal;
 	Pal = jeBitmap_GetPalette(Bmp);
 	if ( Bmp->Info.HasColorKey )
 	{
-		uint32 CK = 0;
+		uint32_t CK = 0;
 		if ( jePixelFormat_IsRaw(NewFormat) )
 		{
 			if ( jePixelFormat_IsRaw(Bmp->Info.Format) )
@@ -3591,7 +3591,7 @@ jeBitmap_Palette * Pal;
 	}
 }
 
-JETAPI jeBoolean JETCC jeBitmap_SetCompressionOptions(jeBitmap * Bmp,int32 clevel,jeBoolean NeedMips,jeFloat ratio)
+JETAPI jeBoolean JETCC jeBitmap_SetCompressionOptions(jeBitmap * Bmp,int32_t clevel,jeBoolean NeedMips,float ratio)
 {
 	assert(jeBitmap_IsValid(Bmp));
 
@@ -3601,7 +3601,7 @@ JETAPI jeBoolean JETCC jeBitmap_SetCompressionOptions(jeBitmap * Bmp,int32 cleve
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_SetCompressionOptionsExpert(jeBitmap * Bmp,jeFloat Ratio,int32 TransformN,int32 CoderN,jeBoolean TransposeLHs,jeBoolean Block)
+JETAPI jeBoolean JETCC jeBitmap_SetCompressionOptionsExpert(jeBitmap * Bmp,float Ratio,int32_t TransformN,int32_t CoderN,jeBoolean TransposeLHs,jeBoolean Block)
 {
 	assert(jeBitmap_IsValid(Bmp));
 
@@ -3613,7 +3613,7 @@ JETAPI jeBoolean JETCC jeBitmap_SetCompressionOptionsExpert(jeBitmap * Bmp,jeFlo
 
 JETAPI jeBoolean JETCC jeBitmap_SetFormat(jeBitmap *Bmp, 
 							jePixelFormat NewFormat, 
-							jeBoolean HasColorKey, uint32 ColorKey,
+							jeBoolean HasColorKey, uint32_t ColorKey,
 							const jeBitmap_Palette *Palette )
 {
 	assert( jeBitmap_IsValid(Bmp) );
@@ -3860,7 +3860,7 @@ JETAPI jeBoolean JETCC jeBitmap_SetFormat(jeBitmap *Bmp,
 		}
 
 		{
-		int32 mip;
+		int32_t mip;
 			mip = Bmp->Info.MinimumMip;
 			while( mip < OldMaxMips )
 			{
@@ -3879,7 +3879,7 @@ JETAPI jeBoolean JETCC jeBitmap_SetFormat(jeBitmap *Bmp,
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_SetColorKey(jeBitmap *Bmp, jeBoolean HasColorKey, uint32 ColorKey , jeBoolean Smart)
+JETAPI jeBoolean JETCC jeBitmap_SetColorKey(jeBitmap *Bmp, jeBoolean HasColorKey, uint32_t ColorKey , jeBoolean Smart)
 {
 	assert( jeBitmap_IsValid(Bmp) );
 
@@ -3895,7 +3895,7 @@ JETAPI jeBoolean JETCC jeBitmap_SetColorKey(jeBitmap *Bmp, jeBoolean HasColorKey
 		jeBitmap_Update_DriverToSystem(Bmp);
 
 	if ( HasColorKey && 
-			((uint32)ColorKey>>1) >= ((uint32)1<<(jePixelFormat_BytesPerPel(Bmp->Info.Format)*8 - 1)) )
+			((uint32_t)ColorKey>>1) >= ((uint32_t)1<<(jePixelFormat_BytesPerPel(Bmp->Info.Format)*8 - 1)) )
 	{
 		jeErrorLog_AddString(-1,"jeBitmap_SetColorKey : invalid ColorKey pixel!", NULL);
 		return JE_FALSE;
@@ -3931,8 +3931,8 @@ jeBoolean jeBitmap_UsesColorKey(const jeBitmap * Bmp)
 {
 void * Bits;
 const jePixelFormat_Operations * ops;
-int32 x,y,w,h,s;
-uint32 pel,ColorKey;
+int32_t x,y,w,h,s;
+uint32_t pel,ColorKey;
 
 	jeBitmap_WaitReady(Bmp);
 
@@ -3968,8 +3968,8 @@ uint32 pel,ColorKey;
 			return JE_TRUE;	
 		case 1:
 		{
-		uint8 * ptr;
-			ptr = (uint8*)Bits;
+		uint8_t * ptr;
+			ptr = (uint8_t*)Bits;
 			for(y=h;y--;)
 			{
 				for(x=w;x--;)
@@ -3987,8 +3987,8 @@ uint32 pel,ColorKey;
 		}
 		case 2:
 		{
-		uint16 * ptr;
-			ptr = (uint16*)Bits;
+		uint16_t * ptr;
+			ptr = (uint16_t*)Bits;
 			for(y=h;y--;)
 			{
 				for(x=w;x--;)
@@ -4006,8 +4006,8 @@ uint32 pel,ColorKey;
 		}
 		case 4:
 		{
-		uint32 * ptr;
-			ptr = (uint32*)Bits;
+		uint32_t * ptr;
+			ptr = (uint32_t*)Bits;
 			for(y=h;y--;)
 			{
 				for(x=w;x--;)
@@ -4076,7 +4076,7 @@ JETAPI jeBoolean JETCC jeBitmap_SetPalette(jeBitmap *Bmp, const jeBitmap_Palette
 	{
 		if ( Palette->Driver == Bmp->Driver && 
 			( ! Palette->HasColorKey || ! Bmp->DriverInfo.ColorKey ||
-				(uint32)Palette->ColorKeyIndex == Bmp->DriverInfo.ColorKey ) )
+				(uint32_t)Palette->ColorKeyIndex == Bmp->DriverInfo.ColorKey ) )
 		{
 			if ( Bmp->DriverInfo.Palette )
 				jeBitmap_Palette_Destroy(&(Bmp->DriverInfo.Palette));
@@ -4380,7 +4380,7 @@ JETAPI jeBoolean JETCC jeBitmap_WriteToFileName2(const jeBitmap * Bmp,const jeVF
 JETAPI jeBitmap * JETCC jeBitmap_CreateFromFile2(jeVFile *VFile,jeVFile *ResourceBaseFS,jePtrMgr *PtrMgr)
 {
 	jeBitmap * Bmp;
-	uint8 NameStrLen;
+	uint8_t NameStrLen;
 
 	if ( PtrMgr )
 	{
@@ -4420,11 +4420,11 @@ return Bmp;
 
 JETAPI jeBoolean JETCC jeBitmap_WriteToFile2(const jeBitmap *Bmp,jeVFile *VFile,jePtrMgr *PtrMgr)
 {
-uint8 NameStrLen;
+uint8_t NameStrLen;
 
 	if ( PtrMgr )
 	{
-	uint32 Count;
+	uint32_t Count;
 
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void *)Bmp, &Count))
 			return JE_FALSE;
@@ -4434,7 +4434,7 @@ uint8 NameStrLen;
 	}
 	
 	if ( ! Bmp->Persistable )	NameStrLen = 0;
-	else						NameStrLen = static_cast<uint8>(strlen(Bmp->PersistName));
+	else						NameStrLen = static_cast<uint8_t>(strlen(Bmp->PersistName));
 
 	jeVFile_Write(VFile,&NameStrLen,1);
 
@@ -4454,11 +4454,11 @@ return JE_TRUE;
 }
 
 // GeBm Tag in 4 bytes {}
-typedef uint32			jeBmTag_t;
+typedef uint32_t			jeBmTag_t;
 #define JEBM_TAG		((jeBmTag_t)0x6D426547)	// "GeBm"
 
 // version in a byte
-#define JEBM_VERSION			(((uint32)JEBM_VERSION_MAJOR<<4) + (uint32)JEBM_VERSION_MINOR)
+#define JEBM_VERSION			(((uint32_t)JEBM_VERSION_MAJOR<<4) + (uint32_t)JEBM_VERSION_MINOR)
 #define VERSION_MAJOR(Version)	(((Version)>>4)&0x0F)
 #define VERSION_MINOR(Version)	((Version)&0x0F)
 
@@ -4501,9 +4501,9 @@ jeVFile * HF;
 
 	if ( Tag == JEBM_TAG )
 	{
-	uint8 flags;
-	uint8 Version;
-	int32 mip;
+	uint8_t flags;
+	uint8_t Version;
+	int32_t mip;
 	
 		// see WriteToFile for comments on the file format
 		assert( HF );
@@ -4654,9 +4654,9 @@ fail:
 JETAPI jeBoolean JETCC jeBitmap_WriteToFile(const jeBitmap *Bmp, jeVFile *F)
 {
 jeBmTag_t jeBM_Tag;
-uint8  jeBM_Version;
-uint8 flags;
-int32 mip;
+uint8_t  jeBM_Version;
+uint8_t flags;
+int32_t mip;
 jeVFile * HF;
 	
 	assert(Bmp && F);
@@ -4715,9 +4715,9 @@ jeVFile * HF;
 
 			if ( (mip == Bmp->Info.MinimumMip || Bmp->Modified[mip]) && Bmp->Data[mip] )
 			{
-			uint8 * MipData;
+			uint8_t * MipData;
 			jeBoolean MipDataAlloced;
-			uint32 MipDataLen;
+			uint32_t MipDataLen;
 			jeVFile * LzF;
 
 				MipDataLen = SHIFT_R_ROUNDUP(Bmp->Info.Width,mip) * SHIFT_R_ROUNDUP(Bmp->Info.Height,mip) *
@@ -4725,15 +4725,15 @@ jeVFile * HF;
 
 				if ( Bmp->Info.Stride == Bmp->Info.Width )
 				{
-					MipData = (uint8*)Bmp->Data[mip];
+					MipData = (uint8_t*)Bmp->Data[mip];
 					MipDataAlloced = JE_FALSE;
 				}
 				else
 				{
-				int32 w,h,s,y;
-				uint8 * fptr,*tptr;
+				int32_t w,h,s,y;
+				uint8_t * fptr,*tptr;
 				
-					if ( ! (MipData = (uint8*)JE_RAM_ALLOCATE(MipDataLen) ) )
+					if ( ! (MipData = (uint8_t*)JE_RAM_ALLOCATE(MipDataLen) ) )
 					{
 						jeErrorLog_AddString(-1,"Bitmap_WriteToFile : Ram_Alloc failed!",NULL);
 						return JE_FALSE;
@@ -4745,7 +4745,7 @@ jeVFile * HF;
 					w = SHIFT_R_ROUNDUP(Bmp->Info.Width,mip) * jePixelFormat_BytesPerPel(Bmp->Info.Format);
 					h = SHIFT_R_ROUNDUP(Bmp->Info.Height,mip);
 
-					fptr = (uint8*)Bmp->Data[mip];
+					fptr = (uint8_t*)Bmp->Data[mip];
 					tptr = MipData;
 					for(y=h;y--;)
 					{
@@ -4756,7 +4756,7 @@ jeVFile * HF;
 				}
 
 				assert( mip <= MIP_MASK );
-				flags = (uint8)mip;
+				flags = (uint8_t)mip;
 				//flags |= MIP_FLAG_COMPRESSED;
 
 				if ( ! jeVFile_Write(HF, &flags, sizeof(flags)) )
@@ -4824,34 +4824,34 @@ return JE_TRUE;
 #pragma pack(1)
 typedef struct 
 {
-	uint32      biSize;
+	uint32_t      biSize;
 	long		biWidth;
 	long		biHeight;
-	uint16      biPlanes;
-	uint16      biBitCount;
-	uint32      biCompression;
-	uint32      biSizeImage;
+	uint16_t      biPlanes;
+	uint16_t      biBitCount;
+	uint32_t      biCompression;
+	uint32_t      biSizeImage;
 	long		biXPelsPerMeter;
 	long		biYPelsPerMeter;
-	uint32      biClrUsed;
-	uint32      biClrImportant;
+	uint32_t      biClrUsed;
+	uint32_t      biClrImportant;
 } BITMAPINFOHEADER;
 
 typedef struct 
 {
-	uint16   bfType;
-	uint32   bfSize;
-	uint16   bfReserved1;
-	uint16   bfReserved2;
-	uint32   bfOffBits;
+	uint16_t   bfType;
+	uint32_t   bfSize;
+	uint16_t   bfReserved1;
+	uint16_t   bfReserved2;
+	uint32_t   bfOffBits;
 } BITMAPFILEHEADER;
 
 typedef struct 
 {
-    uint8    B;
-    uint8    G;
-    uint8    R;
-    uint8    rgbReserved;
+    uint8_t    B;
+    uint8_t    G;
+    uint8_t    R;
+    uint8_t    rgbReserved;
 } RGBQUAD;
 #pragma pack()
 
@@ -4859,7 +4859,7 @@ static jeBoolean jeBitmap_ReadFromBMP(jeBitmap * Bmp,jeVFile * F)
 {
 BITMAPFILEHEADER 	bmfh;
 BITMAPINFOHEADER	bmih;
-int32 bPad,myRowWidth,bmpRowWidth,pelBytes;
+int32_t bPad,myRowWidth,bmpRowWidth,pelBytes;
 
 	// Windows Bitmap
 
@@ -4948,7 +4948,7 @@ int32 bPad,myRowWidth,bmpRowWidth,pelBytes;
 
 	if ( bmih.biHeight > 0 )
 	{
-	int32 y;
+	int32_t y;
 	char * row;
 		row = (char *)Bmp->Data[0];
 		row += (Bmp->Info.Height - 1) * myRowWidth;
@@ -4961,7 +4961,7 @@ int32 bPad,myRowWidth,bmpRowWidth,pelBytes;
 	}
 	else
 	{
-	int32 y;
+	int32_t y;
 	char * row;
 		row = (char *)Bmp->Data[0];
 		for(y= Bmp->Info.Height;y--;)
@@ -5019,10 +5019,10 @@ static jeBoolean jeBitmap_WriteToBMP(jeBitmap * Bmp,jeVFile * F)
 
 jeBoolean jeBitmap_ReadInfo(jeBitmap *Bmp,jeVFile * F)
 {
-uint8 data[4];
-uint8 flags;
-uint8 b;
-uint16 w;
+uint8_t data[4];
+uint8_t flags;
+uint8_t b;
+uint16_t w;
 jeBitmap_Info * pi;
 
 	pi = &(Bmp->Info);
@@ -5080,7 +5080,7 @@ jeBitmap_Info * pi;
 
 	if ( (flags & INFO_FLAG_HAS_CK) && jePixelFormat_BytesPerPel(pi->Format) > 0 )
 	{
-	uint8 * ptr;
+	uint8_t * ptr;
 		pi->HasColorKey = JE_TRUE;
 
 		if ( ! jeVFile_Read(F,data,jePixelFormat_BytesPerPel(pi->Format)) )
@@ -5108,13 +5108,13 @@ jeBitmap_Info * pi;
 
 jeBoolean jeBitmap_WriteInfo(const jeBitmap *Bmp,jeVFile * F)
 {
-uint8 data[64];
-uint8 * ptr;
-uint8 flags;
-uint8 b;
+uint8_t data[64];
+uint8_t * ptr;
+uint8_t flags;
+uint8_t b;
 int len,logw,logh;
 const jeBitmap_Info * pi;
-int32 R,G,B;
+int32_t R,G,B;
 
 /*
 	bit flags :
@@ -5144,7 +5144,7 @@ int32 R,G,B;
 
 	*ptr++ = pi->Format; // could go in 5 bits
 
-	b = (uint8)((pi->MaximumMip << 4) + Bmp->SeekMipCount); // could go in 6 bits
+	b = (uint8_t)((pi->MaximumMip << 4) + Bmp->SeekMipCount); // could go in 6 bits
 	*ptr++ = b;
 
 	if ( pi->Palette )
@@ -5167,13 +5167,13 @@ int32 R,G,B;
 		if ( pi->Width < 256 && pi->Height < 256 )
 		{
 			flags |= INFO_FLAG_IF_NOT_LOG2_ARE_BYTE;
-			*ptr++ = (uint8)pi->Width;
-			*ptr++ = (uint8)pi->Height;
+			*ptr++ = (uint8_t)pi->Width;
+			*ptr++ = (uint8_t)pi->Height;
 		}
 		else
 		{
-			*((uint16 *)ptr) = (uint16)pi->Width;  ptr += 2;
-			*((uint16 *)ptr) = (uint16)pi->Height; ptr += 2;
+			*((uint16_t *)ptr) = (uint16_t)pi->Width;  ptr += 2;
+			*((uint16_t *)ptr) = (uint16_t)pi->Height; ptr += 2;
 		}
 	}
 
@@ -5187,9 +5187,9 @@ int32 R,G,B;
 	if ( jeBitmap_GetAverageColor(Bmp,&R,&G,&B) )
 	{
 		flags |= INFO_FLAG_HAS_AVERAGE;
-		*ptr++ = JE_CLAMP8((uint8)R);
-		*ptr++ = JE_CLAMP8((uint8)G);
-		*ptr++ = JE_CLAMP8((uint8)B);
+		*ptr++ = JE_CLAMP8((uint8_t)R);
+		*ptr++ = JE_CLAMP8((uint8_t)G);
+		*ptr++ = JE_CLAMP8((uint8_t)B);
 	}
 
 	*data = flags;
@@ -5205,11 +5205,11 @@ int32 R,G,B;
 
 jeBoolean jeBitmap_Palette_BlitData(jePixelFormat SrcFormat,const void *SrcData,const jeBitmap_Palette * SrcPal,
 									jePixelFormat DstFormat,	  void *DstData,const jeBitmap_Palette * DstPal,
-									int32 Pixels)
+									int32_t Pixels)
 {
 char *SrcPtr,*DstPtr;
 jeBoolean SrcHasCK,DstHasCK;
-uint32 SrcCK = 0,DstCK = 0;
+uint32_t SrcCK = 0,DstCK = 0;
 int SrcCKi = 0,DstCKi = 0;
 
 	assert( SrcData && DstData );
@@ -5259,7 +5259,7 @@ int SrcCKi = 0,DstCKi = 0;
 	// CK -> CK    : assert the CKI's are the same; change color at CKI
 
 	{
-	uint32 Pixel;
+	uint32_t Pixel;
 	int p,R,G,B,A;
 	const jePixelFormat_Operations *SrcOps,*DstOps;
 	jePixelFormat_Composer		ComposePixel;
@@ -5281,7 +5281,7 @@ int SrcCKi = 0,DstCKi = 0;
 			// alpha -> CK in the palette
 			for(p=0;p<Pixels;p++)
 			{
-				Pixel = GetPixel((uint8**)&SrcPtr);
+				Pixel = GetPixel((uint8_t**)&SrcPtr);
 				DecomposePixel(Pixel,&R,&G,&B,&A);
 				if ( SrcHasCK && ( p == SrcCKi || Pixel == SrcCK ) ) 
 					A = 0;
@@ -5296,7 +5296,7 @@ int SrcCKi = 0,DstCKi = 0;
 
 					// BTW this makes dark blue into dark purple on glide
 				}
-				PutPixel((uint8**)&DstPtr,Pixel);
+				PutPixel((uint8_t**)&DstPtr,Pixel);
 			}
 		}
 		else if ( ! SrcOps->AMask && DstOps->AMask )
@@ -5304,7 +5304,7 @@ int SrcCKi = 0,DstCKi = 0;
 			// CK -> alpha in the palette
 			for(p=0;p<Pixels;p++)
 			{
-				Pixel = GetPixel((uint8**)&SrcPtr);
+				Pixel = GetPixel((uint8_t**)&SrcPtr);
 				DecomposePixel(Pixel,&R,&G,&B,&A);
 				if ( SrcHasCK && ( p == SrcCKi || Pixel == SrcCK ) ) 
 					A = 0;
@@ -5317,7 +5317,7 @@ int SrcCKi = 0,DstCKi = 0;
 					else if ( Pixel == DstCK )
 						Pixel ^= 1;
 				}
-				PutPixel((uint8**)&DstPtr,Pixel);
+				PutPixel((uint8_t**)&DstPtr,Pixel);
 			}
 		}
 		else
@@ -5325,7 +5325,7 @@ int SrcCKi = 0,DstCKi = 0;
 			// both have alpha or both don't
 			for(p=0;p<Pixels;p++)
 			{
-				Pixel = GetPixel((uint8**)&SrcPtr);
+				Pixel = GetPixel((uint8_t**)&SrcPtr);
 				DecomposePixel(Pixel,&R,&G,&B,&A);
 				if ( (SrcHasCK && ( p == SrcCKi || Pixel == SrcCK )) ||
 					 DstHasCK && p == DstCKi ) 
@@ -5338,7 +5338,7 @@ int SrcCKi = 0,DstCKi = 0;
 					if ( DstHasCK && Pixel == DstCK )
 						Pixel ^= 1;
 				}
-				PutPixel((uint8**)&DstPtr,Pixel);
+				PutPixel((uint8_t**)&DstPtr,Pixel);
 			}
 		}
 	}
@@ -5346,7 +5346,7 @@ int SrcCKi = 0,DstCKi = 0;
 return JE_TRUE;
 }
 
-JETAPI jeBitmap_Palette * JETCC jeBitmap_Palette_Create(jePixelFormat Format,int32 Size)
+JETAPI jeBitmap_Palette * JETCC jeBitmap_Palette_Create(jePixelFormat Format,int32_t Size)
 {
 jeBitmap_Palette * P;
 int DataBytes;
@@ -5409,7 +5409,7 @@ jeBitmap_Palette * Pal;
 	}
 }
 
-jeBitmap_Palette * BITMAP_JET_INTERNAL jeBitmap_Palette_CreateFromDriver(DRV_Driver * Driver,jePixelFormat Format,int32 Size)
+jeBitmap_Palette * BITMAP_JET_INTERNAL jeBitmap_Palette_CreateFromDriver(DRV_Driver * Driver,jePixelFormat Format,int32_t Size)
 {
 jeBitmap_Palette * P;
 jeTexture_Info TInfo;
@@ -5502,7 +5502,7 @@ jeBitmap_Palette * Palette;
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_Lock(jeBitmap_Palette *P, void **pBits, jePixelFormat *pFormat,int32 *pSize)
+JETAPI jeBoolean JETCC jeBitmap_Palette_Lock(jeBitmap_Palette *P, void **pBits, jePixelFormat *pFormat,int32_t *pSize)
 {
 	assert(P);
 	assert(pBits);
@@ -5557,8 +5557,8 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_UnLock(jeBitmap_Palette *P)
 		{
 			if ( P->ColorKeyIndex >= 0 && P->ColorKeyIndex < P->Size )
 			{
-			uint8 *Bits = nullptr,*pBits = nullptr;
-			uint32 Pixel;
+			uint8_t *Bits = nullptr,*pBits = nullptr;
+			uint32_t Pixel;
 			int p;
 			const jePixelFormat_Operations *ops;
 			jePixelFormat_PixelPutter	PutPixel;
@@ -5566,11 +5566,11 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_UnLock(jeBitmap_Palette *P)
 
 				if ( P->Data )
 				{
-					Bits = (uint8*)P->Data;
+					Bits = (uint8_t*)P->Data;
 				}
 				else if ( P->DriverBits )
 				{
-					Bits = (uint8*)P->DriverBits;
+					Bits = (uint8_t*)P->DriverBits;
 				}
 
 				ops = jePixelFormat_GetOperations(P->Format);
@@ -5636,11 +5636,11 @@ void * NewData;
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_GetData(const jeBitmap_Palette *P,void *Into,jePixelFormat Format,int32 Size)
+JETAPI jeBoolean JETCC jeBitmap_Palette_GetData(const jeBitmap_Palette *P,void *Into,jePixelFormat Format,int32_t Size)
 {
 jePixelFormat FmFormat;
 const void *FmData;
-int32 FmSize;
+int32_t FmSize;
 jeBoolean Ret;
 
 	assert(P);
@@ -5675,11 +5675,11 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_GetInfo(const jeBitmap_Palette *P,jeBitm
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_SetData(jeBitmap_Palette *P,const void *From,jePixelFormat Format,int32 Colors)
+JETAPI jeBoolean JETCC jeBitmap_Palette_SetData(jeBitmap_Palette *P,const void *From,jePixelFormat Format,int32_t Colors)
 {
 jePixelFormat PalFormat;
 void *PalData;
-int32 PalSize;
+int32_t PalSize;
 jeBoolean Ret;
 
 	assert(P);
@@ -5703,7 +5703,7 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_Copy(const jeBitmap_Palette * Fm,jeBitma
 {
 jePixelFormat FmFormat,ToFormat;
 void *FmData,*ToData;
-int32 FmSize,ToSize;
+int32_t FmSize,ToSize;
 jeBoolean Ret;
 
 	assert(Fm);
@@ -5735,7 +5735,7 @@ jeBoolean Ret;
 return Ret;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntryColor(jeBitmap_Palette *P,int32 Color,int32 R,int32 G,int32 B,int32 A)
+JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntryColor(jeBitmap_Palette *P,int32_t Color,int32_t R,int32_t G,int32_t B,int32_t A)
 {
 	assert(P);
 	
@@ -5745,7 +5745,7 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntryColor(jeBitmap_Palette *P,int32 
 	}
 	else if ( P->HasColorKey )
 	{
-	uint32 Pixel;
+	uint32_t Pixel;
 
 		// might have alpha AND colorkey !
 
@@ -5764,9 +5764,9 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntryColor(jeBitmap_Palette *P,int32 
 	}
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_GetEntryColor(const jeBitmap_Palette *P,int32 Color,int32 *R,int32 *G,int32 *B,int32 *A)
+JETAPI jeBoolean JETCC jeBitmap_Palette_GetEntryColor(const jeBitmap_Palette *P,int32_t Color,int32_t *R,int32_t *G,int32_t *B,int32_t *A)
 {
-uint32 Pixel;
+uint32_t Pixel;
 	assert(P);
 	if ( P->HasColorKey )
 	{
@@ -5798,7 +5798,7 @@ uint32 Pixel;
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntry(jeBitmap_Palette *P,int32 Color,uint32 Pixel)
+JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntry(jeBitmap_Palette *P,int32_t Color,uint32_t Pixel)
 {
 	assert(P);
 
@@ -5816,13 +5816,13 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntry(jeBitmap_Palette *P,int32 Color
 			return JE_FALSE;
 
 		Data = (char *)(P->Data) + Color * jePixelFormat_BytesPerPel(P->Format);
-		jePixelFormat_PutPixel(P->Format,(uint8 **)&Data,Pixel);
+		jePixelFormat_PutPixel(P->Format,(uint8_t **)&Data,Pixel);
 	}
 	else
 	{
 	char *Data;
 	jePixelFormat Format;
-	int32 Size;
+	int32_t Size;
 
 		if ( ! jeBitmap_Palette_Lock(P,(void **)&Data,&Format,&Size) )
 			return JE_FALSE;
@@ -5834,14 +5834,14 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_SetEntry(jeBitmap_Palette *P,int32 Color
 		}
 
 		Data += Color * jePixelFormat_BytesPerPel(Format);
-		jePixelFormat_PutPixel(Format,(uint8**)&Data,Pixel);
+		jePixelFormat_PutPixel(Format,(uint8_t**)&Data,Pixel);
 
 		jeBitmap_Palette_UnLock(P);
 	}
 return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeBitmap_Palette_GetEntry(const jeBitmap_Palette *P,int32 Color,uint32 *Pixel)
+JETAPI jeBoolean JETCC jeBitmap_Palette_GetEntry(const jeBitmap_Palette *P,int32_t Color,uint32_t *Pixel)
 {
 
 	assert(P);
@@ -5854,13 +5854,13 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_GetEntry(const jeBitmap_Palette *P,int32
 			return JE_FALSE;
 
 		Data = (char *)(P->Data) + Color * jePixelFormat_BytesPerPel(P->Format);
-		*Pixel = jePixelFormat_GetPixel(P->Format,(uint8 **)&Data);
+		*Pixel = jePixelFormat_GetPixel(P->Format,(uint8_t **)&Data);
 	}
 	else
 	{
 	char *Data;
 	jePixelFormat Format;
-	int32 Size;
+	int32_t Size;
 
 		// must cast away const cuz we don't have a lockforread/write on palettes
 
@@ -5874,7 +5874,7 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_GetEntry(const jeBitmap_Palette *P,int32
 		}
 
 		Data += Color * jePixelFormat_BytesPerPel(Format);
-		*Pixel = jePixelFormat_GetPixel(Format,(uint8 **)&Data);
+		*Pixel = jePixelFormat_GetPixel(Format,(uint8_t **)&Data);
 
 		jeBitmap_Palette_UnLock((jeBitmap_Palette *)P);
 	}
@@ -5890,7 +5890,7 @@ JETAPI jeBitmap_Palette * JETCC jeBitmap_Palette_CreateFromFile(jeVFile *F)
 jeBitmap_Palette * P;
 int Size;
 jePixelFormat Format;
-uint8 flags,b;
+uint8_t flags,b;
 jeVFile * HF;
 
 	// for old version compatibility :
@@ -5940,9 +5940,9 @@ return P;
 
 	// we usually write the palette's header in one byte :^)
 
-jeBoolean JETCC jeBitmap_Palette_WriteHeaderToFile(int32 Size,jePixelFormat Format,jeBoolean Compressed,jeVFile *F)
+jeBoolean JETCC jeBitmap_Palette_WriteHeaderToFile(int32_t Size,jePixelFormat Format,jeBoolean Compressed,jeVFile *F)
 {
-uint8 b;
+uint8_t b;
 
 	b = Format;
 	assert( b < 32 );
@@ -5960,7 +5960,7 @@ uint8 b;
 	if ( Size != 256 )
 	{
 		assert(Size < 256);
-		b = (uint8)Size;
+		b = (uint8_t)Size;
 		
 		if ( ! jeVFile_Write(F, &b, sizeof(b)) )
 			return JE_FALSE;
@@ -5973,7 +5973,7 @@ JETAPI jeBoolean JETCC jeBitmap_Palette_WriteToFile(const jeBitmap_Palette *P,je
 {
 jePixelFormat Format;
 void *Data;
-int32 Size,codedLen,StartPos;
+int32_t Size,codedLen,StartPos;
 
 	assert(P);
 
@@ -5986,7 +5986,7 @@ int32 Size,codedLen,StartPos;
 
 	jeBitmap_Palette_UnLock((jeBitmap_Palette *)P);
 
-	jeVFile_Tell(F,(int32 *)&StartPos);
+	jeVFile_Tell(F,(int32_t *)&StartPos);
 
 	jeBitmap_Palette_WriteHeaderToFile(Size,Format,JE_TRUE,F);
 
@@ -5996,7 +5996,7 @@ int32 Size,codedLen,StartPos;
 		return JE_FALSE;
 	}
 	
-	if ( (uint32)codedLen > (jePixelFormat_BytesPerPel(Format) * Size) )
+	if ( (uint32_t)codedLen > (jePixelFormat_BytesPerPel(Format) * Size) )
 	{
 		jeVFile_Seek(F, StartPos, JE_VFILE_SEEKSET);
 
@@ -6020,7 +6020,7 @@ return JE_TRUE;
 JETAPI jeBoolean JETCC jeBitmap_Palette_SortColors(jeBitmap_Palette * P,jeBoolean Slower)
 {
 int permutation[256],usage[256];
-uint8 paldata[768];
+uint8_t paldata[768];
 int flags;
 int i;
 
@@ -6041,8 +6041,8 @@ int i;
 
 	if ( jePixelFormat_HasAlpha(P->Format) )
 	{
-	uint8 rgba_in[1024];
-	uint8 rgba_out[1024];
+	uint8_t rgba_in[1024];
+	uint8_t rgba_out[1024];
 
 		// if the palette has alpha, use the permutation to shuffle  
 		//	the alphas and thereby retain them!
@@ -6172,7 +6172,7 @@ return JE_TRUE;
 }
 
 #ifdef _DEBUG
-JETAPI uint32 JETCC jeBitmap_Debug_GetCount(void)
+JETAPI uint32_t JETCC jeBitmap_Debug_GetCount(void)
 {
 	assert(  _Bitmap_Debug_ActiveRefs >=  _Bitmap_Debug_ActiveCount );
 
@@ -6189,15 +6189,15 @@ JETAPI uint32 JETCC jeBitmap_Debug_GetCount(void)
 
 /*}{ ******************** EOF **************************/
 
-JETAPI jeBoolean JETCC jeBitmap_GetAverageColor(const jeBitmap *Bmp,int32 *pR,int32 *pG,int32 *pB)
+JETAPI jeBoolean JETCC jeBitmap_GetAverageColor(const jeBitmap *Bmp,int32_t *pR,int32_t *pG,int32_t *pB)
 {
 
 	if ( ! Bmp->HasAverageColor )
 	{
-	int32 bpp,x,y,w,h,xtra,dock;
+	int32_t bpp,x,y,w,h,xtra,dock;
 	jePixelFormat Format;
-	uint8 * ptr;
-	uint32 R,G,B,A,Rt,Gt,Bt,cnt,ck;
+	uint8_t * ptr;
+	uint32_t R,G,B,A,Rt,Gt,Bt,cnt,ck;
 
 		//{} Rt == Rtotal , probably won't overflow; we can handle a 4096x4095 solid-white image
 
@@ -6213,7 +6213,7 @@ JETAPI jeBoolean JETCC jeBitmap_GetAverageColor(const jeBitmap *Bmp,int32 *pR,in
 
 		Format = Bmp->Info.Format;
 		bpp = jePixelFormat_BytesPerPel(Format);
-		ptr = (uint8*)Bmp->Data[0];	
+		ptr = (uint8_t*)Bmp->Data[0];	
 
 		if ( ! ptr || bpp < 1 )
 		{
@@ -6256,7 +6256,7 @@ JETAPI jeBoolean JETCC jeBitmap_GetAverageColor(const jeBitmap *Bmp,int32 *pR,in
 				{
 					for(x=w;x--;)
 					{
-					uint32 Pixel;
+					uint32_t Pixel;
 						Pixel = GetPixel(&ptr);
 						if ( Pixel != ck )
 						{

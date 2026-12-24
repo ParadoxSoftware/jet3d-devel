@@ -50,7 +50,7 @@ typedef struct
 	jeXForm3d	Xf;					// RESERVED
 	JE_LVertex	Vertex;				// RESERVED
 	jeBoolean	Paused;				// RESERVED, whether or not the sprite is paused
-	int32		Leaf;				// RESERVED
+	int32_t		Leaf;				// RESERVED
 	jeBitmap	*Texture;			// texture to use
 	float		SprayLife;			// life of effect
 	float		Rate;				// add a new texture every "Rate" seconds

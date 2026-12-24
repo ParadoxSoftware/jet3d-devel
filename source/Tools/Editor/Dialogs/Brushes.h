@@ -37,7 +37,7 @@ class CBrushes : public CDialog
 public:
 	CBrushes(CWnd* pParent = NULL);   // standard constructor
 	void Update( CJweDoc *pDoc );
-	void FillFields( uint32 Contents, int32 BlankFieldFlag );
+	void FillFields( uint32_t Contents, int32_t BlankFieldFlag );
 
 // Dialog Data
 	//{{AFX_DATA(CBrushes)

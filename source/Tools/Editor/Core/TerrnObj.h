@@ -37,21 +37,21 @@ extern "C" {
 
 
 // CREATORS
-Terrain *			Terrain_Create( jeWorld	* pWorld, Group * pGroup, const char * const pszName, int32 nNumber,  jeBitmap *HeightMap, jeBitmap * TerrainMap  ) ;
-Terrain *			Terrain_Copy( Terrain *	pTerrain, int32 nNumber );
+Terrain *			Terrain_Create( jeWorld	* pWorld, Group * pGroup, const char * const pszName, int32_t nNumber,  jeBitmap *HeightMap, jeBitmap * TerrainMap  ) ;
+Terrain *			Terrain_Copy( Terrain *	pTerrain, int32_t nNumber );
 void				Terrain_Destroy( Terrain ** ppTerrain ) ;
-Terrain *			Terrain_FromTemplate( char * pszName, Group * pGroup, Terrain *	pTerrain, int32 nNumber );
+Terrain *			Terrain_FromTemplate( char * pszName, Group * pGroup, Terrain *	pTerrain, int32_t nNumber );
 char  *				Terrain_CreateDefaultName( void );
 Terrain *			Terrain_CreateTemplate( jeWorld	* pWorld );
 
 // MODIFIERS
 void				Terrain_Move( Terrain * pTerrain, const jeVec3d * pWorldDistance ) ;
-void				Terrain_SetIndexTag( Terrain * pTerrain, const uint32 nIndex ) ;
+void				Terrain_SetIndexTag( Terrain * pTerrain, const uint32_t nIndex ) ;
 void				Terrain_SetModified( Terrain * pTerrain ) ;
-void				Terrain_Snap( Terrain * pTerrain, jeFloat fSnapSize ) ;
+void				Terrain_Snap( Terrain * pTerrain, float fSnapSize ) ;
 void				Terrain_SetXForm( Terrain * pTerrain, const jeXForm3d * XForm );
 void				Terrain_UpdateBounds( Terrain * pTerrain ) ;
-void				Terrain_Size( Terrain * pTerrain, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+void				Terrain_Size( Terrain * pTerrain, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
 // ACCESSORS
 void				Terrain_GetXForm( const Terrain * pTerrain, jeXForm3d * XForm );
 const jeExtBox *	Terrain_GetWorldAxialBounds( const Terrain * pTerrain ) ;

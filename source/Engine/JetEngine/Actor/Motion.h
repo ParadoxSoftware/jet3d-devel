@@ -46,15 +46,15 @@ JETAPI jeBoolean JETCC jeMotion_IsValid(const jeMotion *M);
 JETAPI jeBoolean JETCC jeMotion_AddPath(jeMotion *M, jePath *P,const char *Name,int *Index);
 
 JETAPI jeBoolean JETCC jeMotion_HasNames(const jeMotion *M);
-JETAPI int32 JETCC jeMotion_GetNameChecksum(const jeMotion *M);
+JETAPI int32_t JETCC jeMotion_GetNameChecksum(const jeMotion *M);
 
 JETAPI jeBoolean JETCC jeMotion_RemoveNames(jeMotion *M);
 
-JETAPI void JETCC jeMotion_SampleChannels(const jeMotion *M, int PathIndex, jeFloat Time, jeQuaternion *Rotation, jeVec3d *Translation);
-JETAPI jeBoolean JETCC jeMotion_SampleChannelsNamed(const jeMotion *M, const char *PathName, jeFloat Time, jeQuaternion *Rotation, jeVec3d *Translation);
+JETAPI void JETCC jeMotion_SampleChannels(const jeMotion *M, int PathIndex, float Time, jeQuaternion *Rotation, jeVec3d *Translation);
+JETAPI jeBoolean JETCC jeMotion_SampleChannelsNamed(const jeMotion *M, const char *PathName, float Time, jeQuaternion *Rotation, jeVec3d *Translation);
 
-JETAPI void JETCC jeMotion_Sample(const jeMotion *M, int PathIndex, jeFloat Time, jeXForm3d *Transform);
-JETAPI jeBoolean JETCC jeMotion_SampleNamed(const jeMotion *M, const char *PathName, jeFloat Time, jeXForm3d *Transform);
+JETAPI void JETCC jeMotion_Sample(const jeMotion *M, int PathIndex, float Time, jeXForm3d *Transform);
+JETAPI jeBoolean JETCC jeMotion_SampleNamed(const jeMotion *M, const char *PathName, float Time, jeXForm3d *Transform);
 
 	// the returned Paths from _Get functions should not be destroyed.  
 	// if ownership is desired, call jePath_CreateRef() to create another owner. 
@@ -85,13 +85,13 @@ JETAPI jeMotion *JETCC jeMotion_GetSubMotion(const jeMotion *M,int Index);
 JETAPI jeMotion *JETCC jeMotion_GetSubMotionNamed(const jeMotion *M,const char *Name);
 JETAPI jeBoolean JETCC jeMotion_AddSubMotion(
 								jeMotion *ParentMotion,
-								jeFloat TimeScale,			// Scale factor for this submotion
-								jeFloat TimeOffset,			// Time in parent motion when submotion should start
+								float TimeScale,			// Scale factor for this submotion
+								float TimeOffset,			// Time in parent motion when submotion should start
 								jeMotion *SubMotion,
-								jeFloat StartTime,			// Blend start time (relative to submotion)
-								jeFloat StartMagnitude,		// Blend start magnitude (0..1)
-								jeFloat EndTime,			// Blend ending time (relative to submotion)
-								jeFloat EndMagnitude,		// Blend ending magnitude (0..1)
+								float StartTime,			// Blend start time (relative to submotion)
+								float StartMagnitude,		// Blend start magnitude (0..1)
+								float EndTime,			// Blend ending time (relative to submotion)
+								float EndMagnitude,		// Blend ending magnitude (0..1)
 								const jeXForm3d *Transform,	// Base transform to apply to this submotion
 								int *Index);				// returned motion index
 
@@ -99,16 +99,16 @@ JETAPI jeMotion *JETCC  jeMotion_RemoveSubMotion(jeMotion *ParentMotion, int Sub
 
 // Get/Set submotion time offset.  The time offset is the offset into the 
 // compound (parent) motion at which the submotion should start.
-JETAPI jeFloat   JETCC  jeMotion_GetTimeOffset( const jeMotion *M,int SubMotionIndex );
-JETAPI jeBoolean  JETCC jeMotion_SetTimeOffset( jeMotion *M,int SubMotionIndex,jeFloat TimeOffset );
+JETAPI float   JETCC  jeMotion_GetTimeOffset( const jeMotion *M,int SubMotionIndex );
+JETAPI jeBoolean  JETCC jeMotion_SetTimeOffset( jeMotion *M,int SubMotionIndex,float TimeOffset );
 
 // Get/Set submotion time scale.  Time scaling is applied to the submotion after the TimeOffset
 // is applied.  The formula is:  (CurrentTime - TimeOffset) * TimeScale
-JETAPI jeFloat   JETCC  jeMotion_GetTimeScale( const jeMotion *M,int SubMotionIndex );
-JETAPI jeBoolean  JETCC jeMotion_SetTimeScale( jeMotion *M,int SubMotionIndex,jeFloat TimeScale );
+JETAPI float   JETCC  jeMotion_GetTimeScale( const jeMotion *M,int SubMotionIndex );
+JETAPI jeBoolean  JETCC jeMotion_SetTimeScale( jeMotion *M,int SubMotionIndex,float TimeScale );
 
 // Get blending amount for a particular submotion.  The Time parameter is parent-relative.
-JETAPI jeFloat    JETCC jeMotion_GetBlendAmount( const jeMotion *M, int SubMotionIndex, jeFloat Time);
+JETAPI float    JETCC jeMotion_GetBlendAmount( const jeMotion *M, int SubMotionIndex, float Time);
 
 // Get/Set blending path.  The keyframe times in the blend path are relative to the submotion.
 JETAPI jePath    *JETCC jeMotion_GetBlendPath( const jeMotion *M,int SubMotionIndex );
@@ -116,7 +116,7 @@ JETAPI jeBoolean  JETCC jeMotion_SetBlendPath( jeMotion *M,int SubMotionIndex, j
 
 JETAPI const jeXForm3d *JETCC jeMotion_GetBaseTransform( const jeMotion *M,int SubMotionIndex );
 JETAPI jeBoolean  JETCC jeMotion_SetBaseTransform( jeMotion *M,int SubMotionIndex, jeXForm3d *BaseTransform );
-JETAPI jeBoolean  JETCC jeMotion_GetTransform(const jeMotion *M, jeFloat Time, jeXForm3d *Transform);
+JETAPI jeBoolean  JETCC jeMotion_GetTransform(const jeMotion *M, float Time, jeXForm3d *Transform);
 // JET_PUBLIC_APIS
 
 	// gets time of first key and time of last key (as if motion did not loop)
@@ -125,27 +125,27 @@ JETAPI jeBoolean  JETCC jeMotion_GetTransform(const jeMotion *M, jeFloat Time, j
 	//
 	// For a compound motion, GetTimeExtents will return the extents of the scaled submotions.
 	// For a single motion, no scaling is applied.
-JETAPI jeBoolean JETCC jeMotion_GetTimeExtents(const jeMotion *M,jeFloat *StartTime,jeFloat *EndTime);
+JETAPI jeBoolean JETCC jeMotion_GetTimeExtents(const jeMotion *M,float *StartTime,float *EndTime);
 
 // Only one event is allowed per time key.
 
-JETAPI jeBoolean JETCC jeMotion_InsertEvent(jeMotion *M, jeFloat tKey, const char* String);
+JETAPI jeBoolean JETCC jeMotion_InsertEvent(jeMotion *M, float tKey, const char* String);
 	// Inserts the new event and corresponding string.
 
-JETAPI jeBoolean JETCC jeMotion_DeleteEvent(jeMotion *M, jeFloat tKey);
+JETAPI jeBoolean JETCC jeMotion_DeleteEvent(jeMotion *M, float tKey);
 	// Deletes the event
 
 JETAPI void JETCC jeMotion_SetupEventIterator(
 	jeMotion *M,
-	jeFloat StartTime,				// Inclusive search start
-	jeFloat EndTime);				// Non-inclusive search stop
+	float StartTime,				// Inclusive search start
+	float EndTime);				// Non-inclusive search stop
 	// For searching or querying the array for events between two times
 	// times are compaired [StartTime,EndTime), '[' is inclusive, ')' is 
 	// non-inclusive.  This prepares the jeMotion_GetNextEvent() function.
 
 JETAPI jeBoolean JETCC jeMotion_GetNextEvent(
 	jeMotion *M,						// Event list to iterate
-	jeFloat *pTime,				// Return time, if found
+	float *pTime,				// Return time, if found
 	const char **ppEventString);	// Return data, if found
 	// Iterates from StartTime to EndTime as setup in jeMotion_SetupEventIterator()
 	// and for each event between these times [StartTime,EndTime)
@@ -155,8 +155,8 @@ JETAPI jeBoolean JETCC jeMotion_GetNextEvent(
 	// will be 0 and ppEventString will be empty).
 
 JETAPI jeBoolean JETCC jeMotion_GetEventExtents(const jeMotion *M,
-			jeFloat *FirstEventTime,
-			jeFloat *LastEventTime);
+			float *FirstEventTime,
+			float *LastEventTime);
 	// returns the time associated with the first and last events 
 	// returns JE_FALSE if there are no events (and Times are not set)
 

@@ -29,27 +29,27 @@
 
 //protos:
 
-struct LBitIOInfo * LBitIO_Init(uint8 *Array);
+struct LBitIOInfo * LBitIO_Init(uint8_t *Array);
 void LBitIO_CleanUp(struct LBitIOInfo * BII);
 long LBitIO_FlushWrite(struct LBitIOInfo * BII); //returns length of data
-void LBitIO_ResetArray(struct LBitIOInfo * BII,uint8 *Array);             
+void LBitIO_ResetArray(struct LBitIOInfo * BII,uint8_t *Array);             
 long LBitIO_GetPos(struct LBitIOInfo * BII);
 
 
-const uint32 LBitIOReadBitMask = ((uint32)1)<<31 ;
+const uint32_t LBitIOReadBitMask = ((uint32_t)1)<<31 ;
 
 /***
 struct LBitIOInfo
 	{
-	uint32 BitBuffer;
+	uint32_t BitBuffer;
 	int BitsToGo;
 
-	uint8 *BitArray;
-	uint8 *BitArrayPtr;
+	uint8_t *BitArray;
+	uint8_t *BitArrayPtr;
 	};
 ***/
 
-void LBitIO_ResetArray(struct LBitIOInfo * BII,uint8 *Array)
+void LBitIO_ResetArray(struct LBitIOInfo * BII,uint8_t *Array)
 {
 BII->BitBuffer = 0;
 BII->BitsToGo = 32;
@@ -63,7 +63,7 @@ BII->BitArrayPtr = Array;
  *	for reads, LBitIO_InitRead must also be called
  *
  */
-struct LBitIOInfo * LBitIO_Init(uint8 *Array)
+struct LBitIOInfo * LBitIO_Init(uint8_t *Array)
 {
 struct LBitIOInfo * BII;
 
@@ -151,7 +151,7 @@ long z;
 return(Ret);
 }
 
-uint8 * LBitIO_GetArray(struct LBitIOInfo * BII)
+uint8_t * LBitIO_GetArray(struct LBitIOInfo * BII)
 {
 BII->BitBuffer <<= BII->BitsToGo;
 

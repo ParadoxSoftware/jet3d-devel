@@ -66,7 +66,7 @@ void jeBSPNode_LeafDestroy(jeBSPNode_Leaf **Leaf, jeBSP *BSP)
 
 	if ((*Leaf)->Sides)
 	{
-		int32		i;
+		int32_t		i;
 
 		for (i=0; i< (*Leaf)->NumSides; i++)
 		{
@@ -94,11 +94,11 @@ void jeBSPNode_LeafDestroy(jeBSPNode_Leaf **Leaf, jeBSP *BSP)
 jeBoolean jeBSPNode_LeafInitializeSides(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 {
 	jePlane				Plane;
-	int32				Axis, i, Dir;
+	int32_t				Axis, i, Dir;
 	jeBSPNode			*Node;
 	jeBSPNode_Portal	*Portal;
 	jeBSPNode_LeafSide	TempLeafSides[MAX_TEMP_LEAF_SIDES];
-	int32				NumTempLeafSides, Side;
+	int32_t				NumTempLeafSides, Side;
 	jeBSPNode_LeafSide	*pSide;
 
 	assert(Leaf);
@@ -171,15 +171,15 @@ jeBoolean jeBSPNode_LeafInitializeSides(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 			for (pSide = TempLeafSides, i=0; i< NumTempLeafSides; i++, pSide++)
 			{
 				const jePlane		*pPlane;
-				jeFloat				FloatDir;
+				float				FloatDir;
 
 				pPlane = jePlaneArray_GetPlaneByIndex(BSP->PlaneArray, pSide->PlaneIndex);
 				assert(pPlane);
 
 				if (jePlaneArray_IndexSided(pSide->PlaneIndex))
-					FloatDir = (jeFloat)-Dir;
+					FloatDir = (float)-Dir;
 				else
-					FloatDir = (jeFloat)Dir;
+					FloatDir = (float)Dir;
 
 				if (jeVec3d_GetElement(&pPlane->Normal, Axis) == FloatDir)
 					break;
@@ -197,7 +197,7 @@ jeBoolean jeBSPNode_LeafInitializeSides(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 
 			// Add a new axial aligned side
 			jeVec3d_Clear(&Plane.Normal);
-			jeVec3d_SetElement(&Plane.Normal, Axis, (jeFloat)Dir);
+			jeVec3d_SetElement(&Plane.Normal, Axis, (float)Dir);
 				
 			// get the mins/maxs from the gbsp brush
 			if (Dir == 1)
@@ -237,10 +237,10 @@ jeBoolean jeBSPNode_LeafInitializeSides(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 //=====================================================================================
 //	jeBSPNode_LeafFill_r
 //=====================================================================================
-jeBoolean jeBSPNode_LeafFill_r(jeBSPNode_Leaf *Leaf, int32 Fill)
+jeBoolean jeBSPNode_LeafFill_r(jeBSPNode_Leaf *Leaf, int32_t Fill)
 {
 	jeBSPNode_Portal	*Portal;
-	int32				Side;
+	int32_t				Side;
 	jeBSPNode			*Node;
 
 	assert(Leaf);
@@ -288,7 +288,7 @@ jeBoolean jeBSPNode_LeafFloodAreas_r(jeBSPNode_Leaf *Leaf, jeBSPNode_Area *Area)
 {
 	jeBSPNode			*Node;
 	jeBSPNode_Portal	*p;
-	int32				Side;
+	int32_t				Side;
 	jeBSPNode_AreaLeaf	*AreaLeaf;
 
 	assert(Leaf);
@@ -377,7 +377,7 @@ jeBoolean jeBSPNode_LeafCountAreaVisPortals(jeBSPNode_Leaf *Leaf)
 {
 	jeBSPNode			*Node;
 	jeBSPNode_Portal	*p;
-	int32				Side;
+	int32_t				Side;
 
 	assert(Leaf);
 
@@ -430,7 +430,7 @@ jeBoolean jeBSPNode_LeafMakeAreaVisPortals(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 {
 	jeBSPNode			*Node;
 	jeBSPNode_Portal	*p;
-	int32				Side;
+	int32_t				Side;
 
 	assert(Leaf);
 
@@ -549,7 +549,7 @@ static void GetLeafFaces_r(jeBSPNode_Leaf *Leaf, jeBSPNode_Face *Face)
 //=======================================================================================
 jeBoolean jeBSPNode_LeafMakeDrawFaceList(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 {
-	int32				s;
+	int32_t				s;
 	jeBSPNode_Portal	*p;
 	jeBSPNode			*Node;
 
@@ -618,7 +618,7 @@ void jeBSPNode_LeafDestroyDrawFaceList(jeBSPNode_Leaf *Leaf, jeBSP *BSP)
 //=======================================================================================
 //	jeBSPNode_BubbleRecursionBit
 //=======================================================================================
-void jeBSPNode_BubbleRecursionBit(jeBSPNode *Node, uint32 RecursionBit)
+void jeBSPNode_BubbleRecursionBit(jeBSPNode *Node, uint32_t RecursionBit)
 {
 	assert(jeBSPNode_IsValid(Node));
 
@@ -632,9 +632,9 @@ void jeBSPNode_BubbleRecursionBit(jeBSPNode *Node, uint32 RecursionBit)
 //=======================================================================================
 //	jeBSPNode_LeafSetRecursionBit
 //=======================================================================================
-void jeBSPNode_LeafSetRecursionBit(jeBSPNode_Leaf *Leaf, uint32 RecursionBit)
+void jeBSPNode_LeafSetRecursionBit(jeBSPNode_Leaf *Leaf, uint32_t RecursionBit)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(Leaf);
 
@@ -686,12 +686,12 @@ static void ExpandPlaneForBox(jePlane *Plane, const jeVec3d *Mins, const jeVec3d
 //=====================================================================================
 //	jeBSPNode_LeafCollision_r
 //=====================================================================================
-jeBoolean jeBSPNode_LeafCollision_r(const jeBSPNode_Leaf *Leaf, jeBSP *BSP, int32 Side, int32 PSide, const jeExtBox *Box, const jeVec3d *Front, const jeVec3d *Back, jeBSPNode_CollisionInfo2 *Info)
+jeBoolean jeBSPNode_LeafCollision_r(const jeBSPNode_Leaf *Leaf, jeBSP *BSP, int32_t Side, int32_t PSide, const jeExtBox *Box, const jeVec3d *Front, const jeVec3d *Back, jeBSPNode_CollisionInfo2 *Info)
 {
-	jeFloat				Fd, Bd, Dist;
+	float				Fd, Bd, Dist;
 	jeBSPNode_LeafSide	*pSide;
 	jePlane				Plane;
-	int32				Side2;
+	int32_t				Side2;
 	jeVec3d				I;
 
 	assert(Leaf);
@@ -774,7 +774,7 @@ jeBoolean jeBSPNode_LeafCollision_r(const jeBSPNode_Leaf *Leaf, jeBSP *BSP, int3
 		// Record the intersection closest to the start of ray
 		if (!Info->HitLeaf)
 		{
-			jeFloat		Dist;
+			float		Dist;
 
 			Dist = jeVec3d_DistanceBetween(Info->Front, &I);
 
@@ -826,12 +826,12 @@ static void GetChangeBoxPlaneImpact(jePlane *Plane, const jeExtBox *Box, const j
 //=====================================================================================
 //	jeBSPNode_LeafChangeBoxCollision_r
 //=====================================================================================
-jeBoolean jeBSPNode_LeafChangeBoxCollision_r(const jeBSPNode_Leaf *Leaf, jeBSP *BSP, int32 Side, int32 PSide, const jeVec3d *Pos, const jeExtBox *FrontBox, const jeExtBox *BackBox, jeBSPNode_CollisionInfo3 *Info)
+jeBoolean jeBSPNode_LeafChangeBoxCollision_r(const jeBSPNode_Leaf *Leaf, jeBSP *BSP, int32_t Side, int32_t PSide, const jeVec3d *Pos, const jeExtBox *FrontBox, const jeExtBox *BackBox, jeBSPNode_CollisionInfo3 *Info)
 {
-	jeFloat				Fd, Bd,Fd2,Bd2, Dist;
+	float				Fd, Bd,Fd2,Bd2, Dist;
 	jeBSPNode_LeafSide	*pSide;
 	jePlane				Plane,FPlane,FPlane2,BPlane,BPlane2;
-	int32				Side2;
+	int32_t				Side2;
 	jeExtBox			IBox;
 
 	assert(Leaf);
@@ -919,7 +919,7 @@ jeBoolean jeBSPNode_LeafChangeBoxCollision_r(const jeBSPNode_Leaf *Leaf, jeBSP *
 		// Record the intersection closest to the start of ray
 		if (!Info->HitLeaf)
 		{
-			jeFloat		Dist;
+			float		Dist;
 
 			GetChangeBoxPlaneImpact(&Plane,&IBox,Pos);
 			Dist = jeVec3d_DistanceBetween(&Info->FrontBox->Min, &IBox.Min);

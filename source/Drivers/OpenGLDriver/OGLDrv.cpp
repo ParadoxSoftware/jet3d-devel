@@ -37,7 +37,7 @@ GLuint							decalTexObj = 0;
 
 GLfloat							CurrentGamma = 1.0f;
 
-int32							LastError = 0;
+int32_t							LastError = 0;
 char							LastErrorStr[255];		
 
 DRV_EngineSettings				EngineSettings;
@@ -342,7 +342,7 @@ jeBoolean DRIVERCC OGLDrv_EndBatch()
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags)
+jeBoolean DRIVERCC OGLDrv_RenderGouraudPoly(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags)
 {
 	GLint i;
 	GLfloat zRecip;
@@ -371,7 +371,7 @@ jeBoolean DRIVERCC OGLDrv_RenderGouraudPoly(jeTLVertex *Pnts, int32 NumPoints, u
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags)
+jeBoolean DRIVERCC OGLDrv_RenderWorldPoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags)
 {
 	GLfloat					zRecip;
 	GLfloat					tu, tv, lu, lv;
@@ -476,7 +476,7 @@ jeBoolean DRIVERCC OGLDrv_RenderWorldPoly(jeTLVertex *Pnts, int32 NumPoints, jeR
 }
 
 
-jeBoolean DRIVERCC OGLDrv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags)
+jeBoolean DRIVERCC OGLDrv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags)
 {
 	GLint i;
 	GLfloat zRecip;
@@ -524,7 +524,7 @@ jeBoolean DRIVERCC OGLDrv_RenderMiscTexturePoly(jeTLVertex *Pnts, int32 NumPoint
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_DrawDecal(jeTexture *THandle, RECT *SrcRect, int32 x, int32 y)
+jeBoolean DRIVERCC OGLDrv_DrawDecal(jeTexture *THandle, RECT *SrcRect, int32_t x, int32_t y)
 {
 	RECT tmpRect, *srcRect;
 	GLint width, height;
@@ -750,12 +750,12 @@ jeBoolean DRIVERCC OGLDrv_SetGamma(float Gamma)
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_SetMatrix(uint32 Type, jeXForm3d *Matrix)
+jeBoolean DRIVERCC OGLDrv_SetMatrix(uint32_t Type, jeXForm3d *Matrix)
 {
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_GetMatrix(uint32 Type, jeXForm3d *Matrix)
+jeBoolean DRIVERCC OGLDrv_GetMatrix(uint32_t Type, jeXForm3d *Matrix)
 {
 	return JE_TRUE;
 }
@@ -773,7 +773,7 @@ jeBoolean DRIVERCC OGLDrv_GetDeviceCaps(jeDeviceCaps *DeviceCaps)
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_SetRenderState(uint32 state, uint32 value)
+jeBoolean DRIVERCC OGLDrv_SetRenderState(uint32_t state, uint32_t value)
 {
 	switch (state)
 	{
@@ -912,7 +912,7 @@ jeBoolean DRIVERCC OGLDrv_SetRenderState(uint32 state, uint32 value)
 	case JE_RENDERSTATE_FOGCOLOR:
 		{
 			float					color[4];
-			uint32					a, r, g, b;
+			uint32_t					a, r, g, b;
 
 			JE_COLOR_GETARGB(value, a, r, g, b);
 			color[0] = (float)(r / 255);
@@ -945,7 +945,7 @@ jeBoolean DRIVERCC OGLDrv_SetRenderState(uint32 state, uint32 value)
 	case JE_RENDERSTATE_AMBIENTLIGHT:
 		{
 			float					color[4];
-			uint32					a, r, g, b;
+			uint32_t					a, r, g, b;
 
 			JE_COLOR_GETARGB(value, a, r, g, b);
 			color[0] = (float)(r / 255);

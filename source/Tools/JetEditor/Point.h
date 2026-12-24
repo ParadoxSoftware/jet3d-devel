@@ -28,11 +28,11 @@ class Point
 {
 public:
 	Point() { X = 0; Y = 0; }
-	Point(int32 x, int32 y) { X = x; Y = y; }
+	Point(int32_t x, int32_t y) { X = x; Y = y; }
 	virtual ~Point() {}
 
-	int32	X ;
-	int32	Y ;
+	int32_t	X ;
+	int32_t	Y ;
 };
 
 #endif POINT_H

@@ -28,30 +28,30 @@
 
 //================================================================================
 //================================================================================
-#define JE_FRUSTUM_MAX_PLANES		32	// 32 bits in uint32, sigh...
+#define JE_FRUSTUM_MAX_PLANES		32	// 32 bits in uint32_t, sigh...
 #define CLIP_PLANE_EPSILON			0.001f	// CB note : just use JE_EPSILON instead
 
 //================================================================================
 //================================================================================
 typedef struct jeFrustum
 {
-	int32			NumPlanes;
+	int32_t			NumPlanes;
 	jePlane		Planes[JE_FRUSTUM_MAX_PLANES];
 
 	jePlane		*FrontPlane;		// Pointer into the above list of planes if there is a front clip plane, NULL otherwise
 
 	// Quick LUTS For BBox testing against frustum
 	//	CB note : need to document how this is used : !!
-	int32			FrustumBBoxIndexes[JE_FRUSTUM_MAX_PLANES*6];
-	int32			*pFrustumBBoxIndexes[JE_FRUSTUM_MAX_PLANES];
+	int32_t			FrustumBBoxIndexes[JE_FRUSTUM_MAX_PLANES*6];
+	int32_t			*pFrustumBBoxIndexes[JE_FRUSTUM_MAX_PLANES];
 } jeFrustum;
 
 // NOTE - SrcVerts can be the same array as Work1, but SrcVerts cannot be same as Work2!!!
 typedef struct
 {
-	uint32		ClipFlags;			// Bit for each frustum plane
+	uint32_t		ClipFlags;			// Bit for each frustum plane
 
-	int32			NumSrcVerts;
+	int32_t			NumSrcVerts;
 	const jeLVertex	*SrcVerts;			// Verts to be clipped
 
 	jeLVertex	*Work1;				// Working temps (should be at least as big as NumSrcVerts+1)
@@ -59,15 +59,15 @@ typedef struct
 
 	// This is to be filled in by clip function
 	// DstVerts could be a pointer to SrcVerts, Work1, or Work2
-	int32			NumDstVerts;		// Num DstVerts
+	int32_t			NumDstVerts;		// Num DstVerts
 	jeLVertex	*DstVerts;			// Dest array
 } jeFrustum_LClipInfo;
 
 typedef struct
 {
-	uint32		ClipFlags;			// Bit for each frustum plane
+	uint32_t		ClipFlags;			// Bit for each frustum plane
 
-	int32			NumSrcVerts;
+	int32_t			NumSrcVerts;
 	const jeVec3d	*SrcVerts;			// Verts to be clipped
 
 	jeVec3d		*Work1;				// Working temps (should be at least as big as NumSrcVerts+1)
@@ -75,7 +75,7 @@ typedef struct
 
 	// This is to be filled in by clip function
 	// DstVerts could be a pointer to SrcVerts, Work1, or Work2
-	int32			NumDstVerts;		// Num DstVerts
+	int32_t			NumDstVerts;		// Num DstVerts
 	jeVec3d		*DstVerts;			// Dest array
 } jeFrustum_ClipInfo;
 
@@ -84,10 +84,10 @@ typedef struct
 
 JETAPI void		JETCC jeFrustum_SetFromCamera(jeFrustum *Frustum, const jeCamera *Camera);
 JETAPI void		JETCC jeFrustum_SetWorldSpaceFromCamera(jeFrustum *Frustum, const jeCamera *Camera);
-JETAPI jeBoolean	JETCC jeFrustum_SetFromVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeVec3d *Verts, int32 NumVerts);
-JETAPI jeBoolean	JETCC jeFrustum_SetFromVerts2(jeFrustum *Frustum, const jeVec3d *Verts, int32 NumVerts);
-JETAPI jeBoolean	JETCC jeFrustum_SetFromLVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeLVertex *Verts, int32 NumVerts);
-JETAPI jeBoolean  JETCC jeFrustum_SetFromLVerts2(jeFrustum *Frustum, const jeLVertex *Verts, int32 NumVerts, jeBoolean Flip);
+JETAPI jeBoolean	JETCC jeFrustum_SetFromVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeVec3d *Verts, int32_t NumVerts);
+JETAPI jeBoolean	JETCC jeFrustum_SetFromVerts2(jeFrustum *Frustum, const jeVec3d *Verts, int32_t NumVerts);
+JETAPI jeBoolean	JETCC jeFrustum_SetFromLVerts(jeFrustum *Frustum, const jeVec3d *POV, const jeLVertex *Verts, int32_t NumVerts);
+JETAPI jeBoolean  JETCC jeFrustum_SetFromLVerts2(jeFrustum *Frustum, const jeLVertex *Verts, int32_t NumVerts, jeBoolean Flip);
 
 JETAPI jeBoolean	JETCC jeFrustum_AddPlane(jeFrustum *Frustum, const jePlane *SrcPlane, jeBoolean FrontPlane);
 	// Returns JE_TRUE on success, JE_FALSE if plane could not be added (Out of space)
@@ -102,7 +102,7 @@ JETAPI void		JETCC jeFrustum_TransformAnchored(jeFrustum *F, const jeXForm3d *XF
 //================================================================================
 // miscellaneous
 
-JETAPI jeBoolean	JETCC jeFrustum_SetClipFlagsFromExtBox(const jeFrustum *Frustum,const jeExtBox *BBox,uint32 InClipFlags,uint32 *pClipFlags);
+JETAPI jeBoolean	JETCC jeFrustum_SetClipFlagsFromExtBox(const jeFrustum *Frustum,const jeExtBox *BBox,uint32_t InClipFlags,uint32_t *pClipFlags);
 					// returns JE_FALSE if the bbox is totally outside the frustum
 					//	pClipFlags is optional
 
@@ -112,16 +112,16 @@ JETAPI jeBoolean	JETCC jeFrustum_SetClipFlagsFromExtBox(const jeFrustum *Frustum
 
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUV(	const jePlane *pPlane, 
 											const jeLVertex *pIn, jeLVertex *pOut,
-											int32 NumVerts, int32 *OutVerts);
+											int32_t NumVerts, int32_t *OutVerts);
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGB(	const jePlane *pPlane, 
 												const jeLVertex *pIn, jeLVertex *pOut,
-												int32 NumVerts, int32 *OutVerts);
+												int32_t NumVerts, int32_t *OutVerts);
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGBA(	const jePlane *pPlane, 
 												const jeLVertex *pIn, jeLVertex *pOut,
-												int32 NumVerts, int32 *OutVerts);
+												int32_t NumVerts, int32_t *OutVerts);
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsToPlaneXYZUVRGBAS(const jePlane *pPlane, 
 												const jeLVertex *pIn, jeLVertex *pOut,
-												int32 NumVerts, int32 *OutVerts);
+												int32_t NumVerts, int32_t *OutVerts);
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUV(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo);
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGB(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo);
 JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGBA(const jeFrustum *Frustum, jeFrustum_LClipInfo *ClipInfo);
@@ -129,11 +129,11 @@ JETAPI jeBoolean JETCC jeFrustum_ClipLVertsXYZUVRGBAS(const jeFrustum *Frustum, 
 
 JETAPI jeBoolean JETCC jeFrustum_ClipVertsToPlane(	const jePlane *pPlane, 
 										const jeVec3d *pIn, jeVec3d *pOut,
-										int32 NumVerts, int32 *OutVerts);
+										int32_t NumVerts, int32_t *OutVerts);
 
 JETAPI jeBoolean JETCC jeFrustum_ClipVerts(const jeFrustum *Frustum, jeFrustum_ClipInfo *ClipInfo);
 
-JETAPI jeBoolean JETCC jeFrustum_PointCollision(const jeFrustum *Frustum, const jeVec3d *Point, jeFloat Radius);
+JETAPI jeBoolean JETCC jeFrustum_PointCollision(const jeFrustum *Frustum, const jeVec3d *Point, float Radius);
 //================================================================================
 
 #endif

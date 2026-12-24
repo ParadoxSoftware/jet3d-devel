@@ -36,14 +36,14 @@
 
 extern jeThreadQueue_Semaphore * Bitmap_Gamma_Lock;
 
-static uint32	Gamma_Lut[256];
-static uint32	Gamma_Lut_Inverse[256];
-static jeFloat	ComputedGamma_Lut = 0.0f;
+static uint32_t	Gamma_Lut[256];
+static uint32_t	Gamma_Lut_Inverse[256];
+static float	ComputedGamma_Lut = 0.0f;
 
-static uint16 	Gamma_565_RGB[1<<16];			// 128k !
-static jeFloat	ComputedGamma_565_RGB = 0.0f;
-static uint16	Gamma_4444_ARGB[1<<16];			// 128k !
-static jeFloat	ComputedGamma_4444_ARGB = 0.0f;
+static uint16_t 	Gamma_565_RGB[1<<16];			// 128k !
+static float	ComputedGamma_565_RGB = 0.0f;
+static uint16_t	Gamma_4444_ARGB[1<<16];			// 128k !
+static float	ComputedGamma_4444_ARGB = 0.0f;
 
 /*}{*******************************************************/
 
@@ -57,7 +57,7 @@ jeBoolean jeBitmap_GammaCorrect_Data(void * Bits,jeBitmap_Info * pInfo, jeBoolea
 jeBoolean jeBitmap_Gamma_Apply(jeBitmap * Bitmap,jeBoolean Invert)
 {
 jeBoolean Ret = JE_TRUE;
-jeFloat Gamma;
+float Gamma;
 
 	assert(Bitmap);
 
@@ -92,7 +92,7 @@ jeFloat Gamma;
 	jeBitmap_Palette *	Pal;
 	jeBitmap_Info		PalInfo;
 	void *	Bits;
-	int32		Size;
+	int32_t		Size;
 	jePixelFormat Format;
 	
 		// gamma correct the palette
@@ -215,8 +215,8 @@ return JE_FALSE;
 jeBoolean jeBitmap_GammaCorrect_Data(void * Bits,jeBitmap_Info * pInfo, jeBoolean Invert)
 {
 const jePixelFormat_Operations * ops;
-uint32 bpp,w,h,xtra,x,y;
-uint32 * Lut;
+uint32_t bpp,w,h,xtra,x,y;
+uint32_t * Lut;
 jePixelFormat Format;
 jePixelFormat_Decomposer	Decompose;
 jePixelFormat_Composer		Compose;
@@ -268,16 +268,16 @@ jePixelFormat_ColorPutter	PutColor;
 				return JE_FALSE;
 			case 1:
 			{
-			uint8 *ptr,ck;
-				ck = (uint8)pInfo->ColorKey;
-				ptr = (uint8 *)Bits;
+			uint8_t *ptr,ck;
+				ck = (uint8_t)pInfo->ColorKey;
+				ptr = (uint8_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
 					{
 						if ( *ptr != ck )
 						{
-							*ptr = (uint8)Lut[*ptr];
+							*ptr = (uint8_t)Lut[*ptr];
 							if ( *ptr == ck )
 								*ptr ^= 1;
 						}
@@ -290,10 +290,10 @@ jePixelFormat_ColorPutter	PutColor;
 			}
 			case 2:
 			{
-			uint16 *ptr,ck;
-			uint32 R,G,B,A,Pixel;
-				ck = (uint16)pInfo->ColorKey;
-				ptr = (uint16 *)Bits;
+			uint16_t *ptr,ck;
+			uint32_t R,G,B,A,Pixel;
+				ck = (uint16_t)pInfo->ColorKey;
+				ptr = (uint16_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -311,7 +311,7 @@ jePixelFormat_ColorPutter	PutColor;
 							Pixel = Compose(R,G,B,A);
 							if ( Pixel == ck )
 								Pixel ^= 1;
-							*ptr++ = (uint16)Pixel;
+							*ptr++ = (uint16_t)Pixel;
 						}
 					}
 					ptr += xtra;
@@ -322,9 +322,9 @@ jePixelFormat_ColorPutter	PutColor;
 
 			case 3:
 			{
-			uint8 *ptr;
-			uint32 R,G,B,A,Pixel,ck;
-				ptr = (uint8 *)Bits;
+			uint8_t *ptr;
+			uint32_t R,G,B,A,Pixel,ck;
+				ptr = (uint8_t *)Bits;
 				xtra *= 3;
 				ck = pInfo->ColorKey;
 				for(y=h;y--;)
@@ -345,9 +345,9 @@ jePixelFormat_ColorPutter	PutColor;
 							Pixel = Compose(R,G,B,A);	
 							if ( Pixel == ck )
 								Pixel ^= 1;
-							*ptr++ = (uint8)((Pixel>>16)&0xFF);
-							*ptr++ = (uint8)((Pixel>>8)&0xFF);
-							*ptr++ = (uint8)((Pixel)&0xFF);
+							*ptr++ = (uint8_t)((Pixel>>16)&0xFF);
+							*ptr++ = (uint8_t)((Pixel>>8)&0xFF);
+							*ptr++ = (uint8_t)((Pixel)&0xFF);
 						}
 					}
 					ptr += xtra;
@@ -358,10 +358,10 @@ jePixelFormat_ColorPutter	PutColor;
 
 			case 4:
 			{
-			uint32 *ptr,ck;
-			uint32 R,G,B,A,Pixel;
+			uint32_t *ptr,ck;
+			uint32_t R,G,B,A,Pixel;
 				ck = pInfo->ColorKey;
-				ptr = (uint32 *)Bits;
+				ptr = (uint32_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -398,13 +398,13 @@ jePixelFormat_ColorPutter	PutColor;
 				return JE_FALSE;
 			case 1:
 			{
-			uint8 *ptr;
-				ptr = (uint8 *)Bits;
+			uint8_t *ptr;
+				ptr = (uint8_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
 					{
-						*ptr++ = (uint8)Lut[*ptr];
+						*ptr++ = (uint8_t)Lut[*ptr];
 					}
 					ptr += xtra;
 				}
@@ -413,9 +413,9 @@ jePixelFormat_ColorPutter	PutColor;
 			}
 			case 2:
 			{
-			uint16 *ptr;
-			uint32 R,G,B,A;
-				ptr = (uint16 *)Bits;
+			uint16_t *ptr;
+			uint32_t R,G,B,A;
+				ptr = (uint16_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -424,7 +424,7 @@ jePixelFormat_ColorPutter	PutColor;
 						R = Lut[R];
 						G = Lut[G];
 						B = Lut[B];
-						*ptr++ = (uint16)Compose(R,G,B,A);
+						*ptr++ = (uint16_t)Compose(R,G,B,A);
 					}
 					ptr += xtra;
 				}
@@ -434,9 +434,9 @@ jePixelFormat_ColorPutter	PutColor;
 
 			case 3:
 			{
-			uint8 *ptr,*ptrz;
-			uint32 R,G,B,A;
-				ptr = (uint8 *)Bits;
+			uint8_t *ptr,*ptrz;
+			uint32_t R,G,B,A;
+				ptr = (uint8_t *)Bits;
 				xtra *= 3;
 				for(y=h;y--;)
 				{
@@ -457,9 +457,9 @@ jePixelFormat_ColorPutter	PutColor;
 
 			case 4:
 			{
-			uint32 *ptr;
-			uint32 R,G,B,A;
-				ptr = (uint32 *)Bits;
+			uint32_t *ptr;
+			uint32_t R,G,B,A;
+				ptr = (uint32_t *)Bits;
 				for(y=h;y--;)
 				{
 					for(x=w;x--;)
@@ -485,13 +485,13 @@ jePixelFormat_ColorPutter	PutColor;
 
 void jeBitmap_GammaCorrect_Data_565_RGB(void * Bits,jeBitmap_Info * pInfo)
 {
-uint32 w,h,xtra,x,y;
-uint16 * ptr;
+uint32_t w,h,xtra,x,y;
+uint16_t * ptr;
 
 	if ( ComputedGamma_Lut != ComputedGamma_565_RGB )
 	{
-	uint32 r,g,b,R,G,B;
-	uint32 ipel,opel;
+	uint32_t r,g,b,R,G,B;
+	uint32_t ipel,opel;
 
 		// compute 565 lookup table
 		for(r=0;r<32;r++)
@@ -506,7 +506,7 @@ uint16 * ptr;
 					ipel = (r<<11) + (g<<5) + b;
 					opel = (R<<11) + (G<<5) + B;
 					assert( opel < 65536 );
-					Gamma_565_RGB[ipel] = (uint16)opel;
+					Gamma_565_RGB[ipel] = (uint16_t)opel;
 				}
 			}
 		}
@@ -516,12 +516,12 @@ uint16 * ptr;
 	w		= pInfo->Width;
 	h		= pInfo->Height;
 	xtra	= pInfo->Stride - w;
-	ptr 	= (uint16 *)Bits;
+	ptr 	= (uint16_t *)Bits;
 
 	if ( pInfo->HasColorKey )
 	{
-	uint16 ck;
-		ck = (uint16) pInfo->ColorKey;
+	uint16_t ck;
+		ck = (uint16_t) pInfo->ColorKey;
 		
 		for(y=h;y--;)
 		{
@@ -556,13 +556,13 @@ uint16 * ptr;
 					
 void jeBitmap_GammaCorrect_Data_4444_ARGB(void * Bits,jeBitmap_Info * pInfo)
 {
-uint32 w,h,xtra,x,y;
-uint16 * ptr;
+uint32_t w,h,xtra,x,y;
+uint16_t * ptr;
 
 	if ( ComputedGamma_Lut != ComputedGamma_4444_ARGB )
 	{
-	uint32 r,g,b,a,R,G,B;
-	uint32 ipel,opel;
+	uint32_t r,g,b,a,R,G,B;
+	uint32_t ipel,opel;
 
 		// compute 565 lookup table
 		for(r=0;r<16;r++)
@@ -579,7 +579,7 @@ uint16 * ptr;
 						ipel = (a<<12) + (r<<8) + (g<<4) + b;
 						opel = (a<<12) + (R<<8) + (G<<4) + B;
 						assert( opel < 65536 );
-						Gamma_4444_ARGB[ipel] = (uint16)opel;
+						Gamma_4444_ARGB[ipel] = (uint16_t)opel;
 					}
 				}
 			}
@@ -590,12 +590,12 @@ uint16 * ptr;
 	w		= pInfo->Width;
 	h		= pInfo->Height;
 	xtra	= pInfo->Stride - w;
-	ptr 	= (uint16 *)Bits;
+	ptr 	= (uint16_t *)Bits;
 
 	if ( pInfo->HasColorKey )
 	{
-	uint16 ck;
-		ck = (uint16) pInfo->ColorKey;
+	uint16_t ck;
+		ck = (uint16_t) pInfo->ColorKey;
 		
 		for(y=h;y--;)
 		{
@@ -629,12 +629,12 @@ uint16 * ptr;
 																	
 void jeBitmap_Gamma_Compute_Lut(double Gamma)
 {
-uint32 c,gc,lgc;
+uint32_t c,gc,lgc;
 
 	lgc = 0;
 	for(c=0;c<256;c++)
 	{
-		gc = (uint32)( 255.0 * pow( c * (1.0/255.0) , 1.0 / Gamma ) + 0.4 );
+		gc = (uint32_t)( 255.0 * pow( c * (1.0/255.0) , 1.0 / Gamma ) + 0.4 );
 		if ( gc > 255 ) gc = 255;
 		Gamma_Lut[c] = gc;
 		assert( lgc <= gc );

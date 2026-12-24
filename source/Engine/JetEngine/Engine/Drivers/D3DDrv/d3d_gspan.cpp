@@ -51,14 +51,14 @@ static SLIST		ScanHash[MAX_SPANS];				// hash table for SList
 
 static BOOL			PolyVisible = FALSE;
 
-static int32		NumWorldPixels = 0;
-static int32		NumSpans = 0;
-static int32		NumSpanPixels[MAX_SPAN_LINES];
-static int32		PolysRendered = 0;
+static int32_t		NumWorldPixels = 0;
+static int32_t		NumSpans = 0;
+static int32_t		NumSpanPixels[MAX_SPAN_LINES];
+static int32_t		PolysRendered = 0;
 
-static int32		CurrentSList = 0;
+static int32_t		CurrentSList = 0;
 
-static const int32	CEIL_FRACT = ( ( 1 << 16)-1);
+static const int32_t	CEIL_FRACT = ( ( 1 << 16)-1);
 
 void	GSpan_InitStaticsAndGlobals(void)
 {
@@ -75,15 +75,15 @@ void	GSpan_InitStaticsAndGlobals(void)
 
 
 
-void DRIVERCC EdgeOutNoUV (int32 x1, int32 y1, int32 x2, int32 y2)
+void DRIVERCC EdgeOutNoUV (int32_t x1, int32_t y1, int32_t x2, int32_t y2)
 {
-	int32		Ctmp;
-	int32		y;
-	int32		x,m;
+	int32_t		Ctmp;
+	int32_t		y;
+	int32_t		x,m;
 
-	int32		ydelta;
-	int32		Dir;
-	int32		Cx1, Cx2, Cy1, Cy2;
+	int32_t		ydelta;
+	int32_t		Dir;
+	int32_t		Cx1, Cx2, Cy1, Cy2;
 	SPAN	*pSpans;
 
 	Cx1 = x1;
@@ -135,9 +135,9 @@ void DRIVERCC EdgeOutNoUV (int32 x1, int32 y1, int32 x2, int32 y2)
 	} 
 }
 
-void DRIVERCC AddSpanNoUV(int32 x1, int32 x2, int32 y)
+void DRIVERCC AddSpanNoUV(int32_t x1, int32_t x2, int32_t y)
 {
-    int32		i, xx2;
+    int32_t		i, xx2;
     SLIST		*LineStart;
     SLIST		*Current;
 	SPAN_MINMAX *pSList;
@@ -302,9 +302,9 @@ SLIST *NewSList(void)
 	return NULL;
 }
 
-void ResetSpans(int32 Rows)
+void ResetSpans(int32_t Rows)
 { 
-	int32		i;
+	int32_t		i;
 
 	for (i=0; i<Rows; i++) 
 	{

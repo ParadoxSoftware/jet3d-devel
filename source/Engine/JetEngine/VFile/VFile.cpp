@@ -101,10 +101,10 @@ typedef struct	jeVFile_Finder
 /*}{ ******* Statics *******/
 
 #ifdef _DEBUG
-static uint32 VFiles_Open = 0;
+static uint32_t VFiles_Open = 0;
 #endif
 
-static uint32 						jeVFile_RefCount = 0;
+static uint32_t 						jeVFile_RefCount = 0;
 
 static	jeVFile_SystemAPIs  **RegisteredAPIs = NULL;
 static	int							SystemCount;
@@ -574,7 +574,7 @@ return jeVFile_Close(File);
 }
 
 #ifdef _DEBUG
-JETAPI uint32 JETCC jeVFile_OpenCount(void)
+JETAPI uint32_t JETCC jeVFile_OpenCount(void)
 {
 return VFiles_Open;
 }
@@ -794,7 +794,7 @@ JETAPI jeBoolean JETCC jeVFile_BytesAvailable(jeVFile *File, long *Count)
 jeVFile * Hack_File;
 jeBoolean Hack_Used = 0;
 
-JETAPI jeBoolean JETCC jeVFile_Read(jeVFile *File, void *Buff, uint32 Count)
+JETAPI jeBoolean JETCC jeVFile_Read(jeVFile *File, void *Buff, uint32_t Count)
 {
 	jeBoolean	Result;
 

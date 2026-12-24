@@ -29,7 +29,7 @@
 #define ZeroMem(a) memset(a, 0, sizeof(*a))
 #define ZeroMemArray(a, s) memset(a, 0, sizeof(*a)*s)
 
-#define MAKEFOURCC(ch0, ch1, ch2, ch3) ((uint32)(uint8)(ch0) | ((uint32)(uint8)(ch1) << 8) |  ((uint32)(uint8)(ch2) << 16) | ((uint32)(uint8)(ch3) << 24 ))
+#define MAKEFOURCC(ch0, ch1, ch2, ch3) ((uint32_t)(uint8_t)(ch0) | ((uint32_t)(uint8_t)(ch1) << 8) |  ((uint32_t)(uint8_t)(ch2) << 16) | ((uint32_t)(uint8_t)(ch3) << 24 ))
 
 #define JE_CHAIN_TAG			MAKEFOURCC('G', 'E', 'C', 'F')		// 'GE' 'C'hain 'F'ile
 #define JE_CHAIN_VERSION		0x0000
@@ -37,9 +37,9 @@
 // The jeChain keeps a list of jeChain_Links, current number of links, etc...
 typedef struct jeChain
 {
-	int32					RefCount;
+	int32_t					RefCount;
 
-	uint32					NumLinks;
+	uint32_t					NumLinks;
 	jeChain_Link			*Links;
 
 	const void				*LastLinkData;
@@ -106,9 +106,9 @@ jeBoolean jeChain_CreateRef(jeChain *Chain)
 jeChain *jeChain_CreateFromFile(jeVFile *VFile, jeChain_ReadIOFunc *IOFunc, void *Context, jePtrMgr *PtrMgr)
 {
 	jeChain		*Chain = NULL;
-	uint32		NumLinks, i;
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		NumLinks, i;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	if (PtrMgr)
 	{
@@ -196,15 +196,15 @@ jeChain *jeChain_CreateFromFile(jeVFile *VFile, jeChain_ReadIOFunc *IOFunc, void
 //========================================================================================
 jeBoolean jeChain_WriteToFile(const jeChain *Chain, jeVFile *VFile, jeChain_IOFunc *IOFunc, void *Context, jePtrMgr *PtrMgr)
 {
-	uint32			Tag;
-	uint16			Version;
+	uint32_t			Tag;
+	uint16_t			Version;
 	jeChain_Link	*Link;
 
 	assert(jeChain_IsValid(Chain) == JE_TRUE);
 
 	if (PtrMgr)	
 	{
-		uint32		Count;
+		uint32_t		Count;
 			
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void*)Chain, &Count))
 			return JE_FALSE;
@@ -290,7 +290,7 @@ void jeChain_Destroy(jeChain **Chain)
 //========================================================================================
 jeBoolean jeChain_IsValid(const jeChain *Chain)
 {
-	uint32			NumLinks;
+	uint32_t			NumLinks;
 	jeChain_Link	*Link, *LastLink;
 
 	if (!Chain)
@@ -570,7 +570,7 @@ jeBoolean jeChain_RemoveLinkData(jeChain *Chain, void *LinkData)
 //========================================================================================
 //	jeChain_GetLinkCount
 //========================================================================================
-uint32 jeChain_GetLinkCount(const jeChain *Chain)
+uint32_t jeChain_GetLinkCount(const jeChain *Chain)
 {
 	assert(jeChain_IsValid(Chain) == JE_TRUE);
 
@@ -591,7 +591,7 @@ jeChain_Link *jeChain_GetFirstLink(const jeChain *Chain)
 //========================================================================================
 //	jeChain_GetLinkByIndex
 //========================================================================================
-jeChain_Link *jeChain_GetLinkByIndex(const jeChain *Chain, uint32 Index)
+jeChain_Link *jeChain_GetLinkByIndex(const jeChain *Chain, uint32_t Index)
 {
 	jeChain_Link		*Link;
 
@@ -611,7 +611,7 @@ jeChain_Link *jeChain_GetLinkByIndex(const jeChain *Chain, uint32 Index)
 //========================================================================================
 //	jeChain_GetLinkDataByIndex
 //========================================================================================
-void *jeChain_GetLinkDataByIndex(const jeChain *Chain, uint32 Index)
+void *jeChain_GetLinkDataByIndex(const jeChain *Chain, uint32_t Index)
 {
 	jeChain_Link		*Link;
 
@@ -759,10 +759,10 @@ jeChain_Link *jeChain_LinkGetPrev(const jeChain_Link *Link)
 //========================================================================================
 //	jeChain_LinkDataGetIndex
 //========================================================================================
-uint32 jeChain_LinkDataGetIndex(const jeChain *Chain, void *LinkData)
+uint32_t jeChain_LinkDataGetIndex(const jeChain *Chain, void *LinkData)
 {
 	jeChain_Link		*Link;
-	uint32				Index;
+	uint32_t				Index;
 
 	assert(jeChain_IsValid(Chain) == JE_TRUE);
 

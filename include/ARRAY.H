@@ -39,7 +39,7 @@ typedef struct jeArray jeArray;
 /*! @typedef jeArray_Index
     @brief The jeArray Index type
 */
-typedef uint32 jeArray_Index;
+typedef uint32_t jeArray_Index;
 
 /*! @typedef jeArray_Defragmenter
     @brief A reference to an Array defragmenter
@@ -66,18 +66,18 @@ typedef jeBoolean (* jeArray_IOFunc) (jeVFile * File,void * Element,void *Contex
 //-----------------------------------------------------------------------
 // protos
 
-/*! @fn jeArray* jeArray_Create(int32 HunkLength, int32 NumHunks, int32 AutoExtendNumItems)
+/*! @fn jeArray* jeArray_Create(int32_t HunkLength, int32_t NumHunks, int32_t AutoExtendNumItems)
     @brief Create a jeArray instance for NumHunks elements of HunkLength bytes.
 	@param[in] HunkLength The size of the element
 	@param[in] NumHunks	The count of elements
 	@param[in] AutoExtendNumItems The number to use when need to increase Array size
 	@return The jeArray instance or NULL if failed
 */
-JETAPI jeArray*			JETCC jeArray_Create(int32 HunkLength, int32 NumHunks, int32 AutoExtendNumItems);
+JETAPI jeArray*			JETCC jeArray_Create(int32_t HunkLength, int32_t NumHunks, int32_t AutoExtendNumItems);
 
 JETAPI void 			JETCC jeArray_CreateRef(		jeArray * Array);
 JETAPI void 			JETCC jeArray_Destroy(		jeArray ** pArray);
-JETAPI jeBoolean		JETCC jeArray_Extend(			jeArray * Array, int32 NumHunks);
+JETAPI jeBoolean		JETCC jeArray_Extend(			jeArray * Array, int32_t NumHunks);
 JETAPI void				JETCC jeArray_Reset(			jeArray * Array);
 
 JETAPI void *			JETCC jeArray_GetNewElement(	jeArray * Array);
@@ -117,7 +117,7 @@ JETAPI jeArray_Index		JETCC jeArray_Defragment(jeArray_Defragmenter * D, jeArray
 */
 JETAPI void 				JETCC jeArray_DefragmentEnd(jeArray_Defragmenter * D);
 
-/*! @fn jeArray* jeArray_CreateFromFile(jeVFile * File, uint16 lVersionSizeOffset, jeArray_IOFunc ElementReader,void *ReaderContext)
+/*! @fn jeArray* jeArray_CreateFromFile(jeVFile * File, uint16_t lVersionSizeOffset, jeArray_IOFunc ElementReader,void *ReaderContext)
 	@brief Create an array from data read from a file
 
 
@@ -127,7 +127,7 @@ JETAPI void 				JETCC jeArray_DefragmentEnd(jeArray_Defragmenter * D);
 	@param[in] ReaderContext The data to pass to the callback.
 	@return An array instance or NULL if failed.
 */
-JETAPI jeArray *		JETCC jeArray_CreateFromFile(jeVFile * File, uint16 lVersionSizeOffset, jeArray_IOFunc ElementReader,void *ReaderContext);
+JETAPI jeArray *		JETCC jeArray_CreateFromFile(jeVFile * File, uint16_t lVersionSizeOffset, jeArray_IOFunc ElementReader,void *ReaderContext);
 
 /*! @fn jeBoolean jeArray_WriteToFile(const jeArray * Array, jeVFile * File, jeArray_IOFunc ElementWriter,void *WriterContext)
 	@brief Write array data to the file.

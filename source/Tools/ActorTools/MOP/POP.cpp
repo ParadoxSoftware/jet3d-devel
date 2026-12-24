@@ -29,14 +29,14 @@
 
 #define xxSUPERSAMPLE
 
-jeBoolean Pop_RotationCompare( const jePath *PLong, const jePath *PShort, jeFloat Tolerance)
+jeBoolean Pop_RotationCompare( const jePath *PLong, const jePath *PShort, float Tolerance)
 {
 	jeXForm3d M1;
-	jeFloat T;
+	float T;
 	#ifdef SUPERSAMPLE
-		jeFloat StartTime,EndTime;
-		jeFloat LastT=0.0f;
-		jeFloat DT=0.0f;
+		float StartTime,EndTime;
+		float LastT=0.0f;
+		float DT=0.0f;
 	#endif
 	jeQuaternion Q1,Q2;
 	jeVec3d V1,V2;
@@ -111,10 +111,10 @@ jeBoolean Pop_RotationCompare( const jePath *PLong, const jePath *PShort, jeFloa
 }
 
 
-jeBoolean Pop_ZapRotationsIfAllKeysEqual( jePath *P, jeFloat Tolerance, jeBoolean *AllEqual )
+jeBoolean Pop_ZapRotationsIfAllKeysEqual( jePath *P, float Tolerance, jeBoolean *AllEqual )
 {
 	jeXForm3d M1;
-	jeFloat T;
+	float T;
 	jeQuaternion Q1,Q2;
 	jeVec3d V1,V2;
 
@@ -158,14 +158,14 @@ jeBoolean Pop_ZapRotationsIfAllKeysEqual( jePath *P, jeFloat Tolerance, jeBoolea
 
 
 #if 0
-jeBoolean Pop_RotationComparePortion( jePath *PLong, jePath *PShort, jeFloat Tolerance,int StartIndex,int EndIndex)
+jeBoolean Pop_RotationComparePortion( jePath *PLong, jePath *PShort, float Tolerance,int StartIndex,int EndIndex)
 {
 	jeXForm3d M1;
-	jeFloat T;
+	float T;
 	#ifdef SUPERSAMPLE
-		jeFloat StartTime,EndTime;
-		jeFloat LastT=-9e29f;
-		jeFloat DT=9e29f;
+		float StartTime,EndTime;
+		float LastT=-9e29f;
+		float DT=9e29f;
 	#endif
 	jeQuaternion Q1,Q2;
 	jeVec3d V1,V2;
@@ -205,7 +205,7 @@ jeBoolean Pop_RotationComparePortion( jePath *PLong, jePath *PShort, jeFloat Tol
 			#ifdef SUPERSAMPLE
 				if (fabs(T-LastT) < DT)
 					{
-						DT = (jeFloat)fabs(T-LastT);
+						DT = (float)fabs(T-LastT);
 					}
 				LastT = T;
 			#endif
@@ -255,7 +255,7 @@ jeBoolean Pop_RotationComparePortion( jePath *PLong, jePath *PShort, jeFloat Tol
 			}
 		else
 			{
-				jeFloat LastTime;
+				float LastTime;
 				jePath_GetKeyframe(PLong,Count-1,JE_PATH_ROTATION_CHANNEL, &LastTime, &M1);
 				for (T=0.0f; T<=EndTime; T+=DT)
 					{
@@ -283,14 +283,14 @@ jeBoolean Pop_RotationComparePortion( jePath *PLong, jePath *PShort, jeFloat Tol
 #endif
 
 
-jeBoolean Pop_TranslationCompare( const jePath *PLong, const jePath *PShort, jeFloat Tolerance)
+jeBoolean Pop_TranslationCompare( const jePath *PLong, const jePath *PShort, float Tolerance)
 {
 	jeXForm3d M1;
-	jeFloat T;
+	float T;
 	#ifdef SUPERSAMPLE
-		jeFloat StartTime,EndTime;
-		jeFloat LastT=0.0f;
-		jeFloat DT=0.0f;
+		float StartTime,EndTime;
+		float LastT=0.0f;
+		float DT=0.0f;
 	#endif
 	jeQuaternion Q1;
 	//jeQuaternion Q2;
@@ -369,10 +369,10 @@ jeBoolean Pop_TranslationCompare( const jePath *PLong, const jePath *PShort, jeF
 	return JE_TRUE;
 }
 
-jeBoolean Pop_ZapTranslationsIfAllKeysEqual( jePath *P, jeFloat Tolerance, jeBoolean *AllEqual )
+jeBoolean Pop_ZapTranslationsIfAllKeysEqual( jePath *P, float Tolerance, jeBoolean *AllEqual )
 {
 	jeXForm3d M1;
-	jeFloat T;
+	float T;
 	jeQuaternion Q1,Q2;
 	jeVec3d V1,V2;
 
@@ -415,14 +415,14 @@ jeBoolean Pop_ZapTranslationsIfAllKeysEqual( jePath *P, jeFloat Tolerance, jeBoo
 }
 
 #if 0
-jeBoolean Pop_TranslationComparePortion( jePath *PLong, jePath *PShort, jeFloat Tolerance,int StartIndex,int EndIndex)
+jeBoolean Pop_TranslationComparePortion( jePath *PLong, jePath *PShort, float Tolerance,int StartIndex,int EndIndex)
 {
 	jeXForm3d M1;
-	jeFloat T;
+	float T;
 	#ifdef SUPERSAMPLE
-		jeFloat StartTime,EndTime;
-		jeFloat LastT=-9e29f;
-		jeFloat DT=9e29f;
+		float StartTime,EndTime;
+		float LastT=-9e29f;
+		float DT=9e29f;
 	#endif
 	jeQuaternion Q1,Q2;
 	jeVec3d V1,V2;
@@ -462,7 +462,7 @@ jeBoolean Pop_TranslationComparePortion( jePath *PLong, jePath *PShort, jeFloat 
 			#ifdef SUPERSAMPLE
 				if (fabs(T-LastT) < DT)
 					{
-						DT = (jeFloat)fabs(T-LastT);
+						DT = (float)fabs(T-LastT);
 					}
 				LastT = T;
 			#endif
@@ -514,7 +514,7 @@ jeBoolean Pop_TranslationComparePortion( jePath *PLong, jePath *PShort, jeFloat 
 			}
 		else
 			{
-				jeFloat LastTime;
+				float LastTime;
 				jePath_GetKeyframe(PLong,Count-1,JE_PATH_TRANSLATION_CHANNEL, &LastTime, &M1);
 				for (T=0.0f; T<=EndTime; T+=DT)
 					{
@@ -541,7 +541,7 @@ jeBoolean Pop_TranslationComparePortion( jePath *PLong, jePath *PShort, jeFloat 
 }
 #endif
 
-jeBoolean pop_ZapLastKey(const jePath *P, jePath *Popt, int Channel1, int Channel2, jeFloat Tolerance)
+jeBoolean pop_ZapLastKey(const jePath *P, jePath *Popt, int Channel1, int Channel2, float Tolerance)
 {
 	assert( Popt != NULL );
 	assert( Channel1 != Channel2 );
@@ -552,7 +552,7 @@ jeBoolean pop_ZapLastKey(const jePath *P, jePath *Popt, int Channel1, int Channe
 		{
 			if (jePath_GetKeyframeCount(Popt, Channel2)>=2)
 				{
-					jeFloat T1,T2,StartTime1,EndTime1,StartTime2,EndTime2;
+					float T1,T2,StartTime1,EndTime1,StartTime2,EndTime2;
 					jeXForm3d M;
 					jeQuaternion Q1,Q2;
 					jeVec3d V1,V2;
@@ -635,9 +635,9 @@ jeBoolean pop_ZapLastKey(const jePath *P, jePath *Popt, int Channel1, int Channe
 	return JE_TRUE;
 }
 
-jeBoolean pop_ZapIdentityKey(jePath *P, jePath *Popt,int Channel,jeFloat Tolerance)
+jeBoolean pop_ZapIdentityKey(jePath *P, jePath *Popt,int Channel,float Tolerance)
 {
-	jeFloat T;
+	float T;
 	jeXForm3d M;
 	jeQuaternion Q;
 	jeVec3d V;
@@ -723,7 +723,7 @@ jePath *pop_CreateCopy(jePath *Src)
 		Count = jePath_GetKeyframeCount(Src,JE_PATH_TRANSLATION_CHANNEL);
 		if (Count>0)
 			{
-				jeFloat Time;
+				float Time;
 				jeXForm3d M;
 
 				for (i=0; i<Count; i++)
@@ -742,7 +742,7 @@ jePath *pop_CreateCopy(jePath *Src)
 		Count = jePath_GetKeyframeCount(Src,JE_PATH_ROTATION_CHANNEL);
 		if (Count>0)
 			{
-				jeFloat Time;
+				float Time;
 				jeXForm3d M;
 
 				for (i=0; i<Count; i++)
@@ -762,13 +762,13 @@ jePath *pop_CreateCopy(jePath *Src)
 #endif
 					
 
-jePath *Pop_PathOptimize( jePath *P, jeFloat Tolerance)
+jePath *Pop_PathOptimize( jePath *P, float Tolerance)
 {
 	int Count;
 	jePath *Popt;
 	int i,pass;
 	jeBoolean AnyRemoved;
-	jeFloat T;
+	float T;
 	jeXForm3d M;
 	jeBoolean AllEqualRotations,AllEqualTranslations;
 	

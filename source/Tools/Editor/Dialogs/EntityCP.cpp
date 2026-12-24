@@ -359,7 +359,7 @@ void CEntityCP::Update(CJweDoc *pDoc)
 {
 	const char		*	pszType ;
 	const char		*	pszName ;
-	int32				nNumber ;
+	int32_t				nNumber ;
 	jeSymbol_Table	*	pEntities ;
 	PropertyListInfo	pli ;
 
@@ -609,7 +609,7 @@ void CEntityCP::OnBnApply()
 	int				iIndex ;
 	FieldInfo	*	pfi ;
 	CJweDoc		*	pDoc ;
-	int32			nDataSize = 0 ;
+	int32_t			nDataSize = 0 ;
 	
 	pDoc = ((CMainFrame*)AfxGetMainWnd())->GetCurrentDocument() ;
 
@@ -662,9 +662,9 @@ jeBoolean CEntityCP::GetField(FieldInfo *pfi)
 			TrimString( m_csDef1 ) ;
 			TrimString( m_csDef2 ) ;
 			TrimString( m_csDef3 ) ;
-			pfi->Value.Vec3d.X = (jeFloat)atof(m_csDef1);
-			pfi->Value.Vec3d.Y = (jeFloat)atof(m_csDef2);
-			pfi->Value.Vec3d.Z = (jeFloat)atof(m_csDef3);
+			pfi->Value.Vec3d.X = (float)atof(m_csDef1);
+			pfi->Value.Vec3d.Y = (float)atof(m_csDef2);
+			pfi->Value.Vec3d.Z = (float)atof(m_csDef3);
 			break ;
 
 		case JE_SYMBOL_TYPE_INT :
@@ -673,7 +673,7 @@ jeBoolean CEntityCP::GetField(FieldInfo *pfi)
 			break ;
 		case JE_SYMBOL_TYPE_FLOAT :
 			TrimString( m_csDef1 ) ;
-			pfi->Value.Float = (jeFloat)atof(m_csDef1) ;
+			pfi->Value.Float = (float)atof(m_csDef1) ;
 			break ;
 		case JE_SYMBOL_TYPE_COLOR :
 //			m_csDef1.Format( "R:%d G:%d B:%d", (int)pfi->Value.Color.r, (int)pfi->Value.Color.g, (int)pfi->Value.Color.b ) ;
@@ -709,9 +709,9 @@ LRESULT CEntityCP::OnChangeColor( WPARAM wParam, LPARAM lParam )
 		pfi = (FieldInfo*)m_Properties.GetItemData( iIndex ) ;
 		ASSERT( pfi->Type == JE_SYMBOL_TYPE_COLOR ) ;
 		
-		pfi->Value.Color.r = (jeFloat)GetRValue( Color ) ; 
-		pfi->Value.Color.g = (jeFloat)GetGValue( Color ) ;
-		pfi->Value.Color.b = (jeFloat)GetBValue( Color ) ;
+		pfi->Value.Color.r = (float)GetRValue( Color ) ; 
+		pfi->Value.Color.g = (float)GetGValue( Color ) ;
+		pfi->Value.Color.b = (float)GetBValue( Color ) ;
 		pDoc->SetEntityField( pfi->pField, &pfi->Value.Color, sizeof pfi->Value.Color ) ;
 		m_Properties.Invalidate( true ) ;
 	}

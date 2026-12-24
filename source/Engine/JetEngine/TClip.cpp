@@ -115,19 +115,19 @@ typedef enum
 
 typedef struct jeTClip_StaticsType
 {
-	jeFloat LeftEdge;
-	jeFloat RightEdge;
-	jeFloat TopEdge;
-	jeFloat BottomEdge;
-	jeFloat BackEdge;
+	float LeftEdge;
+	float RightEdge;
+	float TopEdge;
+	float BottomEdge;
+	float BackEdge;
 
 	DRV_Driver * Driver;
 	jeEngine	*Engine;
 	const jeMaterialSpec *Material;
 	jeTexture * THandle;
 
-	int32 RenderFlags;
-	uint32 DefaultRenderFlags;
+	int32_t RenderFlags;
+	uint32_t DefaultRenderFlags;
 } jeTClip_StaticsType;
 
 /*}{************ Protos ***********/
@@ -184,7 +184,7 @@ jeTClip_StaticsType * TCI;
 	return JE_TRUE;
 }
 
-JETAPI jeBoolean JETCC jeTClip_SetTexture(const jeMaterialSpec * Material, int32 RenderFlags)
+JETAPI jeBoolean JETCC jeTClip_SetTexture(const jeMaterialSpec * Material, int32_t RenderFlags)
 {
 	jeTexture* Texture = NULL;
 	jeBitmap* Bitmap = NULL;
@@ -213,11 +213,11 @@ JETAPI jeBoolean JETCC jeTClip_SetTexture(const jeMaterialSpec * Material, int32
 
 JETAPI void JETCC jeTClip_SetupEdges(
 	jeEngine *Engine,
-	jeFloat LeftEdge, 
-	jeFloat RightEdge,
-	jeFloat TopEdge ,
-	jeFloat BottomEdge,
-	jeFloat BackEdge)
+	float LeftEdge, 
+	float RightEdge,
+	float TopEdge ,
+	float BottomEdge,
+	float BackEdge)
 { 
 	assert(Engine);
 	memset(&jeTClip_Statics,0,sizeof(jeTClip_Statics));
@@ -259,8 +259,8 @@ JETAPI void JETCC jeTClip_Triangle(const JE_LVertex TriVertex[3])
 
 static void JETCF jeTClip_Split(JE_LVertex *NewVertex,const JE_LVertex *V1,const JE_LVertex *V2,int ClippingPlane)
 {
-	jeFloat Ratio=0.0f;
-	jeFloat OneOverZ1,OneOverZ2;
+	float Ratio=0.0f;
+	float OneOverZ1,OneOverZ2;
 	
 	#ifdef ONE_OVER_Z_PIPELINE
 		// in here ->Z is really (one over z)
@@ -342,8 +342,8 @@ static void JETCF jeTClip_Split(JE_LVertex *NewVertex,const JE_LVertex *V1,const
 
 	
 	{
-		jeFloat OneOverZ1_Ratio;
-		jeFloat OneOverZ2_Ratio;
+		float OneOverZ1_Ratio;
+		float OneOverZ2_Ratio;
 		#ifdef ONE_OVER_Z_PIPELINE
 		OneOverZ1 *= 1.0f / NewVertex->Z;
 		OneOverZ2 *= 1.0f / NewVertex->Z;
@@ -373,7 +373,7 @@ static void JETCF jeTClip_Split(JE_LVertex *NewVertex,const JE_LVertex *V1,const
 static void JETCF jeTClip_TrianglePlane(const JE_LVertex * TriVertex,
 											int ClippingPlane)
 {
-uint32 OutBits = 0;
+uint32_t OutBits = 0;
 
 	switch(ClippingPlane)
 	{

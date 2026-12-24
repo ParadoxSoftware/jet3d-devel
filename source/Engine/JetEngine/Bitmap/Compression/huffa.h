@@ -32,8 +32,8 @@
 	CompressFlag = JE_TRUE to pack , JE_FALSE to unpack
 **/
 
-extern jeBoolean HuffArray(uint8 *RawArray,uint32 RawFileLen,
-					 uint8 *HuffArray,uint32 * HuffArrayLenPtr,int Type);
+extern jeBoolean HuffArray(uint8_t *RawArray,uint32_t RawFileLen,
+					 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,int Type);
 
 #define HUFFA_TYPE_BEST -1
 #define HUFFA_TYPE_DEC  0 /* 0 for backwards compatibility */
@@ -45,19 +45,19 @@ extern jeBoolean HuffArray(uint8 *RawArray,uint32 RawFileLen,
 /** you should always use HuffArray with TYPE setting, instead of
 the below.  They are provided as APIs just for completeness **/
 
-extern jeBoolean O0HuffArray(uint8 *RawArray,uint32 RawFileLen,
-					 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag);
+extern jeBoolean O0HuffArray(uint8_t *RawArray,uint32_t RawFileLen,
+					 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag);
 
-extern jeBoolean O0HuffArrayNoBlock(uint8 *RawArray,uint32 RawFileLen,
-					 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag);
+extern jeBoolean O0HuffArrayNoBlock(uint8_t *RawArray,uint32_t RawFileLen,
+					 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag);
 
-extern jeBoolean O1HuffArray(uint8 *RawArray,uint32 RawFileLen,
-					 uint8 *HuffArray,uint32 * HuffArrayLenPtr,jeBoolean CompressFlag);
+extern jeBoolean O1HuffArray(uint8_t *RawArray,uint32_t RawFileLen,
+					 uint8_t *HuffArray,uint32_t * HuffArrayLenPtr,jeBoolean CompressFlag);
 
-extern jeBoolean O0HuffArrayBII_RT(uint8 *rawArray,uint32 rawLen,struct LBitIOInfo * BII,jeBoolean cFlag);
-extern jeBoolean O0HuffArrayBII(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
-extern jeBoolean O0HuffArrayBII_block(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
-extern jeBoolean O0HuffArrayBII_noblock(uint8 *RawArray,uint32 RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
+extern jeBoolean O0HuffArrayBII_RT(uint8_t *rawArray,uint32_t rawLen,struct LBitIOInfo * BII,jeBoolean cFlag);
+extern jeBoolean O0HuffArrayBII(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
+extern jeBoolean O0HuffArrayBII_block(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
+extern jeBoolean O0HuffArrayBII_noblock(uint8_t *RawArray,uint32_t RawLen,struct LBitIOInfo * BII,jeBoolean CompressFlag);
 
 #endif
 

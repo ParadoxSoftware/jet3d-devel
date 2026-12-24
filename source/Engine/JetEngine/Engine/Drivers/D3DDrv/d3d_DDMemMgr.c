@@ -29,22 +29,22 @@
 typedef struct DDMemMgr_Partition
 {
 	jeBoolean	Active;
-	uint32		FreeMem;
-	uint32		TotalMem;
+	uint32_t		FreeMem;
+	uint32_t		TotalMem;
 
 } DDMemMgr_Partition;
 
 typedef struct DDMemMgr
 {
-	uint32				TotalMem;
-	uint32				FreeMem;
+	uint32_t				TotalMem;
+	uint32_t				FreeMem;
 	DDMemMgr_Partition	Partitions[DDMEMMGR_MAX_PARTITIONS];			
 } DDMemMgr;
 
 //============================================================================
 //	DDMemMgr_Create
 //============================================================================
-DDMemMgr *DDMemMgr_Create(uint32 Size)
+DDMemMgr *DDMemMgr_Create(uint32_t Size)
 {
 	DDMemMgr	*MemMgr;
 
@@ -76,7 +76,7 @@ void DDMemMgr_Destroy(DDMemMgr *MemMgr)
 //============================================================================
 void DDMemMgr_Reset(DDMemMgr *MemMgr)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(MemMgr);
 
@@ -89,7 +89,7 @@ void DDMemMgr_Reset(DDMemMgr *MemMgr)
 //============================================================================
 //	DDMemMgr_GetFreeMem
 //============================================================================
-uint32 DDMemMgr_GetFreeMem(DDMemMgr *MemMgr)
+uint32_t DDMemMgr_GetFreeMem(DDMemMgr *MemMgr)
 {
 	assert(MemMgr);
 	return MemMgr->FreeMem;
@@ -98,9 +98,9 @@ uint32 DDMemMgr_GetFreeMem(DDMemMgr *MemMgr)
 //============================================================================
 //	DDMemMgr_PartitionCreate
 //============================================================================
-DDMemMgr_Partition *DDMemMgr_PartitionCreate(DDMemMgr *MemMgr, uint32 Size)
+DDMemMgr_Partition *DDMemMgr_PartitionCreate(DDMemMgr *MemMgr, uint32_t Size)
 {
-	int32					i;
+	int32_t					i;
 	DDMemMgr_Partition		*pPartition;
 
 	assert(MemMgr);
@@ -157,7 +157,7 @@ void DDMemMgr_PartitionReset(DDMemMgr_Partition *Partition)
 //============================================================================
 //	DDMemMgr_PArtitionGetTotalMem
 //============================================================================
-uint32 DDMemMgr_PartitionGetTotalMem(DDMemMgr_Partition *Partition)
+uint32_t DDMemMgr_PartitionGetTotalMem(DDMemMgr_Partition *Partition)
 {
 	assert(Partition);
 	assert(Partition->TotalMem >= 0);
@@ -168,7 +168,7 @@ uint32 DDMemMgr_PartitionGetTotalMem(DDMemMgr_Partition *Partition)
 //============================================================================
 //	DDMemMgr_PArtitionGetFreeMem
 //============================================================================
-uint32 DDMemMgr_PartitionGetFreeMem(DDMemMgr_Partition *Partition)
+uint32_t DDMemMgr_PartitionGetFreeMem(DDMemMgr_Partition *Partition)
 {
 	assert(Partition);
 	assert(Partition->FreeMem >= 0);
@@ -179,7 +179,7 @@ uint32 DDMemMgr_PartitionGetFreeMem(DDMemMgr_Partition *Partition)
 //============================================================================
 //	DDMemMgr_PartitionAllocMem
 //============================================================================
-jeBoolean DDMemMgr_PartitionAllocMem(DDMemMgr_Partition *Partition, uint32 Size)
+jeBoolean DDMemMgr_PartitionAllocMem(DDMemMgr_Partition *Partition, uint32_t Size)
 {
 	assert(Partition->Active);
 
@@ -196,7 +196,7 @@ jeBoolean DDMemMgr_PartitionAllocMem(DDMemMgr_Partition *Partition, uint32 Size)
 //============================================================================
 //	DDMemMgr_PartitionFreeMem
 //============================================================================
-void DDMemMgr_PartitionFreeMem(DDMemMgr_Partition *Partition, uint32 Size)
+void DDMemMgr_PartitionFreeMem(DDMemMgr_Partition *Partition, uint32_t Size)
 {
 	assert(Partition->Active);
 

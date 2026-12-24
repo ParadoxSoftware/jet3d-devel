@@ -130,7 +130,7 @@ public:
 	void AddSelection( CJweDoc * pDoc );
 	void RemoveDeleted();
 	void AddObject( Object * pObject );
-	void AddObjectEx(Object *pObject, uint32 flags); // Krouer: specify where to add object in the flags
+	void AddObjectEx(Object *pObject, uint32_t flags); // Krouer: specify where to add object in the flags
 	void RenameObject( Object * pObject );
 	void ResetLists( void );
 	void RebuildLists( CJweDoc *pDoc );
@@ -169,9 +169,9 @@ public:
 	void SetStatusText( const char * Text );
 	void UpdateTimeDelta(  float TimeDelta );
 
-	void SetStatusSize(jeFloat X,jeFloat Y,jeFloat Z); // Added JH 4.3.2000
-	void SetStatusPos (jeFloat X,jeFloat Y,jeFloat Z); // Added JH 4.3.2000
-    void Set3DViewStats(jeFloat fps, int32 nbFaces);      // Added Krouer 2006.01.29
+	void SetStatusSize(float X,float Y,float Z); // Added JH 4.3.2000
+	void SetStatusPos (float X,float Y,float Z); // Added JH 4.3.2000
+    void Set3DViewStats(float fps, int32_t nbFaces);      // Added Krouer 2006.01.29
 
 	void SetAccelerator(); // Added JH 4.3.2000
 

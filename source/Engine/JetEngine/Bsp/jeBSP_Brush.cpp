@@ -35,17 +35,17 @@
 
 #define BRUSH_SIZE(s) ((sizeof(jeBSP_Brush)-sizeof(jeBSP_Side[JE_BSP_BRUSH_DEFAULT_SIDES]))+(sizeof(jeBSP_Side)*(s)));
 
-static int32	g_ActiveBrushes = 0;
-static int32	g_PeekBrushes = 0;
+static int32_t	g_ActiveBrushes = 0;
+static int32_t	g_PeekBrushes = 0;
 
 //=======================================================================================
 //	jeBSP_BrushCreate
 //=======================================================================================
-jeBSP_Brush *jeBSP_BrushCreate(int32 NumSides)
+jeBSP_Brush *jeBSP_BrushCreate(int32_t NumSides)
 {
 	jeBSP_Brush		*Brush;
-	int32			c;
-	int32			i;
+	int32_t			c;
+	int32_t			i;
 
 	assert(NumSides < 65535);
 
@@ -60,7 +60,7 @@ jeBSP_Brush *jeBSP_BrushCreate(int32 NumSides)
 
 	memset (Brush, 0, c);
 
-	Brush->NumSides = (uint16)NumSides;
+	Brush->NumSides = (uint16_t)NumSides;
 
 	// Default all sides to NULL PlaneIndex
 	for (i=0; i<NumSides; i++)
@@ -80,7 +80,7 @@ jeBSP_Brush *jeBSP_BrushCreate(int32 NumSides)
 jeBSP_Brush *jeBSP_BrushCreateFromBox(jeBSP *BSP, const jeExtBox *Box)
 {
 	jeBSP_Brush	*b;
-	int32		i;
+	int32_t		i;
 	jePlane		Plane;
 
 	b = jeBSP_BrushCreate(6);
@@ -112,7 +112,7 @@ jeBSP_Brush *jeBSP_BrushCreateFromBox(jeBSP *BSP, const jeExtBox *Box)
 void jeBSP_BrushDestroy(jeBSP_Brush **Brush)
 {
 	jeBSP_Brush		*pBrush;
-	int32			i;
+	int32_t			i;
 
 	assert(Brush);
 
@@ -137,7 +137,7 @@ void jeBSP_BrushDestroy(jeBSP_Brush **Brush)
 //=======================================================================================
 //	jeBSP_BrushGetActiveCount
 //=======================================================================================
-int32 jeBSP_BrushGetActiveCount(void)
+int32_t jeBSP_BrushGetActiveCount(void)
 {
 	return g_ActiveBrushes;
 }
@@ -145,7 +145,7 @@ int32 jeBSP_BrushGetActiveCount(void)
 //=======================================================================================
 //	jeBSP_BrushGetPeekCount
 //=======================================================================================
-int32 jeBSP_BrushGetPeekCount(void)
+int32_t jeBSP_BrushGetPeekCount(void)
 {
 	return g_PeekBrushes;
 }
@@ -201,8 +201,8 @@ jeBSP_Brush *jeBSP_BrushCullList(jeBSP_Brush *List, jeBSP_Brush *Skip1)
 jeBSP_Brush *jeBSP_BrushCreateFromBSPBrush(const jeBSP_Brush *Brush)
 {
 	jeBSP_Brush *NewBrush;
-	int32		Size;
-	int32		i;
+	int32_t		Size;
+	int32_t		i;
 	
 	assert(Brush);
 	assert(Brush->NumSides > 0);
@@ -258,7 +258,7 @@ void jeBSP_SideSetFromTopSide(jeBSP_Side *Side, const jeBSP_TopSide *TopSide)
 jeBSP_Brush *jeBSP_BrushCreateFromTopBrush(jeBSP_TopBrush *TopBrush, jeBSP *BSP)
 {
 	jeBSP_Brush		*BSPBrush;
-	int32			i;
+	int32_t			i;
 
 	assert(TopBrush);
 
@@ -335,7 +335,7 @@ jeBSP_Brush *jeBSP_BrushCreateListFromTopBrushList(jeBSP_TopBrush *TopBrushList,
 //=======================================================================================
 jeBoolean jeBSP_BrushCalcBounds(jeBSP_Brush *BSPBrush)
 {
-	int32		i;
+	int32_t		i;
 	jeBoolean	Set;
 
 	Set = JE_FALSE;
@@ -344,7 +344,7 @@ jeBoolean jeBSP_BrushCalcBounds(jeBSP_Brush *BSPBrush)
 	for (i=0; i< BSPBrush->NumSides; i++)
 	{
 		jePoly	*Poly;
-		int32	v;
+		int32_t	v;
 
 		Poly = BSPBrush->Sides[i].Poly;
 
@@ -370,7 +370,7 @@ jeBoolean jeBSP_BrushCalcBounds(jeBSP_Brush *BSPBrush)
 //=======================================================================================
 jeBoolean jeBSP_BrushIsValidGeometry(jeBSP_Brush *BSPBrush)
 {
-	int32		j;
+	int32_t		j;
 
 	if (BSPBrush->NumSides < 3)
 	{
@@ -413,7 +413,7 @@ static jeBoolean jeExtBox_Intersects(  const jeExtBox *B1,  const jeExtBox *B2 )
 //=======================================================================================
 jeBoolean jeBSP_BrushDisjoint(const jeBSP_Brush *b1, const jeBSP_Brush *b2)
 {
-	int32		i, j;
+	int32_t		i, j;
 
 	// Check bounding boxes
 	if (!jeExtBox_Intersects(&b1->Box, &b2->Box))
@@ -483,7 +483,7 @@ jeBoolean jeBSP_BrushCanBite(const jeBSP_Brush *b1, const jeBSP_Brush *b2)
 //=======================================================================================
 float jeBSP_BrushVolume(jeBSP_Brush *Brush, jeBSP *BSP)
 {
-	int32		i;
+	int32_t		i;
 	jePoly		*p;
 	jeVec3d		Corner;
 	float		d, Area, Volume;
@@ -538,7 +538,7 @@ float jeBSP_BrushVolume(jeBSP_Brush *Brush, jeBSP *BSP)
 //=======================================================================================
 jePlane_Side jeBSP_BrushMostlyOnPlaneSide(const jeBSP_Brush *Brush, const jePlane *Plane)
 {
-	int32			i, j;
+	int32_t			i, j;
 	jePoly			*p;
 	float			d, Max;
 	jePlane_Side	Side;
@@ -576,9 +576,9 @@ jePlane_Side jeBSP_BrushMostlyOnPlaneSide(const jeBSP_Brush *Brush, const jePlan
 //=======================================================================================
 //	jeBSP_BrushCountList
 //=======================================================================================
-int32 jeBSP_BrushCountList(const jeBSP_Brush *Brushes)
+int32_t jeBSP_BrushCountList(const jeBSP_Brush *Brushes)
 {
-	int32	c;
+	int32_t	c;
 
 	for (c=0 ; Brushes ; Brushes = Brushes->Next)
 		c++;
@@ -591,7 +591,7 @@ int32 jeBSP_BrushCountList(const jeBSP_Brush *Brushes)
 //=======================================================================================
 jeBoolean jeBSP_BrushCreatePolys(jeBSP_Brush *Brush, jeBSP *BSP)
 {
-	int32			i, j;
+	int32_t			i, j;
 
 	for (i=0 ; i<Brush->NumSides ; i++)
 	{
@@ -673,7 +673,7 @@ jeBSP_Brush *jeBSP_BrushListAddToTail(jeBSP_Brush *List, jeBSP_Brush *Tail)
 jeBoolean jeBSP_BrushSplit(jeBSP_Brush *Brush, jeBSP *BSP, jePlaneArray_Index Index, jeBSP_SideFlag MidFlags, jeBSP_Brush **Front, jeBSP_Brush **Back)
 {
 	jeBSP_Brush		*b[2];
-	int32			i, j;
+	int32_t			i, j;
 	jePoly			*p, *MidPoly;
 	jePlane			Plane;
 	const jePlane	*pPlane;
@@ -903,7 +903,7 @@ jeBoolean jeBSP_BrushSplit(jeBSP_Brush *Brush, jeBSP *BSP, jePlaneArray_Index In
 	// Check the brushes for tiny volumes
 	for (i=0 ; i<2 ; i++)
 	{
-		jeFloat		Val;
+		float		Val;
 
 		Val = jeBSP_BrushVolume(b[i], BSP);
 
@@ -927,7 +927,7 @@ jeBoolean jeBSP_BrushSplit(jeBSP_Brush *Brush, jeBSP *BSP, jePlaneArray_Index In
 //=======================================================================================
 jeBoolean jeBSP_BrushSubtract(jeBSP_Brush *a, jeBSP_Brush *b, jeBSP *BSP, jeBSP_Brush **Result)
 {	
-	int32		i;
+	int32_t		i;
 	jeBSP_Brush	*Front, *Back;
 	jeBSP_Brush	*Out, *In;
 	jeBSP_Side	*Side;
@@ -979,7 +979,7 @@ jeBSP_Brush *jeBSP_BrushCSGList(jeBSP_Brush *List, jeBSP *BSP)
 	jeBSP_Brush	*Tail;
 	jeBSP_Brush	*Keep;
 	jeBSP_Brush	*Sub, *Sub2;
-	int32		c1, c2;
+	int32_t		c1, c2;
 
 	Log_Printf("--- jeBSP_BrushCSGList --- \n");
 	Log_Printf("Num brushes before CSG : %5i\n", jeBSP_BrushCountList(List));

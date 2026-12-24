@@ -124,14 +124,14 @@ RowMult:
 
 void JETCC ASM_RecalcRotation(jeObjectPos *APos)
 {
-/*	APos->SPhi=jeFloat_Sin(APos->Phi);
-	APos->CPhi=jeFloat_Cos(APos->Phi);
+/*	APos->SPhi=sinf(APos->Phi);
+	APos->CPhi=cosf(APos->Phi);
 
-	APos->SPsi=jeFloat_Sin(APos->Psi);
-	APos->CPsi=jeFloat_Cos(APos->Psi);
+	APos->SPsi=sinf(APos->Psi);
+	APos->CPsi=cosf(APos->Psi);
 
-	APos->SRho=jeFloat_Sin(APos->Rho);
-	APos->CRho=jeFloat_Cos(APos->Rho);
+	APos->SRho=sinf(APos->Rho);
+	APos->CRho=cosf(APos->Rho);
 
 	APos->RMatrix.x[0][0]= CPhi * CRho + SPhi * SPsi * SRho;
 	APos->RMatrix.x[0][1]=-CPhi * SRho + SPhi * SPsi * CRho;
@@ -225,8 +225,8 @@ void JETCC ASM_RecalcRotation(jeObjectPos *APos)
 
 void JETCC ASM_RecalcSpin(jeObjectPos *APos)
 {
-/*	APos->SPhi=jeFloat_Sin(APos->Phi);
-	APos->CPhi=jeFloat_Cos(APos->Phi);
+/*	APos->SPhi=sinf(APos->Phi);
+	APos->CPhi=cosf(APos->Phi);
 
 	APos->RMatrix.x[0][0]= APos->CPhi * APos->CRho + APos->SPhi * APos->SPsi * APos->SRho;
 	APos->RMatrix.x[0][1]=-APos->CPhi * APos->SRho + APos->SPhi * APos->SPsi * APos->CRho;
@@ -299,8 +299,8 @@ void JETCC ASM_RecalcSpin(jeObjectPos *APos)
 
 void JETCC ASM_RecalcSlope(jeObjectPos *APos)
 {
-/*	APos->SPsi=jeFloat_Sin(APos->Psi);
-	APos->CPsi=jeFloat_Cos(APos->Psi);
+/*	APos->SPsi=sinf(APos->Psi);
+	APos->CPsi=cosf(APos->Psi);
 
 	APos->RMatrix.x[0][0]= CPhi * CRho + SPhi * SPsi * SRho;
 	APos->RMatrix.x[0][1]=-CPhi * SRho + SPhi * SPsi * CRho;
@@ -386,8 +386,8 @@ void JETCC ASM_RecalcSlope(jeObjectPos *APos)
 
 void JETCC ASM_RecalcTilt(jeObjectPos *APos)
 {
-/*	APos->SRho=jeFloat_Sin(APos->Rho);
-	APos->CRho=jeFloat_Cos(APos->Rho);
+/*	APos->SRho=sinf(APos->Rho);
+	APos->CRho=cosf(APos->Rho);
 
 	APos->RMatrix.x[0][0]= APos->CPhi * APos->CRho + APos->SPhi * APos->SPsi * APos->SRho;
 	APos->RMatrix.x[0][1]=-APos->CPhi * APos->SRho + APos->SPhi * APos->SPsi * APos->CRho;
@@ -511,7 +511,7 @@ JETAPI void JETCC jeObjectPos_SetBaseXFormByAxis(jeObjectPos *APos, const jeVec3
 	jeObjectPos_SetNewBaseXFormByAxis(APos,X,Y,Z);
 }
 
-JETAPI void JETCC jeObjectPos_SetTranslation(jeObjectPos *APos, jeFloat X, jeFloat Y, jeFloat Z)
+JETAPI void JETCC jeObjectPos_SetTranslation(jeObjectPos *APos, float X, float Y, float Z)
 {
 	assert(APos!=NULL);
 	assert(X*X>=0.0f);
@@ -531,7 +531,7 @@ JETAPI void JETCC jeObjectPos_SetTranslationByVec(jeObjectPos *APos, jeVec3d *T)
 	jeObjectPos_SetTranslation(APos,T->X,T->Y,T->Z);
 }
 
-JETAPI void JETCC jeObjectPos_SetRotation(jeObjectPos *APos, jeFloat Phi, jeFloat Psi, jeFloat Rho)
+JETAPI void JETCC jeObjectPos_SetRotation(jeObjectPos *APos, float Phi, float Psi, float Rho)
 {
 	assert(APos!=NULL);
 	assert(Phi*Phi>=0.0f);
@@ -549,7 +549,7 @@ JETAPI void JETCC jeObjectPos_SetRotation(jeObjectPos *APos, jeFloat Phi, jeFloa
 // Set-Methods
 // -----------------------------------------------------------------------------------------------
 
-JETAPI void JETCC jeObjectPos_SetNewRotation(jeObjectPos *APos, jeFloat Phi, jeFloat Psi, jeFloat Rho)
+JETAPI void JETCC jeObjectPos_SetNewRotation(jeObjectPos *APos, float Phi, float Psi, float Rho)
 {
 	assert(APos!=NULL);
 	assert(Phi*Phi>=0.0f);
@@ -626,7 +626,7 @@ JETAPI void JETCC jeObjectPos_SetNewBaseXFormByAxis(jeObjectPos *APos, const jeV
 // Transform-Methods
 // -----------------------------------------------------------------------------------------------
 
-JETAPI void JETCC jeObjectPos_Spin(jeObjectPos *APos, jeFloat DPhi)
+JETAPI void JETCC jeObjectPos_Spin(jeObjectPos *APos, float DPhi)
 {
 	assert(APos!=NULL);
 	assert(DPhi*DPhi>=0.0f);
@@ -638,7 +638,7 @@ JETAPI void JETCC jeObjectPos_Spin(jeObjectPos *APos, jeFloat DPhi)
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_Slope(jeObjectPos *APos, jeFloat DPsi)
+JETAPI void JETCC jeObjectPos_Slope(jeObjectPos *APos, float DPsi)
 {
 	assert(APos!=NULL);
 	assert(DPsi*DPsi>=0.0f);
@@ -650,7 +650,7 @@ JETAPI void JETCC jeObjectPos_Slope(jeObjectPos *APos, jeFloat DPsi)
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_Tilt(jeObjectPos *APos, jeFloat DRho)
+JETAPI void JETCC jeObjectPos_Tilt(jeObjectPos *APos, float DRho)
 {
 	assert(APos!=NULL);
 	assert(DRho*DRho>=0.0f);
@@ -662,7 +662,7 @@ JETAPI void JETCC jeObjectPos_Tilt(jeObjectPos *APos, jeFloat DRho)
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_Rotate(jeObjectPos *APos, jeFloat DPhi, jeFloat DPsi, jeFloat DRho)
+JETAPI void JETCC jeObjectPos_Rotate(jeObjectPos *APos, float DPhi, float DPsi, float DRho)
 {
 
 	assert(APos!=NULL);
@@ -679,7 +679,7 @@ JETAPI void JETCC jeObjectPos_Rotate(jeObjectPos *APos, jeFloat DPhi, jeFloat DP
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_Translate(jeObjectPos *APos, jeFloat DX, jeFloat DY, jeFloat DZ)
+JETAPI void JETCC jeObjectPos_Translate(jeObjectPos *APos, float DX, float DY, float DZ)
 {
 	assert(APos!=NULL);
 	assert(DX*DX>=0.0f);
@@ -696,7 +696,7 @@ JETAPI void JETCC jeObjectPos_Translate(jeObjectPos *APos, jeFloat DX, jeFloat D
 // "Move"-Methods
 // -----------------------------------------------------------------------------------------------
 
-JETAPI void JETCC jeObjectPos_Move(jeObjectPos *APos, jeVec3d *Dir, jeFloat Dist)
+JETAPI void JETCC jeObjectPos_Move(jeObjectPos *APos, jeVec3d *Dir, float Dist)
 {
 	assert(APos!=NULL);
 	assert(Dist*Dist>=0.0f);
@@ -709,7 +709,7 @@ JETAPI void JETCC jeObjectPos_Move(jeObjectPos *APos, jeVec3d *Dir, jeFloat Dist
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_MoveIn(jeObjectPos *APos, jeFloat Dist)
+JETAPI void JETCC jeObjectPos_MoveIn(jeObjectPos *APos, float Dist)
 {
 	assert(APos!=NULL);
 	assert(Dist*Dist>=0.0f);
@@ -721,7 +721,7 @@ JETAPI void JETCC jeObjectPos_MoveIn(jeObjectPos *APos, jeFloat Dist)
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_MoveUp(jeObjectPos *APos, jeFloat Dist)
+JETAPI void JETCC jeObjectPos_MoveUp(jeObjectPos *APos, float Dist)
 {
 	assert(APos!=NULL);
 	assert(Dist*Dist>=0.0f);
@@ -733,7 +733,7 @@ JETAPI void JETCC jeObjectPos_MoveUp(jeObjectPos *APos, jeFloat Dist)
 	jeObjectPos_Assert(jeObjectPos_IsValid(APos));
 }
 
-JETAPI void JETCC jeObjectPos_MoveLeft(jeObjectPos *APos, jeFloat Dist)
+JETAPI void JETCC jeObjectPos_MoveLeft(jeObjectPos *APos, float Dist)
 {
 	assert(APos!=NULL);
 	assert(Dist*Dist>=0.0f);
@@ -747,7 +747,7 @@ JETAPI void JETCC jeObjectPos_MoveLeft(jeObjectPos *APos, jeFloat Dist)
 
 JETAPI void JETCC jeObjectPos_MoveByDifference(const jeObjectPos *OPos, const jeObjectPos *NPos, jeObjectPos *APos)
 {
-	jeFloat		DX,DY,DZ;
+	float		DX,DY,DZ;
 
 	assert(OPos!=NULL);assert(NPos!=NULL);assert(APos!=NULL);
 	jeObjectPos_Assert(jeObjectPos_IsValid(OPos));
@@ -768,7 +768,7 @@ JETAPI void JETCC jeObjectPos_MoveByDifference(const jeObjectPos *OPos, const je
 
 JETAPI void JETCC jeObjectPos_TransformByDifference(const jeObjectPos *OPos, const jeObjectPos *NPos, jeObjectPos *APos)
 {
-	jeFloat		DPhi,DPsi,DRho,DX,DY,DZ;
+	float		DPhi,DPsi,DRho,DX,DY,DZ;
 	jeBoolean	PhiChange,PsiChange,RhoChange;
 
 	assert(OPos!=NULL);assert(NPos!=NULL);assert(APos!=NULL);

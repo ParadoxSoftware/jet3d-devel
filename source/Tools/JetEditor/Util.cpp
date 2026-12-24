@@ -32,8 +32,8 @@
 
 #include "Util.h"
 
-//static const int32 UTIL_MAX_RESOURCE_LENGTH = 128;
-//static const jeFloat FLOAT_NEAR_ZERO = 0.00001f;
+//static const int32_t UTIL_MAX_RESOURCE_LENGTH = 128;
+//static const float FLOAT_NEAR_ZERO = 0.00001f;
 
 #define MAX(aa,bb)   ( ((aa)>(bb))?(aa):(bb) )
 #define MIN(aa,bb)   ( ((aa)<(bb))?(aa):(bb) )
@@ -190,18 +190,18 @@ char * Util::StrDup( const char * const psz )
 
 }// Util_StrDup
 
-jeBoolean Util::Polyline( int32 hDC, Point * pPoints, int32 nPoints )
+jeBoolean Util::Polyline( int32_t hDC, Point * pPoints, int32_t nPoints )
 {
 	return ::Polyline( (HDC)hDC, (POINT*)pPoints, nPoints ) ;
 }// Util_Polyline
 
-jeFloat Util::PointToLineDistanceSquared( const Point * pL1, const Point * pL2, const Point * pPoint )
+float Util::PointToLineDistanceSquared( const Point * pL1, const Point * pL2, const Point * pPoint )
 {
-	int32	xkj, ykj ;
-	jeFloat	t ;
-	jeFloat	xfac, yfac ;
-	int32	denom ;
-	int32	dx, dy ;
+	int32_t	xkj, ykj ;
+	float	t ;
+	float	xfac, yfac ;
+	int32_t	denom ;
+	int32_t	dx, dy ;
 
 	assert(pL1 != NULL);
 	assert(pL2 != NULL);
@@ -217,12 +217,12 @@ jeFloat Util::PointToLineDistanceSquared( const Point * pL1, const Point * pL2, 
 
 	denom = (dx * dx) + (dy * dy) ;
 
-	if( IsFloatZero( (jeFloat)denom ) )
+	if( IsFloatZero( (float)denom ) )
 	{
-		return (jeFloat)(xkj*xkj) + (ykj*ykj) ;
+		return (float)(xkj*xkj) + (ykj*ykj) ;
 	}
 
-	t = (- ((jeFloat)((xkj * dx) + (ykj * dy))) / (jeFloat)denom) ;
+	t = (- ((float)((xkj * dx) + (ykj * dy))) / (float)denom) ;
 	t = min( max(t, 0.0f), 1.0f ) ;
 
 	xfac = xkj + ( t * dx ) ;
@@ -231,13 +231,13 @@ jeFloat Util::PointToLineDistanceSquared( const Point * pL1, const Point * pL2, 
 	return (xfac*xfac) + (yfac*yfac) ;
 }/* Util_PointToLineDistanceSquared */
 
-jeFloat	Util::PointDistanceSquared( const Point * pL1, const Point * pL2 )
+float	Util::PointDistanceSquared( const Point * pL1, const Point * pL2 )
 {
-	int32 dX, dY;
+	int32_t dX, dY;
 
 	dX = pL1->X - pL2->X;
 	dY = pL1->Y - pL2->Y;
-	return( (jeFloat)(dX*dX+dY*dY) );
+	return( (float)(dX*dX+dY*dY) );
 }
 
 // This routine exists because insane "validity" checking in Jet3D ruins ExtBox
@@ -324,7 +324,7 @@ void Util::ExtBox_InitFromTwoPoints( jeExtBox * B, const jeVec3d * p1, const jeV
 	}
 }// Util_geExtBox_InitFromTwoPoints
 
-jeFloat Util::ExtBox_GetExtent( const jeExtBox *B, int32 nElement )
+float Util::ExtBox_GetExtent( const jeExtBox *B, int32_t nElement )
 {
 	assert( B != NULL ) ;
 	assert( nElement < 3 ) ;
@@ -400,21 +400,21 @@ void Util::ExtBox_TransformJ( const jeExtBox *B, const jeXForm3d *XForm, jeExtBo
 		jeExtBox_ExtendToEnclose(Result, &Verts[i]);
 }
 
-int32 Util::Time()
+int32_t Util::Time()
 {
 	return( timeGetTime() );
 }
 
-jeFloat Util::log2( jeFloat f )
+float Util::log2( float f )
 {
-	return (jeFloat)(log (f)/log (2.0f));
+	return (float)(log (f)/log (2.0f));
 }// log2
 
-jeFloat Util::NearestLowerPowerOf2( const jeFloat fVal )
+float Util::NearestLowerPowerOf2( const float fVal )
 {
 	// This would likely be faster if you count the bits
 	// and then loop multiplying by 2 for each bit
-	return (jeFloat)::pow(2, log2(fVal) );
+	return (float)::pow(2, log2(fVal) );
 }// Util_NearestLowerPowerOf2
 
 
@@ -460,9 +460,9 @@ void Util::NewExtension(char * pszString, const char * pszNewExt)
 	strcat( pszString, pszNewExt ) ;
 }// Util_NewExtension
 
-jeBoolean Util::VFile_ReadString( jeVFile * pFile, char * pszBuffer, const int32 nMaxChars )
+jeBoolean Util::VFile_ReadString( jeVFile * pFile, char * pszBuffer, const int32_t nMaxChars )
 {
-	int32		i ;
+	int32_t		i ;
 	assert( jeVFile_IsValid( pFile ) ) ;
 	assert( pszBuffer != NULL ) ;
 	assert( nMaxChars >= 1 ) ;

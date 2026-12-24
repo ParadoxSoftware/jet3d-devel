@@ -41,7 +41,7 @@ EntityList *	EntityList_Create( void ) ;
 void			EntityList_Destroy( EntityList **ppList, EntityList_DestroyCallback DestroyFcn ) ;
 
 // ACCESSORS
-int32			EntityList_GetNumItems( const EntityList * pList ) ;
+int32_t			EntityList_GetNumItems( const EntityList * pList ) ;
 // IS
 
 // MODIFIERS
@@ -49,7 +49,7 @@ EntityIterator	EntityList_Append( EntityList * pList, Entity * pEntity ) ;
 void			EntityList_Delete( EntityList * pEntityList, Entity * pEntity );
 
 // ENUMERATION
-int32			EntityList_Enum( EntityList * pList, void * pVoid, EntityListCB Callback ) ;
+int32_t			EntityList_Enum( EntityList * pList, void * pVoid, EntityListCB Callback ) ;
 
 // FILE HANDLING
 

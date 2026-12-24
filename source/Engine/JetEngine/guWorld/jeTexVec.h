@@ -56,7 +56,7 @@ typedef struct Surf_TexVert
 //	Function prototypes
 //========================================================================================
 jeBoolean jeTexVec_Compare(const jeTexVec *Tex1, const jeTexVec *Tex2);
-jeTexVec_Array *jeTexVec_ArrayCreate(int32 StartVecs);
+jeTexVec_Array *jeTexVec_ArrayCreate(int32_t StartVecs);
 void jeTexVec_ArrayDestroy(jeTexVec_Array **Array);
 jeBoolean jeTexVec_ArrayIndexIsValid(jeTexVec_ArrayIndex Index);
 jeTexVec_ArrayIndex jeTexVec_ArrayAddTexVec(jeTexVec_Array *Array, const jeTexVec *TexVec);

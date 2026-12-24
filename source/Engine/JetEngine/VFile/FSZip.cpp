@@ -244,7 +244,7 @@ static jeBoolean JETCC FSZip_BytesAvailable(void *Handle, long *Count)
 	return JE_TRUE;
 }
 
-static jeBoolean JETCC FSZip_Read(void *Handle, void *Buff, uint32 Count)
+static jeBoolean JETCC FSZip_Read(void *Handle, void *Buff, uint32_t Count)
 {
 	ZipFile *File = static_cast<ZipFile*>(Handle);
 

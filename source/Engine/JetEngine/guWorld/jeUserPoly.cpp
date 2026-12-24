@@ -46,14 +46,14 @@ typedef struct jeUserPoly
 {
 	// Info about the poly
 	jeUserPoly_Type		Type;
-	uint32				Flags;
+	uint32_t				Flags;
 	const jeMaterialSpec* Material;
 
 	// The verts
 	jeLVertex			Verts[4];
-	jeFloat				Scale;				// Scale of sprite
+	float				Scale;				// Scale of sprite
 
-	int32				RefCount;
+	int32_t				RefCount;
 } jeUserPoly;
 
 //========================================================================================
@@ -72,7 +72,7 @@ JETAPI jeUserPoly * JETCC jeUserPoly_CreateTri(	const jeLVertex		*v1,
 												const jeLVertex		*v2, 
 												const jeLVertex		*v3, 
 												const jeMaterialSpec	*Material,
-												uint32				Flags)
+												uint32_t				Flags)
 {
 	jeUserPoly		*Tri;
 
@@ -115,7 +115,7 @@ JETAPI jeUserPoly * JETCC jeUserPoly_CreateQuad(	const jeLVertex		*v1,
 												const jeLVertex		*v3, 
 												const jeLVertex		*v4, 
 												const jeMaterialSpec *Material,
-												uint32				Flags)
+												uint32_t				Flags)
 {
 	jeUserPoly		*Quad;
 
@@ -156,8 +156,8 @@ JETAPI jeUserPoly * JETCC jeUserPoly_CreateQuad(	const jeLVertex		*v1,
 //========================================================================================
 JETAPI jeUserPoly * JETCC jeUserPoly_CreateSprite(	const jeLVertex		*v1, 
 												const jeMaterialSpec *Material,
-												jeFloat				Scale,
-												uint32				Flags)
+												float				Scale,
+												uint32_t				Flags)
 {
 	jeUserPoly		*Sprite;
 
@@ -192,7 +192,7 @@ JETAPI jeUserPoly * JETCC jeUserPoly_CreateSprite(	const jeLVertex		*v1,
 //========================================================================================
 //	jeUserPoly_CreateLine
 //========================================================================================
-JETAPI jeUserPoly * JETCC jeUserPoly_CreateLine(const jeLVertex *v1, const jeLVertex *v2, jeFloat Scale, uint32 Flags)
+JETAPI jeUserPoly * JETCC jeUserPoly_CreateLine(const jeLVertex *v1, const jeLVertex *v2, float Scale, uint32_t Flags)
 {
 	jeUserPoly		*Line;
 
@@ -325,7 +325,7 @@ JETAPI jeBoolean JETCC jeUserPoly_UpdateQuad(	jeUserPoly *Poly,
 //========================================================================================
 //	jeUserPoly_UpdateSprite
 //========================================================================================
-JETAPI jeBoolean JETCC jeUserPoly_UpdateSprite(jeUserPoly *Poly, const jeLVertex *v1, const jeMaterialSpec *Material, jeFloat Scale)
+JETAPI jeBoolean JETCC jeUserPoly_UpdateSprite(jeUserPoly *Poly, const jeLVertex *v1, const jeMaterialSpec *Material, float Scale)
 {
 
 	assert(jeUserPoly_IsValid(Poly) == JE_TRUE);
@@ -342,7 +342,7 @@ JETAPI jeBoolean JETCC jeUserPoly_UpdateSprite(jeUserPoly *Poly, const jeLVertex
 //========================================================================================
 //	jeUserPoly_UpdateLine
 //========================================================================================
-JETAPI jeBoolean JETCC jeUserPoly_UpdateLine(jeUserPoly *Poly, const jeLVertex *v1, const jeLVertex *v2, jeFloat Scale)
+JETAPI jeBoolean JETCC jeUserPoly_UpdateLine(jeUserPoly *Poly, const jeLVertex *v1, const jeLVertex *v2, float Scale)
 {
 
 	assert(jeUserPoly_IsValid(Poly) == JE_TRUE);
@@ -476,7 +476,7 @@ static jeBoolean RenderSprite(const jeUserPoly *Poly, const jeEngine *Engine, co
 	jeTLVertex				TLVerts[JE_USERPOLY_MAX_CLIPVERTS];
 	jeLVertex				*pVerts;
 	jeVec3d					Up, Left, Start;
-	jeFloat					XScale, YScale, UShift, VShift;
+	float					XScale, YScale, UShift, VShift;
 	const jeXForm3d			*MXForm;
 
 	assert(jeUserPoly_IsValid(Poly) == JE_TRUE);

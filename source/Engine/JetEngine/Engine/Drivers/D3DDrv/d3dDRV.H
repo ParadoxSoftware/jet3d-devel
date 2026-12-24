@@ -35,6 +35,6 @@ LPDIRECTDRAWENUMERATE	D3DDrv_DirectDrawEnumerate(void) noexcept;
 
 //void DRIVERCC			ErrorBox(char *Str);
 BOOL DRIVERCC			DrvShutdown(void);
-void					SetLastDrvError(int32 Error, char *ErrorStr);
+void					SetLastDrvError(int32_t Error, char *ErrorStr);
 
 #endif

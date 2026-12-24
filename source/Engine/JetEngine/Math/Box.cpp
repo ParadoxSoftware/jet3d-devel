@@ -167,9 +167,9 @@ jeBoolean jeBox_DetectCollisionBetween(const jeBox* Box1, const jeBox* Box2)
 		jeXForm3d_Rotate(&(BoxA->TransformInv), &centerToCenterVector,
 			&xformedCenterToCenterVector);
 
-		xformedCenterToCenterVector.X = (jeFloat)fabs(xformedCenterToCenterVector.X);
-		xformedCenterToCenterVector.Y = (jeFloat)fabs(xformedCenterToCenterVector.Y);
-		xformedCenterToCenterVector.Z = (jeFloat)fabs(xformedCenterToCenterVector.Z);
+		xformedCenterToCenterVector.X = (float)fabs(xformedCenterToCenterVector.X);
+		xformedCenterToCenterVector.Y = (float)fabs(xformedCenterToCenterVector.Y);
+		xformedCenterToCenterVector.Z = (float)fabs(xformedCenterToCenterVector.Z);
 
 		// test every radius of BoxB
 		// for every global frame-axis-aligned axis of BoxA
@@ -177,7 +177,7 @@ jeBoolean jeBox_DetectCollisionBetween(const jeBox* Box1, const jeBox* Box2)
 
 		// test overlap in X axis
 
-		radius = (jeFloat)(fabs(inverseXFormedGlobalFrameAxes[0].X) +
+		radius = (float)(fabs(inverseXFormedGlobalFrameAxes[0].X) +
 			fabs(inverseXFormedGlobalFrameAxes[1].X) +
 			fabs(inverseXFormedGlobalFrameAxes[2].X));
 
@@ -186,7 +186,7 @@ jeBoolean jeBox_DetectCollisionBetween(const jeBox* Box1, const jeBox* Box2)
 
 		// test overlap in Y axis
 
-		radius = (jeFloat)(fabs(inverseXFormedGlobalFrameAxes[0].Y) +
+		radius = (float)(fabs(inverseXFormedGlobalFrameAxes[0].Y) +
 			fabs(inverseXFormedGlobalFrameAxes[1].Y) +
 			fabs(inverseXFormedGlobalFrameAxes[2].Y));
 
@@ -195,7 +195,7 @@ jeBoolean jeBox_DetectCollisionBetween(const jeBox* Box1, const jeBox* Box2)
 
 		// test overlap in Z axis
 
-		radius = (jeFloat)(fabs(inverseXFormedGlobalFrameAxes[0].Z) +
+		radius = (float)(fabs(inverseXFormedGlobalFrameAxes[0].Z) +
 			fabs(inverseXFormedGlobalFrameAxes[1].Z) +
 			fabs(inverseXFormedGlobalFrameAxes[2].Z));
 

@@ -25,28 +25,28 @@
 
 typedef struct jeVec2d
 {
-	jeFloat	X;
-	jeFloat	Y;
+	float	X;
+	float	Y;
 } jeVec2d;
 
-void	jeVec2d_Set( jeVec2d * V, jeFloat X, jeFloat Y ) ;
+void	jeVec2d_Set( jeVec2d * V, float X, float Y ) ;
 
 void	jeVec2d_Add( const jeVec2d * pV1, const jeVec2d * pV2, jeVec2d * pV1PlusV2 ) ;
 void	jeVec2d_Copy( const jeVec2d *VSrc, jeVec2d *VDst ) ;
 void	jeVec2d_Clear( jeVec2d *V ) ;
-jeFloat	jeVec2d_DistanceBetween( const jeVec2d *V1, const jeVec2d *V2 ) ;
-jeFloat	jeVec2d_DistBetweenSquared( const jeVec2d *V1, const jeVec2d *V2 );
-jeFloat	jeVec2d_DotProduct( const jeVec2d *V1, const jeVec2d *V2 ) ;
-jeFloat	jeVec2d_Length( const jeVec2d *V1 ) ;
-jeFloat	jeVec2d_Normalize( jeVec2d *V1 ) ;
-void	jeVec2d_Scale( const jeVec2d *VSrc, jeFloat fScale, jeVec2d *VDst) ;
+float	jeVec2d_DistanceBetween( const jeVec2d *V1, const jeVec2d *V2 ) ;
+float	jeVec2d_DistBetweenSquared( const jeVec2d *V1, const jeVec2d *V2 );
+float	jeVec2d_DotProduct( const jeVec2d *V1, const jeVec2d *V2 ) ;
+float	jeVec2d_Length( const jeVec2d *V1 ) ;
+float	jeVec2d_Normalize( jeVec2d *V1 ) ;
+void	jeVec2d_Scale( const jeVec2d *VSrc, float fScale, jeVec2d *VDst) ;
 void	jeVec2d_Subtract( const jeVec2d *V1, const jeVec2d *V2, jeVec2d *V1MinusV2 ) ;
 
 			//(assuming positive X is along 3 o'clock and Y is along '12')
 void	jeVec2d_Perp_Clockwise( const jeVec2d *Src, jeVec2d *Dst);
 void	jeVec2d_Perp_CClockwise( const jeVec2d *Src, jeVec2d *Dst);
 			// makes a perpendicular vector (as close to cross product as you get in 2d)
-void	jeVec2d_Rotate( const jeVec2d *pVec, jeFloat Radians, jeVec2d *pDest);
+void	jeVec2d_Rotate( const jeVec2d *pVec, float Radians, jeVec2d *pDest);
 			// rotates clockwise (!?)
 
 int		jeVec2d_SideX(const jeVec2d *pSeg1,const jeVec2d *pSeg2,const jeVec2d *pPoint);

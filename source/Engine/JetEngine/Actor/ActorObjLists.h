@@ -367,7 +367,7 @@ static jeBoolean ActorObj_CreateMaterialList(
 		// locals
 		jeBoolean	GotMaterial;
 		jeMaterialSpec	*Bitmap;
-		jeFloat		Red, Green, Blue;
+		float		Red, Green, Blue;
 		jeUVMapper	Mapper;
 
 		// setup material name list

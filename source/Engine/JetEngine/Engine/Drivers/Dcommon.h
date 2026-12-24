@@ -107,13 +107,13 @@ const std::string DRV_VMINS = "4";
 #ifndef US_TYPEDEFS
 #define US_TYPEDEFS
 
-	typedef uint8	U8;
-	typedef uint16	U16;
-	typedef uint32	U32;
+	typedef uint8_t	U8;
+	typedef uint16_t	U16;
+	typedef uint32_t	U32;
 	typedef char	C8;
-	typedef int8	S8;
-	typedef int16	S16;
-	typedef int32	S32;
+	typedef int8_t	S8;
+	typedef int16_t	S16;
+	typedef int32_t	S32;
 #endif
 
 //===
@@ -136,10 +136,10 @@ typedef struct
 {
 	jeMaterialSpec	*Material;		// The MaterialSpec of the Render
 
-	uint32			StartIndex;		// The index from where to start
-	uint32			StartVertex;	// The vertex from where to start
-	uint32			IndexCount;		// The number of index to use
-	uint32			VertexCount;	// The number of vertex to use
+	uint32_t			StartIndex;		// The index from where to start
+	uint32_t			StartVertex;	// The vertex from where to start
+	uint32_t			IndexCount;		// The number of index to use
+	uint32_t			VertexCount;	// The number of vertex to use
 } jeRenderSectionData;
 // END - Rendering Data sections - krouer 6/21/2005
 
@@ -180,7 +180,7 @@ typedef struct
 typedef struct jeRDriver_PixelFormat
 {
 	jePixelFormat	PixelFormat;
-	uint32			Flags;				
+	uint32_t			Flags;				
 } jeRDriver_PixelFormat;
 
 #define RDRIVER_THANDLE_HAS_COLORKEY	(1<<0)		// The thandle is using color keying
@@ -197,12 +197,12 @@ typedef enum
 // BEGIN - jeTexture implementation - paradoxnj 5/12/2005
 typedef struct jeTexture_Info
 {
-	int32					Width;
-	int32					Height;
-	int32					Stride;
-	uint32					ColorKey;
-	uint32					Flags;
-	uint8					Log;
+	int32_t					Width;
+	int32_t					Height;
+	int32_t					Stride;
+	uint32_t					ColorKey;
+	uint32_t					Flags;
+	uint8_t					Log;
 	jeRDriver_PixelFormat	PixelFormat;
     void*                   Direct;
 } jeTexture_Info;
@@ -217,10 +217,10 @@ typedef struct
 	jeRDriver_Rop		Rop;			// Blend mode to next THandle in the layer cascade
 	
 	// Shift and Scale values for this layer (based off the base UV set for the poly)
-	jeFloat				ShiftU;
-	jeFloat				ShiftV;
-	jeFloat				ScaleU;
-	jeFloat				ScaleV;
+	float				ShiftU;
+	float				ShiftV;
+	float				ScaleU;
+	float				ScaleV;
 } jeRDriver_Layer;
 
 typedef struct 
@@ -238,26 +238,26 @@ typedef struct
 
 typedef struct
 {
-	int32		CacheFull;
-	int32		CacheRemoved;
-	int32		CacheFlushes;
-	int32		TexMisses;
-	int32		TexMissesFresh;
-	int32		LMapMisses;
-	int32		TexMissBytes;
-	int32		LMapMissBytes;
-	int32		TexBlitBytes;
-	int32		LMapBlitBytes;
+	int32_t		CacheFull;
+	int32_t		CacheRemoved;
+	int32_t		CacheFlushes;
+	int32_t		TexMisses;
+	int32_t		TexMissesFresh;
+	int32_t		LMapMisses;
+	int32_t		TexMissBytes;
+	int32_t		LMapMissBytes;
+	int32_t		TexBlitBytes;
+	int32_t		LMapBlitBytes;
 
-	int32		CacheTypes;
-	int32		CacheMisses[32];
-	int32		CacheFreshMisses[32];
-	int32		CacheUses[32];
-	int32		CacheSlots[32];
+	int32_t		CacheTypes;
+	int32_t		CacheMisses[32];
+	int32_t		CacheFreshMisses[32];
+	int32_t		CacheUses[32];
+	int32_t		CacheSlots[32];
 
-	int32		CardMem,SlotMem,UsedMem;
+	int32_t		CardMem,SlotMem,UsedMem;
 	float		MipBias;
-	int32		Balances,BalancesFailed;
+	int32_t		Balances,BalancesFailed;
 } DRV_CacheInfo;
 
 typedef struct
@@ -339,10 +339,10 @@ typedef struct
 	// Texture info
 	jeVec3d		VecU;
 	jeVec3d		VecV;
-	int32		TexMinsX;
-	int32		TexMinsY;
-	int32		TexWidth;
-	int32		TexHeight;
+	int32_t		TexMinsX;
+	int32_t		TexMinsY;
+	int32_t		TexWidth;
+	int32_t		TexHeight;
 	float		TexShiftX;
 	float		TexShiftY;
 
@@ -416,13 +416,13 @@ typedef jeBoolean DRIVERCC DRV_SET_ACTIVE(jeBoolean Active);
 
 // BEGIN - jeTexture implementation - paradoxnj 5/12/2005
 // Texture surface functions
-typedef jeTexture *DRIVERCC CREATE_TEXTURE(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
+typedef jeTexture *DRIVERCC CREATE_TEXTURE(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *PixelFormat);
 typedef jeTexture *DRIVERCC CREATE_TEXTURE_FROM_FILE(jeVFile *File);
 
 typedef jeBoolean DRIVERCC DESTROY_TEXTURE(jeTexture *THandle);
 
-typedef jeBoolean DRIVERCC LOCK_THANDLE(jeTexture *THandle, int32 MipLevel, void **Data);
-typedef jeBoolean DRIVERCC UNLOCK_THANDLE(jeTexture *THandle, int32 MipLevel);
+typedef jeBoolean DRIVERCC LOCK_THANDLE(jeTexture *THandle, int32_t MipLevel, void **Data);
+typedef jeBoolean DRIVERCC UNLOCK_THANDLE(jeTexture *THandle, int32_t MipLevel);
 
 typedef jeBoolean DRIVERCC SET_PALETTE(jeTexture *THandle, jeTexture *PalHandle);
 typedef jeTexture *DRIVERCC GET_PALETTE(jeTexture *THandle);
@@ -430,7 +430,7 @@ typedef jeTexture *DRIVERCC GET_PALETTE(jeTexture *THandle);
 typedef jeBoolean DRIVERCC SET_ALPHA(jeTexture *THandle, jeTexture *PalHandle);
 typedef jeTexture *DRIVERCC GET_ALPHA(jeTexture *THandle);
 
-typedef jeBoolean DRIVERCC THANDLE_GET_INFO(jeTexture *THandle, int32 MipLevel, jeTexture_Info *Info);
+typedef jeBoolean DRIVERCC THANDLE_GET_INFO(jeTexture *THandle, int32_t MipLevel, jeTexture_Info *Info);
 // END - jeTexture implementation - paradoxnj 5/12/2005
 
 // Scene management functions
@@ -440,14 +440,14 @@ typedef jeBoolean DRIVERCC BEGIN_BATCH(void);
 typedef jeBoolean DRIVERCC END_BATCH(void);
 
 // Render functions
-typedef jeBoolean DRIVERCC RENDER_G_POLY(jeTLVertex *Pnts, int32 NumPoints, uint32 Flags);
-typedef jeBoolean DRIVERCC RENDER_W_POLY(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, void *LMapCBContext, uint32 Flags);
-typedef jeBoolean DRIVERCC RENDER_MT_POLY(jeTLVertex *Pnts, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
+typedef jeBoolean DRIVERCC RENDER_G_POLY(jeTLVertex *Pnts, int32_t NumPoints, uint32_t Flags);
+typedef jeBoolean DRIVERCC RENDER_W_POLY(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, void *LMapCBContext, uint32_t Flags);
+typedef jeBoolean DRIVERCC RENDER_MT_POLY(jeTLVertex *Pnts, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
 
-typedef jeBoolean DRIVERCC DRAW_DECAL(jeTexture *THandle, RECT *SRect, int32 x, int32 y);
+typedef jeBoolean DRIVERCC DRAW_DECAL(jeTexture *THandle, RECT *SRect, int32_t x, int32_t y);
 
 typedef jeBoolean DRIVERCC SCREEN_SHOT(const char *Name);
-typedef jeBoolean DRIVERCC DRAW_TEXT(char *text, int x, int y, uint32 color);
+typedef jeBoolean DRIVERCC DRAW_TEXT(char *text, int x, int y, uint32_t color);
 
 typedef jeBoolean DRIVERCC SET_FOG(float r, float g, float b, float start, float endi, jeBoolean enable);
 
@@ -455,25 +455,25 @@ typedef jeBoolean DRIVERCC SET_GAMMA(float Gamma);
 typedef jeBoolean DRIVERCC GET_GAMMA(float *Gamma);
 
 // BEGIN - Hardware T&L - paradoxnj 4/5/2005
-typedef jeBoolean DRIVERCC SET_MATRIX(uint32 type, jeXForm3d *XForm);
-typedef jeBoolean DRIVERCC GET_MATRIX(uint32 type, jeXForm3d *XForm);
+typedef jeBoolean DRIVERCC SET_MATRIX(uint32_t type, jeXForm3d *XForm);
+typedef jeBoolean DRIVERCC GET_MATRIX(uint32_t type, jeXForm3d *XForm);
 typedef jeBoolean DRIVERCC SET_CAMERA(jeCamera *Camera);
 // END - Hardware T&L - paradoxnj 4/5/2005
 
 // Static Meshes - paradoxnj 8/1/2005
-//typedef uint32 DRIVERCC ADD_STATIC_MESH(jeHWVertex *Points, int32 NumPoints, jeRDriver_Layer *Layers, int32 NumLayers, uint32 Flags);
-//typedef jeBoolean DRIVERCC REMOVE_STATIC_MESH(uint32 id);
-//typedef jeBoolean DRIVERCC RENDER_STATIC_MESH(uint32 id, int32 StartVertex, int32 NumPolys, jeXForm3d *XForm);
+//typedef uint32_t DRIVERCC ADD_STATIC_MESH(jeHWVertex *Points, int32_t NumPoints, jeRDriver_Layer *Layers, int32_t NumLayers, uint32_t Flags);
+//typedef jeBoolean DRIVERCC REMOVE_STATIC_MESH(uint32_t id);
+//typedef jeBoolean DRIVERCC RENDER_STATIC_MESH(uint32_t id, int32_t StartVertex, int32_t NumPolys, jeXForm3d *XForm);
 // Static Meshes - paradoxnj 8/1/2005
 
 // BEGIN - Hardware True Type Fonts - paradoxnj 8/3/2005
-typedef jeFont * DRIVERCC CREATE_FONT(int32 Height, int32 Width, uint32 Weight, jeBoolean Italic, const char *facename);
-typedef jeBoolean DRIVERCC DRAW_FONT(jeFont *Font, int32 x, int32 y, uint32 Color, const char *text);
+typedef jeFont * DRIVERCC CREATE_FONT(int32_t Height, int32_t Width, uint32_t Weight, jeBoolean Italic, const char *facename);
+typedef jeBoolean DRIVERCC DRAW_FONT(jeFont *Font, int32_t x, int32_t y, uint32_t Color, const char *text);
 typedef jeBoolean DRIVERCC DESTROY_FONT(jeFont **Font);
 // END - Hardware True Type Fonts - paradoxnj 8/3/2005
 
 // BEGIN - Render state access - paradoxnj 12/25/2005
-typedef jeBoolean DRIVERCC SET_RENDER_STATE(uint32 state, uint32 value);
+typedef jeBoolean DRIVERCC SET_RENDER_STATE(uint32_t state, uint32_t value);
 // END - Render state access - paradoxnj 12/25/2005
 
 typedef void JETCC SETUP_LIGHTMAP_CB(jeRDriver_LMapCBInfo *LMapCBInfo, void *Context);
@@ -676,9 +676,9 @@ enum jeBlendOp
 
 typedef struct jeDriverStats
 {
-	int32								NumPolysRendered;
-	int32								NumVertexBuffersRendered;
-	int32								NumDecalsRendered;
+	int32_t								NumPolysRendered;
+	int32_t								NumVertexBuffersRendered;
+	int32_t								NumDecalsRendered;
 } jeDriverStats;
 
 #ifdef __cplusplus
@@ -692,35 +692,35 @@ public:
 	virtual jeBoolean					GetDriverStats(jeDriverStats *Stats) = 0;
 
 	virtual jeBoolean					EnumSubDrivers(DRV_ENUM_DRV_CB *Cb, void *Context) = 0;
-	virtual jeBoolean					EnumModes(int32 Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context) = 0;
+	virtual jeBoolean					EnumModes(int32_t Driver, char *DriverName, DRV_ENUM_MODES_CB *Cb, void *Context) = 0;
 
 	virtual jeBoolean					GetDeviceCaps(jeDeviceCaps *Caps) = 0;
 
 	virtual jeBoolean					Initialize(DRV_DriverHook *Hook) = 0;
 	virtual jeBoolean					Shutdown() = 0;
 	
-	virtual jeTexture					*THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *Format) = 0;
+	virtual jeTexture					*THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *Format) = 0;
 	virtual jeTexture					*THandle_CreateFromFile(jeVFile *File) = 0;
 
-	virtual jeBoolean					SetRenderState(uint32 state, uint32 value) = 0;
+	virtual jeBoolean					SetRenderState(uint32_t state, uint32_t value) = 0;
 
-	virtual jeBoolean					BeginScene(uint32 ClearFlags) = 0;
+	virtual jeBoolean					BeginScene(uint32_t ClearFlags) = 0;
 	virtual jeBoolean					EndScene() = 0;
 	
-	virtual jeBoolean					SetOrtho(int32 Left, int32 Right, int32 Width, int32 Height) = 0;
+	virtual jeBoolean					SetOrtho(int32_t Left, int32_t Right, int32_t Width, int32_t Height) = 0;
 	virtual jeBoolean					SetPerspective(float fov, float aspect, float znear, float zfar) = 0;
 
-	virtual jeBoolean					EnableLight(int32 id, jeLight *Light) = 0;
+	virtual jeBoolean					EnableLight(int32_t id, jeLight *Light) = 0;
 
-//	virtual jeBoolean					RenderVertexBuffer(jeVertexBuffer *VB, int16 StartVertex, jeVec3d *Position, jeVec3d *Rotation, uint32 Flags) = 0;
-	virtual jeBoolean					DrawBitmap(jeTexture *THandle, RECT *SRect, int32 x, int32 y) = 0;
+//	virtual jeBoolean					RenderVertexBuffer(jeVertexBuffer *VB, int16_t StartVertex, jeVec3d *Position, jeVec3d *Rotation, uint32_t Flags) = 0;
+	virtual jeBoolean					DrawBitmap(jeTexture *THandle, RECT *SRect, int32_t x, int32_t y) = 0;
 
 	virtual jeBoolean					Screenshot(const char *filename) = 0;
 
 	virtual jeBoolean					SetGamma(float Gamma) = 0;
 	virtual jeBoolean					GetGamma(float *Gamma) = 0;
 
-	virtual jeBoolean					DrawText(char *Text, int x, int y, uint32 Color) = 0;
+	virtual jeBoolean					DrawText(char *Text, int x, int y, uint32_t Color) = 0;
 };
 #endif
 

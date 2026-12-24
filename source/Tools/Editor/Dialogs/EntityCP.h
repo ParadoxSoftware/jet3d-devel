@@ -35,7 +35,7 @@ typedef struct tagFieldInfo
 	jeSymbol	*	pField ;
 	union
 	{
-		jeFloat		Float ;
+		float		Float ;
 		jeVec3d		Vec3d ;
 		int			Integer ;
 		JE_RGBA		Color ;

@@ -36,7 +36,7 @@ typedef jeBoolean (JETCC *jeNameMgr_WriteToFileCallback)(void *DataPtr, jeVFile 
 #define JE_NAME_MGR_CREATE_FOR_READ (1<<0)
 #define JE_NAME_MGR_CREATE_FOR_WRITE (1<<1)
 
-JETAPI jeNameMgr * JETCC jeNameMgr_Create(jeVFile *System, int32 CreateFlags);
+JETAPI jeNameMgr * JETCC jeNameMgr_Create(jeVFile *System, int32_t CreateFlags);
 JETAPI jeBoolean JETCC jeNameMgr_CreateRef(jeNameMgr *NameMgr);
 JETAPI void JETCC jeNameMgr_Destroy(jeNameMgr **NameMgr);
 JETAPI jeBoolean JETCC jeNameMgr_Write(jeNameMgr *NM, jeVFile *VFile, void *PtrToData, jeNameMgr_WriteToFileCallback CB_Write);

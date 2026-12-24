@@ -30,10 +30,10 @@
 
 typedef struct jeNameMgr
 {
-	int32					RefCount;
+	int32_t					RefCount;
 	jeVFile					*System;
 	jeVFile                 *Dir;
-    int32                   Flags;
+    int32_t                   Flags;
 
     jeChain                 *List;
 } jeNameMgr;
@@ -134,7 +134,7 @@ ReadWriteData *FindCallbackDataByPtr(jeNameMgr *NM, void *DataPtr)
 
 jeBoolean PtrToText(void *Ptr, char *TextBuff)
     {
-	int32 count;
+	int32_t count;
 
 	assert(Ptr);
 	assert(TextBuff);
@@ -151,7 +151,7 @@ jeBoolean PtrToText(void *Ptr, char *TextBuff)
 // Public functions
 ///////////////////////////////////////
 
-JETAPI jeNameMgr * JETCC jeNameMgr_Create(jeVFile *System, int32 CreateFlags)
+JETAPI jeNameMgr * JETCC jeNameMgr_Create(jeVFile *System, int32_t CreateFlags)
 {
 	jeNameMgr		*NM;
 
@@ -409,7 +409,7 @@ jeActor *jeActor_CreateFromFile(jeVFile *VFile)
 //	Example write code
 jeBoolean jeActor_WriteToFile(const jeActor *Actor, jeVFile *VFile)
 {
-	uint32		Count;
+	uint32_t		Count;
 
 	if (!jeVFile_Write(VFile, &Actor->Number, sizeof(Actor->Number))
 		return JE_FALSE:
@@ -527,7 +527,7 @@ jeWorld.h(157):JETAPI jePtrMgr *jeWorld_GetObjectIOPtrMgr(jeObjectIO *ObjIO);
 terrain.h(51):JETAPI jeTerrain *	JETCC jeTerrain_CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr);
 terrain.h(55):JETAPI jeBoolean 	JETCC jeTerrain_WriteToFile(const jeTerrain *pTerrain,jeVFile * File, jePtrMgr *PtrMgr);
 
-Brush.h(230):Brush *				Brush_CreateFromFile( jeVFile * pF, const int32 nVersion, jePtrMgr * pPtrMgr ) ;
+Brush.h(230):Brush *				Brush_CreateFromFile( jeVFile * pF, const int32_t nVersion, jePtrMgr * pPtrMgr ) ;
 BrushList.h(49):BrushList *			BrushList_CreateFromFile( jeVFile * pF, jePtrMgr * pPtrMgr ) ;
 CamObj.h(64):Camera *		Camera_CreateFromFile( jeVFile * pF, jeWorld *pWorld, jePtrMgr *PtrMgr );
 CamObj.h(65):jeBoolean		Camera_WriteToFile( Camera * pCamera, jeVFile * pF, jeWorld *pWorld, jePtrMgr *PtrMgr );
@@ -541,7 +541,7 @@ LightList.h(43):LightList *			LightList_CreateFromFile( jeVFile * pF, jeWorld  *
 LightList.h(44):jeBoolean			LightList_WriteToFile( LightList * pList, jeVFile * pF, jePtrMgr * pPtrMgr ) ;
 UserObj.h(53):UserObj * UserObj_CreateFromFile( jeVFile * pF, jeWorld *pWorld, jePtrMgr * pPtrMgr );
 UserObj.h(54):jeBoolean UserObj_WriteToFile( UserObj * pUserObj, jeVFile * pF, jeWorld *pWorld, jePtrMgr * pPtrMgr );
-model.h(72):Model *			Model_CreateFromFile( jeVFile * pF, const int32 nVersion, jeWorld *pWorld, jePtrMgr * pPtrMgr ) ;
+model.h(72):Model *			Model_CreateFromFile( jeVFile * pF, const int32_t nVersion, jeWorld *pWorld, jePtrMgr * pPtrMgr ) ;
 modellist.h(45):ModelList *		ModelList_CreateFromFile( jeVFile * pF, jeWorld *pWorld, jePtrMgr * pPtrMgr ) ;
 modellist.h(46):jeBoolean		ModelList_WriteToFile( ModelList * pList, jeVFile * pF, jeWorld *pWorld, jePtrMgr * pPtrMgr ) ;
 

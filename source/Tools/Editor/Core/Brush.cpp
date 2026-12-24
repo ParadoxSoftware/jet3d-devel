@@ -56,8 +56,8 @@ static int gBrush_Update = OBJECT_UPDATE_MANUEL;
 static int gBrush_Lighting = JE_TRUE;
 
 char  **VisPortalArray = NULL;
-int32 VisPortalN;
-int32 VisPortalAllocateN = 0;
+int32_t VisPortalN;
+int32_t VisPortalAllocateN = 0;
 char  VisPortalNone[] = "None";
 #define	VISPORTALBLOCK 10
 #define VIS_PORTAL_TYPE "Portal"
@@ -65,7 +65,7 @@ char  VisPortalNone[] = "None";
 typedef struct tagBrush
 {
 	Object		ObjectData ;
-	uint32		Flags ;
+	uint32_t		Flags ;
 #ifdef _DEBUG
 	int			nSignature ;
 #endif
@@ -91,10 +91,10 @@ typedef struct tagMaterialUndoContext
 
 jeBrush * Brush_CopygeBrush( const Brush * pBrush )
 {
-	int32				i ;
+	int32_t				i ;
 	jeBrush			*	pgeBrush ;
-	int32				nFaces ;
-	int32				nVerts ;
+	int32_t				nFaces ;
+	int32_t				nVerts ;
 	jeBrush_Face	*	pFace = NULL ;
 	jeBrush_Face	*	pOrgFace ;
 	jeXForm3d			XForm ;
@@ -200,13 +200,13 @@ static void Brush_SetContents( Brush * pBrush, BRUSH_TYPE eAddType )
 
 }// Brush_SetContents 
 
-static void Brush_SizeEdge( Brush * pBrush, const jeVec3d * pStillEdge, const jeFloat fScale, ORTHO_AXIS Axis )
+static void Brush_SizeEdge( Brush * pBrush, const jeVec3d * pStillEdge, const float fScale, ORTHO_AXIS Axis )
 {
 	jeVec3d		Scale ;
 	jeVec3d		Temp ;
 	jeVec3d		BrushWorldCenter ;
 	jeXForm3d	XForm ;
-	jeFloat		fTemp ;
+	float		fTemp ;
 
 	assert( pBrush );
 	assert( pStillEdge );
@@ -246,7 +246,7 @@ static void Brush_SizeEdge( Brush * pBrush, const jeVec3d * pStillEdge, const je
 //
 
 
-Brush * Brush_Create( const char * const pszName, Group * pGroup,  int32 nNumber )
+Brush * Brush_Create( const char * const pszName, Group * pGroup,  int32_t nNumber )
 {
 	Brush * pBrush ;
 	assert( pszName != NULL ) ;
@@ -329,7 +329,7 @@ void Brush_Destroy( Brush ** ppBrush )
 }// Brush_Destroy
 
 
-Brush * Brush_Copy( const Brush * pBrush, const int32 nNumber )
+Brush * Brush_Copy( const Brush * pBrush, const int32_t nNumber )
 {
 	Brush			*	pNewBrush ;
 	jeBrush_Contents	Contents ;
@@ -398,7 +398,7 @@ char * Brush_CreateKindName( )
 }
 
 
-Brush * Brush_FromTemplate( BrushTemplate *pTemplate,  Group * pGroup, char * Name, int32 nNumber, jeFaceInfo * pFaceInfo, BRUSH_TYPE eAddType )
+Brush * Brush_FromTemplate( BrushTemplate *pTemplate,  Group * pGroup, char * Name, int32_t nNumber, jeFaceInfo * pFaceInfo, BRUSH_TYPE eAddType )
 {
 	Brush			*	pNewBrush ;
 
@@ -422,7 +422,7 @@ BFT_FAILURE :
 }// Brush_FromTemplate
 
 // ACCESSORS
-int32 Brush_GetFaceCount( const Brush * pBrush )
+int32_t Brush_GetFaceCount( const Brush * pBrush )
 {
 	assert( pBrush != NULL ) ;
 	assert( SIGNATURE == pBrush->nSignature ) ;
@@ -441,7 +441,7 @@ jeBrush * Brush_GetjeBrush( const Brush * pBrush )
 
 }// Brush_GetjeBrush
 
-jeBrush_Face * Brush_GetFaceByIndex( const Brush * pBrush, int32 Index )
+jeBrush_Face * Brush_GetFaceByIndex( const Brush * pBrush, int32_t Index )
 {
 	assert( pBrush != NULL ) ;
 	assert( SIGNATURE == pBrush->nSignature ) ;
@@ -451,10 +451,10 @@ jeBrush_Face * Brush_GetFaceByIndex( const Brush * pBrush, int32 Index )
 }// Brush_GetFaceByIndex
 
 
-int32 Brush_GetLargestFaceVertexCount( const Brush * pBrush )
+int32_t Brush_GetLargestFaceVertexCount( const Brush * pBrush )
 {
-	int32			nCount ;
-	int32			nVerts ;
+	int32_t			nCount ;
+	int32_t			nVerts ;
 	jeBrush_Face *	pFace ;
 	assert( pBrush != NULL ) ;
 	assert( SIGNATURE == pBrush->nSignature ) ;
@@ -479,7 +479,7 @@ int32 Brush_GetLargestFaceVertexCount( const Brush * pBrush )
 //	Returns curently selected face is last in list.
 jeBrush_Face *	Brush_GetNextSelFace( Brush * pBrush )
 {
-	int32 FaceCnt;
+	int32_t FaceCnt;
 	FaceIterator  pMI;
 	jeBrush_Face *pSelFace = NULL;
 	assert( pBrush );
@@ -506,7 +506,7 @@ jeBrush_Face *	Brush_GetNextSelFace( Brush * pBrush )
 //	Returns curently selected face is firt in list.
 jeBrush_Face *	Brush_GetPrevSelFace( Brush * pBrush )
 {
-	int32 FaceCnt;
+	int32_t FaceCnt;
 	jeBrush_Face *pLastFound = NULL;
 	jeBrush_Face *Cur = NULL;
 	FaceIterator  pMI = NULL;
@@ -663,7 +663,7 @@ jeBoolean Brush_IsInModel( const Brush * pBrush )
 
 }// Brush_IsInModel
 
-jeBoolean Brush_IsPointOverVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const jeFloat fThreshold, uint32 * pnVertex )
+jeBoolean Brush_IsPointOverVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const float fThreshold, uint32_t * pnVertex )
 {
 	jeExtBox	WorldBounds ;
 	jeVec3d		Threshold ;
@@ -685,7 +685,7 @@ jeBoolean Brush_IsPointOverVertex( const Brush * pBrush, const jeVec3d * pWorldP
 	if( jeExtBox_ContainsPoint( &WorldBounds, pWorldPt ) )
 	{
 		jeVertArray		*	pVerts ;
-		int32				nVerts ;
+		int32_t				nVerts ;
 		jeVec3d				Vert ;
 		jeXForm3d			XForm ;
 		jeVertArray_Index	i ;
@@ -710,7 +710,7 @@ jeBoolean Brush_IsPointOverVertex( const Brush * pBrush, const jeVec3d * pWorldP
 }// Brush_IsPointOverVertex
 
 
-jeBoolean Brush_IsPointOverNearVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const jeFloat fThreshold, uint32 * pnVertex )
+jeBoolean Brush_IsPointOverNearVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const float fThreshold, uint32_t * pnVertex )
 {
 	jeExtBox	WorldBounds ;
 	jeVec3d		Threshold ;
@@ -734,15 +734,15 @@ jeBoolean Brush_IsPointOverNearVertex( const Brush * pBrush, const jeVec3d * pWo
 	if( jeExtBox_ContainsPoint( &WorldBounds, pWorldPt ) )
 	{
 		jeVertArray		*	pVerts ;
-		int32				nVerts ;
+		int32_t				nVerts ;
 		jeVec3d				Vert ;
 		jeVec3d				Dif ;
 		jeXForm3d			XForm ;
 		jeVertArray_Index	i ;
-		jeFloat				fNear = -FLT_MAX ;
-		jeFloat				fNearAxis ;
-		jeFloat				fDistSqared;
-		jeFloat				fFoundDist;
+		float				fNear = -FLT_MAX ;
+		float				fNearAxis ;
+		float				fDistSqared;
+		float				fFoundDist;
 
 		Brush_GetXForm( pBrush, &XForm );
 		pVerts = jeBrush_GetVertArray( pBrush->pBrush ) ;
@@ -860,7 +860,7 @@ void Brush_Move( Brush * pBrush, const jeVec3d * pWorldDistance )
 
 }// Brush_Move
 
-void Brush_Rotate( Brush * pBrush, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter )
+void Brush_Rotate( Brush * pBrush, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter )
 {
 	jeXForm3d	XForm ;
 	assert( pBrush != NULL ) ;
@@ -907,7 +907,7 @@ void Brush_SetModified( Brush * pBrush )
 }// Brush_SetModified
 
 
-void Brush_Size( Brush * pBrush, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+void Brush_Size( Brush * pBrush, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	assert( pBrush != NULL ) ;
 	assert( SIGNATURE == pBrush->nSignature ) ;
@@ -1030,16 +1030,16 @@ void Brush_Shear( Brush* pBrush, const jeVec3d * pWorldDistance, SELECT_HANDLE e
 {
 	short		i;
 	jeVertArray		*	pVerts ;
-	int32				nVerts ;
+	int32_t				nVerts ;
 	jeVec3d				Vert ;
 	jeVec3d				VertTransformed ;
 	jeVec3d				Translation;
 	ORTHO_AXIS			ScaleAxis = (ORTHO_AXIS)0;
-	jeFloat				ScaleLength = 0.0f;
-	jeFloat				FixedHandle = 0.0f;
+	float				ScaleLength = 0.0f;
+	float				FixedHandle = 0.0f;
 	jeXForm3d			BrushXForm;
 	jeXForm3d			InverseBrushXForm;
-	jeFloat				Scale;
+	float				Scale;
 
 	assert(pBrush);
 	assert(pWorldDistance);
@@ -1268,7 +1268,7 @@ static jeBoolean Brush_SetFaceInfoCB( jeBrush_Face *pFace, void * pVoid )
 {
 	FaceInfoCB_Struct* pFaceInfoData = (FaceInfoCB_Struct*)pVoid;
 	jeFaceInfo FaceInfo;
-	int32		Flags;
+	int32_t		Flags;
 
 	assert( pFace );
 	assert( pVoid );
@@ -1485,8 +1485,8 @@ static jeBoolean Brush_GetFaceInfoCB( jeBrush_Face *pFace, void * pVoid )
 	FaceInfoCB_Struct* pFaceInfoData = (FaceInfoCB_Struct*)pVoid;
 	jeBoolean bInitAll;
 	jeFaceInfo FaceInfo;
-	int32		Flags;
-	int32		OldFlags;
+	int32_t		Flags;
+	int32_t		OldFlags;
 	assert( pFace );
 	assert( pVoid );
 	bInitAll = (pFaceInfoData->FieldFlag == FACE_INIT_ALL );
@@ -2448,7 +2448,7 @@ void Brush_RestoreSelVert( Brush * pBrush )
 jeBoolean Brush_SelectVertInRect( Brush * pBrush, jeExtBox *pSelBox )
 {
 	jeVertArray		*	pVerts ;
-	int32				nVerts ;
+	int32_t				nVerts ;
 	jeVec3d				Vert ;
 	jeXForm3d			XForm ;
 	jeVertArray_Index	i ;
@@ -2473,21 +2473,21 @@ jeBoolean Brush_SelectVertInRect( Brush * pBrush, jeExtBox *pSelBox )
 //
 // TODO: Move to face module?
 //
-int32 Brush_FaceGetVertCount( jeBrush_Face * pFace )
+int32_t Brush_FaceGetVertCount( jeBrush_Face * pFace )
 {
 	assert( pFace != NULL ) ;
 
 	return jeBrush_FaceGetVertCount( pFace ) ;
 }// Brush_FaceGetVertCount
 
-const jeVec3d * Brush_FaceGetVertByIndex( jeBrush_Face * pFace, int32 Index )
+const jeVec3d * Brush_FaceGetVertByIndex( jeBrush_Face * pFace, int32_t Index )
 {
 	assert( pFace != NULL ) ;
 	
 	return jeBrush_FaceGetVertByIndex( pFace, Index ) ;
 }// Brush_FaceGetVertByIndex
 
-jeVec3d Brush_FaceGetWorldSpaceVertByIndex(const Brush * pBrush, const jeBrush_Face * pFace, int32 Index )
+jeVec3d Brush_FaceGetWorldSpaceVertByIndex(const Brush * pBrush, const jeBrush_Face * pFace, int32_t Index )
 {
 	jeVec3d Vert;
 	jeXForm3d ModelXF;
@@ -2556,7 +2556,7 @@ jeBoolean Brush_ReattachCB( Brush *pBrush, void* lParam )
 
 
 // FILE HANDLING
-Brush * Brush_CreateFromFile( jeVFile * pF, const int32 nVersion, jePtrMgr * pPtrMgr )
+Brush * Brush_CreateFromFile( jeVFile * pF, const int32_t nVersion, jePtrMgr * pPtrMgr )
 {
 	Brush	*	pBrush = NULL ;
 	assert( jeVFile_IsValid( pF ) ) ;
@@ -2644,7 +2644,7 @@ jeBoolean Brush_IsBoundsValid( Brush * pBrush )
 //PRESENTATION
 typedef struct tagVertDrawInfo
 {
-	int32			hDC ;
+	int32_t			hDC ;
 	Brush		*   pBrush;
 	const Ortho	*	pOrtho ;
 } VertDrawInfo ;
@@ -2671,7 +2671,7 @@ static jeBoolean Brush_DrawSelectedVertsCB( Vert_Struct *pVert, void * pVoid )
 
 #define BRUSH_MAXPOINTSPERFACE			(64)
 
-void Brush_RenderOrthoFaces( Brush *pBrush, const Ortho * pOrtho,  int32 hDC, jeBoolean bDrawVertex, jeBoolean bDrawSelFaces, jeBoolean bColorOveride )
+void Brush_RenderOrthoFaces( Brush *pBrush, const Ortho * pOrtho,  int32_t hDC, jeBoolean bDrawVertex, jeBoolean bDrawSelFaces, jeBoolean bColorOveride )
 {
 	int				i, j ;
 	jeBrush_Face *	pFace ;
@@ -2818,7 +2818,7 @@ jeBoolean Brush_SelectClosest( Brush * pBrush, FindInfo	*	pFindInfo )
 	jeBrush_Face	*	pFace ; 
 	Point				pt1, pt2 ;
 	jeVec3d				wpt1, wpt2 ;
-	jeFloat				DistSq ;
+	float				DistSq ;
 	Model			*	pModel;
 
 	assert( pBrush != NULL );

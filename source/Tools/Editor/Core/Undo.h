@@ -72,7 +72,7 @@ typedef void		(*Undo_DestroyContextCB)( void *Context);
 
 typedef struct tagUndo	Undo ;
 
-Undo *				Undo_Create( const int32 nLevels ) ;
+Undo *				Undo_Create( const int32_t nLevels ) ;
 
 // Creates a new Transaction and puts it on the top of the stack
 // If list is full the  bottom transaction is deleted to make room.
@@ -87,7 +87,7 @@ UNDO_TYPES			Undo_GetTopType( Undo *pUndo );
 //Returns TRUE if there is a valid Undo in the stack
 //UndoStringID is an ID of res string describing the undo
 //UndoStringID will be valid even on a FALSE ( Containing the id for string "None" )
-jeBoolean			Undo_CanUndo( Undo *pUndo, int32* UndoStringID );
+jeBoolean			Undo_CanUndo( Undo *pUndo, int32_t* UndoStringID );
 
 //Adds a sub-transaction to top Transaction
 //Creates a Ref to the Object and frees it when sub-transaction is deleted

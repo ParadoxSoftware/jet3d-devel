@@ -58,7 +58,7 @@ const static MopShell_Options DefaultOptions =
 	
 	
 
-jeMotion *MopShell_Optimize(jeMotion *M, jeFloat Tolerance,char *LogName,MkUtil_Printf Printf)
+jeMotion *MopShell_Optimize(jeMotion *M, float Tolerance,char *LogName,MkUtil_Printf Printf)
 {
 	int i; 
 	int Count;
@@ -183,7 +183,7 @@ jeMotion *MopShell_Optimize(jeMotion *M, jeFloat Tolerance,char *LogName,MkUtil_
 				}
 		}
 	{
-		jeFloat T1,T2,T;
+		float T1,T2,T;
 		const char *EventString;
 		if (jeMotion_GetTimeExtents(M,&T1,&T2)==JE_FALSE)
 			{
@@ -218,7 +218,7 @@ ReturnCode MopShell_DoMake(MopShell_Options* options,MkUtil_Printf Printf)
 	jeVFile *df;
 	jeBoolean ok;
 	jeMotion* M = NULL;
-	jeFloat Tolerance;
+	float Tolerance;
 
 	// Motion files must be specified
 	if(options->SourceMotionFile[0] == 0)

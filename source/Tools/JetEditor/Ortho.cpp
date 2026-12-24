@@ -66,7 +66,7 @@ Ortho::~Ortho()
 // ACCESSORS
 //
 
-jeFloat Ortho::GetGridDistance()
+float Ortho::GetGridDistance()
 {
 	jeExtBox	Distance ;
 	ORTHO_AXIS	HAxis ;
@@ -108,13 +108,13 @@ ORTHO_AXIS Ortho::GetOrthogonalAxis()
 	return (ORTHO_AXIS)0 ;
 }
 
-jeFloat Ortho::GetRotationFromView(Point *pMousePt, Point *pAnchor, Point * pSelCenter)
+float Ortho::GetRotationFromView(Point *pMousePt, Point *pAnchor, Point * pSelCenter)
 {
-	jeFloat	fRadians ;
+	float	fRadians ;
 	jeVec3d CtoM;
 	jeVec3d CtoA;
 	jeVec3d Cross;
-	jeFloat	fCos;
+	float	fCos;
 
 	jeVec3d_Set( &CtoM,
 		(float)(pSelCenter->X - pMousePt->X),
@@ -184,17 +184,17 @@ const std::string &Ortho::GetName()
 	return strName ;
 }
 
-int32 Ortho::GetViewSelectThreshold()
+int32_t Ortho::GetViewSelectThreshold()
 {
 	return nPixelSelectThreshold ;
 }
 
-jeFloat Ortho::GetWorldSelectThreshold()
+float Ortho::GetWorldSelectThreshold()
 {
 	return fWorldSelectThreshold ;
 }
 
-jeFloat Ortho::GetWorldHandleSelectThreshold()
+float Ortho::GetWorldHandleSelectThreshold()
 {
 	return fWorldHandleSelectThreshold ;
 }
@@ -288,12 +288,12 @@ void Ortho::ResizeView(long vx, long vy)
 	}
 
 	FieldOfView		= 2.0f;	//fixed for now?
-	XScreenScale	= ((jeFloat)vx) / FieldOfView ;
-	YScreenScale	= ((jeFloat)vy) / FieldOfView ;
+	XScreenScale	= ((float)vx) / FieldOfView ;
+	YScreenScale	= ((float)vy) / FieldOfView ;
 	MaxScale		= max( XScreenScale, YScreenScale ) ;
 	MaxScaleInv		= 1.0f / MaxScale ;
-	XCenter			= ((jeFloat)vx) / 2.0f - 0.5f ;
-	YCenter			= ((jeFloat)vy) / 2.0f - 0.5f ;
+	XCenter			= ((float)vx) / 2.0f - 0.5f ;
+	YCenter			= ((float)vy) / 2.0f - 0.5f ;
 	Width			= vx;
 	Height			= vy;
 }
@@ -303,7 +303,7 @@ void Ortho::SetAngles(const jeVec3d * pAngles)
 	Angles = *pAngles ;
 }
 
-void Ortho::SetAnglesRPY(jeFloat roll, jeFloat pitch, jeFloat yaw)
+void Ortho::SetAnglesRPY(float roll, float pitch, float yaw)
 {
 	Angles.X = roll ;
 	Angles.Y = pitch ;
@@ -347,7 +347,7 @@ void Ortho::SetViewType(const Ortho_ViewType vt)
 
 }
 
-void Ortho::SetZoom(const jeFloat zf)
+void Ortho::SetZoom(const float zf)
 {
 	ZoomFactor = zf ;
 
@@ -384,14 +384,14 @@ void Ortho::UpdateWorldBounds()
 
 }
 
-void Ortho::ZoomChange(const jeFloat fFactor)
+void Ortho::ZoomChange(const float fFactor)
 {
-	jeFloat fNewZoom;
-	jeFloat fDist;
+	float fNewZoom;
+	float fDist;
 
 	fNewZoom = ZoomFactor * (1.0f + fFactor ) ;
 
-	fDist = fNewZoom * (jeFloat)Width ;
+	fDist = fNewZoom * (float)Width ;
 	if( ((fDist < 1.0f) && (fNewZoom < ZoomFactor )) ||
 		((fDist > 100000.0f) && (fNewZoom > ZoomFactor )) )
 	{
@@ -451,7 +451,7 @@ void Ortho::ViewToWorld( const int x, const int y, jeVec3d *pW )
   		   +Z
 */
 {
-	jeFloat	ZoomInv= 1.0f / ZoomFactor ;
+	float	ZoomInv= 1.0f / ZoomFactor ;
 
 	switch( ViewType )
 	{
@@ -492,22 +492,22 @@ void Ortho::ViewToWorldRect( const Point * pV1, const Point * pV2, jeExtBox * pW
 
 void Ortho::ViewToWorldDistance( const int x, const int y, jeVec3d *pW )
 {
-	jeFloat	ZoomInv= 1.0f / ZoomFactor ;
+	float	ZoomInv= 1.0f / ZoomFactor ;
 	
 	switch( ViewType )
 	{
 		case Ortho_ViewTop :
-			jeVec3d_Set( pW, (jeFloat)x, 0.0f, (jeFloat)y ) ;
+			jeVec3d_Set( pW, (float)x, 0.0f, (float)y ) ;
 			jeVec3d_Scale( pW, ZoomInv, pW ) ;
 			break;
 
 		case Ortho_ViewFront :
-			jeVec3d_Set( pW, (jeFloat)x, (jeFloat)-y, 0.0f ) ;
+			jeVec3d_Set( pW, (float)x, (float)-y, 0.0f ) ;
 			jeVec3d_Scale( pW, ZoomInv, pW ) ;
 			break;
 
 		case Ortho_ViewSide :
-			jeVec3d_Set( pW, 0.0f, (jeFloat)-y, (jeFloat)x ) ;
+			jeVec3d_Set( pW, 0.0f, (float)-y, (float)x ) ;
 			jeVec3d_Scale( pW, ZoomInv, pW ) ;
 			break;
 	}
@@ -525,22 +525,22 @@ void Ortho::WorldToView( const jeVec3d * pW, Point * pPt )
 		case Ortho_ViewTop :
 			jeVec3d_Subtract( pW, &CamPos, &ptView ) ;
 			jeVec3d_Scale( &ptView, ZoomFactor, &ptView ) ;
-			pPt->X = (int32)(XCenter + ptView.X ) ;
-			pPt->Y = (int32)(YCenter + ptView.Z ) ;
+			pPt->X = (int32_t)(XCenter + ptView.X ) ;
+			pPt->Y = (int32_t)(YCenter + ptView.Z ) ;
 			break;
 
 		case Ortho_ViewFront :
 			jeVec3d_Subtract( pW, &CamPos, &ptView ) ;
 			jeVec3d_Scale( &ptView, ZoomFactor, &ptView ) ;
-			pPt->X = (int32)(XCenter + ptView.X ) ;
-			pPt->Y = (int32)(YCenter - ptView.Y ) ;
+			pPt->X = (int32_t)(XCenter + ptView.X ) ;
+			pPt->Y = (int32_t)(YCenter - ptView.Y ) ;
 			break;
 
 		case Ortho_ViewSide :
 			jeVec3d_Subtract( pW, &CamPos, &ptView ) ;
 			jeVec3d_Scale( &ptView, ZoomFactor, &ptView ) ;
-			pPt->X = (int32)(XCenter + ptView.Z ) ;
-			pPt->Y = (int32)(YCenter - ptView.Y ) ;
+			pPt->X = (int32_t)(XCenter + ptView.Z ) ;
+			pPt->Y = (int32_t)(YCenter - ptView.Y ) ;
 			break;
 	}
 }

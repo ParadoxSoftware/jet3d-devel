@@ -44,7 +44,7 @@ RUNGFUNC_PREFIX void ARITHCC rungModelInit(rung_t * rung)
 
 RUNGFUNC_PREFIX void ARITHCC rungModelEncBit(arithInfo * ari,jeBoolean bit,rung_t * rung)
 {
-uint32 code,range;
+uint32_t code,range;
 
 code    = ari->code;
 range   = ari->range;
@@ -53,7 +53,7 @@ range   = ari->range;
 	assert(range <= One );
 
 	{
-	uint32 r;
+	uint32_t r;
 	const srung * s;
 	
 		s = &ladder[*rung];
@@ -88,20 +88,20 @@ range   = ari->range;
 /** the same flush as normal Encode **/
 
 	while( range <= MinRange ) {
-		uint32 byte;
+		uint32_t byte;
 		byte = code >> SHIFT_BITS;
 	
 		if ( byte == 0xFF ) {
 			ari->overflow_bytes++;
 		} else {
-			uint32 carry;
+			uint32_t carry;
 			carry = code>>CODE_BITS;	
-			*(ari->outPtr)++ = (uint8)(ari->queue + carry);
+			*(ari->outPtr)++ = (uint8_t)(ari->queue + carry);
 			ari->queue = byte;
 
 			if ( ari->overflow_bytes ) {
-				*(ari->outPtr)++ = (uint8)(0xFF + carry);
-				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8)(0xFF + carry);
+				*(ari->outPtr)++ = (uint8_t)(0xFF + carry);
+				while ( --(ari->overflow_bytes) ) *(ari->outPtr)++ = (uint8_t)(0xFF + carry);
 			}
 		}
 
@@ -121,7 +121,7 @@ ari->range = range;
 RUNGFUNC_PREFIX jeBoolean ARITHCC rungModelDecBit(arithInfo * ari,rung_t * rung)
 {
 jeBoolean bit;
-uint32 range,code;
+uint32_t range,code;
 
 	range = ari->range;
 	code = ari->code;
@@ -140,7 +140,7 @@ uint32 range,code;
 	assert(range <= One );
 
 	{
-	uint32 r;
+	uint32_t r;
 	const srung * s;
 	
 		s = &ladder[*rung];

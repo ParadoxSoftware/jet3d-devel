@@ -45,7 +45,7 @@ struct jeTerrain_Light
 	jeTerrain_LightType	Type;
 	jeVec3d				Vector;
 	jeRGBA				Color;
-	jeFloat				MaxColor;	// = max(Color.r,Color.g,Color.b) , computed by jeTerrain
+	float				MaxColor;	// = max(Color.r,Color.g,Color.b) , computed by jeTerrain
 };
 
 #define TERRAIN_MAX_NUM_LIGHTS	(128)
@@ -62,7 +62,7 @@ struct jeTerrain
 	jeXForm3d XFTerrainToWorld,XFWorldToTerrain;
 	jeVec3d CubeSize,InvCubeSize,Size;
 
-	uint32 MaxQuads;
+	uint32_t MaxQuads;
 	float  MinError;
 
 	QuadTree * QT;
@@ -70,7 +70,7 @@ struct jeTerrain
 	jeVec3d LastTesselatedCameraPos;
 	jeVec3d LastTesselatedCameraVec;
 	
-	int32	NumDynamicLights;
+	int32_t	NumDynamicLights;
 	jeTerrain_Light DynamicLights[TERRAIN_MAX_NUM_LIGHTS];
 
 	jeBoolean Changed;
@@ -98,7 +98,7 @@ struct jeTerrain
 	jeBoolean Untouchable;
 	
 	jeBoolean	HasSelection;
-	jeFloat		SelectionX,SelectionY;
+	float		SelectionX,SelectionY;
 	int			SelectionTexX,SelectionTexY;
 	
 	int			LightListSel;

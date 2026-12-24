@@ -45,7 +45,7 @@ DirTree *DirTree_FindPartial(
 	const char **	LeftOvers);
 //DirTree *DirTree_Find(const DirTree *Tree, const char *Path);
 
-jeBoolean DirTree_OpenFile(DirTree * Tree,uint32 OpenFlags);
+jeBoolean DirTree_OpenFile(DirTree * Tree,uint32_t OpenFlags);
 
 DirTree * DirTree_AddFile(DirTree *Tree, const char *Path, jeBoolean IsDirectory);
 

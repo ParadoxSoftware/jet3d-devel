@@ -33,7 +33,7 @@
 jeIndexPoly *jeIndexPoly_Create(jeIndexPoly_NumVertType NumVerts)
 {
 	jeIndexPoly	*Poly;
-	int32		i;
+	int32_t		i;
 
 	assert(NumVerts < JE_INDEXPOLY_MAX_VERTS);
 
@@ -140,13 +140,13 @@ void jeIndexPoly_Destroy(jeIndexPoly **Poly)
 //=======================================================================================
 jeBoolean jeIndexPoly_IsConvex(const jeIndexPoly *Poly, const jeVec3d *Normal, const jeVertArray *Array)
 {
-	int32		i;
+	int32_t		i;
 
 	for (i=0; i<Poly->NumVerts; i++)
 	{
 		jeVec3d			Edge, EdgeNormal;
 		const jeVec3d	*v1, *v2;
-		int32			j, i2;
+		int32_t			j, i2;
 
 		i2 = (i == Poly->NumVerts - 1) ? 0 : i+1;
 
@@ -160,7 +160,7 @@ jeBoolean jeIndexPoly_IsConvex(const jeIndexPoly *Poly, const jeVec3d *Normal, c
 
 		for (j=0; j<Poly->NumVerts; j++)
 		{
-			jeFloat			Val;
+			float			Val;
 			const jeVec3d	*v3;
 
 			if (j == i || j == i2)

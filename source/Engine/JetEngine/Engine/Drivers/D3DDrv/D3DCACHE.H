@@ -55,17 +55,17 @@ D3DCache	*D3DCache_Create(const char *Name, LPDIRECTDRAW7 lpDD, DDMemMgr_Partiti
 void		D3DCache_Destroy(D3DCache *Cache);
 jeBoolean	D3DCache_IsValid(D3DCache *Cache);
 jeBoolean	D3DCache_EvictAllSurfaces(D3DCache *Cache);
-D3DCache_Type *D3DCache_TypeCreate(D3DCache *Cache, int32 Width, int32 Height, int32 NumMipLevels, int32 Stage, const DDSURFACEDESC2 *ddsd);
+D3DCache_Type *D3DCache_TypeCreate(D3DCache *Cache, int32_t Width, int32_t Height, int32_t NumMipLevels, int32_t Stage, const DDSURFACEDESC2 *ddsd);
 void		D3DCache_TypeDestroy(D3DCache_Type *CacheType);
 jeBoolean	D3DCache_TypeIsValid(D3DCache_Type *Type);
 jeBoolean	D3DCache_CheckSlots(D3DCache *Cache);
 jeBoolean	D3DCache_SlotIsValid(D3DCache_Slot *Slot);
-int32		D3DCache_SetupSlot(D3DCache *Cache, D3DCache_Slot *Slot, int32 Width, int32 Height, const DDSURFACEDESC2 *SurfDesc);
+int32_t		D3DCache_SetupSlot(D3DCache *Cache, D3DCache_Slot *Slot, int32_t Width, int32_t Height, const DDSURFACEDESC2 *SurfDesc);
 D3DCache_Slot *D3DCache_TypeFindSlot(D3DCache_Type *CacheType);
 void		D3DCache_TypeMissed(D3DCache_Type *CacheType,int KickFrame);
 
-void		D3DCache_SlotSetLRU(D3DCache_Slot *Slot, uint32 LRU);
-uint32		D3DCache_SlotGetLRU(D3DCache_Slot *Slot);
+void		D3DCache_SlotSetLRU(D3DCache_Slot *Slot, uint32_t LRU);
+uint32_t		D3DCache_SlotGetLRU(D3DCache_Slot *Slot);
 
 LPDIRECT3DTEXTURE2 D3DCache_SlotGetTexture(D3DCache_Slot *Slot);
 LPDIRECTDRAWSURFACE7 D3DCache_SlotGetSurface(D3DCache_Slot *Slot);

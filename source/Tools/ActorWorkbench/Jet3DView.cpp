@@ -157,7 +157,7 @@ void CJet3DView::OnInitialUpdate()
 	for (Mode = jeDriver_GetNextMode(Driver, NULL); Mode != NULL; Mode = jeDriver_GetNextMode(Driver, Mode))
 	//	
 	{
-		int32					w, h, b;
+		int32_t					w, h, b;
 
 		jeDriver_ModeGetAttributes(Mode, &w, &h, &b);
 		if (w == -1 && h == -1 && b == -1)

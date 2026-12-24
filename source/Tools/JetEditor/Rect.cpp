@@ -31,7 +31,7 @@ Rect::Rect()
 {
 }
 
-Rect::Rect(int32 left, int32 top, int32 right, int32 bottom)
+Rect::Rect(int32_t left, int32_t top, int32_t right, int32_t bottom)
 {
 	Left = left;
 	Top = top;
@@ -113,12 +113,12 @@ jeBoolean Rect::Union( Rect &pDest, const Rect &pR2 )
 	return UnionRect( (RECT*)&pDest, (const RECT*)this, (const RECT*)&pR2 ) ;
 }
 
-void Rect::Offset( int32 dx, int32 dy )
+void Rect::Offset( int32_t dx, int32_t dy )
 {
 	OffsetRect( (RECT*)this, dx, dy ) ;
 }
 
-void Rect::Inflate( int32 dx, int32 dy )
+void Rect::Inflate( int32_t dx, int32_t dy )
 {
 	InflateRect( (RECT*)this, dx, dy ) ;
 }

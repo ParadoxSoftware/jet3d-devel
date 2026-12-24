@@ -38,7 +38,7 @@ typedef struct context {
 	int escapeP;			/* no. symbols with frequency=1 */
 	int total;				/* total of all frequencies in tree */
 	int totalMax,escapeMax;
-	uint16 * tree;			/* Fenwick's binary index tree */
+	uint16_t * tree;			/* Fenwick's binary index tree */
 } context;
 
 context * contextCreate(arithInfo * arithinfo,int length); /** pass alphabet size **/
@@ -73,7 +73,7 @@ while (size < length)	size += size;
 
     /* malloc context structure and array for frequencies */
 if ((pContext = (context *) new(context)) == NULL) return(NULL);
-if ((pContext->tree = (uint16 *) JE_RAM_ALLOCATE((size+1)*sizeof(uint16))) == NULL)
+if ((pContext->tree = (uint16_t *) JE_RAM_ALLOCATE((size+1)*sizeof(uint16_t))) == NULL)
 {
 	JE_RAM_FREE(pContext); return(NULL);
 }

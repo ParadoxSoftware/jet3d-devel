@@ -35,18 +35,18 @@
 extern "C" {
 #endif
 
-#define MODEL_REATTACH_GOOD	((uint32)(-1))
+#define MODEL_REATTACH_GOOD	((uint32_t)(-1))
 
 
 typedef struct tagModelReattachInfo
 {
 	jeModel *	pModel ;
 	jeWorld *	pWorld;
-	uint32		IndexTag ;
+	uint32_t		IndexTag ;
 } ModelReattachInfo ;
 	
 typedef struct tagModel Model ;
-typedef int32 ModelID ;
+typedef int32_t ModelID ;
 
 #define MODEL_MAXNAMELENGTH (31) 
 #define MODEL_NEXTID		(-1)
@@ -54,7 +54,7 @@ typedef int32 ModelID ;
 
 #define MODEL_VERSION		(1)
 
-Model *			Model_Create( Group * pGroup, const char * const pszName, int32 nNumber ) ;
+Model *			Model_Create( Group * pGroup, const char * const pszName, int32_t nNumber ) ;
 void			Model_Destroy( Model ** ppModel ) ;
 char  *			Model_CreateDefaultName( void );
 
@@ -69,10 +69,10 @@ jeBoolean		Model_AddBrushWorld( Model * pModel, Brush * pBrush, jeBoolean bBrush
 void			Model_RemoveBrush( Model * pModel, Brush * pBrush ) ;
 void			Model_RemoveBrushWorld( Model * pModel, Brush * pBrush );
 void			Model_Move( Model * pModel, const jeVec3d * pWorldDistance ) ;
-void			Model_Rotate( Model * pModel, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter );
+void			Model_Rotate( Model * pModel, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter );
 void			Model_SetXForm( Model * pModel, const jeXForm3d * XForm );
 void			Model_UpdateBounds( Model * pModel ) ;
-void			Model_Size( Model * pModel, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+void			Model_Size( Model * pModel, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
 void			Model_SetLocked( Model * pModel, jeBoolean bLocked );
 void			Model_FreeBrushList( Model * pModel );
 void			Model_RestoreBrush( Model * pModel);
@@ -88,14 +88,14 @@ BrushList	*	Model_GetBrushList( Model * pModel );
 jeBoolean	Model_IsInRect( const Model * pModel, jeExtBox *pSelRect, jeBoolean bSelEncompeses );
 
 // FILE HANDLING
-Model *			Model_CreateFromFile( jeVFile * pF, const int32 nVersion, jePtrMgr * pPtrMgr ) ;
+Model *			Model_CreateFromFile( jeVFile * pF, const int32_t nVersion, jePtrMgr * pPtrMgr ) ;
 jeBoolean		Model_WriteToFile( Model * pModel, Brush_WriteInfo * pWriteInfo) ;
 
 // CALLBACK
 jeBoolean		Model_ReattachCB( Model * pModel, void * lParam ) ;
 
 // ENUMS
-int32			Model_EnumBrushes( Model * pModel, void * pVoid, BrushListCB Callback );
+int32_t			Model_EnumBrushes( Model * pModel, void * pVoid, BrushListCB Callback );
 
 // DEBUGGING
 #ifdef _DEBUG

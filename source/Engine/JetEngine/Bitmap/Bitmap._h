@@ -40,19 +40,19 @@
 
 #define BITMAP_JET_INTERNAL	JETCC
 
-jeBoolean			JETCC jeBitmap_AttachToDriver(jeBitmap *Bmp, DRV_Driver * Driver, uint32 DriverFlags);
+jeBoolean			JETCC jeBitmap_AttachToDriver(jeBitmap *Bmp, DRV_Driver * Driver, uint32_t DriverFlags);
 	// use Driverflags == 0 to use the flags from _SetDriverFlags
 
 jeBoolean			JETCC jeBitmap_DetachDriver(jeBitmap *Bmp, jeBoolean DoUpdate);
 	// You MUST Detach the Driver while it is identical to the way it was when attached!
 
-jeBitmap_Palette *	JETCC jeBitmap_Palette_CreateFromDriver(DRV_Driver * Driver,jePixelFormat Format,int32 Size); /*<>*/
+jeBitmap_Palette *	JETCC jeBitmap_Palette_CreateFromDriver(DRV_Driver * Driver,jePixelFormat Format,int32_t Size); /*<>*/
 
 jeTexture * JETCC jeBitmap_GetTHandle(const jeBitmap *Bmp);
 
-jeBoolean BITMAP_JET_INTERNAL jeBitmap_SetDriverFlags(jeBitmap *Bmp,uint32 Flags);
+jeBoolean BITMAP_JET_INTERNAL jeBitmap_SetDriverFlags(jeBitmap *Bmp,uint32_t Flags);
 
-jeBoolean			JETCC jeBitmap_SetGammaCorrection_DontChange(jeBitmap *Bmp,jeFloat Gamma);
+jeBoolean			JETCC jeBitmap_SetGammaCorrection_DontChange(jeBitmap *Bmp,float Gamma);
 
 
 #endif // BITMAP_PRIVATE_H

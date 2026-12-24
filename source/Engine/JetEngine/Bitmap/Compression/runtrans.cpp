@@ -24,9 +24,9 @@
 
 #define RT_FLAGLEN	8
 
-int doRunTransform(uint8 *raw,int rawLen,uint8 *comp)
+int doRunTransform(uint8_t *raw,int rawLen,uint8_t *comp)
 {
-uint8 *rptr,*cptr,*rptr_done;
+uint8_t *rptr,*cptr,*rptr_done;
 int gotc,lastc,runner;
 
 rptr = raw; cptr = comp;
@@ -54,9 +54,9 @@ while ( rptr < rptr_done ) {
 return cptr - comp;
 }
 
-int unRunTransform(uint8 *raw,int rawLen,uint8 *comp)
+int unRunTransform(uint8_t *raw,int rawLen,uint8_t *comp)
 {
-uint8 *rptr,*cptr,*rptr_done;
+uint8_t *rptr,*cptr,*rptr_done;
 int gotc,lastc,runner;
 
 rptr = raw; cptr = comp;
@@ -88,11 +88,11 @@ return cptr - comp;
 #define RP_NumLengths	(RP_MaxLength+1)
 #define RP_FlagLen		11 /* <> try 8 instead */
 
-jeBoolean RunPack(uint8 *Array,uint32 ArrayLen,uint8 * Literals,
-  uint32 * NumLiteralsPtr,uint8 * PackedRunArray,uint32 * NumRunsPtr,
-  uint32 * RunPackedLenPtr)
+jeBoolean RunPack(uint8_t *Array,uint32_t ArrayLen,uint8_t * Literals,
+  uint32_t * NumLiteralsPtr,uint8_t * PackedRunArray,uint32_t * NumRunsPtr,
+  uint32_t * RunPackedLenPtr)
 {
-uint8 *ArrayEnd,*CurArrayPtr,*LiteralsPtr;
+uint8_t *ArrayEnd,*CurArrayPtr,*LiteralsPtr;
 int LastC,GotC,Runner,NumRuns;
 arithInfo * ari;
 ozero * O0I;
@@ -143,10 +143,10 @@ O0coder_CleanUp(O0I); arithFree(ari);
 return(1);
 }
 
-jeBoolean UnRunPack(uint8 *Array,uint32 ArrayLen,uint8 * Literals,
-  uint8 * PackedRunArray)
+jeBoolean UnRunPack(uint8_t *Array,uint32_t ArrayLen,uint8_t * Literals,
+  uint8_t * PackedRunArray)
 {
-uint8 *LiteralsPtr,*ArrayPtrEnd,*CurArrayPtr;
+uint8_t *LiteralsPtr,*ArrayPtrEnd,*CurArrayPtr;
 int LastC,GotC,Runner;
 arithInfo * ari;
 ozero * O0I;

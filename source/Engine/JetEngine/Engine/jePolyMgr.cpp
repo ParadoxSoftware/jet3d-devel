@@ -47,32 +47,32 @@
 
 typedef struct jePolyMgr_Poly
 {
-	uint8				Type;
+	uint8_t				Type;
 
-	int32				NumVerts;
+	int32_t				NumVerts;
 	jeTLVertex			*Verts;
 
-	jeFloat				CenterZ;
+	float				CenterZ;
 
 	jeRDriver_Layer		Layers[2];
-	int32				NumLayers;
+	int32_t				NumLayers;
 
 	void				*LMapCBContext;
 
-	uint32				Flags;
+	uint32_t				Flags;
 } jePolyMgr_Poly;
 
 typedef struct jePolyMgr
 {
-	int32			TotalPolys;			// Num polys in batch
-	int32			TotalVerts;			// Num verts of all polys
+	int32_t			TotalPolys;			// Num polys in batch
+	int32_t			TotalVerts;			// Num verts of all polys
 
 	jePolyMgr_Poly	Polys[JE_POLYMGR_MAX_BATCHED_POLYS];
 	jeTLVertex		Verts[JE_POLYMGR_MAX_BATCHED_VERTS];
 
 	jePolyMgr_Poly	*SortedPolys[JE_POLYMGR_MAX_BATCHED_POLYS];
 
-	int32		RefCount;
+	int32_t		RefCount;
 } jePolyMgr;
 
 //========================================================================================
@@ -162,15 +162,15 @@ void jePolyMgr_SetDriver(jePolyMgr *Mgr, DRV_Driver *Driver)
 //========================================================================================
 static void BatchPoly(	jePolyMgr				*Mgr,
 						const jeTLVertex		*Verts, 
-						int32					NumVerts, 
+						int32_t					NumVerts, 
 						jeRDriver_Layer			*Layers,
-						int32					NumLayers,
+						int32_t					NumLayers,
 						void					*LMapCBContext,
-						uint32					Flags,
-						uint8					Type)
+						uint32_t					Flags,
+						uint8_t					Type)
 {
 	jeTLVertex		*pVert;
-	int32			i;
+	int32_t			i;
 	jePolyMgr_Poly	*pPoly;
 
 	if (Mgr->TotalPolys+1 > JE_POLYMGR_MAX_BATCHED_POLYS)
@@ -225,8 +225,8 @@ static void BatchPoly(	jePolyMgr				*Mgr,
 //========================================================================================
 void jePolyMgr_RenderGouraudPoly(	jePolyMgr			*Mgr, 
 									const jeTLVertex	*Verts, 
-									int32				NumVerts, 
-									uint32				Flags)
+									int32_t				NumVerts, 
+									uint32_t				Flags)
 {
 #ifdef USE_BATCHING
 	if (Flags & (JE_RENDER_FLAG_ALPHA|JE_RENDER_FLAG_COLORKEY))		// Snag alphas/colorkeys, so we can batch and sort them
@@ -246,10 +246,10 @@ void jePolyMgr_RenderGouraudPoly(	jePolyMgr			*Mgr,
 //========================================================================================
 void jePolyMgr_RenderMiscPoly(	jePolyMgr				*Mgr, 
 								const jeTLVertex		*Verts, 
-								int32					NumVerts, 
+								int32_t					NumVerts, 
 								jeRDriver_Layer			*Layers,
-								int32					NumLayers,
-								uint32					Flags)
+								int32_t					NumLayers,
+								uint32_t					Flags)
 {
 #ifdef USE_BATCHING
 	jeBoolean				HasColorKey;
@@ -284,11 +284,11 @@ void jePolyMgr_RenderMiscPoly(	jePolyMgr				*Mgr,
 //========================================================================================
 void jePolyMgr_RenderWorldPoly(	jePolyMgr				*Mgr, 
 								const jeTLVertex		*Verts, 
-								int32					NumVerts, 
+								int32_t					NumVerts, 
 								jeRDriver_Layer			*Layers,
-								int32					NumLayers,
+								int32_t					NumLayers,
 								void					*LMapCBContext,
-								uint32					Flags)
+								uint32_t					Flags)
 {
 #ifdef USE_BATCHING
 	if (Flags & (JE_RENDER_FLAG_ALPHA|JE_RENDER_FLAG_COLORKEY))		// Snag alphas, so we can batch and sort them
@@ -337,7 +337,7 @@ static int PolyComp(const void *a, const void *b)
 static void SortPolys(jePolyMgr *Mgr)
 {
 	jePolyMgr_Poly	*pPoly;
-	int32			i;
+	int32_t			i;
 
 	pPoly = Mgr->Polys;
 
@@ -353,14 +353,14 @@ static void SortPolys(jePolyMgr *Mgr)
 //========================================================================================
 void jePolyMgr_FlushBatch(jePolyMgr *Mgr)
 {
-	int32			i;
+	int32_t			i;
 
 	SortPolys(Mgr);
 
 	for (i=0; i< Mgr->TotalPolys; i++)
 	{
 		jePolyMgr_Poly		*pPoly;
-		uint32				Flags;
+		uint32_t				Flags;
 
 		pPoly = Mgr->SortedPolys[i];
 

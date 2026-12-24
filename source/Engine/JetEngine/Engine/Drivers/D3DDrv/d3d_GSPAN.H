@@ -32,15 +32,15 @@
 
 typedef struct 
 {
-	int32	x1;								// Starting x on screen
-	int32	x2;								// Ending x on screen
+	int32_t	x1;								// Starting x on screen
+	int32_t	x2;								// Ending x on screen
 } SPAN;
 
 typedef struct _SList
 {
-    int32	Min, Max;
-    uint8	Used;
-    uint32	Flags;
+    int32_t	Min, Max;
+    uint8_t	Used;
+    uint32_t	Flags;
     _SList	*Last;
     _SList	*Next;
 } SLIST;
@@ -56,18 +56,18 @@ extern	SPAN	SpanLines[MAX_SPAN_LINES];
 extern	SPAN_MINMAX	SMinMax[MAX_SPAN_LINES];			// Linked list of spans for each scanline...
 extern	SLIST	ScanHash[MAX_SPANS];					// hash table for SList
 
-extern	int32		NumWorldPixels;
-extern	int32		NumSpans;
-extern	int32		NumSpanPixels[MAX_SPAN_LINES];
-extern	int32		PolysRendered;
+extern	int32_t		NumWorldPixels;
+extern	int32_t		NumSpans;
+extern	int32_t		NumSpanPixels[MAX_SPAN_LINES];
+extern	int32_t		PolysRendered;
 
-void	DRIVERCC EdgeOutNoUV (int32 x1, int32 y1, int32 x2, int32 y2);
-void	DRIVERCC AddSpanNoUV(int32 x1, int32 x2, int32 y);
+void	DRIVERCC EdgeOutNoUV (int32_t x1, int32_t y1, int32_t x2, int32_t y2);
+void	DRIVERCC AddSpanNoUV(int32_t x1, int32_t x2, int32_t y);
 
 void	GSpan_InitStaticsAndGlobals(void);
 void	ResetSList(void);
 SLIST	*NewSList(void);
-void	ResetSpans(int32 Rows);
+void	ResetSpans(int32_t Rows);
 
 #endif // }
 

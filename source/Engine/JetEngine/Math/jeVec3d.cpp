@@ -40,7 +40,7 @@ jeVec3d::jeVec3d()
 	x = y = z = 0.0f;
 }
 
-jeVec3d::jeVec3d(jeFloat _x, jeFloat _y, jeFloat _z)
+jeVec3d::jeVec3d(float _x, float _y, float _z)
 {
 	x = _x;
 	y = _y;

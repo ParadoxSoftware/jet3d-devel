@@ -824,7 +824,7 @@ BOOL CJweApp::PreTranslateMessage(MSG* pMsg)
 {
 	if( MsgLog_IsRecording( m_pMsgLog ) )
 	{
-		int32 WndSigniture;
+		int32_t WndSigniture;
 
 		WndSigniture = WndReg_GetSigniture( pMsg->hwnd );
 		if( WndSigniture )

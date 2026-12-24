@@ -155,7 +155,7 @@ void JETCC jeVKFrame_Modify(
 void JETCC jeVKFrame_LinearInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result)			// put the result in here (jeVec3d)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -169,8 +169,8 @@ void JETCC jeVKFrame_LinearInterpolation(
 	assert( KF1 != NULL );
 	assert( KF2 != NULL );
 	
-	assert( T >= (jeFloat)0.0f );
-	assert( T <= (jeFloat)1.0f );
+	assert( T >= (float)0.0f );
+	assert( T <= (float)1.0f );
 	
 	if ( KF1 == KF2 )
 		{
@@ -191,7 +191,7 @@ void JETCC jeVKFrame_LinearInterpolation(
 void JETCC jeVKFrame_HermiteInterpolation(
 	const void *KF1,		// pointer to first keyframe
 	const void *KF2,		// pointer to second keyframe
-	jeFloat T,				// 0 <= T <= 1   blending parameter
+	float T,				// 0 <= T <= 1   blending parameter
 	void *Result)			// put the result in here (jeVec3d)
 		// interpolates to get a vector between the two vectors at the two
 		// keyframes where T==0 returns the vector for KF1 
@@ -205,8 +205,8 @@ void JETCC jeVKFrame_HermiteInterpolation(
 	assert( KF1 != NULL );
 	assert( KF2 != NULL );
 	
-	assert( T >= (jeFloat)0.0f );
-	assert( T <= (jeFloat)1.0f );
+	assert( T >= (float)0.0f );
+	assert( T <= (float)1.0f );
 	
 	if ( KF1 == KF2 )
 		{
@@ -218,9 +218,9 @@ void JETCC jeVKFrame_HermiteInterpolation(
 	Vec2 = &( ((jeVKFrame_Hermite *)KF2)->Key.V);
 
 	{
-		jeFloat	t2;			// T sqaured
-		jeFloat	t3;			// T cubed
-		jeFloat   H1,H2,H3,H4;	// hermite basis function coefficients
+		float	t2;			// T sqaured
+		float	t3;			// T cubed
+		float   H1,H2,H3,H4;	// hermite basis function coefficients
 
 		t2 = T * T;
 		t3 = t2 * T;
@@ -242,13 +242,13 @@ void JETCC jeVKFrame_HermiteRecompute(
 	int Looped,				 // if keylist has the first key connected to last key
 	jeBoolean ZeroDerivative,// if each key should have a zero derivatives (good for 2 point S curves)
 	jeTKArray *KeyList,		 // list of keys to recompute hermite values for
-	jeFloat CutInterval)	 // intervals <= CutInterval are to be treated as discontinuous
+	float CutInterval)	 // intervals <= CutInterval are to be treated as discontinuous
 	// rebuild precomputed data for keyframe list.
 {
 	// compute the incoming and outgoing derivatives at each keyframe
 	int i;
 	jeVec3d V0,V1,V2;
-	jeFloat Time0, Time1, Time2, N0, N1, N0N1;
+	float Time0, Time1, Time2, N0, N1, N0N1;
 	jeVKFrame_Hermite *TK;
 	jeVKFrame_Hermite *Vector= NULL;
 	int count;
@@ -377,9 +377,9 @@ void JETCC jeVKFrame_HermiteRecompute(
 #define LINEARTIME_TOLERANCE (0.0001f)
 #define VKFRAME_LINEARTIME_COMPRESSION 0x2
 
-uint32 JETCC jeVKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
+uint32_t JETCC jeVKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
 {
-	uint32 Size=0;
+	uint32_t Size=0;
 	int Count;
 
 	assert( KeyList != NULL );
@@ -387,19 +387,19 @@ uint32 JETCC jeVKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
 	
 	Count = jeTKArray_NumElements(KeyList);
 
-	Size += sizeof(uint32);		// flags
-	Size += sizeof(uint32);		// count
+	Size += sizeof(uint32_t);		// flags
+	Size += sizeof(uint32_t);		// count
 
 	if (Compression & VKFRAME_LINEARTIME_COMPRESSION)
 		{
-			Size += sizeof(jeFloat) * 2;
+			Size += sizeof(float) * 2;
 		}
 	else
 		{
-			Size += sizeof(jeFloat) * Count;
+			Size += sizeof(float) * Count;
 		}
 
-	Size += sizeof(jeFloat) * 3 * Count;
+	Size += sizeof(float) * 3 * Count;
 	return Size;
 }
 
@@ -407,15 +407,15 @@ uint32 JETCC jeVKFrame_ComputeBlockSize(jeTKArray *KeyList, int Compression)
 jeTKArray *JETCC jeVKFrame_CreateFromFile(	jeVFile *pFile, 
 												jeVKFrame_InterpolationType		*InterpolationType, 
 												int		*Looping, 
-												jeFloat CutInterval)
+												float CutInterval)
 {
-	uint32 u;
+	uint32_t u;
 	int BlockSize;
 	int Compression;
 	int Count,i;
 	int FieldSize;
 	char *Block;
-	jeFloat *Data;
+	float *Data;
 	jeTKArray *KeyList;
 	jeVKFrame_Linear* pLinear0;
 	jeVKFrame_Linear* pLinear;
@@ -441,11 +441,11 @@ jeTKArray *JETCC jeVKFrame_CreateFromFile(	jeVFile *pFile,
 			jeErrorLog_Add(JE_ERR_FILEIO_READ,"jeVKFrame_CreateFromFile: Failed to read header block.");
 			return NULL;
 		}
-	u = *(uint32 *)Block;
+	u = *(uint32_t *)Block;
 	*((int *)InterpolationType) = (u>>16)& 0xFF;
 	Compression = (u>>8) & 0xFF;
 	*Looping           = (u & 0x1);		
-	Count = *(((uint32 *)Block)+1);
+	Count = *(((uint32_t *)Block)+1);
 	
 	if (Compression > 0xFF)
 		{
@@ -476,7 +476,7 @@ jeTKArray *JETCC jeVKFrame_CreateFromFile(	jeVFile *pFile,
 			return NULL;
 		}
 
-	Data = (jeFloat *)(Block + sizeof(uint32)*2);
+	Data = (float *)(Block + sizeof(uint32_t)*2);
 			
 	pLinear0 = (jeVKFrame_Linear*)jeTKArray_Element(KeyList, 0);
 
@@ -484,9 +484,9 @@ jeTKArray *JETCC jeVKFrame_CreateFromFile(	jeVFile *pFile,
 
 	if (Compression & VKFRAME_LINEARTIME_COMPRESSION)
 		{
-			jeFloat fi;
-			jeFloat fCount = (jeFloat)Count;
-			jeFloat Time,DeltaTime;
+			float fi;
+			float fCount = (float)Count;
+			float Time,DeltaTime;
 			Time = *(Data++);
 			DeltaTime = *(Data++);
 			for(fi=0.0f;fi<fCount;fi+=1.0f)
@@ -535,10 +535,10 @@ jeBoolean JETCC jeVKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 		jeVKFrame_InterpolationType InterpolationType, int Looping)
 {
 	#define WBERREXIT  {jeErrorLog_Add( JE_ERR_FILEIO_WRITE,"jeVKFrame_WriteToFile.");return JE_FALSE;}
-	uint32 u,BlockSize;
+	uint32_t u,BlockSize;
 	int Compression=0;
 	int Count,i;
-	jeFloat Time,DeltaTime;
+	float Time,DeltaTime;
 
 	assert( pFile != NULL );
 	assert( InterpolationType < 0xFF);
@@ -556,23 +556,23 @@ jeBoolean JETCC jeVKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 	
 	BlockSize = jeVKFrame_ComputeBlockSize(KeyList,Compression);
 
-	if (jeVFile_Write(pFile, &BlockSize,sizeof(uint32)) == JE_FALSE)
+	if (jeVFile_Write(pFile, &BlockSize,sizeof(uint32_t)) == JE_FALSE)
 		WBERREXIT;
 	
-	if (jeVFile_Write(pFile, &u, sizeof(uint32)) == JE_FALSE)
+	if (jeVFile_Write(pFile, &u, sizeof(uint32_t)) == JE_FALSE)
 		WBERREXIT;
 	
 	Count = jeTKArray_NumElements(KeyList);
-	if (jeVFile_Write(pFile, &Count, sizeof(uint32)) == JE_FALSE)
+	if (jeVFile_Write(pFile, &Count, sizeof(uint32_t)) == JE_FALSE)
 		WBERREXIT;
 
 	if (Compression & VKFRAME_LINEARTIME_COMPRESSION)
 		{
 			Time = jeTKArray_ElementTime(KeyList, 0);
 			DeltaTime = jeTKArray_ElementTime(KeyList, 1)- Time;
-			if (jeVFile_Write(pFile, &Time,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &Time,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
-			if (jeVFile_Write(pFile, &DeltaTime,sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &DeltaTime,sizeof(float)) == JE_FALSE)
 				WBERREXIT;
 		}
 	else
@@ -580,7 +580,7 @@ jeBoolean JETCC jeVKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 			for(i=0;i<Count;i++)
 				{
 					Time = jeTKArray_ElementTime(KeyList, i);
-					if (jeVFile_Write(pFile, &Time,sizeof(jeFloat)) == JE_FALSE)
+					if (jeVFile_Write(pFile, &Time,sizeof(float)) == JE_FALSE)
 						WBERREXIT;
 				}
 		}
@@ -588,11 +588,11 @@ jeBoolean JETCC jeVKFrame_WriteToFile(jeVFile *pFile, jeTKArray *KeyList,
 	for(i=0;i<Count;i++)
 		{
 			jeVKFrame_Linear* pLinear = (jeVKFrame_Linear*)jeTKArray_Element(KeyList, i);
-			if (jeVFile_Write(pFile, &(pLinear->Key.V.X),sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &(pLinear->Key.V.X),sizeof(float)) == JE_FALSE)
 				WBERREXIT;
-			if (jeVFile_Write(pFile, &(pLinear->Key.V.Y),sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &(pLinear->Key.V.Y),sizeof(float)) == JE_FALSE)
 				WBERREXIT;
-			if (jeVFile_Write(pFile, &(pLinear->Key.V.Z),sizeof(jeFloat)) == JE_FALSE)
+			if (jeVFile_Write(pFile, &(pLinear->Key.V.Z),sizeof(float)) == JE_FALSE)
 				WBERREXIT;
 		}
 

@@ -26,8 +26,8 @@
 struct srung
 {
 	rung_t r0,r1;
-	uint32 p0;
-	uint32 pad;		// make it 16 bytes
+	uint32_t p0;
+	uint32_t pad;		// make it 16 bytes
 };
 
 // RUNG_SHIFTS <= CumProbMaxBits

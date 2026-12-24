@@ -38,8 +38,8 @@
 
 typedef	struct	ThreadLog_Entry
 {
-	uint32	TimeStamp;
-	uint32	ThreadId;
+	uint32_t	TimeStamp;
+	uint32_t	ThreadId;
 	char	Msg[256];
 }	ThreadLog_Entry;
 

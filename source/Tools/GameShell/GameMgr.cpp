@@ -98,12 +98,12 @@ void CGameMgr::SetDriver(const char *drivername)
 	strcpy(m_DriverName, drivername);
 }
 
-jeBoolean CGameMgr::SetDriverMode(int32 w, int32 h, int32 b)
+jeBoolean CGameMgr::SetDriverMode(int32_t w, int32_t h, int32_t b)
 {
 	jeDriver_System						*DrvSys = NULL;
 	jeDriver							*Driver = NULL;
 	jeDriver_Mode						*Mode = NULL;
-	int32								width, height, bpp;
+	int32_t								width, height, bpp;
 	char								drv;
 
 	GLOG("CGameMgr - Preparing video mode...");
@@ -271,7 +271,7 @@ void CGameMgr::EOSSetDriver()
 
 void CGameMgr::EOSSetDriverMode()
 {
-	int32						w, h, b;
+	int32_t						w, h, b;
 
 	w = exe->pop()->geti(0);
 	h = exe->pop()->geti(0);

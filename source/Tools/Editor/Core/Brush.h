@@ -40,7 +40,7 @@
 typedef struct tagModel Model ;
 
 #define BRUSH_VERSION		(1)
-#define BRUSH_REATTACH_GOOD	((uint32)(-1))
+#define BRUSH_REATTACH_GOOD	((uint32_t)(-1))
 
 //#ifdef __cplusplus
 //extern "C" {
@@ -59,7 +59,7 @@ typedef struct Brush_WriteInfo {
 
 typedef struct tagBrushReattachInfo
 {
-	uint32		nIndexTag ;
+	uint32_t		nIndexTag ;
 	Model	*	pModel ;
 	jeBrush	*	pgeBrush ;
 	jeWorld *	pWorld;
@@ -68,7 +68,7 @@ typedef struct tagBrushReattachInfo
 typedef struct tagFaceVertInfo
 {
 	jeBrush_Face *	pFace ;
-	int32			nVert ;
+	int32_t			nVert ;
 } FaceVertInfo ;
 typedef void (*BrushFaceVertCB)( FaceVertInfo * pVec, void * pVoid ) ;
 
@@ -81,7 +81,7 @@ typedef enum
 
 typedef struct FaceInfoCB_Struct {
 	jeFaceInfo *pFaceInfo;
-	int32		FieldFlag;
+	int32_t		FieldFlag;
 	Brush	*	pBrush;
 	jeModel *	pgeModel;
 	Undo	*	pUndo;
@@ -140,8 +140,8 @@ typedef enum
 } FACEINFO_FIELDS;
 
 typedef struct BrushInfoCB_Struct {
-	uint32	*	Contents;
-	int32		FieldFlag;
+	uint32_t	*	Contents;
+	int32_t		FieldFlag;
 } BrushInfoCB_Struct;
 
 typedef enum
@@ -164,23 +164,23 @@ typedef enum
 jeProperty_List *	Brush_GlobalPropertyList();
 void				Brush_SetGlobalProperty( int DataId, int DataType, jeProperty_Data * pData );
 
-Brush *				Brush_Create( const char * const pszName, Group * pGroup, int32 nNumber ) ;
-Brush *				Brush_CreateFromBox( const char * const pszName, int32 nNumber, jeXForm3d * pXForm, const jeExtBox* pBox, jeFaceInfo_ArrayIndex nFaceIndex ) ;
+Brush *				Brush_Create( const char * const pszName, Group * pGroup, int32_t nNumber ) ;
+Brush *				Brush_CreateFromBox( const char * const pszName, int32_t nNumber, jeXForm3d * pXForm, const jeExtBox* pBox, jeFaceInfo_ArrayIndex nFaceIndex ) ;
 void				Brush_Destroy( Brush ** ppBrush ) ;
-Brush * Brush_FromTemplate( BrushTemplate *pTemplate,  Group * pGroup, char * Name, int32 nNumber, jeFaceInfo * pFaceInfo, BRUSH_TYPE eAddType );
-Brush *				Brush_Copy( const Brush * pBrush, const int32 nNumber ) ;
+Brush * Brush_FromTemplate( BrushTemplate *pTemplate,  Group * pGroup, char * Name, int32_t nNumber, jeFaceInfo * pFaceInfo, BRUSH_TYPE eAddType );
+Brush *				Brush_Copy( const Brush * pBrush, const int32_t nNumber ) ;
 char  *				Brush_CreateDefaultName( BRUSH_TYPE Type );
 char *				Brush_CreateKindName( );
 jeBrush *			Brush_CopygeBrush( const Brush * pBrush );
 
 
 // ACCESSORS
-int32				Brush_GetFaceCount( const Brush * pBrush ) ;
+int32_t				Brush_GetFaceCount( const Brush * pBrush ) ;
 jeBrush *			Brush_GetjeBrush( const Brush * pBrush ) ;
 BRUSH_KIND			Brush_GetKind( const Brush * pBrush );
-int32				Brush_GetLargestFaceVertexCount( const Brush * pBrush ) ;
+int32_t				Brush_GetLargestFaceVertexCount( const Brush * pBrush ) ;
 jeBrush_Face *		Brush_GetNextFace( const Brush * pBrush, jeBrush_Face * pStart ) ;
-jeBrush_Face *		Brush_GetFaceByIndex( const Brush * pBrush, int32 Index ) ;
+jeBrush_Face *		Brush_GetFaceByIndex( const Brush * pBrush, int32_t Index ) ;
 jeBrush_Face *		Brush_GetNextSelFace( Brush * pBrush );
 jeBrush_Face *		Brush_GetPrevSelFace( Brush * pBrush );
 //					When no face is selected ruturns first face. 
@@ -201,8 +201,8 @@ jeBoolean			Brush_SelectClosest( Brush * pBrush, FindInfo *	pFindInfo );
 
 // IS
 jeBoolean			Brush_IsInModel( const Brush * pBrush ) ;
-jeBoolean			Brush_IsPointOverVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const jeFloat fThreshold, uint32 * pnVertex ) ;
-jeBoolean			Brush_IsPointOverNearVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const jeFloat fThreshold, uint32 * pnVertex ) ;
+jeBoolean			Brush_IsPointOverVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const float fThreshold, uint32_t * pnVertex ) ;
+jeBoolean			Brush_IsPointOverNearVertex( const Brush * pBrush, const jeVec3d * pWorldPt, ORTHO_AXIS OAxis, const float fThreshold, uint32_t * pnVertex ) ;
 jeBoolean			Brush_HasSelectedVert( const Brush * pBrush );
 jeBoolean			Brush_HasSelectedFace( const Brush * pBrush );
 jeBoolean			Brush_IsFaceSelected( const Brush * pBrush, jeBrush_Face * pFace );
@@ -211,10 +211,10 @@ jeBoolean			Brush_IsCutBrush( const Brush * pBrush );
 
 // MODIFIERS
 void				Brush_Move( Brush * pBrush, const jeVec3d * pWorldDistance ) ;
-void				Brush_Rotate( Brush * pBrush, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter ) ;
+void				Brush_Rotate( Brush * pBrush, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter ) ;
 void				Brush_SetModel( Brush * pBrush, Model * pModel ) ;
 void				Brush_SetModified( Brush * pBrush ) ;
-void				Brush_Size( Brush * pBrush, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+void				Brush_Size( Brush * pBrush, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
 void				Brush_SetXForm( Brush * pBrush, const jeXForm3d * XForm );
 void				Brush_UpdateBounds( const Brush * pBrush ) ;
 void				Brush_SetGeBrush( Brush* pBrush, BRUSH_KIND Kind, jeBrush * pgeBrush );
@@ -250,14 +250,14 @@ void				Brush_EnumFaceVerts( Brush * pBrush, void * pParam, BrushFaceVertCB Call
 jeBoolean			Brush_ReattachCB( Brush *pBrush, void* lParam ) ;
 
 // FILE HANDLING
-Brush *				Brush_CreateFromFile( jeVFile * pF, const int32 nVersion, jePtrMgr * pPtrMgr ) ;
+Brush *				Brush_CreateFromFile( jeVFile * pF, const int32_t nVersion, jePtrMgr * pPtrMgr ) ;
 jeBoolean			Brush_WriteToFile( Brush * pBrush, Brush_WriteInfo * pWriteInfo ) ;
 
 
 // FACE MODULE?
-int32				Brush_FaceGetVertCount( jeBrush_Face * pFace ) ;
-const jeVec3d *		Brush_FaceGetVertByIndex( jeBrush_Face * pFace, int32 Index ) ;
-jeVec3d				Brush_FaceGetWorldSpaceVertByIndex(const Brush * pBrush, const jeBrush_Face * pFace, int32 Index ) ;
+int32_t				Brush_FaceGetVertCount( jeBrush_Face * pFace ) ;
+const jeVec3d *		Brush_FaceGetVertByIndex( jeBrush_Face * pFace, int32_t Index ) ;
+jeVec3d				Brush_FaceGetWorldSpaceVertByIndex(const Brush * pBrush, const jeBrush_Face * pFace, int32_t Index ) ;
 
 // DEBUGGING
 #ifdef _DEBUG
@@ -266,7 +266,7 @@ jeBoolean	Brush_IsBoundsValid( Brush * pBrush ) ;
 #endif
 
 // PRESENTATION
-void Brush_RenderOrthoFaces( Brush *pBrush, const Ortho * pOrtho,  int32 hDC, jeBoolean bDrawVertex, jeBoolean bDrawSelFaces, jeBoolean bColorOveride );
+void Brush_RenderOrthoFaces( Brush *pBrush, const Ortho * pOrtho,  int32_t hDC, jeBoolean bDrawVertex, jeBoolean bDrawSelFaces, jeBoolean bColorOveride );
 
 
 //UNDO

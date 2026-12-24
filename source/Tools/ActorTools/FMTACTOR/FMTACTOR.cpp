@@ -88,7 +88,7 @@ static void FmtActor_Summary(jeActor_Def *A, char *SummaryFile, MkUtil_Printf Pr
 				{
 					const char *n;
 					const char *a;
-					jeFloat r,g,b;
+					float r,g,b;
 					jeBody_GetMaterial(B,j,&n,&a,&r,&g,&b);
 					fprintf(f,"\t\tMaterial %d Name='%s'  Alpha='%s'  rgb=(%f %f %f)\n",
 						j,n,a,r,g,b);

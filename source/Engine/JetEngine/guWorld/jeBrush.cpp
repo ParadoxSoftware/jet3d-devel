@@ -67,11 +67,11 @@ static jeBoolean jeBrush_ReadArrays(jeBrush *Brush, jeVFile *VFile, jePtrMgr *Pt
 // The jeBrush
 typedef struct jeBrush
 {
-	int32					RefCount;
+	int32_t					RefCount;
 	jeVertArray				*VertArray;
 
 	// Face pool
-	int32					NumFaces;		// Number of faces in the brush
+	int32_t					NumFaces;		// Number of faces in the brush
 	jeBrush_Face			*Faces;			// Linked list of faces
 
 	// Header data, and such
@@ -83,7 +83,7 @@ typedef struct jeBrush
 	// Arrays that this objects inherits from other objects
 	jeFaceInfo_Array		*FaceInfoArray;
 
-	uint16					Flags;
+	uint16_t					Flags;
 
 	#ifdef _DEBUG
 		struct jeBrush		*Self;
@@ -110,7 +110,7 @@ typedef struct jeBrush_Face
 //	Create a jeBrush, with a default of n number of faces.
 //	Faces may be added, or removed, by simply changing the size of the FaceArray
 //========================================================================================
-JETAPI jeBrush* JETCC jeBrush_Create(int32 EstimatedVerts)
+JETAPI jeBrush* JETCC jeBrush_Create(int32_t EstimatedVerts)
 {
 	jeBrush		*Brush;
 
@@ -242,7 +242,7 @@ JETAPI jeBoolean JETCC jeBrush_WriteToFile(const jeBrush *Brush, jeVFile *VFile,
 
 	if (PtrMgr)
 	{
-		uint32		Count;
+		uint32_t		Count;
 
 		if (!jePtrMgr_WritePtr(PtrMgr, VFile, (void*)Brush, &Count))
 			return JE_FALSE;
@@ -339,7 +339,7 @@ JETAPI void JETCC jeBrush_Destroy(jeBrush **Brush)
 JETAPI jeBoolean JETCC jeBrush_IsValid(const jeBrush *Brush)
 {
 	jeBrush_Face	*Face;
-	int32			NumFaces;
+	int32_t			NumFaces;
 
 	if (!Brush)
 		return JE_FALSE;
@@ -377,7 +377,7 @@ JETAPI jeBoolean JETCC jeBrush_IsConvex(const jeBrush *Brush)
 
 		for (Face2 = Brush->Faces; Face2; Face2 = Face2->Next)
 		{
-			int32			i;
+			int32_t			i;
 
 			// Notice how we check Face1 against itself...  This is because we want to make sure
 			// that the triangles within the faces themselves are also convex...
@@ -385,7 +385,7 @@ JETAPI jeBoolean JETCC jeBrush_IsConvex(const jeBrush *Brush)
 			for (i=0; i< Face2->Poly->NumVerts; i++)
 			{
 				const jeVec3d	*pVert;
-				jeFloat			Val;
+				float			Val;
 
 				pVert = jeVertArray_GetVertByIndex(Brush->VertArray, Face2->Poly->Verts[i]);
 
@@ -550,7 +550,7 @@ JETAPI jeBoolean JETCC jeBrush_SetFaceInfoArray(jeBrush *Brush, jeFaceInfo_Array
 //========================================================================================
 //	jeBrush_CreateFace
 //========================================================================================
-JETAPI jeBrush_Face * JETCC jeBrush_CreateFace(jeBrush *Brush, int32 NumVerts)
+JETAPI jeBrush_Face * JETCC jeBrush_CreateFace(jeBrush *Brush, int32_t NumVerts)
 {
 	jeBrush_Face		*Face;
 
@@ -700,7 +700,7 @@ JETAPI jeBoolean JETCC jeBrush_WriteFaceToFile(const jeBrush *Brush, const jeBru
 JETAPI void JETCC jeBrush_DestroyFace(jeBrush *Brush, jeBrush_Face **Face)
 {
 	jeBrush_Face		*pFace;
-	int32				v;
+	int32_t				v;
 
 	assert(Face);
 	assert(*Face);
@@ -754,7 +754,7 @@ JETAPI void JETCC jeBrush_DestroyFace(jeBrush *Brush, jeBrush_Face **Face)
 //========================================================================================
 //	jeBrush_GetFaceCount
 //========================================================================================
-JETAPI int32 JETCC jeBrush_GetFaceCount(const jeBrush *Brush)
+JETAPI int32_t JETCC jeBrush_GetFaceCount(const jeBrush *Brush)
 {
 	assert(jeBrush_IsValid(Brush) == JE_TRUE);
 
@@ -789,7 +789,7 @@ JETAPI jeBrush_Face * JETCC jeBrush_GetPrevFace(const jeBrush *Brush, const jeBr
 //========================================================================================
 //	jeBrush_GetFaceByIndex
 //========================================================================================
-JETAPI jeBrush_Face * JETCC jeBrush_GetFaceByIndex(const jeBrush *Brush, int32 Index)
+JETAPI jeBrush_Face * JETCC jeBrush_GetFaceByIndex(const jeBrush *Brush, int32_t Index)
 {
 	jeBrush_Face	*Face;
 
@@ -816,7 +816,7 @@ JETAPI jeBrush * JETCC jeBrush_FaceGetBrush(const jeBrush_Face *Face)
 //========================================================================================
 //	jeBrush_FaceGetVertCount
 //========================================================================================
-JETAPI int32 JETCC jeBrush_FaceGetVertCount(const jeBrush_Face *Face)
+JETAPI int32_t JETCC jeBrush_FaceGetVertCount(const jeBrush_Face *Face)
 {
 	assert(Face);
 	assert(Face->Poly);
@@ -827,7 +827,7 @@ JETAPI int32 JETCC jeBrush_FaceGetVertCount(const jeBrush_Face *Face)
 //========================================================================================
 //	jeBrush_FaceSetVertByIndex
 //========================================================================================
-JETAPI void JETCC jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32 Index, const jeVec3d *Vert)
+JETAPI void JETCC jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32_t Index, const jeVec3d *Vert)
 {
 	jeVertArray_Index	*VIndex;
 
@@ -847,7 +847,7 @@ JETAPI void JETCC jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32 Index, co
 //========================================================================================
 //	jeBrush_FaceMoveVertByIndex
 //========================================================================================
-JETAPI void JETCC jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32 Index, const jeVec3d *Vert)
+JETAPI void JETCC jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32_t Index, const jeVec3d *Vert)
 {
 	jeVertArray_Index	VIndex;
 
@@ -864,7 +864,7 @@ JETAPI void JETCC jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32 Index, c
 //========================================================================================
 //	jeBrush_FaceGetVertByIndex
 //========================================================================================
-JETAPI const jeVec3d * JETCC jeBrush_FaceGetVertByIndex(const jeBrush_Face *Face, int32 Index)
+JETAPI const jeVec3d * JETCC jeBrush_FaceGetVertByIndex(const jeBrush_Face *Face, int32_t Index)
 {
 	assert(Face);
 	assert(Index < JE_INDEXPOLY_MAX_VERTS);
@@ -875,7 +875,7 @@ JETAPI const jeVec3d * JETCC jeBrush_FaceGetVertByIndex(const jeBrush_Face *Face
 //========================================================================================
 //	jeBrush_FaceGetWorldSpaceVertByIndex
 //========================================================================================
-JETAPI jeVec3d JETCC jeBrush_FaceGetWorldSpaceVertByIndex(const jeBrush_Face *Face, int32 Index)
+JETAPI jeVec3d JETCC jeBrush_FaceGetWorldSpaceVertByIndex(const jeBrush_Face *Face, int32_t Index)
 {
 	jeVec3d		Vert;
 
@@ -895,7 +895,7 @@ JETAPI jeVec3d JETCC jeBrush_FaceGetWorldSpaceVertByIndex(const jeBrush_Face *Fa
 JETAPI void JETCC jeBrush_FaceCalcPlane(jeBrush_Face *Face)
 {
 	const jeVec3d	*pVerts[3];
-	int32			i;
+	int32_t			i;
 
 	for (i=0; i<3; i++)
 	{
@@ -1018,11 +1018,11 @@ JETAPI jeBoolean JETCC jeBrush_Render(const jeBrush *Brush, const jeEngine *Engi
 //========================================================================================
 jeBoolean jeBrush_FaceRender(const jeBrush_Face *Face, const DRV_Driver *Driver, const jeCamera *Camera, const jeFrustum *Frustum)
 {
-	int32				NumVerts;
+	int32_t				NumVerts;
 	jeLVertex			LVerts1[MAX_TEMP_VERTS], LVerts2[MAX_TEMP_VERTS];
 	jeLVertex			*pLVert;
 	jeTLVertex			TLVerts[MAX_TEMP_VERTS];
-	int32				i;
+	int32_t				i;
 	jeFrustum_LClipInfo	ClipInfo;
 
 	pLVert = LVerts1;				// Fill in this array with x,y,z,u,v,r,g,b...
@@ -1086,8 +1086,8 @@ jeBoolean jeBrush_FaceRender(const jeBrush_Face *Face, const DRV_Driver *Driver,
 //========================================================================================
 static jeBoolean jeBrush_WriteHeader(const jeBrush *Brush, jeVFile *VFile)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(Brush);
 	assert(VFile);
@@ -1146,7 +1146,7 @@ static jeBoolean jeBrush_WriteArrays(const jeBrush *Brush, jeVFile *VFile, jePtr
 static jeBoolean jeBrush_WriteFaces(const jeBrush *Brush, jeVFile *VFile)
 {
 	jeBrush_Face		*Face;
-	int32				NumFaces;
+	int32_t				NumFaces;
 
 	// Count faces
 	NumFaces = 0;
@@ -1171,8 +1171,8 @@ static jeBoolean jeBrush_WriteFaces(const jeBrush *Brush, jeVFile *VFile)
 //========================================================================================
 static jeBoolean jeBrush_ReadHeader(jeBrush *Brush, jeVFile *VFile)
 {
-	uint32		Tag;
-	uint16		Version;
+	uint32_t		Tag;
+	uint16_t		Version;
 
 	assert(Brush);
 	assert(VFile);
@@ -1248,7 +1248,7 @@ static jeBoolean jeBrush_ReadArrays(jeBrush *Brush, jeVFile *VFile, jePtrMgr *Pt
 //========================================================================================
 static jeBoolean jeBrush_ReadFaces(jeBrush *Brush, jeVFile *VFile)
 {
-	int32	NumFaces, i;
+	int32_t	NumFaces, i;
 
 	assert(Brush);
 	assert(VFile);

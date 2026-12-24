@@ -41,7 +41,7 @@
 typedef struct jeStaticMesh
 {
 	std::string							Name;
-	uint32								RefCount;
+	uint32_t								RefCount;
 
 	std::vector<jeTLVertex>				Vertices;
 	std::vector<jeBody_Material>		Materials;
@@ -67,7 +67,7 @@ JETAPI jeStaticMesh * JETCC jeStaticMesh_Create(const char *MeshName, jeXForm3d 
 		std::string						meshpath, filename, fullpath;
 		std::string						name = MeshName;
 
-		uint32 pos = name.find_first_of('.');
+		uint32_t pos = name.find_first_of('.');
 		meshpath = name.substr(0, pos - 1);
 		filename = name.substr(pos + 1, name.size() - 1);
 
@@ -145,7 +145,7 @@ JETAPI jeStaticMesh * JETCC jeStaticMesh_Create(const char *MeshName, jeXForm3d 
 
 	memcpy(&Mesh->Faces, &Body->SkinFaces[0], sizeof(jeBody_TriangleList));
 
-	for (int32 i = 0; i < jeBody_GetMaterialCount(Body); i++)
+	for (int32_t i = 0; i < jeBody_GetMaterialCount(Body); i++)
 	{
 		const char					*matname = NULL;
 
@@ -154,7 +154,7 @@ JETAPI jeStaticMesh * JETCC jeStaticMesh_Create(const char *MeshName, jeXForm3d 
 
 	//	by trilobite	Jan. 2011
 	//for (i = 0; i < NumVerts; i++)
-	for (int32 i = 0; i < NumVerts; i++)
+	for (int32_t i = 0; i < NumVerts; i++)
 	//
 	{
 		jeVec3d						temp;
@@ -178,7 +178,7 @@ JETAPI jeStaticMesh * JETCC jeStaticMesh_Create(const char *MeshName, jeXForm3d 
 
 	//	by trilobite	Jan. 2011
 	//for (i = 0; i < NumFaces; i++)
-	for (int32 i = 0; i < NumFaces; i++)
+	for (int32_t i = 0; i < NumFaces; i++)
 	//
 	{
 		for (int x = 0; x < 3; x++)
@@ -192,7 +192,7 @@ JETAPI jeStaticMesh * JETCC jeStaticMesh_Create(const char *MeshName, jeXForm3d 
 	return Mesh;
 }
 
-JETAPI uint32 JETCC jeStaticMesh_CreateRef(jeStaticMesh *Mesh)
+JETAPI uint32_t JETCC jeStaticMesh_CreateRef(jeStaticMesh *Mesh)
 {
 	assert(Mesh != NULL);
 
@@ -200,7 +200,7 @@ JETAPI uint32 JETCC jeStaticMesh_CreateRef(jeStaticMesh *Mesh)
 	return Mesh->RefCount;
 }
 
-JETAPI uint32 JETCC jeStaticMesh_Destroy(jeStaticMesh **Mesh)
+JETAPI uint32_t JETCC jeStaticMesh_Destroy(jeStaticMesh **Mesh)
 {
 	assert(*Mesh != NULL);
 

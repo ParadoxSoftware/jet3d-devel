@@ -68,7 +68,7 @@ typedef	struct	Particle_System	Particle_System;
 	particle should be destroyed this frame.  If JE_FALSE is returned, the particle will
 	be destroyed in the current frame without being rendered.
 */
-typedef	jeBoolean	(PARTICLE_CALLINGCONVENTION *ParticleCallBack)(Particle_System *, Particle *, jeFloat);
+typedef	jeBoolean	(PARTICLE_CALLINGCONVENTION *ParticleCallBack)(Particle_System *, Particle *, float);
 
 void PARTICLE_CALLINGCONVENTION Particle_SetTexture(Particle *p, jeBitmap *Texture);
 	// Sets the texture on an existing particle.  Valid for user particles only.
@@ -89,10 +89,10 @@ void PARTICLE_CALLINGCONVENTION Particle_SystemDestroy(Particle_System *ps);
 void PARTICLE_CALLINGCONVENTION Particle_SystemReset(Particle_System *ps);
 	// Resets the particle system
 
-int32 PARTICLE_CALLINGCONVENTION	Particle_GetCount(Particle_System *ps);
+int32_t PARTICLE_CALLINGCONVENTION	Particle_GetCount(Particle_System *ps);
 	// returns the count of how many particles are active in a particle system
 
-void PARTICLE_CALLINGCONVENTION Particle_SystemFrame(Particle_System *ps, jeFloat DeltaTime);
+void PARTICLE_CALLINGCONVENTION Particle_SystemFrame(Particle_System *ps, float DeltaTime);
 	// Causes a rendering pass on the particle system.  Particle callbacks are called, and
 	// particles are updated.
 
@@ -106,7 +106,7 @@ void PARTICLE_CALLINGCONVENTION Particle_SystemAddParticle(
 	jeBitmap *		Texture,		// Texture to draw with
 	const JE_LVertex	*	Vert,			// Vertex at which and how to draw the sprite
 	const jeVec3d			*AnchorPoint,	// anchor point
-	jeFloat					Time,			// How long this particle should live, in seconds
+	float					Time,			// How long this particle should live, in seconds
 	const jeVec3d *			Velocity,		// Velocity vector to use to move the particle
 	float					Scale,			// scale of particle art
 	const jeVec3d			*Gravity );		// gravity which will act on the particle

@@ -48,14 +48,14 @@ typedef struct tagFindInfo
 	const Ortho *	pOrtho ;
 	const Point	*	pViewPt ;
 	Object		*	pObject ;
-	jeFloat			fMinDistance ;
-	int32			nFace ;
-	int32			nFaceEdge ;
+	float			fMinDistance ;
+	int32_t			nFace ;
+	int32_t			nFaceEdge ;
 	MODE			eMode ;
 	OBJECT_KIND		eSelKind ;
 } FindInfo ;
 
-#define BRUSH_REATTACH_GOOD	((uint32)(-1))
+#define BRUSH_REATTACH_GOOD	((uint32_t)(-1))
 enum {
 	OBJECT_NAME_FIELD = 1,
 	OBJECT_POSITION_FIELD, 
@@ -68,45 +68,45 @@ enum {
 typedef jeBoolean (*ObjectListCB)( Object *pObject, void * pVoid ) ;
 
 void		Object_Free( Object ** ppObject ) ;
-Object *	Object_Copy( Object * pObject, const int32 nNumber ) ;
+Object *	Object_Copy( Object * pObject, const int32_t nNumber ) ;
 void		Object_AddRef( Object * pObject );
-char	*	Object_CreateDefaultName( OBJECT_KIND ObjectKind, int32 SubKind );
+char	*	Object_CreateDefaultName( OBJECT_KIND ObjectKind, int32_t SubKind );
 char	*	Object_CreateKindName(  Object * pObject );
 
 // ACCESSORS
 // Returns FALSE if object is wrong type.
 OBJECT_KIND		Object_GetKind( const Object * pObject );
 const char *	Object_GetName( const Object * pObject ) ;
-int32			Object_GetNameTag( const Object * pObject  );
+int32_t			Object_GetNameTag( const Object * pObject  );
 char		*	Object_GetNameAndTag( const Object * pObject ) ; //Allocates name
 jeBoolean		Object_GetTransform( Object * pObject, jeXForm3d * pXForm );
 jeBoolean		Object_GetWorldAxialBounds( Object * pObject, jeExtBox *ObjectBounds );
 jeBoolean		Object_GetWorldDrawBounds( Object * pObject, jeExtBox *ObjectBounds );
-uint32			Object_GetMiscFlags( const Object * pObject );
+uint32_t			Object_GetMiscFlags( const Object * pObject );
 Group		*   Object_GetGroup( const Object * pObject );
-uint32			Object_GetGroupTag( const Object * pObject );
+uint32_t			Object_GetGroupTag( const Object * pObject );
 jeBoolean		Object_IsInLevel( const Object * pObject );
 jeBoolean		Object_SelectClosest(  Object * pObject, FindInfo	*	pFindInfo );
-int32			Object_GetXFormModFlags( Object * pObject );
+int32_t			Object_GetXFormModFlags( Object * pObject );
 jeObject	*	Object_GetjeObject( Object * pObject );
 
 // MODIFY
-void			Object_ClearMiscFlags( Object * pObject, uint32 nMiscFlags );
-void			Object_SetMiscFlags( Object * pObject, uint32 nMiscFlags );
+void			Object_ClearMiscFlags( Object * pObject, uint32_t nMiscFlags );
+void			Object_SetMiscFlags( Object * pObject, uint32_t nMiscFlags );
 jeBoolean		Object_Move(  Object * pObject, const jeVec3d * pWorldDistance );
-jeBoolean		Object_Rotate( Object * pObject, ORTHO_AXIS RAxis, jeFloat RadianAngle, const jeVec3d * pRotationCenter ) ;
-jeBoolean		Object_Size( Object * pObject, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
+jeBoolean		Object_Rotate( Object * pObject, ORTHO_AXIS RAxis, float RadianAngle, const jeVec3d * pRotationCenter ) ;
+jeBoolean		Object_Size( Object * pObject, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis ) ;
 jeBoolean		Object_SetTransform( Object *pObject, jeXForm3d * pXForm );
-jeBoolean		Object_SetName( Object * pObject, const char * Name, int32 nNumber );
+jeBoolean		Object_SetName( Object * pObject, const char * Name, int32_t nNumber );
 void			Object_Shear( Object * pObject, const jeVec3d * pWorldDistance, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis, const jeExtBox * pSelectedBounds);
-void			Object_SetGroupTag( Object * pObject, uint32 Tag  );
+void			Object_SetGroupTag( Object * pObject, uint32_t Tag  );
 void			Object_SetGroup( Object * pObject, Group * pGroup );
 jeProperty_List * Object_BuildDescriptor( Object * pObject );
 void			Object_SetProperty( Object * pObject, int DataId, int DataType, jeProperty_Data * pData, jeBoolean bLightUpdate, jeBoolean bBrushUpdate, jeBoolean bBrushLighting  );
 void			Object_Update( Object *pObject, int Update_Type, jeBoolean bOverideDirty );
 void			Object_Dirty( Object *pObject );
 void			Object_SetInLevel( Object *pObject, jeBoolean bInLevel );
-jeBoolean		Object_SendMessage( Object *pObect, int32 message, void * data );
+jeBoolean		Object_SendMessage( Object *pObect, int32_t message, void * data );
 
 // CAN/IS
 jeBoolean		Object_IsInRect( const Object * pObject, jeExtBox *pSelRect, jeBoolean bSelEncompeses );

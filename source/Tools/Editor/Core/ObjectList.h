@@ -48,7 +48,7 @@ void			ObjectList_Destroy( ObjectList **ppList, ObjectList_DestroyCallback Destr
 Object *		ObjectList_GetFirst( ObjectList * pList, ObjectIterator * Iterator ) ;
 Object *		ObjectList_GetNext( ObjectList * pList, ObjectIterator * Iterator ) ;
 Object *		ObjectList_GetLast( ObjectList * pList );
-int32			ObjectList_GetNumItems( ObjectList * pList ) ;
+int32_t			ObjectList_GetNumItems( ObjectList * pList ) ;
 ObjectIterator	ObjectList_Find( ObjectList * pList, Object * pObject ) ;
 void ObjectList_GetListBounds( ObjectList * pList, jeExtBox * pListBounds );
 void ObjectList_GetListDrawBounds( ObjectList * pList, jeExtBox * pListBounds );
@@ -62,7 +62,7 @@ void			ObjectList_Remove( ObjectList * pList, Object * pObject ) ;
 ObjectIterator	ObjectList_AppendSort( ObjectList * pList, Object * pObject, ObjectList_SortCB Callback ) ;
 
 // ENUMERATION
-int32			ObjectList_EnumObjects( ObjectList * pList, void * pVoid, ObjectListCB Callback ) ;
+int32_t			ObjectList_EnumObjects( ObjectList * pList, void * pVoid, ObjectListCB Callback ) ;
 
 // CALLBACK
 void			ObjectList_DestroyCB( void * pObject ) ;

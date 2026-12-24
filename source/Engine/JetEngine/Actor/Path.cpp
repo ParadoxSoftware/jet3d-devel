@@ -34,9 +34,9 @@
 #define max(aa,bb)  (( (aa)>(bb) ) ? (aa) : (bb) )
 
 
-#define jePath_TimeType jeFloat
+#define jePath_TimeType float
 
-typedef int8 Bool8;
+typedef int8_t Bool8;
 
 typedef void (JETCC *InterpolationFunction)(
 	const void *KF1,
@@ -71,8 +71,8 @@ typedef struct
 	jePath_TimeType EndTime;			// Last time in channel's path
 
 	// --remember keys used for last sample--
-	int32 LastKey1;						// smaller key
-	int32 LastKey2;						// larger key (keys may be equal)
+	int32_t LastKey1;						// smaller key
+	int32_t LastKey2;						// larger key (keys may be equal)
 	jePath_TimeType LastKey1Time;		// Time at LastKey1
 	jePath_TimeType LastKey2Time;		// Time at LastKey2
 									// if last key is not valid: LastKey1Time > LastKey2Time
@@ -93,7 +93,7 @@ typedef struct _jePath
 typedef struct 
 {
 	InterpolationFunction InterpolationTable[JE_PATH_MANY_INTERPOLATORS];
-	int32 Flags[2];
+	int32_t Flags[2];
 } jePath_StaticType;
 
 jePath_StaticType jePath_Statics = 
@@ -708,7 +708,7 @@ JETAPI int JETCC jePath_GetKeyframeCount(const jePath *P, int Channel)
 	return 0; // this is just for warning removal
 }
 
-JETAPI int JETCC jePath_GetKeyframeIndex(const jePath *P, int Channel, jeFloat Time)
+JETAPI int JETCC jePath_GetKeyframeIndex(const jePath *P, int Channel, float Time)
 	// retrieves the index of the keyframe at a specific time for a specific channel
 {
 	int KeyIndex;
@@ -1032,7 +1032,7 @@ JETAPI jeBoolean JETCC jePath_GetTimeExtents(const jePath *P, jePath_TimeType *S
 
 JETAPI jeBoolean JETCC jePath_WriteToFile(const jePath *P, jeVFile *F)
 {
-	uint32 Header;
+	uint32_t Header;
 	int C,R,T,Looped;
 
 	assert( F != NULL );
@@ -1075,7 +1075,7 @@ JETAPI jeBoolean JETCC jePath_WriteToFile(const jePath *P, jeVFile *F)
 		(P->Translation.InterpolationType << JE_PATH_TRANS_SHIFT_INTO_HEADER) | 
 		(P->Rotation.InterpolationType    << JE_PATH_ROT_SHIFT_INTO_HEADER  );
 
-	if	(jeVFile_Write(F, &Header,sizeof(uint32)) == JE_FALSE)
+	if	(jeVFile_Write(F, &Header,sizeof(uint32_t)) == JE_FALSE)
 		{
 			jeErrorLog_Add( JE_ERR_FILEIO_WRITE ,"jePath_WriteToFile: Failure to write Path File Header.");
 			return JE_FALSE;
@@ -1112,7 +1112,7 @@ JETAPI jePath* JETCC jePath_CreateFromFile(jeVFile* F)
 	int Looping;//int Interp,Looping;
 	jeVKFrame_InterpolationType Interp;
 	
-	uint32 Header;
+	uint32_t Header;
 
 	assert( F != NULL );
 	

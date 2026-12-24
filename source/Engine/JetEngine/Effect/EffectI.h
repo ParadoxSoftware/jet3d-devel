@@ -53,7 +53,7 @@ typedef void *		( *EffectI_Add )( void *Resource, void *Data, void *AttachTo );
 typedef void		( *EffectI_Remove )( void *Resource, void *Data );
 typedef jeBoolean	( *EffectI_Process )( void *Resource, float TimeDelta, void *Data );
 typedef jeBoolean	( *EffectI_Frame )( void *Resource, float TimeDelta );
-typedef jeBoolean	( *EffectI_Modify )( void *Resource, void *Data, void *NewData, uint32 Flags );
+typedef jeBoolean	( *EffectI_Modify )( void *Resource, void *Data, void *NewData, uint32_t Flags );
 typedef void		( *EffectI_Pause )( void *Resource, void *Data, jeBoolean Pause );
 typedef	struct Effect_Interface
 {
@@ -66,7 +66,7 @@ typedef	struct Effect_Interface
 	EffectI_Frame		Frame;		// performs once-per-frame procesing for all effects of a type
 	EffectI_Modify		Modify;		// adjust the effect
 	EffectI_Pause		Pause;		// adjust pause state
-	int32				Size;		// size of the effects structure
+	int32_t				Size;		// size of the effects structure
 
 }	Effect_Interface;
 

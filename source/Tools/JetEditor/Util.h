@@ -30,8 +30,8 @@
 
 #pragma warning( disable: 4514 )// Do NOT report "Inline Function Removed" as a warning
 
-static const int32 UTIL_MAX_RESOURCE_LENGTH = 128;
-static const jeFloat FLOAT_NEAR_ZERO = 0.00001f;
+static const int32_t UTIL_MAX_RESOURCE_LENGTH = 128;
+static const float FLOAT_NEAR_ZERO = 0.00001f;
 
 //#define UTIL_MAX_RESOURCE_LENGTH	(128)
 //#define FLOAT_NEAR_ZERO				(0.00001f)
@@ -53,33 +53,33 @@ public:
 	static float		GetTime();
 
 	// GDI THIN WRAPS
-	static jeBoolean	Polyline(int32 hDC, Point * pPoints, int32 nPoints);
+	static jeBoolean	Polyline(int32_t hDC, Point * pPoints, int32_t nPoints);
 
 	// MATH AND SUCH
 	static void			ExtBox_Union(const jeExtBox *B1, const jeExtBox *B2, jeExtBox *Result);
 	static void			ExtBox_ExtendToEnclose(jeExtBox *B, const jeVec3d *Point);
-	static jeFloat		ExtBox_GetExtent(const jeExtBox *B, int32 nElement);
+	static float		ExtBox_GetExtent(const jeExtBox *B, int32_t nElement);
 	static void			ExtBox_InitFromTwoPoints(jeExtBox * B, const jeVec3d * p1, const jeVec3d * p2);
 	static jeBoolean	ExtBox_Intersection(const jeExtBox *B1, const jeExtBox *B2, jeExtBox *Result);
 	static void			ExtBox_SetInvalid(jeExtBox *B);
 	static void			ExtBox_Transform(const jeExtBox *B, const jeXForm3d *XForm, jeExtBox *Result);
 	static void			ExtBox_TransformJ(const jeExtBox *B, const jeXForm3d *XForm, jeExtBox *Result);
-	static jeFloat		log2(jeFloat f);
-	static jeFloat		NearestLowerPowerOf2(const jeFloat fVal);
+	static float		log2(float f);
+	static float		NearestLowerPowerOf2(const float fVal);
 
-	static int32		Time(void);
+	static int32_t		Time(void);
 
-	static jeFloat		PointToLineDistanceSquared(const Point * pL1, const Point * pL2, const Point * pPoint);
-	static jeFloat		PointDistanceSquared(const Point * pL1, const Point * pL2);
+	static float		PointToLineDistanceSquared(const Point * pL1, const Point * pL2, const Point * pPoint);
+	static float		PointDistanceSquared(const Point * pL1, const Point * pL2);
 
 	// FILE STUFF
 	static void			DriveAndPathOnly(char * pszPath);
 	static void			NameOnly(char * pszPath);
 	static void			NewExtension(char * pszString, const char * pszNewExt);
 	static void			StripTrailingBackslash(char * pszString);
-	static jeBoolean	VFile_ReadString(jeVFile * pFile, char * pszBuffer, const int32 nMaxChars);
+	static jeBoolean	VFile_ReadString(jeVFile * pFile, char * pszBuffer, const int32_t nMaxChars);
 
-	static __inline jeBoolean IsFloatZero(jeFloat f)
+	static __inline jeBoolean IsFloatZero(float f)
 	{
 		if (fabs(f) < FLOAT_NEAR_ZERO)
 			return JE_TRUE;
@@ -87,8 +87,8 @@ public:
 		return JE_FALSE;
 	}
 
-	static __inline jeFloat Round(jeFloat f)
+	static __inline float Round(float f)
 	{
-		return (jeFloat)floor((f)+0.5f);
+		return (float)floor((f)+0.5f);
 	}
 };

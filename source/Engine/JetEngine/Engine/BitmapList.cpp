@@ -92,9 +92,9 @@ jeBoolean	Ret = JE_TRUE;
 		while( (pNode = Hash_WalkNext(pList->HashPtr,pNode)) != NULL )
 		{
 		jeBitmap *Bmp;
-		uint32 TimesAdded;
+		uint32_t TimesAdded;
 
-			HashNode_GetData(pNode,(uint32 *)&Bmp,&TimesAdded);
+			HashNode_GetData(pNode,(uint32_t *)&Bmp,&TimesAdded);
 
 			if (!jeBitmap_DetachDriver(Bmp, JE_TRUE))
 				Ret = JE_FALSE;
@@ -125,7 +125,7 @@ jeBoolean	Ret = JE_TRUE;
 //================================================================================
 //	BitmapList_SetGamma
 //================================================================================
-jeBoolean BitmapList_SetGamma(BitmapList *pList, jeFloat Gamma)
+jeBoolean BitmapList_SetGamma(BitmapList *pList, float Gamma)
 {
 HashNode *pNode;
 
@@ -158,7 +158,7 @@ return JE_TRUE;
 //================================================================================
 //	BitmapList_AttachAll
 //================================================================================
-jeBoolean BitmapList_AttachAll(BitmapList *pList, DRV_Driver *Driver, jeFloat Gamma)
+jeBoolean BitmapList_AttachAll(BitmapList *pList, DRV_Driver *Driver, float Gamma)
 {
 HashNode *pNode;
 int MembersAttached;
@@ -212,9 +212,9 @@ int MembersAttached;
 	while( (pNode = Hash_WalkNext(pList->HashPtr,pNode)) != NULL )
 	{
 	jeBitmap *Bmp;
-	uint32 TimesAdded;
+	uint32_t TimesAdded;
 
-		HashNode_GetData(pNode,(uint32 *)&Bmp,&TimesAdded);
+		HashNode_GetData(pNode,(uint32_t *)&Bmp,&TimesAdded);
 
 		if (!jeBitmap_DetachDriver(Bmp, JE_TRUE))
 			Ret = JE_FALSE;
@@ -259,9 +259,9 @@ int Count;
 	while( (pNode = Hash_WalkNext(pList->HashPtr,pNode)) != nullptr )
 	{
 	jeBitmap *Bmp;
-	uint32 TimesAdded;
+	uint32_t TimesAdded;
 
-		HashNode_GetData(pNode,(uint32 *)&Bmp,&TimesAdded);
+		HashNode_GetData(pNode,(uint32_t *)&Bmp,&TimesAdded);
 
 		if ( jeBitmap_GetTHandle(Bmp) )
 			Count ++;
@@ -278,11 +278,11 @@ return Count;
 jeBoolean BitmapList_Has(BitmapList *pList, jeBitmap *Bitmap)
 {
 HashNode *pNode;
-uint32 TimesAdded;
+uint32_t TimesAdded;
 
 	assert(pList && Bitmap);
 
-	pNode = Hash_Get(pList->HashPtr,(uint32)Bitmap,&TimesAdded);
+	pNode = Hash_Get(pList->HashPtr,(uint32_t)Bitmap,&TimesAdded);
 
 	assert( pList->Adds >= (int)TimesAdded );
 
@@ -295,7 +295,7 @@ return (pNode && TimesAdded) ? JE_TRUE : JE_FALSE;
 jeBoolean BitmapList_Add(BitmapList *pList, jeBitmap *Bitmap)
 {	
 HashNode *pNode;
-uint32 TimesAdded;
+uint32_t TimesAdded;
 
 	assert(BitmapList_IsValid(pList));
 	assert(Bitmap);
@@ -305,7 +305,7 @@ uint32 TimesAdded;
 
 	pList->Adds ++;
 
-	if ( (pNode = Hash_Get(pList->HashPtr, (uint32)Bitmap, &TimesAdded)) != nullptr )
+	if ( (pNode = Hash_Get(pList->HashPtr, (uint32_t)Bitmap, &TimesAdded)) != nullptr )
 	{
 		HashNode_SetData(pNode,TimesAdded+1);
 		return JE_FALSE;
@@ -313,7 +313,7 @@ uint32 TimesAdded;
 	else
 	{
 		pList->Members ++;
-		Hash_Add(pList->HashPtr,(uint32)Bitmap,1);
+		Hash_Add(pList->HashPtr,(uint32_t)Bitmap,1);
 		return JE_TRUE;
 	}
 }
@@ -324,13 +324,13 @@ uint32 TimesAdded;
 jeBoolean BitmapList_Remove(BitmapList *pList,jeBitmap *Bitmap)
 {
 HashNode *pNode;
-uint32 TimesAdded;
-uint32 Key;
+uint32_t TimesAdded;
+uint32_t Key;
 
 	assert(BitmapList_IsValid(pList));
 	assert(Bitmap);
 
-	Key = (uint32) Bitmap;
+	Key = (uint32_t) Bitmap;
 	pNode = Hash_Get(pList->HashPtr,Key,&TimesAdded);
 
 	assert(pNode);

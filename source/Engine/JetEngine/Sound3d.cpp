@@ -29,9 +29,9 @@
 // Sound
 typedef struct jeSound3d_Cfg
 {
-	jeFloat			Volume;
-	jeFloat			Pan;
-	jeFloat			Frequency;
+	float			Volume;
+	float			Pan;
+	float			Frequency;
 } jeSound3d_Cfg;
 
 
@@ -43,7 +43,7 @@ typedef struct jeSound3d_Cfg
 //=====================================================================================
 static void jeSound3D_RollOut(jeSound3d_Cfg *Cfg, float Dist, float Min, float Max)
 {
-	jeFloat Volume;
+	float Volume;
 	assert( Cfg != NULL );
 
 	if( Dist > Max )
@@ -119,18 +119,18 @@ JETAPI	void JETCC jeSound3D_GetConfig(
 		const jeWorld *World, 
 		const jeXForm3d *MXForm, 
 		const jeVec3d *SndPos, 
-		jeFloat Min, 
-		jeFloat Ds,
-		jeFloat *Volume,
-		jeFloat *Pan,
-		jeFloat *Frequency)
+		float Min, 
+		float Ds,
+		float *Volume,
+		float *Pan,
+		float *Frequency)
 {
 	jeVec3d			ViewPos, LocalPos, Dist;
 	jeSound3d_Cfg	Cfg;
 	float			Magnitude;
 	jeVec3d			Origin = {0.0f, 0.0f, 0.0f};
 	jeXForm3d		CXForm;
-	//int32			Leaf1, Leaf2;
+	//int32_t			Leaf1, Leaf2;
 
 	assert( World     != NULL );
 	assert( MXForm    != NULL );

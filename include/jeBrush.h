@@ -38,7 +38,7 @@ typedef struct jeCamera		jeCamera;
 //========================================================================================
 //	Typedefs/#defines
 //========================================================================================
-typedef uint32		jeBrush_Contents;
+typedef uint32_t		jeBrush_Contents;
 
 typedef struct		jeBrush					jeBrush;
 typedef struct		jeBrush_Face			jeBrush_Face;
@@ -69,7 +69,7 @@ typedef struct
 //========================================================================================
 //	Function prototypes
 //========================================================================================
-JETAPI jeBrush* JETCC jeBrush_Create(int32 EstimatedVerts);
+JETAPI jeBrush* JETCC jeBrush_Create(int32_t EstimatedVerts);
 
 
 JETAPI jeBrush* JETCC jeBrush_CreateFromFile(jeVFile *VFile, jePtrMgr *PtrMGr);
@@ -90,37 +90,37 @@ JETAPI jeVertArray* JETCC jeBrush_GetVertArray(const jeBrush *Brush);
 
 JETAPI jeBoolean	JETCC jeBrush_SetFaceInfoArray(jeBrush *Brush, jeFaceInfo_Array *Array);
 
-JETAPI jeBrush_Face* JETCC jeBrush_CreateFace(jeBrush *Brush, int32 NumVerts);
+JETAPI jeBrush_Face* JETCC jeBrush_CreateFace(jeBrush *Brush, int32_t NumVerts);
 JETAPI jeBrush_Face* JETCC jeBrush_CreateFaceFromFile(jeBrush *Brush, jeVFile *VFile);
 JETAPI jeBoolean	JETCC jeBrush_WriteFaceToFile(const jeBrush *Brush, const jeBrush_Face *Face, jeVFile *VFile);
 JETAPI void			JETCC jeBrush_DestroyFace(jeBrush *Brush, jeBrush_Face **Face);
-JETAPI int32		JETCC jeBrush_GetFaceCount(const jeBrush *Brush);
+JETAPI int32_t		JETCC jeBrush_GetFaceCount(const jeBrush *Brush);
 JETAPI jeBrush_Face* JETCC jeBrush_GetNextFace(const jeBrush *Brush, const jeBrush_Face *Start);
 	// If start is NULL, the first face will be returned...
 JETAPI jeBrush_Face* JETCC jeBrush_GetPrevFace(const jeBrush *Brush, const jeBrush_Face *Start);
 	// Start CANNOT be NULL!  It MUST be a valid object...
-JETAPI jeBrush_Face* JETCC jeBrush_GetFaceByIndex(const jeBrush *Brush, int32 Index);
+JETAPI jeBrush_Face* JETCC jeBrush_GetFaceByIndex(const jeBrush *Brush, int32_t Index);
 
 JETAPI jeBrush* JETCC jeBrush_FaceGetBrush(const jeBrush_Face *Face);
-JETAPI int32	JETCC jeBrush_FaceGetVertCount(const jeBrush_Face *Face);
+JETAPI int32_t	JETCC jeBrush_FaceGetVertCount(const jeBrush_Face *Face);
 
-/*! @fn void jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32 Index, const jeVec3d *Vert)
+/*! @fn void jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32_t Index, const jeVec3d *Vert)
 	@brief Add or modify a vertex of a face of a brush
 	@param Face The Brush face to reset vertex data
 	@param Index The index of the vertex to reset
 	@param Vert The vertex data to write at @p Index slot of vertex of the @p Face
 */
-JETAPI void		 JETCC jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32 Index, const jeVec3d *Vert);
+JETAPI void		 JETCC jeBrush_FaceSetVertByIndex(jeBrush_Face *Face, int32_t Index, const jeVec3d *Vert);
 
-/*! @fn void jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32 Index, const jeVec3d *Vert)
+/*! @fn void jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32_t Index, const jeVec3d *Vert)
 	@brief Move a vertex of a face of a brush
 	@param Face The Brush face to reset vertex data
 	@param Index The index of the vertex to reset
 	@param Vert The move vector data for vertex of the @p Face
 */
-JETAPI void		 JETCC jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32 Index, const jeVec3d *Vert);
-JETAPI const jeVec3d* JETCC jeBrush_FaceGetVertByIndex(const jeBrush_Face *Face, int32 Index);
-JETAPI jeVec3d	 JETCC jeBrush_FaceGetWorldSpaceVertByIndex(const jeBrush_Face *Face, int32 Index);
+JETAPI void		 JETCC jeBrush_FaceMoveVertByIndex(jeBrush_Face *Face, int32_t Index, const jeVec3d *Vert);
+JETAPI const jeVec3d* JETCC jeBrush_FaceGetVertByIndex(const jeBrush_Face *Face, int32_t Index);
+JETAPI jeVec3d	 JETCC jeBrush_FaceGetWorldSpaceVertByIndex(const jeBrush_Face *Face, int32_t Index);
 
 JETAPI void		JETCC jeBrush_FaceCalcPlane(jeBrush_Face *Face);
 JETAPI const jeVec3d* JETCC jeBrush_FaceGetNormal(jeBrush_Face *Face);

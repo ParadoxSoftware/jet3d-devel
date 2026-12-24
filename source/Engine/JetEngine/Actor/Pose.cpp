@@ -61,7 +61,7 @@ typedef struct jePose_Joint
 typedef struct jePose
 {
 	int				  JointCount;	// number of joints in the motion
-	int32			  NameChecksum;	// checksum based on joint names and list order
+	int32_t			  NameChecksum;	// checksum based on joint names and list order
 	jeBoolean		  Touched;		// if any joint has been touched & needs recomputation	
 	jeStrBlock		 *JointNames;
 	jeVec3d			  Scale;		// current scaling. Used for scaling motion samples
@@ -709,7 +709,7 @@ void JETCF jePose_Clear(jePose *P,const jeXForm3d *Transform)
 	P->Touched = JE_TRUE;
 }	
 
-void JETCF jePose_SetMotion(jePose *P, const jeMotion *M, jeFloat Time,
+void JETCF jePose_SetMotion(jePose *P, const jeMotion *M, float Time,
 							const jeXForm3d *Transform)
 {
 	jeBoolean NameBinding;
@@ -784,7 +784,7 @@ void JETCF jePose_SetMotion(jePose *P, const jeMotion *M, jeFloat Time,
     }
 }
 
-static void JETCF jePose_SetMotionForABoneRecursion(jePose *P, const jeMotion *M, jeFloat Time,
+static void JETCF jePose_SetMotionForABoneRecursion(jePose *P, const jeMotion *M, float Time,
 							int BoneIndex,jeBoolean NameBinding)
 {
 	jePose_Joint *J;
@@ -819,7 +819,7 @@ static void JETCF jePose_SetMotionForABoneRecursion(jePose *P, const jeMotion *M
 	
 }
 
-void JETCF jePose_SetMotionForABone(jePose *P, const jeMotion *M, jeFloat Time,
+void JETCF jePose_SetMotionForABone(jePose *P, const jeMotion *M, float Time,
 							const jeXForm3d *Transform,int BoneIndex)
 {
 	jeBoolean NameBinding;
@@ -886,9 +886,9 @@ void JETCF jePose_SetMotionForABone(jePose *P, const jeMotion *M, jeFloat Time,
 
 
 void JETCF jePose_BlendMotion(	
-	jePose *P, const jeMotion *M, jeFloat Time,
+	jePose *P, const jeMotion *M, float Time,
 	const jeXForm3d *Transform,
-	jeFloat BlendAmount, jePose_BlendingType BlendingType)
+	float BlendAmount, jePose_BlendingType BlendingType)
 {
 	int i;
 	jeBoolean NameBinding;
@@ -906,7 +906,7 @@ void JETCF jePose_BlendMotion(
 	P->OnlyThisJoint = JE_POSE_ROOT_JOINT-1;		// calling this function disables one-joint optimizations
 	if (BlendingType == JE_POSE_BLEND_HERMITE)
 		{
-			jeFloat t2,t3;
+			float t2,t3;
 			t2 = BlendAmount * BlendAmount;
 			t3 = t2 * BlendAmount;
 			BlendAmount = t2*3.0f -t3-t3;

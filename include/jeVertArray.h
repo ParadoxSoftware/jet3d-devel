@@ -44,7 +44,7 @@ typedef struct	jeVertArray_Optimizer	jeVertArray_Optimizer;
 /*! @typedef jeVertArray_Index
     @brief The jeVertrray Index type
 */
-typedef	uint16							jeVertArray_Index;
+typedef	uint16_t							jeVertArray_Index;
 
 /*! @def JE_VERTARRAY_MAX_VERTS
 	@brief The Max number of jeVertex in a jeVertArray
@@ -63,7 +63,7 @@ typedef	uint16							jeVertArray_Index;
 //========================================================================================
 //	Function prototypes
 //========================================================================================
-JETAPI jeVertArray		* JETCC jeVertArray_Create(int32 StartVerts);
+JETAPI jeVertArray		* JETCC jeVertArray_Create(int32_t StartVerts);
 JETAPI jeVertArray		* JETCC jeVertArray_CreateFromFile(jeVFile *VFile);
 JETAPI jeBoolean		JETCC jeVertArray_WriteToFile(const jeVertArray *Array, jeVFile *VFile);
 JETAPI void				JETCC jeVertArray_Destroy(jeVertArray **VArray);
@@ -74,10 +74,10 @@ JETAPI void				JETCC jeVertArray_RemoveVert(jeVertArray *Array, jeVertArray_Inde
 JETAPI jeBoolean		JETCC jeVertArray_RefVertByIndex(jeVertArray *Array, jeVertArray_Index Index);
 JETAPI void				JETCC jeVertArray_SetVertByIndex(jeVertArray *VArray, jeVertArray_Index Index, const jeVec3d *Vert);
 JETAPI const jeVec3d	* JETCC jeVertArray_GetVertByIndex(const jeVertArray *VArray, jeVertArray_Index Index);
-JETAPI int16			JETCC jeVertArray_GetMaxIndex( const jeVertArray *VArray );
+JETAPI int16_t			JETCC jeVertArray_GetMaxIndex( const jeVertArray *VArray );
 JETAPI jeVertArray_Optimizer * JETCC jeVertArray_CreateOptimizer(jeVertArray *Array);
 JETAPI void				JETCC jeVertArray_DestroyOptimizer(jeVertArray *Array, jeVertArray_Optimizer **Optimizer);
 JETAPI jeVertArray_Index JETCC jeVertArray_GetOptimizedIndex(jeVertArray *Array, jeVertArray_Optimizer *Optimizer, jeVertArray_Index Index);
-JETAPI jeBoolean		JETCC jeVertArray_GetEdgeVerts(jeVertArray_Optimizer *Optimizer, const jeVec3d *v1, const jeVec3d *v2, jeVertArray_Index *EdgeVerts, int32 *NumEdgeVerts, int32 MaxEdgeVerts);
+JETAPI jeBoolean		JETCC jeVertArray_GetEdgeVerts(jeVertArray_Optimizer *Optimizer, const jeVec3d *v1, const jeVec3d *v2, jeVertArray_Index *EdgeVerts, int32_t *NumEdgeVerts, int32_t MaxEdgeVerts);
 
 #endif

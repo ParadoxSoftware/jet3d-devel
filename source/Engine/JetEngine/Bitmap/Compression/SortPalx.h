@@ -23,8 +23,8 @@
 
 #include "SortPal.h"
 
-extern jeBoolean reducePal(int *ncolors_ptr,uint8 *palette,int *permutation,int *usage);
-extern jeBoolean usePal(int *ncolors_ptr,int new_ncolors,uint8 * palette,int *permutation,int * usage);
+extern jeBoolean reducePal(int *ncolors_ptr,uint8_t *palette,int *permutation,int *usage);
+extern jeBoolean usePal(int *ncolors_ptr,int new_ncolors,uint8_t * palette,int *permutation,int * usage);
 
 /********
 *

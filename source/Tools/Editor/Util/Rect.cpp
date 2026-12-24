@@ -95,12 +95,12 @@ jeBoolean Rect_Union( Rect * pDest, const Rect * pR1, const Rect * pR2 )
 }/* Rect_Union */
 
 
-void Rect_Offset( Rect * pRect, int32 dx, int32 dy )
+void Rect_Offset( Rect * pRect, int32_t dx, int32_t dy )
 {
 	OffsetRect( (RECT*)pRect, dx, dy ) ;
 }/* Rect_Offset */
 
-void Rect_Inflate( Rect * pRect, int32 dx, int32 dy )
+void Rect_Inflate( Rect * pRect, int32_t dx, int32_t dy )
 {
 	InflateRect( (RECT*)pRect, dx, dy ) ;
 }/* Rect_Inflate */

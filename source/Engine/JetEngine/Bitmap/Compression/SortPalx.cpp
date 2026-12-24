@@ -31,7 +31,7 @@
 
 #define EQUAL_DISTANCE 3
 
-jeBoolean reducePal(int * ncolors_ptr,uint8 *palette,int *permutation,int *usage)
+jeBoolean reducePal(int * ncolors_ptr,uint8_t *palette,int *permutation,int *usage)
 {
 int i,ncolors,d;
 palNode *cur,*vs,*start,*nodes;
@@ -104,7 +104,7 @@ jeBoolean didStuff;
 return JE_TRUE;
 }
 
-jeBoolean usePal(int *ncolors_ptr,int new_ncolors,uint8 * palette,int *permutation,int * usage)
+jeBoolean usePal(int *ncolors_ptr,int new_ncolors,uint8_t * palette,int *permutation,int * usage)
 {
 int i,ncolors;
 palNode *cur,*found,*start,*nodes,*freenodes,*foundnext;

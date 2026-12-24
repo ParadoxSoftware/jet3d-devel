@@ -304,7 +304,7 @@ void CEntityTemplate::OnDrawItem(int nIDCtl, LPDRAWITEMSTRUCT lpDrawItemStruct)
 	HBRUSH			hOldBrush ;
 	jeSymbol	*	pField ;
 	jeSymbol_Type	Type ;
-	jeFloat			fValue ;
+	float			fValue ;
 	jeVec3d			Vec ;
 	int				nValue ;
 	JE_RGBA			Color ;
@@ -511,7 +511,7 @@ void CEntityTemplate::OnSelchangeLbProperties()
 void CEntityTemplate::SetFields(jeSymbol *pField)
 {
 	jeSymbol_Type	Type ;
-	jeFloat			fValue ;
+	float			fValue ;
 	jeVec3d			Vec ;
 	int				nValue ;
 	JE_RGBA			Color ;

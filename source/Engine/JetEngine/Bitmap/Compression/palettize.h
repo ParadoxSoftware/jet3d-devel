@@ -34,7 +34,7 @@ jeBoolean palettizePlane(const	jeBitmap_Info * SrcInfo,const	void * SrcBits,
 
 typedef struct palInfo palInfo;
 
-extern palInfo *	closestPalInit(uint8 * palette);
+extern palInfo *	closestPalInit(uint8_t * palette);
 extern void			closestPalFree(palInfo *info);
 extern int			closestPal(int R,int G,int B,palInfo *pi);
 

@@ -25,9 +25,9 @@
 // Charles doesn't care about signed/unsigned -Ken
 
 
-void cu_putEscaping_byte(uint32 val,uint8 **streamp)
+void cu_putEscaping_byte(uint32_t val,uint8_t **streamp)
 {
-uint8 *stream = *streamp;
+uint8_t *stream = *streamp;
 	while ( val >= 0xFF ) 
 	{
 		*stream++ = val;
@@ -37,10 +37,10 @@ uint8 *stream = *streamp;
 *streamp = stream;
 }
 
-uint32  cu_getEscaping_byte(uint8 **streamp)
+uint32_t  cu_getEscaping_byte(uint8_t **streamp)
 {
-uint8 *stream = *streamp;
-uint32 ret,val;
+uint8_t *stream = *streamp;
+uint32_t ret,val;
 	ret = 0;
 	do {
 		val = *stream++;
@@ -50,7 +50,7 @@ uint32 ret,val;
 return ret;
 }
 
-void cu_putEscaping_ari(uint32 val,arithInfo *stream,uint32 escape)	/** escape of (1<<escape_bits) **/
+void cu_putEscaping_ari(uint32_t val,arithInfo *stream,uint32_t escape)	/** escape of (1<<escape_bits) **/
 {
 	while(val >= escape) 
 	{
@@ -60,9 +60,9 @@ void cu_putEscaping_ari(uint32 val,arithInfo *stream,uint32 escape)	/** escape o
 	arithEncode(stream,val,val+1,escape+1);
 }
 
-uint32  cu_getEscaping_ari(arithInfo *stream,uint32 escape)
+uint32_t  cu_getEscaping_ari(arithInfo *stream,uint32_t escape)
 {
-uint32 ret,val;
+uint32_t ret,val;
 	ret = 0;
 	do {
 		val = arithGet(stream,escape+1);
@@ -72,9 +72,9 @@ uint32 ret,val;
 return ret;
 }
 
-void cu_putExpanding_ari(uint32 val,arithInfo *stream,uint32 init_max,uint32 step_max)
+void cu_putExpanding_ari(uint32_t val,arithInfo *stream,uint32_t init_max,uint32_t step_max)
 {
-uint32 escape;
+uint32_t escape;
 
 	escape = init_max;
 	while(val >= escape ) 
@@ -87,9 +87,9 @@ uint32 escape;
 	arithEncode(stream,val,val+1,escape+1);
 }
 
-uint32  cu_getExpanding_ari(arithInfo *stream,uint32 init_max,uint32 step_max)
+uint32_t  cu_getExpanding_ari(arithInfo *stream,uint32_t init_max,uint32_t step_max)
 {
-uint32 escape,ret,val;
+uint32_t escape,ret,val;
 
 	escape = init_max;
 	ret = 0;
@@ -108,9 +108,9 @@ return ret;
 
 
 
-void cu_putMulting_ari(uint32 val,arithInfo *stream,uint32 init_max,uint32 step_mult)
+void cu_putMulting_ari(uint32_t val,arithInfo *stream,uint32_t init_max,uint32_t step_mult)
 {
-uint32 max;
+uint32_t max;
 
 	max = init_max;
 	while ( val >= max ) 
@@ -124,9 +124,9 @@ uint32 max;
 	arithEncode(stream,val,val+1,max);
 }
 
-uint32  cu_getMulting_ari(arithInfo *stream,uint32 init_max,uint32 step_mult)
+uint32_t  cu_getMulting_ari(arithInfo *stream,uint32_t init_max,uint32_t step_mult)
 {
-uint32 max,ret;
+uint32_t max,ret;
 
 	max = init_max;
 	ret = 0;
@@ -134,7 +134,7 @@ uint32 max,ret;
 	{
 		if ( ! arithDecBitRaw(stream) ) 
 		{
-			uint32 val;
+			uint32_t val;
 			val = arithGet(stream,max);
 			arithDecode(stream,val,val+1,max);
 			return ret+val;
@@ -206,7 +206,7 @@ return ret;
 void cu_putExpanding_bii(int val,struct LBitIOInfo *stream,int init_bits,int step_bits)
 {
 int bits;
-uint32 mask;
+uint32_t mask;
 
 	bits = init_bits;
 	mask = (1<<bits) - 1;
@@ -222,7 +222,7 @@ uint32 mask;
 int  cu_getExpanding_bii(struct LBitIOInfo *stream,int init_bits,int step_bits)
 {
 int bits,ret,val;
-uint32 mask;
+uint32_t mask;
 
 	bits = init_bits;
 	ret = 0;

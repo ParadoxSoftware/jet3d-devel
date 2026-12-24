@@ -23,7 +23,7 @@
 
 typedef struct ModelInstance {
 	jeModel * pModel;
-	int32 RefCnt;
+	int32_t RefCnt;
 } ModelInstance;
 
 #endif

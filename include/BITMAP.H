@@ -35,14 +35,14 @@ typedef struct jeBitmap_Palette	jeBitmap_Palette;
 
 typedef struct jeBitmap_Info
 {
-	int32					Width;
-	int32					Height;
-	int32					Stride;		// stride is in *pixels* ; it is the step to the next line : Stride >= Width
+	int32_t					Width;
+	int32_t					Height;
+	int32_t					Stride;		// stride is in *pixels* ; it is the step to the next line : Stride >= Width
 	jePixelFormat			Format;
-	int32					MinimumMip;	//*including* minimumMip == 0 often
-	int32					MaximumMip;	//*including* maximumMip == nummips-1
+	int32_t					MinimumMip;	//*including* minimumMip == 0 often
+	int32_t					MaximumMip;	//*including* maximumMip == nummips-1
 	jeBoolean				HasColorKey;
-	uint32					ColorKey;	// meaningless unless HasColorKey ; the ColorKey is a Pixel in Format
+	uint32_t					ColorKey;	// meaningless unless HasColorKey ; the ColorKey is a Pixel in Format
 	jeBitmap_Palette *		Palette;
 } jeBitmap_Info;
 
@@ -53,7 +53,7 @@ typedef struct jeBitmap_Info
 
 /************************************************************************/
 
-JETAPI jeBitmap *	JETCC	jeBitmap_Create(int32 Width, int32 Height, int32 MipCount, jePixelFormat Format ); 
+JETAPI jeBitmap *	JETCC	jeBitmap_Create(int32_t Width, int32_t Height, int32_t MipCount, jePixelFormat Format ); 
 JETAPI void			JETCC	jeBitmap_CreateRef(jeBitmap *Bmp);
 JETAPI jeBitmap *	JETCC	jeBitmap_CreateCopy(const jeBitmap * Src);
 JETAPI jeBitmap *	JETCC	jeBitmap_CreateFromInfo(const jeBitmap_Info * pInfo);
@@ -79,11 +79,11 @@ JETAPI jeBoolean	JETCC	jeBitmap_GetPersistableName(const jeBitmap *Bmp, jeVFile 
 JETAPI jeBoolean 	JETCC	jeBitmap_GetInfo(const jeBitmap *Bmp, jeBitmap_Info *Info, jeBitmap_Info *SecondaryInfo);
 	//LockForWrite returns data in Info's format
 
-JETAPI jeBoolean 	JETCC	jeBitmap_Blit(const	jeBitmap *Src, int32 SrcPositionX, int32 SrcPositionY,
-										jeBitmap *Dst, int32 DstPositionX, int32 DstPositionY,
-										int32 SizeX, int32 SizeY );
+JETAPI jeBoolean 	JETCC	jeBitmap_Blit(const	jeBitmap *Src, int32_t SrcPositionX, int32_t SrcPositionY,
+										jeBitmap *Dst, int32_t DstPositionX, int32_t DstPositionY,
+										int32_t SizeX, int32_t SizeY );
 
-JETAPI jeBoolean 	JETCC	jeBitmap_BlitMip(const jeBitmap * Src, int32 SrcMip, jeBitmap * Dst, int32 DstMip );
+JETAPI jeBoolean 	JETCC	jeBitmap_BlitMip(const jeBitmap * Src, int32_t SrcMip, jeBitmap * Dst, int32_t DstMip );
 										// don't use this with Src == Dst, use UpdateMips instead !
 
 JETAPI jeBoolean 	JETCC	jeBitmap_BlitBitmap(const jeBitmap * Src, jeBitmap * Dst);
@@ -94,42 +94,42 @@ JETAPI jeBoolean 	JETCC	jeBitmap_BlitBestMip(const jeBitmap * Src, jeBitmap * Ds
 JETAPI jeBoolean 	JETCC	jeBitmap_LockForRead(		// a non-exclusive lock
 	const jeBitmap *	Bmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip,
+	int32_t				MinimumMip,
+	int32_t				MaximumMip,
 	jePixelFormat 		Format,
 	jeBoolean			RespectColorKey,
-	uint32				ColorKey);
+	uint32_t				ColorKey);
 									// not really const, stores lock-count, but *data* is const
 									// will do a format conversion!
 
 JETAPI jeBoolean	JETCC	jeBitmap_LockForReadNative(
 	const jeBitmap *	Bmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip);
+	int32_t				MinimumMip,
+	int32_t				MaximumMip);
 									// lock for read in a format that gaurantee no conversions
 									// then do GetInfo on the locks to see what you have!
 
 JETAPI jeBoolean 	JETCC	jeBitmap_LockForWrite(	// an exclusive lock
 	jeBitmap *			Bmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip);
+	int32_t				MinimumMip,
+	int32_t				MaximumMip);
 
 JETAPI jeBoolean 	JETCC	jeBitmap_LockForWriteFormat(
 	jeBitmap *			Bmp,
 	jeBitmap **			Target,
-	int32				MinimumMip,
-	int32				MaximumMip,
+	int32_t				MinimumMip,
+	int32_t				MaximumMip,
 	jePixelFormat 		Format);
 									// Format must be one of the two returned in GetInfo !!
 
 JETAPI jeBoolean 	JETCC	jeBitmap_UnLock(jeBitmap *Bmp);	// must be done on All locked mips
-JETAPI jeBoolean 	JETCC	jeBitmap_UnLockArray(jeBitmap **Locks, int32 Size);
+JETAPI jeBoolean 	JETCC	jeBitmap_UnLockArray(jeBitmap **Locks, int32_t Size);
 
 JETAPI jeBoolean 	JETCC	jeBitmap_SetFormat(jeBitmap *Bmp, 
 							jePixelFormat NewFormat, 
-							jeBoolean RespectColorKey, uint32 ColorKey,
+							jeBoolean RespectColorKey, uint32_t ColorKey,
 							const jeBitmap_Palette * Palette);
 	// _SetFormat may cause you to lose color information!
 	// SetFormat does a conversion!
@@ -138,20 +138,20 @@ JETAPI jeBoolean 	JETCC	jeBitmap_SetFormat(jeBitmap *Bmp,
 JETAPI jeBoolean 	JETCC	jeBitmap_SetFormatMin(jeBitmap *Bmp,jePixelFormat NewFormat);
 								// the Min version keeps colorkey & palette from the old format
 
-JETAPI jeBoolean	JETCC	jeBitmap_SetColorKey(jeBitmap *Bmp, jeBoolean HasColorKey, uint32 ColorKey, jeBoolean Smart);
+JETAPI jeBoolean	JETCC	jeBitmap_SetColorKey(jeBitmap *Bmp, jeBoolean HasColorKey, uint32_t ColorKey, jeBoolean Smart);
 	// SetColorKey discards old colorkey information!
 	//	does not do a conversion (changes the colorkey in the current data
 	// if 'Smart' is on, we don't set HasColorKey to true unless it is actually used!
 
-JETAPI jeBoolean	JETCC	jeBitmap_GetAverageColor(const jeBitmap *Bmp,int32 *pR, int32 *pG, int32 *pB);
+JETAPI jeBoolean	JETCC	jeBitmap_GetAverageColor(const jeBitmap *Bmp,int32_t *pR, int32_t *pG, int32_t *pB);
 	// tells you the average color; computes it and caches it out
 
-JETAPI jeBoolean	JETCC	jeBitmap_SetCompressionOptions(jeBitmap * Bmp, int32 CompressionLevel, jeBoolean NeedMips, jeFloat ratio);
+JETAPI jeBoolean	JETCC	jeBitmap_SetCompressionOptions(jeBitmap * Bmp, int32_t CompressionLevel, jeBoolean NeedMips, float ratio);
 	// CompressionOptions to be used in any later compression (not written to file)
 	// level is 0-10	for 0 = fastest , 10 = most compression
 	// NeedMips tells the coder whether to provide for fast mip creation in decompression
 	// ratio is the *minimum* compression ratio (In_Len/Out_Len); higher ratios create loss
-JETAPI jeBoolean	JETCC	jeBitmap_SetCompressionOptionsExpert(jeBitmap * Bmp,jeFloat Ratio,int32 TransformN,int32 CoderN,jeBoolean TransposeLHs,jeBoolean Block);
+JETAPI jeBoolean	JETCC	jeBitmap_SetCompressionOptionsExpert(jeBitmap * Bmp,float Ratio,int32_t TransformN,int32_t CoderN,jeBoolean TransposeLHs,jeBoolean Block);
 
 JETAPI jeBitmap_Palette * 	JETCC	jeBitmap_GetPalette(const jeBitmap *Bmp);
 JETAPI jeBoolean			JETCC	jeBitmap_SetPalette(jeBitmap *Bmp, const jeBitmap_Palette *Palette);
@@ -172,7 +172,7 @@ JETAPI jeBoolean 	JETCC	jeBitmap_SetAlpha(jeBitmap *Bmp, const jeBitmap *AlphaBm
 	// it may be NULL
 	// there's only one Alpha per bitmap (for the top Mip) right now
 
-JETAPI jeBoolean	JETCC	jeBitmap_SetGammaCorrection(jeBitmap *Bmp,jeFloat Gamma,jeBoolean Apply);
+JETAPI jeBoolean	JETCC	jeBitmap_SetGammaCorrection(jeBitmap *Bmp,float Gamma,jeBoolean Apply);
 	// this Gamma does not change the *original* (system/secondary) bits
 	//	it only affects the appearance when drawn
 	// note : if you write to the gamma corrected bits, you must gamma correct manually if you
@@ -188,19 +188,19 @@ JETAPI void *		JETCC	jeBitmap_GetBits(jeBitmap *Bmp);	// works only on a Lock()
 
 JETAPI jeBoolean 	JETCC	jeBitmap_RefreshMips(jeBitmap *Bmp);	// rebuilds mips; *tries* to be smart & not overwrite manually-fixed mips
 												// RefreshMips does *not* build mips that don't exist
-JETAPI jeBoolean 	JETCC	jeBitmap_UpdateMips(jeBitmap *Bmp,int32 SourceMip,int32 TargetMip);	
+JETAPI jeBoolean 	JETCC	jeBitmap_UpdateMips(jeBitmap *Bmp,int32_t SourceMip,int32_t TargetMip);	
 												// will create the target if it doesn't exist;
 												// will overwrite manually-fixed mips!
-JETAPI jeBoolean 	JETCC	jeBitmap_SetMipCount(jeBitmap *Bmp,int32 Count);
+JETAPI jeBoolean 	JETCC	jeBitmap_SetMipCount(jeBitmap *Bmp,int32_t Count);
 												// creates or destroys to match the new count
 
 JETAPI jeBoolean 	JETCC	jeBitmap_ClearMips(jeBitmap *Bmp);	// Destroy all mips (except the first) !
 												// use with care! this is not polite!
 
 // Shortcuts
-JETAPI int32		JETCC	jeBitmap_Width(const jeBitmap *Bitmap);
-JETAPI int32		JETCC	jeBitmap_Height(const jeBitmap *Bitmap);
-JETAPI uint32		JETCC	jeBitmap_MipBytes(const jeBitmap * Bitmap, int32 mip);
+JETAPI int32_t		JETCC	jeBitmap_Width(const jeBitmap *Bitmap);
+JETAPI int32_t		JETCC	jeBitmap_Height(const jeBitmap *Bitmap);
+JETAPI uint32_t		JETCC	jeBitmap_MipBytes(const jeBitmap * Bitmap, int32_t mip);
 
 /**
 *
@@ -216,7 +216,7 @@ JETAPI uint32		JETCC	jeBitmap_MipBytes(const jeBitmap * Bitmap, int32 mip);
 **/
 
 #ifdef _DEBUG
-JETAPI uint32		JETCC	jeBitmap_Debug_GetCount(void);
+JETAPI uint32_t		JETCC	jeBitmap_Debug_GetCount(void);
 
 	// assert this is zero before you shutdown !
 
@@ -261,7 +261,7 @@ JETAPI jeBitmap_StreamingStatus JETCC jeBitmap_GetStreamingStatus(const jeBitmap
 
 // palette methods :
 
-JETAPI jeBitmap_Palette * 	JETCC	jeBitmap_Palette_Create(jePixelFormat Format, int32 Size);
+JETAPI jeBitmap_Palette * 	JETCC	jeBitmap_Palette_Create(jePixelFormat Format, int32_t Size);
 
 JETAPI jeBitmap_Palette * 	JETCC	jeBitmap_Palette_CreateCopy(const jeBitmap_Palette *Palette);
 
@@ -289,7 +289,7 @@ JETAPI jeBoolean		JETCC	jeBitmap_Palette_Copy(const jeBitmap_Palette * Src,jeBit
 JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetInfo(const	jeBitmap_Palette *P,jeBitmap_Info *Into);
 												// get the info as if it were a bitmap; Into->Height == 1
 
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_Lock(jeBitmap_Palette *Palette, void **pBits, jePixelFormat *pFormat, int32 *pSize);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_Lock(jeBitmap_Palette *Palette, void **pBits, jePixelFormat *pFormat, int32_t *pSize);
 												// pFormat & pSize are optional
 
 JETAPI jeBoolean		JETCC	jeBitmap_Palette_UnLock(jeBitmap_Palette *Palette);
@@ -298,17 +298,17 @@ JETAPI jeBoolean		JETCC	jeBitmap_Palette_UnLock(jeBitmap_Palette *Palette);
 											// 	to tell the bitmap that it must to some processing
 											// (don't worry, it won't duplicate it or copy it onto itself)
 
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetData(const jeBitmap_Palette *P,      void *Into,jePixelFormat Format, int32 Colors);
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_SetData(      jeBitmap_Palette *P,const void *From,jePixelFormat Format, int32 Colors);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetData(const jeBitmap_Palette *P,      void *Into,jePixelFormat Format, int32_t Colors);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_SetData(      jeBitmap_Palette *P,const void *From,jePixelFormat Format, int32_t Colors);
 											// does Lock/UnLock for you
 											// From and Into are arrays of Colors*jePixelFormat_BytesPerPel bytes
 
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_SetEntryColor(      jeBitmap_Palette *P, int32 Color, int32 R, int32 G, int32 B, int32 A);
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetEntryColor(const jeBitmap_Palette *P, int32 Color, int32 *R, int32 *G, int32 *B, int32 *A);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_SetEntryColor(      jeBitmap_Palette *P, int32_t Color, int32_t R, int32_t G, int32_t B, int32_t A);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetEntryColor(const jeBitmap_Palette *P, int32_t Color, int32_t *R, int32_t *G, int32_t *B, int32_t *A);
 											// Set/Get does Lock/Unlock for you ; these are slow! do not use these to work on all the colors!
 
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_SetEntry(      jeBitmap_Palette *P, int32 Color, uint32 Pixel);
-JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetEntry(const jeBitmap_Palette *P, int32 Color, uint32 *Pixel);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_SetEntry(      jeBitmap_Palette *P, int32_t Color, uint32_t Pixel);
+JETAPI jeBoolean		JETCC	jeBitmap_Palette_GetEntry(const jeBitmap_Palette *P, int32_t Color, uint32_t *Pixel);
 
 /***********************************************************************************/
 
@@ -453,7 +453,7 @@ void Draw(void)
 jeBitmap * Lock;
 jeBoolean success;
 jeBitmap_Info Info;
-uint16 *bits,*bptr;
+uint16_t *bits,*bptr;
 int x,y;
 
 	// lets fiddle the bits.
@@ -500,7 +500,7 @@ int x,y;
 	{
 		for(x=0; x < Info.Width; x++)
 		{
-		uint16 R,G,B;
+		uint16_t R,G,B;
 			// make a silly 565 gradient
 			R = x & 0x1F;
 			G = x & 0x3F;
@@ -557,7 +557,7 @@ int x,y;
 
 	if ( Info.Format == JE_PIXELFORMAT_16BIT_565_RGB )
 	{
-	uint16 *wptr;
+	uint16_t *wptr;
 
 		// our favorite format
 
@@ -566,7 +566,7 @@ int x,y;
 		{
 			for(x=0; x < Info.Width; x++)
 			{
-			uint16 R,G,B;
+			uint16_t R,G,B;
 				// make a silly 565 gradient
 				R = x & 0x1F;
 				G = x & 0x3F;
@@ -579,7 +579,7 @@ int x,y;
 	}
 	else
 	{
-	uint8 * bptr;
+	uint8_t * bptr;
 
 		// oh well, do our best
 		// bitmaps must have had a good reason to not give us the format we preferred,
@@ -589,7 +589,7 @@ int x,y;
 		{
 			for(x=0; x < Info.Width; x++)
 			{
-			uint32 R,G,B;
+			uint32_t R,G,B;
 
 				// put a color in any format
 

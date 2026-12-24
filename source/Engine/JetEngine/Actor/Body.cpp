@@ -212,7 +212,7 @@ static void JETCF jeBody_DestroyPossiblyIncompleteBody( jeBody **PB )
 					// this doesn't seem to prevent us from crashing here
 					//	when an actor has an error during _Create
 					#if 1
-					if ( (uint32)(B->MaterialArray[i].MatSpec) > 1 )
+					if ( (uint32_t)(B->MaterialArray[i].MatSpec) > 1 )
 					#endif
 						jeMaterialSpec_Destroy(&(B->MaterialArray[i].MatSpec));
 					B->MaterialArray[i].MatSpec = NULL;
@@ -323,7 +323,7 @@ JETAPI void JETCC jeBody_GetBone(const jeBody *B,
 	*BoneName = jeStrBlock_GetString(B->BoneNames,BoneIndex);
 }
 
-JETAPI int32 JETCC jeBody_GetBoneNameChecksum(const jeBody *B)
+JETAPI int32_t JETCC jeBody_GetBoneNameChecksum(const jeBody *B)
 {
 	assert( jeBody_IsValid(B) != JE_FALSE );
 	
@@ -596,10 +596,10 @@ static jeBoolean JETCF jeBody_SortSkinVertices( jeBody *B )
 // @@	
 static jeBoolean JETCF jeBody_AddSkinVertex(	jeBody *B,
 	const jeVec3d *Vertex, 
-	jeFloat U, jeFloat V,
+	float U, float V,
 	jeBody_Index BoneIndex, 
 	jeBody_Index *Index,
-	int16 nBlends,
+	int16_t nBlends,
 	jeBody_Index bdaOffset)
 {
 	jeBody_Bone *Bone;
@@ -674,7 +674,7 @@ static jeBoolean JETCF jeBody_AddNormal( jeBody *B,
 		const jeVec3d *Normal, 
 		jeBody_Index BoneIndex, 
 		jeBody_Index *Index,
-		int16 nBlends,
+		int16_t nBlends,
 		jeBody_Index bdaOffset )
 {
 	jeBody_Normal *NewNormalArray;
@@ -780,7 +780,7 @@ static jeBoolean JETCF jeBody_AddToFaces( jeBody *B, jeBody_Triangle *F, int Det
 	return JE_TRUE;
 }
 			
-JETAPI jeBoolean JETCC jeBody_SetOptimizeFlags(jeBody* pBody, uint32 flags)
+JETAPI jeBoolean JETCC jeBody_SetOptimizeFlags(jeBody* pBody, uint32_t flags)
 {	
 	assert(pBody);
 
@@ -845,7 +845,7 @@ JETAPI jeBoolean JETCC jeBody_Optimize(jeBody *pBody)
 // ---------------------------------------------------------------------------------------
 // @@
 
-jeBoolean jeBody_AddBlendData(jeBody* pBody, jeFloat weight, const jeVec3d* pLoc, const jeVec3d* pNormal, int boneIndex)
+jeBoolean jeBody_AddBlendData(jeBody* pBody, float weight, const jeVec3d* pLoc, const jeVec3d* pNormal, int boneIndex)
 {
 	jeBody_BlendData* pBD;
 
@@ -875,7 +875,7 @@ jeBoolean jeBody_AddBlendData(jeBody* pBody, jeFloat weight, const jeVec3d* pLoc
 	return JE_TRUE;
 }
 
-JETAPI int16 JETCC jeBody_GetBlendDataCount(const jeBody* pBody)
+JETAPI int16_t JETCC jeBody_GetBlendDataCount(const jeBody* pBody)
 {
 	assert(pBody != NULL);
 
@@ -885,13 +885,13 @@ JETAPI int16 JETCC jeBody_GetBlendDataCount(const jeBody* pBody)
 // @@
 jeBoolean jeBody_AddBlendFace(jeBody* pBody,
 	const jeVec3d* pVert1, const jeVec3d* pNormal1, 
-	jeFloat u1, jeFloat v1, int boneIndex1, int nBlends1, int bdaOffset1,
+	float u1, float v1, int boneIndex1, int nBlends1, int bdaOffset1,
 
 	const jeVec3d* pVert2, const jeVec3d* pNormal2, 
-	jeFloat u2, jeFloat v2, int boneIndex2, int nBlends2, int bdaOffset2,
+	float u2, float v2, int boneIndex2, int nBlends2, int bdaOffset2,
 
 	const jeVec3d* pVert3, const jeVec3d* pNormal3, 
-	jeFloat u3, jeFloat v3, int boneIndex3, int nBlends3, int bdaOffset3,
+	float u3, float v3, int boneIndex3, int nBlends3, int bdaOffset3,
 
 	int materialIndex)
 {
@@ -933,19 +933,19 @@ jeBoolean jeBody_AddBlendFace(jeBody* pBody,
 	// add verts
 
 	if (jeBody_AddSkinVertex(pBody, pVert1, u1, v1, (jeBody_Index)boneIndex1, &(F.VtxIndex[0]),
-		(int16)nBlends1, (jeBody_Index)bdaOffset1) == JE_FALSE)
+		(int16_t)nBlends1, (jeBody_Index)bdaOffset1) == JE_FALSE)
 	{
 		// error already recorded
 		return JE_FALSE;
 	}
 	if (jeBody_AddSkinVertex(pBody, pVert2, u2, v2, (jeBody_Index)boneIndex2, &(F.VtxIndex[1]),
-		(int16)nBlends2, (jeBody_Index)bdaOffset2) == JE_FALSE)
+		(int16_t)nBlends2, (jeBody_Index)bdaOffset2) == JE_FALSE)
 	{
 		// error already recorded
 		return JE_FALSE;
 	}
 	if (jeBody_AddSkinVertex(pBody, pVert3, u3, v3, (jeBody_Index)boneIndex3, &(F.VtxIndex[2]),
-		(int16)nBlends3, (jeBody_Index)bdaOffset3) == JE_FALSE)
+		(int16_t)nBlends3, (jeBody_Index)bdaOffset3) == JE_FALSE)
 	{
 		// error already recorded
 		return JE_FALSE;
@@ -954,19 +954,19 @@ jeBoolean jeBody_AddBlendFace(jeBody* pBody,
 	// add normals
 
 	if (jeBody_AddNormal(pBody, pNormal1, (jeBody_Index)boneIndex1, &(F.NormalIndex[0]), 
-		(int16)nBlends1, (jeBody_Index)bdaOffset1) == JE_FALSE)
+		(int16_t)nBlends1, (jeBody_Index)bdaOffset1) == JE_FALSE)
 	{	
 		// error already recorded
 		return JE_FALSE;
 	}
 	if (jeBody_AddNormal(pBody, pNormal2, (jeBody_Index)boneIndex2, &(F.NormalIndex[1]), 
-		(int16)nBlends2, (jeBody_Index)bdaOffset2) == JE_FALSE)
+		(int16_t)nBlends2, (jeBody_Index)bdaOffset2) == JE_FALSE)
 	{	
 		// error already recorded
 		return JE_FALSE;
 	}
 	if (jeBody_AddNormal(pBody, pNormal3, (jeBody_Index)boneIndex3, &(F.NormalIndex[2]), 
-		(int16)nBlends3, (jeBody_Index)bdaOffset3) == JE_FALSE)
+		(int16_t)nBlends3, (jeBody_Index)bdaOffset3) == JE_FALSE)
 	{	
 		// error already recorded
 		return JE_FALSE;
@@ -990,7 +990,7 @@ jeBoolean jeBody_AddBlendFace(jeBody* pBody,
 	return JE_TRUE;
 }
 
-jeBoolean jeBody_CompareBlendData(const jeBody_BlendData* pBD, const jeVec3d* pV, const jeVec3d* pN, jeFloat weight, jeBody_Index boneIndex)
+jeBoolean jeBody_CompareBlendData(const jeBody_BlendData* pBD, const jeVec3d* pV, const jeVec3d* pN, float weight, jeBody_Index boneIndex)
 {
 	assert( pBD != NULL );
 	assert( pV != NULL );
@@ -1017,7 +1017,7 @@ jeBoolean jeBody_CompareBlendData(const jeBody_BlendData* pBD, const jeVec3d* pV
 jeBoolean jeBody_FindBlendData(const jeBody* pBody, 
 							   const jeVec3d* pVerts, 
 							   const jeVec3d* pNormals,
-							   const jeFloat* pWeights, 
+							   const float* pWeights, 
 							   const int* pBoneIndexes, 
 							   int NumVerts, 
 							   int* pBlendDataOffset) // return here if search successful
@@ -1071,7 +1071,7 @@ jeBoolean jeBody_FindBlendData(const jeBody* pBody,
 // @@
 
 jeBoolean jeBody_AddBlendDataArrayWithRedundancyCheck(jeBody* pBody,
-	const jeFloat* pWeights, const jeVec3d* pVerts, const jeVec3d* pNormals,
+	const float* pWeights, const jeVec3d* pVerts, const jeVec3d* pNormals,
 	const int* pBoneIndices, int num, int* pNumActualBlends)
 {
 	int i, currBoneIndex, j;
@@ -1149,14 +1149,14 @@ jeBoolean jeBody_AddBlendDataArrayWithRedundancyCheck(jeBody* pBody,
 
 JETAPI jeBoolean JETCC jeBody_AddFaceWeightedVerts(	jeBody* pBody,
 	const jeVec3d* pVerts1, const jeVec3d* pNormals1, 
-		jeFloat u1, jeFloat v1, const int* pBoneIndexes1, 
-		const jeFloat* pVertWeights1, int NumVerts1,
+		float u1, float v1, const int* pBoneIndexes1, 
+		const float* pVertWeights1, int NumVerts1,
 	const jeVec3d* pVerts2, const jeVec3d* pNormals2, 
-		jeFloat u2, jeFloat v2, const int* pBoneIndexes2, 
-		const jeFloat* pVertWeights2, int NumVerts2,
+		float u2, float v2, const int* pBoneIndexes2, 
+		const float* pVertWeights2, int NumVerts2,
 	const jeVec3d* pVerts3, const jeVec3d* pNormals3, 
-		jeFloat u3, jeFloat v3, const int* pBoneIndexes3, 
-		const jeFloat* pVertWeights3, int NumVerts3,
+		float u3, float v3, const int* pBoneIndexes3, 
+		const float* pVertWeights3, int NumVerts3,
 	int materialIndex)
 {
 	int bdaOffset1, bdaOffset2, bdaOffset3;
@@ -1267,14 +1267,14 @@ JETAPI jeBoolean JETCC jeBody_AddFaceWeightedVerts(	jeBody* pBody,
 
 JETAPI jeBoolean JETCC jeBody_AddFaceWeightedVerts(	jeBody* pBody,
 	const jeVec3d* pVerts1, const jeVec3d* pNormals1, 
-		jeFloat u1, jeFloat v1, const int* pBoneIndexes1, 
-		const jeFloat* pVertWeights1, int NumVerts1,
+		float u1, float v1, const int* pBoneIndexes1, 
+		const float* pVertWeights1, int NumVerts1,
 	const jeVec3d* pVerts2, const jeVec3d* pNormals2, 
-		jeFloat u2, jeFloat v2, const int* pBoneIndexes2, 
-		const jeFloat* pVertWeights2, int NumVerts2,
+		float u2, float v2, const int* pBoneIndexes2, 
+		const float* pVertWeights2, int NumVerts2,
 	const jeVec3d* pVerts3, const jeVec3d* pNormals3, 
-		jeFloat u3, jeFloat v3, const int* pBoneIndexes3, 
-		const jeFloat* pVertWeights3, int NumVerts3,
+		float u3, float v3, const int* pBoneIndexes3, 
+		const float* pVertWeights3, int NumVerts3,
 	int materialIndex)
 {
 	int bdaOffset1, bdaOffset2, bdaOffset3;
@@ -1426,11 +1426,11 @@ JETAPI jeBoolean JETCC jeBody_AddFaceWeightedVerts(	jeBody* pBody,
 
 JETAPI jeBoolean JETCC jeBody_AddFace(	jeBody *B,
 	const jeVec3d *Vertex1, const jeVec3d *Normal1, 
-		jeFloat U1, jeFloat V1, int BoneIndex1,
+		float U1, float V1, int BoneIndex1,
 	const jeVec3d *Vertex2, const jeVec3d *Normal2, 
-		jeFloat U2, jeFloat V2, int BoneIndex2,
+		float U2, float V2, int BoneIndex2,
 	const jeVec3d *Vertex3, const jeVec3d *Normal3, 
-		jeFloat U3, jeFloat V3, int BoneIndex3,
+		float U3, float V3, int BoneIndex3,
 	int MaterialIndex)
 {
 	jeBody_Triangle F;
@@ -1502,7 +1502,7 @@ JETAPI jeBoolean JETCC jeBody_AddFace(	jeBody *B,
 JETAPI jeBoolean JETCC jeBody_AddMaterial( jeBody *B, 
 	const char *MaterialName, 
 	jeMaterialSpec *Bitmap,
-	jeFloat Red, jeFloat Green, jeFloat Blue,
+	float Red, float Green, float Blue,
 	jeUVMapper pMapper,
 	int *MaterialIndex)
 {
@@ -1563,7 +1563,7 @@ JETAPI jeBoolean JETCC jeBody_AddMaterial( jeBody *B,
 			
 JETAPI jeBoolean JETCC jeBody_GetMaterial(const jeBody *B, int MaterialIndex,
 										const char **MaterialName,
-										jeMaterialSpec **Bitmap, jeFloat *Red, jeFloat *Green, jeFloat *Blue,
+										jeMaterialSpec **Bitmap, float *Red, float *Green, float *Blue,
 										jeUVMapper * pMapper)
 {
 	assert( B      != NULL );
@@ -1590,7 +1590,7 @@ JETAPI jeBoolean JETCC jeBody_GetMaterial(const jeBody *B, int MaterialIndex,
 }
 
 JETAPI jeBoolean JETCC jeBody_SetMaterial(jeBody *B, int MaterialIndex,
-										jeMaterialSpec *Material,  jeFloat Red,  jeFloat Green,  jeFloat Blue,
+										jeMaterialSpec *Material,  float Red,  float Green,  float Blue,
 										jeUVMapper Mapper)
 {
 	assert( jeBody_IsValid(B) != JE_FALSE );
@@ -1683,7 +1683,7 @@ JETAPI jeBoolean JETCC jeBody_ComputeLevelsOfDetail( jeBody *B ,int Levels)
 
 static jeBoolean JETCF jeBody_ReadGeometry(jeBody *B, jeVFile *pFile)
 {
-	uint32 u;
+	uint32_t u;
 	int i;
 
 	assert( B != NULL );
@@ -1781,7 +1781,7 @@ static jeBoolean JETCF jeBody_ReadGeometry(jeBody *B, jeVFile *pFile)
 	// CB added this because it seems the Bitmap pointer is
 	//	read in with the Material array, and is later used as a boolean
 	//	for "should this material have a texture"
-	for(u=0;u<(uint32)B->MaterialCount;u++)
+	for(u=0;u<(uint32_t)B->MaterialCount;u++)
 	{
 		if ( B->MaterialArray[u].MatSpec )
 			B->MaterialArray[u].MatSpec = (jeMaterialSpec *)1;
@@ -1952,7 +1952,7 @@ CreateError:
 
 JETAPI jeBoolean JETCC jeBody_WriteGeometry(const jeBody *B,jeVFile *pFile)
 {
-	uint32 u;
+	uint32_t u;
 	int i;
 
 	assert( B != NULL );

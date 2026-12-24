@@ -99,7 +99,7 @@ protected:
 private:
 	void SetPosition( jeVec3d * pPos );
 	void GetPosition( jeVec3d * pPos );
-	void FillFields( LightInfo * pLightInfo, int32 BlankFieldFlag, const char * pszName, int32 nNumber );
+	void FillFields( LightInfo * pLightInfo, int32_t BlankFieldFlag, const char * pszName, int32_t nNumber );
 };
 
 //{{AFX_INSERT_LOCATION}}

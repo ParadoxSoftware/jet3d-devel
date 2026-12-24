@@ -134,70 +134,70 @@ void Settings_Destroy( Settings ** ppSettings )
 
 // ACCESSORS
 
-uint32 Settings_GetSelectedColor( void )
+uint32_t Settings_GetSelectedColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coSelected ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coSelected ;
 }// Settings_GetSelectedColor
 
-uint32 Settings_GetSubSelectedColor( void )
+uint32_t Settings_GetSubSelectedColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coSubSelected ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coSubSelected ;
 }// Settings_GetSelectedColor
 
 
-uint32 Settings_GetTemplateColor( void )
+uint32_t Settings_GetTemplateColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coTemplate ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coTemplate ;
 }// Settings_GetTemplateColor
 
-uint32 Settings_GetSelectedBk( void )
+uint32_t Settings_GetSelectedBk( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coSelectedBk ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coSelectedBk ;
 }// Settings_GetSelectedBk
 
-uint32 Settings_GetGridBk( void )
+uint32_t Settings_GetGridBk( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coGridBackgroud ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coGridBackgroud ;
 }// Settings_GetSelectedBk
 
-uint32 Settings_GetGridColor( void )
+uint32_t Settings_GetGridColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coGrid ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coGrid ;
 }// Settings_GetGridColor
 
-uint32 Settings_GetConstructorColor( void )
+uint32_t Settings_GetConstructorColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coConstructorLine ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coConstructorLine ;
 }// Settings_GetConstructorColor
 
-uint32 Settings_GetGridSnapColor( void )
+uint32_t Settings_GetGridSnapColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coGridSnap ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coGridSnap ;
 }// Settings_GetGridSnapColor
 
-uint32 Settings_GetSubtractBrushColor( void )
+uint32_t Settings_GetSubtractBrushColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coSubtractBrush ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coSubtractBrush ;
 }// Settings_GetSubtractBrushColor
 
-uint32 Settings_GetAddBrushColor( void )
+uint32_t Settings_GetAddBrushColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coAddBrush ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coAddBrush ;
 }// Settings_GetAddBrushColor
 
-uint32 Settings_GetAddSubtractEmptyColor( void )
+uint32_t Settings_GetAddSubtractEmptyColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coSubtractNoAssoc ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coSubtractNoAssoc ;
 }// Settings_GetAddBrushColor
 
-uint32 Settings_GetSelectedFaceColor( void )
+uint32_t Settings_GetSelectedFaceColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coSelectedFace ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coSelectedFace ;
 }// Settings_GetSelectedFaceColor
 
-uint32 Settings_GetCutBrushColor( void )
+uint32_t Settings_GetCutBrushColor( void )
 {
-	return (uint32)((CJweApp*)AfxGetApp())->m_pSettings->coCutBrush ;
+	return (uint32_t)((CJweApp*)AfxGetApp())->m_pSettings->coCutBrush ;
 }// Settings_GetSelectedFaceColor
 
 jeBoolean Settings_IsSelByEncompass( void )
@@ -355,80 +355,80 @@ void MouseSettings_SetWheelState(eMouseWheel eState)
 //---------------------------------------------------
 // Added 30.01.2000 gaspode
 //---------------------------------------------------
-void Settings_SetSelectedColor( uint32 Color)
+void Settings_SetSelectedColor( uint32_t Color)
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coSelected = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coSelected",  Color);
 }// Settings_SetSelectedColor
 
-void Settings_SetSubSelectedColor( uint32 Color )
+void Settings_SetSubSelectedColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coSubSelected = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coSubSelected",  Color);
 }// Settings_SetSelectedColor
 
 
-void Settings_SetTemplateColor( uint32 Color )
+void Settings_SetTemplateColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coTemplate = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coTemplate",  Color);
 }// Settings_SetTemplateColor
 
-void Settings_SetSelectedBk( uint32 Color )
+void Settings_SetSelectedBk( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coSelectedBk = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coSelectedBk",  Color);
 }// Settings_SetSelectedBk
 
-void Settings_SetGridBk( uint32 Color )
+void Settings_SetGridBk( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coGridBackgroud = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coGridBackgroud",  Color);
 }// Settings_SetSelectedBk
 
-void Settings_SetGridColor( uint32 Color )
+void Settings_SetGridColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coGrid = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coGrid",  Color);
 }// Settings_SetGridColor
 
-void Settings_SetConstructorColor( uint32 Color )
+void Settings_SetConstructorColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coConstructorLine = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coConstructorLine",  Color);
 }// Settings_SetConstructorColor
 
-void Settings_SetGridSnapColor( uint32 Color )
+void Settings_SetGridSnapColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coGridSnap = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coGridSnap",  Color);
 }// Settings_SetGridSnapColor
 
-void Settings_SetSubtractBrushColor( uint32 Color )
+void Settings_SetSubtractBrushColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coSubtractBrush = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coSubtractBrush",  Color);
 }// Settings_SetSubtractBrushColor
 
-void Settings_SetAddBrushColor( uint32 Color )
+void Settings_SetAddBrushColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coAddBrush = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coAddBrush",  Color);
 }// Settings_SetAddBrushColor
 
-void Settings_SetAddSubtractEmptyColor( uint32 Color )
+void Settings_SetAddSubtractEmptyColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coSubtractNoAssoc = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coSubtractNoAssoc",  Color);
 }// Settings_SetAddBrushColor
 
-void Settings_SetSelectedFaceColor( uint32 Color )
+void Settings_SetSelectedFaceColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coSelectedFace = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coSelectedFace",  Color);
 }// Settings_SetSelectedFaceColor
 
-void Settings_SetCutBrushColor( uint32 Color )
+void Settings_SetCutBrushColor( uint32_t Color )
 {
 	 ((CJweApp*)AfxGetApp())->m_pSettings->coCutBrush = Color;
  	 ((CJweApp*)AfxGetApp())->WriteProfileInt( "Settings_GridColors", "coCutBrush",  Color);

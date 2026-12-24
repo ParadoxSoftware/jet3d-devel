@@ -1360,7 +1360,7 @@ bool CMainFrame::LoadWorld()
 //	RenderView
 //	to be called ONLY by OnTimer()
 ////////////////////////////////////////////////////////////////////////////////
-bool CMainFrame::RenderView(jeFloat fElapsedTime)
+bool CMainFrame::RenderView(float fElapsedTime)
 {	
 	if ((m_pEngine) && (m_pWorld) && (m_pCamera))
 	{
@@ -1483,8 +1483,8 @@ void CMainFrame:: ControlCamera(UINT nFlags, CPoint MouseDelta, short ZoomDelta)
 	jeXForm3d		cTempXForm;				//	for holding rotational info
 	jeVec3d			tempUp, tempLeft, oldCameraTranslation;
 	jeQuaternion	Quat;					//	our quaternion variables
-	jeFloat			TURN_SPEED = 0.0f;		//	speed camera will move if turning left/right
-	jeFloat			MOVE_SPEED = 0.0f;		//	speed camera will move forward or backward
+	float			TURN_SPEED = 0.0f;		//	speed camera will move if turning left/right
+	float			MOVE_SPEED = 0.0f;		//	speed camera will move forward or backward
 	int				Movement = 0;
 	float			Sensitivity = 0.4f;
 	float			NormalSpeed = 60.0f;
@@ -1827,7 +1827,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		{
 			if (m_bReadyToRender)
 			{
-				jeFloat			fElapsedTime(0.0f);
+				float			fElapsedTime(0.0f);
 				LARGE_INTEGER	LICurTick, LIDeltaTick;
 
 				//	close the gate -- so no interruptions until we're completely

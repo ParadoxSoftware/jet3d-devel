@@ -69,15 +69,15 @@ typedef struct tagFaceInfo
 
 typedef struct tagSelectKindInfo
 {
-	int32	nEntities ;
-	int32	nLights ;
-	int32	nActors ;
-	int32	nBrushes ;
-	int32	nModels ;
-	int32	nTerrain ;
-	int32	nCameras ;
-	int32	nUserObjects;
-	int32   nClass;
+	int32_t	nEntities ;
+	int32_t	nLights ;
+	int32_t	nActors ;
+	int32_t	nBrushes ;
+	int32_t	nModels ;
+	int32_t	nTerrain ;
+	int32_t	nCameras ;
+	int32_t	nUserObjects;
+	int32_t   nClass;
 } SelectKindInfo ;
 
 typedef struct tagLevel
@@ -113,8 +113,8 @@ typedef struct tagLevel
 	Model				*	pCurrentModel ;
 	ModelList			*	pModels ;
 
-	int32					nGridSnapSize ;
-	int32					nRotateSnapSize;
+	int32_t					nGridSnapSize ;
+	int32_t					nRotateSnapSize;
 	jeBSP_Options			Options; 
 	jeBSP_Logic				Logic; 
 	jeBSP_LogicBalance		LogicBalance;
@@ -290,7 +290,7 @@ static Object*  Level_NewCamera( Level * pLevel, jeVec3d *pWorldPt )
 {
 	Camera *pCamera ;
 	char  * Name;
-	int32	nNumber;
+	int32_t	nNumber;
 	jeXForm3d	XForm;
 	jeObject *pgeObject;
 
@@ -339,7 +339,7 @@ static Object*  Level_NewLight( Level * pLevel, jeVec3d *pWorldPt )
 {
 	Light *pLight ;
 	char  * Name;
-	int32	nNumber;
+	int32_t	nNumber;
 	Light *pLightTemplate;
 	jeXForm3d	XForm;
 	jeBoolean  bUpdate;
@@ -713,7 +713,7 @@ static void Level_InitDefaultPrefs( Level* pLevel )
 
 static jeBoolean Level_LoadPrefs( Level* pLevel, jeVFile *pF, float Version )
 {
-	int32		SubKind;
+	int32_t		SubKind;
 
 	assert( pLevel );
 	assert( pLevel->nSignature == SIGNATURE ) ;
@@ -801,7 +801,7 @@ static jeBoolean Level_LoadPrefs( Level* pLevel, jeVFile *pF, float Version )
 static jeBoolean Level_SavePrefs( Level* pLevel, jeVFile *pF  )
 {
 
-	int32		SubKind;
+	int32_t		SubKind;
 
 	assert( pLevel );
 	assert( pLevel->nSignature == SIGNATURE ) ;
@@ -1113,7 +1113,7 @@ static jeBoolean Level_LoadLists( Level* pLevel, jeVFile *pF, jePtrMgr * pPtrMgr
 
 static jeBoolean Level_UserObjWriteToFile( Level *pLevel, jeVFile *pF, jePtrMgr * pPtrMgr )
 {
-	int32	nItems ;
+	int32_t	nItems ;
 	Object	* pObject;
 	ListIterator pli;
 
@@ -1387,7 +1387,7 @@ Group * Level_GetCurrentGroup( const Level * pLevel )
 }// Level_GetCurrentGroup
 
 
-int32 Level_GetGridSnapSize( const Level * pLevel )
+int32_t Level_GetGridSnapSize( const Level * pLevel )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -1395,7 +1395,7 @@ int32 Level_GetGridSnapSize( const Level * pLevel )
 	return pLevel->nGridSnapSize ;
 }// Level_GetGridSnapSize
 
-int32 Level_GetRotateSnapSize( const Level * pLevel )
+int32_t Level_GetRotateSnapSize( const Level * pLevel )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -1479,11 +1479,11 @@ LEVEL_SEL Level_GetSelType( const Level * pLevel )
 	return pLevel->SelType ;
 }// Level_GetSelType
 
-int32 Level_SelXFormModFlags(  const Level * pLevel )
+int32_t Level_SelXFormModFlags(  const Level * pLevel )
 {
 	Object * pObject;
 	ObjectIterator  Iterator;
-	int32 ModFlags = JE_OBJECT_XFORM_ALL;
+	int32_t ModFlags = JE_OBJECT_XFORM_ALL;
 
 	assert( pLevel );
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -1513,13 +1513,13 @@ int32 Level_SelXFormModFlags(  const Level * pLevel )
 
 }
 
-int32 Level_SubSelXFormModFlags(  const Level * pLevel )
+int32_t Level_SubSelXFormModFlags(  const Level * pLevel )
 {
 	Object * pObject;
 	ObjectIterator  Iterator;
-	int32 ModFlags = AllSubSelect ;
-	int32 ObjFlags;
-	int32 ObjModFlags;
+	int32_t ModFlags = AllSubSelect ;
+	int32_t ObjFlags;
+	int32_t ObjModFlags;
 
 	assert( pLevel );
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -1541,7 +1541,7 @@ int32 Level_SubSelXFormModFlags(  const Level * pLevel )
 	return( ModFlags );
 }
 
-float Level_GetConstructorPlane( const Level * pLevel, int32 Index )
+float Level_GetConstructorPlane( const Level * pLevel, int32_t Index )
 {
 	assert( pLevel );
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -1775,7 +1775,7 @@ jeBoolean Level_GetSelBoundsCenter( const Level * pLevel, jeVec3d * const pCente
 
 typedef struct IdSearchContext {
 	const char * Name;
-	int32 MaxId;
+	int32_t MaxId;
 } IdSearchContext;
 
 jeBoolean Level_GetMaxIdCB( Object* pObject, void * pVoid )
@@ -1789,7 +1789,7 @@ jeBoolean Level_GetMaxIdCB( Object* pObject, void * pVoid )
 	return( JE_TRUE );
 }
 
-int32 Level_GetNextObjectId( Level * pLevel, OBJECT_KIND Kind, const char* Name )
+int32_t Level_GetNextObjectId( Level * pLevel, OBJECT_KIND Kind, const char* Name )
 {
 	IdSearchContext SearchContext;
 
@@ -1904,12 +1904,12 @@ void	Level_SetCurCamXYRot( const Level * pLevel, float XRot, float YRot )
 }
 static jeBoolean Level_ClearMiscFlagsCB( Object *pObject, void* lParam )
 {
-	Object_ClearMiscFlags( pObject, (const uint32)lParam ) ;
+	Object_ClearMiscFlags( pObject, (const uint32_t)lParam ) ;
 	return JE_TRUE ;
 }// Level_ClearMiscFlagsCB
 
 
-void Level_ClearMiscFlags( Level * pLevel, const uint32 nFlags )
+void Level_ClearMiscFlags( Level * pLevel, const uint32_t nFlags )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -1987,11 +1987,11 @@ void Level_RebuildBSP( Level * pLevel, jeBSP_Options Options, jeBSP_Logic Logic,
 }
 static jeBoolean Levelt_SetMiscFlagsCB( Object *pObject, void* lParam )
 {
-	Object_SetMiscFlags( pObject, (const uint32)lParam ) ;
+	Object_SetMiscFlags( pObject, (const uint32_t)lParam ) ;
 	return JE_TRUE ;
 }// Levelt_SetMiscFlagsCB
 
-void Level_SetMiscFlags( Level * pLevel, const uint32 nFlags )
+void Level_SetMiscFlags( Level * pLevel, const uint32_t nFlags )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -2016,7 +2016,7 @@ void Level_SetSnapGrid( Level * pLevel, jeBoolean bState )
 	pLevel->bSnapToGrid = bState ;
 }// Level_SetSnapGrid
 
-void Level_SetGridSnapSize( Level * pLevel, int32 nSnapSize )
+void Level_SetGridSnapSize( Level * pLevel, int32_t nSnapSize )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -2024,7 +2024,7 @@ void Level_SetGridSnapSize( Level * pLevel, int32 nSnapSize )
 	pLevel->nGridSnapSize = nSnapSize ;
 }// Level_SetGridSnapSize
 
-void Level_SetRotateSnapSize( Level * pLevel, int32 nSnapSize )
+void Level_SetRotateSnapSize( Level * pLevel, int32_t nSnapSize )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -2054,7 +2054,7 @@ Group * Level_AddGroup( Level * pLevel, const char * pszName )
 Model *	Level_AddModel( Level * pLevel, const char * pszName )
 {
 	Model * pModel;
-	int32 nNumber;
+	int32_t nNumber;
 
 	assert( pLevel );
 	assert( pszName );
@@ -2283,7 +2283,7 @@ Object* Level_NewBrush( Level * pLevel, BRUSH_KIND BrushKind, BRUSH_TYPE eAddTyp
 {
 	Brush * pBrush ;
 	char  * Name;
-	int32	nNumber;
+	int32_t	nNumber;
 	BrushTemplate *  pTemplate; 
 	jeXForm3d		 XForm;
 	jeVec3d			 Scale;
@@ -2818,7 +2818,7 @@ jeBoolean Level_SubSelectgeObject( Level * pLevel,  jeObject * pgeObject , LEVEL
 	return( JE_TRUE );
 }
 
-jeBoolean Level_MarkSubSelect( Level * pLevel,  jeObject * pgeObject , int32 flag ) 
+jeBoolean Level_MarkSubSelect( Level * pLevel,  jeObject * pgeObject , int32_t flag ) 
 {
 	Object * pObject;
 	
@@ -2831,8 +2831,8 @@ jeBoolean Level_MarkSubSelect( Level * pLevel,  jeObject * pgeObject , int32 fla
 }
 void Level_SetSelType( Level * pLevel )
 {
-	int32		nSelType = 0 ;
-	int32		nItems ;
+	int32_t		nSelType = 0 ;
+	int32_t		nItems ;
 	Object	*	pObject ;
 	ObjectIterator    Iterator;
 
@@ -2856,7 +2856,7 @@ void Level_SetSelType( Level * pLevel )
 	else
 	{
 		SelectKindInfo	ski ;
-		int32			nKinds ;
+		int32_t			nKinds ;
 		memset( &ski, 0, sizeof ski ) ;
 		Level_EnumSelected( pLevel, &ski, Level_SelectKindInfoCB ) ;
 		nSelType = 0 ;
@@ -3016,7 +3016,7 @@ void Level_SelectLastFace( Level * pLevel )
 
 // ENUMERATION
 //
-int32 Level_EnumBrushes( Level * pLevel, void *lParam, BrushListCB Callback )
+int32_t Level_EnumBrushes( Level * pLevel, void *lParam, BrushListCB Callback )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -3026,7 +3026,7 @@ int32 Level_EnumBrushes( Level * pLevel, void *lParam, BrushListCB Callback )
 	return ModelList_EnumBrushes( pLevel->pModels, lParam, Callback ) ;
 }// Level_EnumBrushes
 
-int32 Level_EnumModels( Level * pLevel, void *lParam, ModelListCB Callback )
+int32_t Level_EnumModels( Level * pLevel, void *lParam, ModelListCB Callback )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -3034,7 +3034,7 @@ int32 Level_EnumModels( Level * pLevel, void *lParam, ModelListCB Callback )
 	return ModelList_EnumModels( pLevel->pModels, lParam, Callback ) ;
 }// Level_EnumModels
 
-int32 Level_EnumSelected( Level * pLevel, void * lParam, ObjectListCB Callback )
+int32_t Level_EnumSelected( Level * pLevel, void * lParam, ObjectListCB Callback )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -3042,7 +3042,7 @@ int32 Level_EnumSelected( Level * pLevel, void * lParam, ObjectListCB Callback )
 	return ObjectList_EnumObjects( pLevel->pSelObjects, lParam, Callback ) ;
 }// Level_EnumSelected
 
-int32 Level_EnumSubSelected( Level * pLevel, void * lParam, ObjectListCB Callback )
+int32_t Level_EnumSubSelected( Level * pLevel, void * lParam, ObjectListCB Callback )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -3054,7 +3054,7 @@ int32 Level_EnumSubSelected( Level * pLevel, void * lParam, ObjectListCB Callbac
 //It is important that our callbacks check type first.
 // It seems very easy that one of these call backs would expect an object type
 // and get the wrong one by a call like this.
-int32 Level_EnumObjects( Level * pLevel, void * lParam, ObjectListCB Callback )
+int32_t Level_EnumObjects( Level * pLevel, void * lParam, ObjectListCB Callback )
 {
 	assert( pLevel != NULL ) ;
 	assert( SIGNATURE == pLevel->nSignature ) ;
@@ -3070,7 +3070,7 @@ int32 Level_EnumObjects( Level * pLevel, void * lParam, ObjectListCB Callback )
 
 static jeBoolean Level_NumberLightCB( Light * pLight, void * lParam )
 {
-	int32 *Counter = (int32*)lParam;
+	int32_t *Counter = (int32_t*)lParam;
 
 	Light_SetIndexTag( pLight, *Counter );
 	*Counter += 1;
@@ -3079,7 +3079,7 @@ static jeBoolean Level_NumberLightCB( Light * pLight, void * lParam )
 
 static jeBoolean Level_NumberGroupsCB( Group * pGroup, void * lParam )
 {
-	int32 *Counter = (int32*)lParam;
+	int32_t *Counter = (int32_t*)lParam;
 
 	Group_SetIndexTag( pGroup, *Counter );
 	*Counter += 1;
@@ -3089,7 +3089,7 @@ static jeBoolean Level_NumberGroupsCB( Group * pGroup, void * lParam )
 
 jeBoolean Level_PrepareForSave( Level* pLevel )
 {
-	int32 Counter ;
+	int32_t Counter ;
 	assert( pLevel != NULL );
 	assert( SIGNATURE == pLevel->nSignature ) ;
 
@@ -3108,7 +3108,7 @@ jeBoolean Level_PrepareForSave( Level* pLevel )
 //
 Level * Level_CreateFromFile( jeVFile * pF, jeWorld * pWorld, MaterialList_Struct * pGlobalMaterials, jePtrMgr * pPtrMgr, float Version )
 {
-	int32				nVersion ;
+	int32_t				nVersion ;
 	Level			*	pLevel ;
 
 	assert( jeVFile_IsValid( pF ) ) ;
@@ -3163,7 +3163,7 @@ LCFF_FAILURE :
 
 jeBoolean Level_WriteToFile( Level * pLevel, jeVFile * pF, jePtrMgr * pPtrMgr )
 {
-	int32	nVersion ;
+	int32_t	nVersion ;
 	assert( pLevel != NULL );
 	assert( SIGNATURE == pLevel->nSignature ) ;
 	assert( jeVFile_IsValid( pF ) ) ;

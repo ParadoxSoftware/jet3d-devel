@@ -56,7 +56,7 @@ todos:
 #define max(a,b) (((a)>(b))?(a):(b))
 #endif
 
-#define FSLZ_TAG_TYPE	uint32
+#define FSLZ_TAG_TYPE	uint32_t
 #define FSLZ_TAG		((FSLZ_TAG_TYPE)0x5A4C5346)	// "FSLZ"
 #define FSLZ_TAG_UNC	((FSLZ_TAG_TYPE)0x4E555A4C)	// "LZUN"
 
@@ -64,26 +64,26 @@ typedef struct	LZFile
 {
 	FSLZ_TAG_TYPE	Tag;
 
-	uint32		Reading;
-	uint32		Uncompressed;
-	uint32		Pos;
-	uint32		Size;
-	int32		HintsSize;
+	uint32_t		Reading;
+	uint32_t		Uncompressed;
+	uint32_t		Pos;
+	uint32_t		Size;
+	int32_t		HintsSize;
 
 	jeThreadQueue_Semaphore * Lock;	// the Lock applies to all stuff below:
 
-	uint32		RefCount;
+	uint32_t		RefCount;
 	jeVFile *	BaseFile;	// never touched by the main-thread accessor functions
 	jeVFile *	HintsBaseFile;
 	jeVFile *	MemFile;
 	jeVFile *	HintsMemFile;
-	uint32		MemFileLen;
+	uint32_t		MemFileLen;
 	jeThreadQueue_Job * ReaderJob;
 
 	// stuff only used by the ReaderJob:
 	lzaDecoder * Decoder;
-	uint32		CompLen,CompLenRead;
-	uint8 *		CompArray;
+	uint32_t		CompLen,CompLenRead;
+	uint8_t *		CompArray;
 } LZFile;
 
 /*}{******************* Protos ******************************/
@@ -93,7 +93,7 @@ static void __inline FSLZ_UnLock(LZFile * File);
 
 static	jeBoolean	JETCC FSLZ_Close(void *Handle);
 static	jeBoolean	JETCC FSLZ_Close2(void *Handle,jeBoolean Reader);
-static	jeBoolean	JETCC FSLZ_BytesAvailable(void *Handle, int32 *pCount);
+static	jeBoolean	JETCC FSLZ_BytesAvailable(void *Handle, int32_t *pCount);
 
 void FSLZReader_Func(jeThreadQueue_Job * Job,void * Context);
 void FSLZReader_Peek(LZFile * File);
@@ -300,7 +300,7 @@ LZFile * File;
 			}
 		}
 
-		if ( ! (File->CompArray = (uint8 *)JE_RAM_ALLOCATE(File->CompLen) ) )
+		if ( ! (File->CompArray = (uint8_t *)JE_RAM_ALLOCATE(File->CompLen) ) )
 		{
 			jeErrorLog_AddString(-1,"FSLZ_OpenNew : Allocate CompLen failed!",NULL);
 			FSLZ_Close(File);
@@ -398,13 +398,13 @@ jeBoolean Ret = JE_TRUE;
 			// compresss & write to BaseFile !
 			if ( jeVFile_UpdateContext(File->MemFile,&MemContext,sizeof(MemContext)) )
 			{
-			uint8 * OutBuf;
-			uint32 OutLen;
+			uint8_t * OutBuf;
+			uint32_t OutLen;
 				assert((int)File->Size == MemContext.DataLength);
-				lzaEncode((uint8*)MemContext.Data,MemContext.DataLength,&OutBuf,&OutLen);
+				lzaEncode((uint8_t*)MemContext.Data,MemContext.DataLength,&OutBuf,&OutLen);
 				if ( OutBuf && OutLen )
 				{
-					if ( OutLen < (uint32)MemContext.DataLength )
+					if ( OutLen < (uint32_t)MemContext.DataLength )
 					{
 						File->Tag = FSLZ_TAG;
 						if (! jeVFile_Write(File->HintsBaseFile,&(File->Tag),sizeof(File->Tag)) ||
@@ -527,27 +527,27 @@ return FSLZ_Close2(Handle,JE_FALSE);
 void FSLZReader_Func(jeThreadQueue_Job * Job,void * Context)
 {
 LZFile * File;
-uint32 CurLen;
-uint32 NewMemFileLen;
+uint32_t CurLen;
+uint32_t NewMemFileLen;
 
 	File = (LZFile*)Context;
 
 	while( File->CompLenRead < File->CompLen )
 	{
 
-		jeVFile_BytesAvailable(File->BaseFile,(int32 *)&CurLen);
+		jeVFile_BytesAvailable(File->BaseFile,(int32_t *)&CurLen);
 		while ( CurLen < 10 && (CurLen + File->CompLenRead != File->CompLen) )
 		{
 			if ( jeVFile_EOF(File->BaseFile) )
 				goto fail;
 			jeThreadQueue_Sleep(10);
-			jeVFile_BytesAvailable(File->BaseFile,(int32 *)&CurLen);
+			jeVFile_BytesAvailable(File->BaseFile,(int32_t *)&CurLen);
 		}
 
 		CurLen = min(CurLen, File->CompLen - File->CompLenRead );
 
 		FSLZ_Lock(File);
-		jeVFile_BytesAvailable(File->BaseFile,(int32 *)&CurLen);
+		jeVFile_BytesAvailable(File->BaseFile,(int32_t *)&CurLen);
 		
 		if ( jeVFile_Read(File->BaseFile,File->CompArray + File->CompLenRead, CurLen ) )
 		{
@@ -560,7 +560,7 @@ uint32 NewMemFileLen;
 					goto fail;
 				}
 
-				File->Decoder = lzaDecoder_Create(File->CompArray,File->CompLen,CurLen,(uint8*)MemContext.Data,MemContext.DataLength);
+				File->Decoder = lzaDecoder_Create(File->CompArray,File->CompLen,CurLen,(uint8_t*)MemContext.Data,MemContext.DataLength);
 				if ( ! File->Decoder )
 				{
 					FSLZ_UnLock(File);
@@ -677,7 +677,7 @@ static void __inline FSLZ_UnLock(LZFile * File)
 
 /*}{******************* Pass-Throughs ******************************/
 
-static	jeBoolean	JETCC FSLZ_BytesAvailable(void *Handle, int32 *pCount)
+static	jeBoolean	JETCC FSLZ_BytesAvailable(void *Handle, int32_t *pCount)
 {
 	LZFile *	File;
 
@@ -700,10 +700,10 @@ static	jeBoolean	JETCC FSLZ_BytesAvailable(void *Handle, int32 *pCount)
 return JE_TRUE;
 }
 
-static	jeBoolean	JETCC FSLZ_Read(void *Handle, void *Buff, uint32 Count)
+static	jeBoolean	JETCC FSLZ_Read(void *Handle, void *Buff, uint32_t Count)
 {
 LZFile * File;
-uint32 Avail;
+uint32_t Avail;
 
 	File = (LZFile*)Handle;
 
@@ -720,7 +720,7 @@ uint32 Avail;
 	if ( Count <= 0 )
 		return JE_FALSE;
 
-	FSLZ_BytesAvailable(Handle,(int32 *)&Avail);
+	FSLZ_BytesAvailable(Handle,(int32_t *)&Avail);
 	
 	if ( Avail < Count )
 	{
@@ -733,7 +733,7 @@ uint32 Avail;
 		do
 		{
 			jeThreadQueue_Sleep(1);
-			FSLZ_BytesAvailable(Handle,(int32 *)&Avail);
+			FSLZ_BytesAvailable(Handle,(int32_t *)&Avail);
 		} while( Avail < Count );
 	}
 
@@ -784,7 +784,7 @@ LZFile * File;
 static	jeBoolean	JETCC FSLZ_Seek(void *Handle, int Where, jeVFile_Whence Whence)
 {
 LZFile * File;
-uint32 NewPos;
+uint32_t NewPos;
 
 	File = (LZFile*)Handle;
 
@@ -808,7 +808,7 @@ uint32 NewPos;
 
 	if ( File->Reading )
 	{
-	uint32 Len;
+	uint32_t Len;
 		FSLZ_Lock(File);
 		Len = File->MemFileLen;
 		FSLZ_UnLock(File);
@@ -836,7 +836,7 @@ static	jeBoolean	JETCC FSLZ_EOF(const void *Handle)
 	return JE_FALSE;
 }
 
-static	jeBoolean	JETCC FSLZ_Tell(const void *Handle, int32 *pPosition)
+static	jeBoolean	JETCC FSLZ_Tell(const void *Handle, int32_t *pPosition)
 {
 	const LZFile *	File;
 
@@ -850,7 +850,7 @@ static	jeBoolean	JETCC FSLZ_Tell(const void *Handle, int32 *pPosition)
 	return JE_TRUE;
 }
 
-static	jeBoolean	JETCC FSLZ_Size(const void *Handle, int32 *pSize)
+static	jeBoolean	JETCC FSLZ_Size(const void *Handle, int32_t *pSize)
 {
 	const LZFile *	File;
 
@@ -876,7 +876,7 @@ LZFile *	File;
 
 	if ( File->Reading )
 	{
-	int32 Size;
+	int32_t Size;
 		if ( ! jeVFile_Size(File->HintsMemFile,&Size) )
 			return NULL;
 		if ( ! Size )
@@ -980,7 +980,7 @@ static	void *	JETCC FSLZ_Open(
 }
 
 
-static	jeBoolean	JETCC FSLZ_SetSize(void *Handle, int32 Size)
+static	jeBoolean	JETCC FSLZ_SetSize(void *Handle, int32_t Size)
 {
 	assert(!"Not implemented");
 	return JE_FALSE;

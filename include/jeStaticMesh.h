@@ -50,20 +50,20 @@ typedef struct jeStaticMesh							jeStaticMesh;
 JETAPI jeStaticMesh * JETCC jeStaticMesh_Create(const char *MeshName, jeXForm3d *XForm);
 
 /*!
-	@fn uint32 jeStaticMesh_Destroy(jeStaticMesh **Mesh)
+	@fn uint32_t jeStaticMesh_Destroy(jeStaticMesh **Mesh)
 	@brief Decrements the reference counter to the mesh.  If it's 0, the mesh is destroyed
 	@param[in] Mesh The mesh to dereference
 	@return The number of references to the mesh
 */
-JETAPI uint32 JETCC jeStaticMesh_Destroy(jeStaticMesh **Mesh);
+JETAPI uint32_t JETCC jeStaticMesh_Destroy(jeStaticMesh **Mesh);
 
 /*!
-	@fn uint32 jeStaticMesh_CreateRef(jeStaticMesh *Mesh)
+	@fn uint32_t jeStaticMesh_CreateRef(jeStaticMesh *Mesh)
 	@brief Increases the reference count of the mesh
 	@param[in] Mesh The mesh to reference
 	@return The number of references to the mesh
 */
-JETAPI uint32 JETCC jeStaticMesh_CreateRef(jeStaticMesh *Mesh);
+JETAPI uint32_t JETCC jeStaticMesh_CreateRef(jeStaticMesh *Mesh);
 
 /*!
 	@fn jeBoolean jeStaticMesh_Render(jeStaticMesh *Mesh, jeEngine *Engine, jeCamera *Camera, jeFrustum *Frustum, jeXForm3d *XForm)

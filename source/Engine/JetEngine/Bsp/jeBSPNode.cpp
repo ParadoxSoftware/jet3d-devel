@@ -351,7 +351,7 @@ static jeBoolean PropogateFaceInfoToDrawFaces(jeBSPNode_Face *Face, jeBSP *BSP, 
 //=======================================================================================
 jeBoolean jeBSPNode_DirtyNodes_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopSide *Side)
 {
-	int32				PSide;
+	int32_t				PSide;
 	jeBSPNode_Portal	*Portal;
 
 	assert(jeBSPNode_IsValid(Node) == JE_TRUE);
@@ -380,7 +380,7 @@ jeBoolean jeBSPNode_DirtyNodes_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopSide *Sid
 				Portal->OnNode->Flags |= NODE_REBUILD_FACES;		// Flag node to rebuild face
 			#else
 			{
-				int32		i;
+				int32_t		i;
 
 				// First, try to propogate this info to the drawfaces
 				//	If DrawFaces merged across multiple brush faces, then we must rebuild the node faces
@@ -409,9 +409,9 @@ jeBoolean jeBSPNode_DirtyNodes_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopSide *Sid
 //=======================================================================================
 //	jeBSPNode_PropogateTopSideFlags
 //=======================================================================================
-jeBoolean jeBSPNode_PropogateTopSideFlags_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopSide *Side, int32 *NumPropogated)
+jeBoolean jeBSPNode_PropogateTopSideFlags_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopSide *Side, int32_t *NumPropogated)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(jeBSPNode_IsValid(Node) == JE_TRUE);
 	assert(Side);
@@ -445,7 +445,7 @@ jeBoolean jeBSPNode_PropogateTopSideFlags_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_T
 //=======================================================================================
 void jeBSPNode_DestroyDrawFaces(jeBSPNode *Node, jeBSP *BSP)
 {
-	int32				i;
+	int32_t				i;
 
 	assert(Node);
 	assert(!(Node->Flags & NODE_LEAF));
@@ -479,7 +479,7 @@ void jeBSPNode_DestroyDrawFaces(jeBSPNode *Node, jeBSP *BSP)
 void jeBSPNode_DestroyPortals(jeBSPNode *Node, jeBSP *BSP)
 {
 	jeBSPNode_Portal	*Portal, *NextPortal;
-	int32				Side;
+	int32_t				Side;
 
 	assert(Node);
 
@@ -509,7 +509,7 @@ void jeBSPNode_DestroyPortals(jeBSPNode *Node, jeBSP *BSP)
 //=======================================================================================
 jeBSPNode *jeBSPNode_InitializeRootPortals(jeBSPNode *Node, jeBSP *BSP)
 {
-	int32				k, i, Index;
+	int32_t				k, i, Index;
 	jePlane				Planes[6];
 	jeBSPNode_Portal	*Portals[6];
 	jeVec3d				Mins, Maxs;
@@ -659,7 +659,7 @@ void jeBSPNode_CalcBoundsFromPortals(jeBSPNode *Node)
 {
 	jeBSPNode_Portal	*p;
 	jeBoolean			Set;
-	int32				s, i;
+	int32_t				s, i;
 
 	assert(Node);
 
@@ -762,7 +762,7 @@ jeBoolean jeBSPNode_InitializePortal(jeBSPNode *Node, jeBSP *BSP)
 {
 	jePoly				*Poly;
 	jeBSPNode_Portal	*Portal;
-	int32				Side;
+	int32_t				Side;
 
 	// Create a new portal
 	if (!jeBSPNode_CreatePoly(Node, BSP, &Poly))
@@ -839,7 +839,7 @@ jeBoolean jeBSPNode_DistributePortalsToChildren(jeBSPNode *Node, jeBSP *BSP)
 	// Partition all portals by this node
 	for (Portal = Node->Portals; Portal; Portal = Next)
 	{
-		int32				Side;
+		int32_t				Side;
 		jePoly				*FPoly, *BPoly;
 		jeBSPNode_Portal	*NewPortal;
 		jeBSPNode			*OppositeNode;
@@ -925,7 +925,7 @@ jeBoolean jeBSPNode_DistributePortalsToChildren(jeBSPNode *Node, jeBSP *BSP)
 //=====================================================================================
 //	jeBSPNode_AddPortal
 //=====================================================================================
-void jeBSPNode_AddPortal(jeBSPNode *Node, jeBSPNode_Portal *Portal, int32 Side)
+void jeBSPNode_AddPortal(jeBSPNode *Node, jeBSPNode_Portal *Portal, int32_t Side)
 {
 	assert(!Portal->Nodes[Side]);
 
@@ -940,7 +940,7 @@ void jeBSPNode_AddPortal(jeBSPNode *Node, jeBSPNode_Portal *Portal, int32 Side)
 //=====================================================================================
 void jeBSPNode_RemovePortal(jeBSPNode *Node, jeBSPNode_Portal *Portal)
 {
-	int32				Side;
+	int32_t				Side;
 	jeBSPNode_Portal	*p, **p2;
 	
 	assert(Node->Portals);		// Better have some portals on this node
@@ -977,7 +977,7 @@ jeBoolean jeBSPNode_BuildContents(jeBSPNode *Node, jeBSP *BSP)
 {
 	jeBSPNode_Leaf	*Leaf;
 	jeBSP_Brush		*Brush;
-	uint32			BestOrder;
+	uint32_t			BestOrder;
 
 	assert(jeBSPNode_IsValid(Node) == JE_TRUE);
 
@@ -1009,7 +1009,7 @@ jeBoolean jeBSPNode_BuildContents(jeBSPNode *Node, jeBSP *BSP)
 	for (Brush = Leaf->Brushes; Brush; Brush = Brush->Next)
 	{
 		jeBSP_TopBrush		*TopBrush;
-		uint32				Contents;
+		uint32_t				Contents;
 
 		TopBrush = Brush->Original;
 		Contents = TopBrush->Contents;
@@ -1029,8 +1029,8 @@ jeBoolean jeBSPNode_BuildContents(jeBSPNode *Node, jeBSP *BSP)
 	return JE_TRUE;
 }
 
-int32	NumAirLeafs = 0;
-int32	NumSolidLeafs = 0;
+int32_t	NumAirLeafs = 0;
+int32_t	NumSolidLeafs = 0;
 
 //=======================================================================================
 //	jeBSPNode_InitializeLeaf
@@ -1075,7 +1075,7 @@ jeBoolean jeBSPNode_InitializeLeaf(jeBSPNode *Node, jeBSP *BSP, jeBSP_Brush *Bru
 	// Free up some memory
 	{
 		jeBSP_Brush	*Brush;
-		int32		i;
+		int32_t		i;
 
 		// Don't need to keep polygons anymore...
 		for (Brush = Brushes; Brush; Brush = Brush->Next)
@@ -1093,7 +1093,7 @@ jeBoolean jeBSPNode_InitializeLeaf(jeBSPNode *Node, jeBSP *BSP, jeBSP_Brush *Bru
 	return JE_TRUE;
 }
 
-static int32 NumMergedLeafs;
+static int32_t NumMergedLeafs;
 
 //=======================================================================================
 //	jeBSPNode_MergeLeafs_r
@@ -1187,7 +1187,7 @@ jeBSPNode_Leaf *jeBSPNode_FindLeaf(const jeBSPNode *Node, jeBSP *BSP, const jeVe
 	while(!(Node->Flags & NODE_LEAF))		// Go to leafs
 	{
 		const jePlane	*Plane;
-		jeFloat			Dist;
+		float			Dist;
 
 		Plane = jePlaneArray_GetPlaneByIndex(BSP->PlaneArray, Node->PlaneIndex);
 		
@@ -1202,12 +1202,12 @@ jeBSPNode_Leaf *jeBSPNode_FindLeaf(const jeBSPNode *Node, jeBSP *BSP, const jeVe
 	return Node->Leaf;
 }
 
-int32 NumFilledLeafs;
+int32_t NumFilledLeafs;
 
 //=====================================================================================
 //	jeBSPNode_FillUnTouchedLeafs_r
 //=====================================================================================
-void jeBSPNode_FillUnTouchedLeafs_r(jeBSPNode *Node, int32 Fill)
+void jeBSPNode_FillUnTouchedLeafs_r(jeBSPNode *Node, int32_t Fill)
 {
 	if (!(Node->Flags & NODE_LEAF))		// Recurse to leafs
 	{
@@ -1231,9 +1231,9 @@ void jeBSPNode_FillUnTouchedLeafs_r(jeBSPNode *Node, int32 Fill)
 	}
 }
 
-int32 NumMakeFaces;
-int32 NumMergedFaces;
-int32 NumSubdividedFaces;
+int32_t NumMakeFaces;
+int32_t NumMergedFaces;
+int32_t NumSubdividedFaces;
 
 //=======================================================================================
 //	jeBSPNode_SubdivideFaces
@@ -1241,7 +1241,7 @@ int32 NumSubdividedFaces;
 jeBoolean jeBSPNode_SubdivideFaces(jeBSPNode *Node, jeBSP *BSP)
 {
 	jeBSPNode_Face	*Face;
-	int32			NumSubdivided;
+	int32_t			NumSubdivided;
 
 	NumSubdivided = 0;
 
@@ -1273,7 +1273,7 @@ jeBoolean jeBSPNode_MakeFaces(jeBSPNode *Node, jeBSP *BSP, jeBoolean FreeMergedS
 	// Merge list
 	if (Node->Faces)
 	{
-		int32		NumMerged = 0;
+		int32_t		NumMerged = 0;
 
 		#if 1
 		{
@@ -1313,7 +1313,7 @@ jeBoolean jeBSPNode_MakeFaces(jeBSPNode *Node, jeBSP *BSP, jeBoolean FreeMergedS
 jeBoolean jeBSPNode_MakeFaces_r(jeBSPNode *Node, jeBSP *BSP, jeBoolean FreeMergedSplit)
 {
 	jeBSPNode_Portal	*p;
-	int32				s;
+	int32_t				s;
 
 	// Recurse down to leafs
 	if (!(Node->Flags & NODE_LEAF))
@@ -1424,8 +1424,8 @@ jeVec3d VecTable[6] = {
 //=======================================================================================
 static jeBoolean BuildDrawFaceXForm(jeBSPNode_DrawFace *DFace, jeBSP *BSP)
 {
-	jeFloat		BestDot;
-	int32		i, BestIndex;
+	float		BestDot;
+	int32_t		i, BestIndex;
 	jeVec3d		Left, Up, In;
 	jePlane		Plane;
 
@@ -1443,7 +1443,7 @@ static jeBoolean BuildDrawFaceXForm(jeBSPNode_DrawFace *DFace, jeBSP *BSP)
 
 	for (i=0; i<6; i++)
 	{
-		jeFloat		Dot;
+		float		Dot;
 
 		Dot = jeVec3d_DotProduct(&Plane.Normal, &VecTable[i]);
 
@@ -1498,7 +1498,7 @@ static jeBoolean BuildDrawFaceXForm(jeBSPNode_DrawFace *DFace, jeBSP *BSP)
 	// Calculate center of original brush face, and use that as reference point
 	{
 		jeVec3d		Center, Vert;
-		int32		NumVerts;
+		int32_t		NumVerts;
 
 		NumVerts = jeBrush_FaceGetVertCount(DFace->jeBrushFace);
 
@@ -1511,7 +1511,7 @@ static jeBoolean BuildDrawFaceXForm(jeBSPNode_DrawFace *DFace, jeBSP *BSP)
 			jeVec3d_Add(&Center, &Vert, &Center);
 		}
 
-		jeVec3d_Scale(&Center, 1.0f/(jeFloat)NumVerts, &Center);
+		jeVec3d_Scale(&Center, 1.0f/(float)NumVerts, &Center);
 
 		jeXForm3d_Translate(DFace->PortalXForm, Center.X, Center.Y, Center.Z);
 
@@ -1520,7 +1520,7 @@ static jeBoolean BuildDrawFaceXForm(jeBSPNode_DrawFace *DFace, jeBSP *BSP)
 	// Rotate, and translate the reference point by using texture rotate/shift info
 	#if 0
 	{
-		jeFloat				ShiftU, ShiftV;
+		float				ShiftU, ShiftV;
 		const jeFaceInfo	*pFaceInfo;
 		jeXForm3d			XForm;
 		jeQuaternion		Quat;
@@ -1544,8 +1544,8 @@ static jeBoolean BuildDrawFaceXForm(jeBSPNode_DrawFace *DFace, jeBSP *BSP)
 	return JE_TRUE;
 }
 
-static	int32	NumDrawFaces;
-static	int32	RGBHack = 0;
+static	int32_t	NumDrawFaces;
+static	int32_t	RGBHack = 0;
 
 //=======================================================================================
 //	jeBSPNode_MakeDrawFaces
@@ -1553,7 +1553,7 @@ static	int32	RGBHack = 0;
 jeBoolean jeBSPNode_MakeDrawFaces(jeBSPNode *Node, jeBSP *BSP)
 {
 	jeBSPNode_Face		*Face;
-	int32				NumFaces;
+	int32_t				NumFaces;
 	jeBSPNode_DrawFace	*DFace;
 
 	assert(Node);
@@ -1591,7 +1591,7 @@ jeBoolean jeBSPNode_MakeDrawFaces(jeBSPNode *Node, jeBSP *BSP)
 	NumFaces = 0;
 	for (Face = Node->Faces; Face; Face = Face->Next)
 	{
-		int32					v;
+		int32_t					v;
 		const jeFaceInfo		*pFaceInfo;
 		jeVec3d					*pVert;
 		jeExtBox				Box;
@@ -1786,9 +1786,9 @@ jeBoolean jeBSPNode_UpdateLeafSides_r(jeBSPNode *Node, jeBSP *BSP)
 //=======================================================================================
 //	jeBSPNode_RemoveRecursionBit_r
 //=======================================================================================
-static void jeBSPNode_RemoveRecursionBit_r(jeBSPNode *Node, uint32 RecursionBit)
+static void jeBSPNode_RemoveRecursionBit_r(jeBSPNode *Node, uint32_t RecursionBit)
 {
-	int32		i;
+	int32_t		i;
 
 	// Check recursion bit
 	if (!(Node->RecursionBits & RecursionBit))
@@ -1824,10 +1824,10 @@ static void jeBSPNode_RemoveRecursionBit_r(jeBSPNode *Node, uint32 RecursionBit)
 //	jeBSPNode_RenderFrontToBack_r
 //		Traverses down the side the camera is on to the opposite side the camera is on
 //=======================================================================================
-void jeBSPNode_RenderFrontToBack_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_SceneInfo *SceneInfo, uint32 ClipFlags)
+void jeBSPNode_RenderFrontToBack_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_SceneInfo *SceneInfo, uint32_t ClipFlags)
 {
-	jeFloat			Dist;
-	int32			i, Side;
+	float			Dist;
+	int32_t			i, Side;
 	const jePlane	*pPlane;
 
 	assert(jeBSPNode_IsValid(Node) == JE_TRUE);
@@ -1855,9 +1855,9 @@ void jeBSPNode_RenderFrontToBack_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_SceneI
 #if 1
 	if (ClipFlags)
 	{
-		jeFloat		*MinMaxs;
-		int32		*Index, p;
-		jeFloat		Dist2;
+		float		*MinMaxs;
+		int32_t		*Index, p;
+		float		Dist2;
 		jeVec3d		Pnt;
 		jePlane		*pPlane;
 		jeFrustum	*Frustum;
@@ -1992,7 +1992,7 @@ jeBoolean jeBSPNode_RemoveTopBrush_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopBrush
 	if (Rebuild)		// If we removed any brushes, rebuild the contents in this leaf, and call for an update on faces
 	{
 		jeBSPNode_Portal	*p;
-		int32				Side;
+		int32_t				Side;
 
 		// Rebuild the contents for this node...
 		jeBSPNode_BuildContents(Node, BSP);
@@ -2008,7 +2008,7 @@ jeBoolean jeBSPNode_RemoveTopBrush_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopBrush
 
 			if (p->OnNode)
 			{
-				int32		i;
+				int32_t		i;
 
 				for (i=0; i<2; i++)
 				{
@@ -2036,7 +2036,7 @@ jeBoolean jeBSPNode_RemoveTopBrush_r(jeBSPNode *Node, jeBSP *BSP, jeBSP_TopBrush
 void jeBSPNode_RebuildFaces_r(jeBSPNode *Node, jeBSP *BSP)
 {
 	jeBSPNode_Portal	*p;
-	int32				Side;
+	int32_t				Side;
 
 	assert(Node);
 
@@ -2088,7 +2088,7 @@ jeBoolean jeBSPNode_SplitBrushList(jeBSPNode *Node, jeBSP *BSP, jeBSP_Brush *Bru
 	jeBSP_Brush			*Brush, *NewBrush, *NewBrush2, *Next;
 	jeBSP_Side			*Side;
 	jePlane_Side		Sides;
-	int32				i;
+	int32_t				i;
 	
 	*Front = *Back = NULL;
 
@@ -2292,11 +2292,11 @@ jeBoolean jeBSPNode_DestroyAreas_r(jeBSPNode *Node)
 //=====================================================================================
 //	jeBSPNode_DoAllAreasInRadius
 //=====================================================================================
-void jeBSPNode_DoAllAreasInRadius(jeBSPNode *Node, jeBSP *BSP, jeVec3d *Pos,jeFloat Radius,
+void jeBSPNode_DoAllAreasInRadius(jeBSPNode *Node, jeBSP *BSP, jeVec3d *Pos,float Radius,
 												jeBSP_DoAreaFunc CB,void * Context)
 {
 	const jePlane	*Plane;
-	jeFloat			Dist;
+	float			Dist;
 
 	assert(Node);
 	assert(CB);
@@ -2343,7 +2343,7 @@ void jeBSPNode_DoAllAreasInRadius(jeBSPNode *Node, jeBSP *BSP, jeVec3d *Pos,jeFl
 //=====================================================================================
 jeBoolean jeBSPNode_DoAllAreasInBox(jeBSPNode *Node, jeBSP *BSP, jeExtBox *BBox,jeBSP_DoAreaFunc CB,void * Context)
 {
-	jeFloat R;
+	float R;
 	jeVec3d Center;
 
 	R = jeVec3d_DistanceBetween(&(BBox->Max),&(BBox->Min)) * 0.5f;
@@ -2368,7 +2368,7 @@ jeBSPNode_Area *jeBSPNode_FindArea(jeBSPNode *Node, jeBSP *BSP, const jeVec3d *P
 	while(!(Node->Flags & NODE_LEAF))		// Go to leafs
 	{
 		const jePlane	*Plane;
-		jeFloat			Dist;
+		float			Dist;
 
 		assert(!Node->Leaf);
 
@@ -2399,9 +2399,9 @@ jeBSPNode_Area *jeBSPNode_FindClosestArea(jeBSPNode *Node, jeBSP *BSP, const jeV
 	while(!(Node->Flags & NODE_LEAF))		// Go to leafs
 	{
 		const jePlane	*Plane;
-		jeFloat			Dist;
+		float			Dist;
 		jeBSPNode_Area	*Area;
-		int32			Side;
+		int32_t			Side;
 
 		assert(!Node->Leaf);
 
@@ -2430,8 +2430,8 @@ jeBSPNode_Area *jeBSPNode_FindClosestArea(jeBSPNode *Node, jeBSP *BSP, const jeV
 #define NODE_CLIPPLANE_EPSILON 0.0001f  // DarkRift/Incarnadine
 jeBoolean jeBSPNode_RayIntersects_r(const jeBSPNode *Node, jeBSP *BSP, const jeVec3d *Front, const jeVec3d *Back)
 {
-    jeFloat			Fd, Bd, Dist;
-    int32			Side;
+    float			Fd, Bd, Dist;
+    int32_t			Side;
     jeVec3d			I;
 	const jePlane	*pPlane;
 
@@ -2477,8 +2477,8 @@ jeBoolean jeBSPNode_RayIntersects_r(const jeBSPNode *Node, jeBSP *BSP, const jeV
 //====================================================================================
 jeBoolean jeBSPNode_CollisionExact_r(const jeBSPNode *Node, jeBSP *BSP, const jeVec3d *Front, const jeVec3d *Back, jeBSPNode_CollisionInfo *Info)
 {
-    jeFloat			Fd, Bd, Dist;
-    int32			Side;
+    float			Fd, Bd, Dist;
+    int32_t			Side;
     jeVec3d			I;
 	const jePlane	*pPlane;
 
@@ -2687,9 +2687,9 @@ jeBoolean jeBSPNode_MakeDrawFaceListOnLeafs_r(jeBSPNode *Node, jeBSP *BSP)
 //=====================================================================================
 //	jeBSPNode_VisibleContents
 //=====================================================================================
-uint32 jeBSPNode_VisibleContents(uint32 Contents)
+uint32_t jeBSPNode_VisibleContents(uint32_t Contents)
 {
-	int32		i;
+	int32_t		i;
 
 	Contents &= JE_BSP_VISIBLE_CONTENTS;
 
@@ -2698,7 +2698,7 @@ uint32 jeBSPNode_VisibleContents(uint32 Contents)
 
 	for (i=0; i<32; i++)
 	{
-		uint32	Bit = (1<<i);
+		uint32_t	Bit = (1<<i);
 
 		if (Contents & Bit)
 			return Bit;
@@ -2712,12 +2712,12 @@ uint32 jeBSPNode_VisibleContents(uint32 Contents)
 //=====================================================================================
 void jeBSPNode_GetTopSideSeperatingLeafs(jeBSP *BSP, const jeBSPNode_Leaf *Leaf1, const jeBSPNode_Leaf *Leaf2, jePlaneArray_Index PlaneIndex, jeBSP_TopBrush **DstTopBrush, jeBSP_TopSide **DstTopSide)
 {
-	uint32					Contents, MajorContents, BestOrder;
+	uint32_t					Contents, MajorContents, BestOrder;
 	jeBSP_Brush				*Brush;
-	int32					i,j;
+	int32_t					i,j;
 	jeBSP_TopSide			*Side, *BestSide, *ExactSide;
 	jeBSP_TopBrush			*ExactBrush, *BestBrush;
-	jeFloat					Dot, BestDot;
+	float					Dot, BestDot;
 	const jePlane			*p1;
 	jeBrush_Contents		c1, c2;
 	const jeBSPNode_Leaf	*Leafs[2];
@@ -2849,7 +2849,7 @@ void jeBSPNode_GetTopSideSeperatingLeafs(jeBSP *BSP, const jeBSPNode_Leaf *Leaf1
 
 typedef struct
 {
-	int32			NumNodes;
+	int32_t			NumNodes;
 	const jeBSPNode	*Nodes[NODESTACK_MAX_NODES];
 } NodeStack;
 
@@ -2859,8 +2859,8 @@ typedef struct
 //====================================================================================
 static jeBoolean jeBSPNode_FillNodeStack_r(const jeBSPNode *Node, jeBSP *BSP, const jeVec3d *Front, const jeVec3d *Back, NodeStack *Stack)
 {
-    jeFloat			Fd, Bd, Dist;
-    int32			Side;
+    float			Fd, Bd, Dist;
+    int32_t			Side;
     jeVec3d			I;
 	const jePlane	*pPlane;
 
@@ -2917,7 +2917,7 @@ static jeBoolean jeBSPNode_FillNodeStack_r(const jeBSPNode *Node, jeBSP *BSP, co
 jeBoolean jeBSPNode_RayIntersectsBrushes(const jeBSPNode *Node, jeBSP *BSP, const jeVec3d *Front, const jeVec3d *Back, jeBrushRayInfo *Info)
 {
 	NodeStack		Stack;
-	int32			i;
+	int32_t			i;
 
 	assert(Node);
 	assert(Front);
@@ -2952,7 +2952,7 @@ jeBoolean jeBSPNode_RayIntersectsBrushes(const jeBSPNode *Node, jeBSP *BSP, cons
 
 			if (TopBrush && TopSide)
 			{
-				jeFloat			Fd, Bd, Ratio;
+				float			Fd, Bd, Ratio;
 
 				Info->Brush = TopBrush->Original;
 				Info->BrushFace = TopSide->jeBrushFace;
@@ -2982,11 +2982,11 @@ jeBoolean jeBSPNode_RayIntersectsBrushes(const jeBSPNode *Node, jeBSP *BSP, cons
 //====================================================================================
 //	jeBSPNode_SetDLight_r
 //====================================================================================
-jeBoolean jeBSPNode_SetDLight_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_Light *Light, uint32 LBit, uint32 DLightVisFrame)
+jeBoolean jeBSPNode_SetDLight_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_Light *Light, uint32_t LBit, uint32_t DLightVisFrame)
 {
 	const jePlane	*pPlane;
-	int32			i;
-	jeFloat			Dist;
+	int32_t			i;
+	float			Dist;
 
 	assert(jeBSPNode_IsValid(Node));
 
@@ -3039,7 +3039,7 @@ jeBoolean jeBSPNode_SetDLight_r(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_Light *Li
 //====================================================================================
 jeBoolean jeBSPNode_CreateLightmapTHandles_r(jeBSPNode *Node, DRV_Driver *Driver)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(jeBSPNode_IsValid(Node));
 	assert(Driver);
@@ -3050,7 +3050,7 @@ jeBoolean jeBSPNode_CreateLightmapTHandles_r(jeBSPNode *Node, DRV_Driver *Driver
 	for (i=0; i< Node->NumDrawFaces; i++)
 	{
 		jeBSPNode_DrawFace		*pDFace;
-		int32					Width, Height;
+		int32_t					Width, Height;
 		jeRDriver_PixelFormat	PixelFormat;
 		jeBSPNode_Lightmap		*Lightmap;
 
@@ -3093,7 +3093,7 @@ jeBoolean jeBSPNode_CreateLightmapTHandles_r(jeBSPNode *Node, DRV_Driver *Driver
 //====================================================================================
 jeBoolean jeBSPNode_DestroyLightmapTHandles_r(jeBSPNode *Node, DRV_Driver *Driver)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(jeBSPNode_IsValid(Node));
 	assert(Driver);
@@ -3132,7 +3132,7 @@ jeBoolean jeBSPNode_DestroyLightmapTHandles_r(jeBSPNode *Node, DRV_Driver *Drive
 //=======================================================================================
 jeBoolean jeBSPNode_WeldDrawFaceVerts_r(jeBSPNode *Node, jeBSP *BSP, jeVertArray_Optimizer *Optimizer)
 {
-	int32		i;
+	int32_t		i;
 
 	assert(jeBSPNode_IsValid(Node));
 
@@ -3143,7 +3143,7 @@ jeBoolean jeBSPNode_WeldDrawFaceVerts_r(jeBSPNode *Node, jeBSP *BSP, jeVertArray
 	{
 		jeBSPNode_DrawFace	*pDrawFace;
 		jeVertArray_Index	*pIVert;
-		int32				v;
+		int32_t				v;
 
 		pDrawFace = Node->DrawFaces[i];
 		assert(pDrawFace);
@@ -3173,10 +3173,10 @@ jeBoolean jeBSPNode_WeldDrawFaceVerts_r(jeBSPNode *Node, jeBSP *BSP, jeVertArray
 #define OFF_EPSILON				(0.05f)
 #define	MAX_TEMP_INDEX_VERTS	(1024)
 
-static int32					NumTempIndexVerts;
+static int32_t					NumTempIndexVerts;
 static jeVertArray_Index		TempIndexVerts[MAX_TEMP_INDEX_VERTS];
 
-static int32					NumEdgeVerts;
+static int32_t					NumEdgeVerts;
 static jeVertArray_Index		EdgeVerts[JE_VERTARRAY_MAX_VERTS];
 
 static const jeVec3d			*pEdgeV1;
@@ -3187,9 +3187,9 @@ static jeBSP					*g_BSP;
 //=====================================================================================
 //	FinalizeFace
 //=====================================================================================
-static jeBoolean FinalizeFace(jeBSPNode_DrawFace *Face, int32 Base, jeBSP *BSP)
+static jeBoolean FinalizeFace(jeBSPNode_DrawFace *Face, int32_t Base, jeBSP *BSP)
 {
-	int32				i;
+	int32_t				i;
 	jeIndexPoly			*Poly;
 	const jeFaceInfo	*pFaceInfo;
 
@@ -3239,9 +3239,9 @@ static jeBoolean FinalizeFace(jeBSPNode_DrawFace *Face, int32 Base, jeBSP *BSP)
 //=====================================================================================
 //	TestEdge_r
 //=====================================================================================
-static jeBoolean TestEdge_r(jeFloat Start, jeFloat End, jeVertArray_Index p1, jeVertArray_Index p2, int32 StartVert)
+static jeBoolean TestEdge_r(float Start, float End, jeVertArray_Index p1, jeVertArray_Index p2, int32_t StartVert)
 {
-	int32		k;
+	int32_t		k;
 
 	if (p1 == p2)
 		return JE_TRUE;			// Degenerate edge
@@ -3250,11 +3250,11 @@ static jeBoolean TestEdge_r(jeFloat Start, jeFloat End, jeVertArray_Index p1, je
 	{
 		const jeVec3d		*pVert;
 		jeVertArray_Index	j;
-		jeFloat				Dist;
+		float				Dist;
 		jeVec3d				Vert2;
 		jeVec3d				Exact;
 		jeVec3d				Off;
-		jeFloat				Error;
+		float				Error;
 
 		j = EdgeVerts[k];
 
@@ -3307,12 +3307,12 @@ static jeBoolean TestEdge_r(jeFloat Start, jeFloat End, jeVertArray_Index p1, je
 //=====================================================================================
 static jeBoolean FixFaceTJunctions(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_DrawFace *Face, jeVertArray_Optimizer *Optimizer)
 {
-	int32				i, NumVerts;
+	int32_t				i, NumVerts;
 	jeVertArray_Index	v1, v2;
-	int32				Start[MAX_TEMP_INDEX_VERTS];
-	int32				Count[MAX_TEMP_INDEX_VERTS];
-	jeFloat				Len;
-	int32				Base;
+	int32_t				Start[MAX_TEMP_INDEX_VERTS];
+	int32_t				Count[MAX_TEMP_INDEX_VERTS];
+	float				Len;
+	int32_t				Base;
 
 	NumTempIndexVerts = 0;
 	
@@ -3375,7 +3375,7 @@ static jeBoolean FixFaceTJunctions(jeBSPNode *Node, jeBSP *BSP, jeBSPNode_DrawFa
 //=======================================================================================
 jeBoolean jeBSPNode_FixDrawFaceTJuncts_r(jeBSPNode *Node, jeBSP *BSP, jeVertArray_Optimizer *Optimizer)
 {
-	int32				i, GoodFaces;
+	int32_t				i, GoodFaces;
 	jeBSPNode_DrawFace	*pFace;
 
 	if (Node->Leaf)
@@ -3401,7 +3401,7 @@ jeBoolean jeBSPNode_FixDrawFaceTJuncts_r(jeBSPNode *Node, jeBSP *BSP, jeVertArra
 	if (GoodFaces != Node->NumDrawFaces)
 	{
 		jepBSPNode_DrawFace	*NewDrawFaces;
-		int32				NumNewDrawFaces;
+		int32_t				NumNewDrawFaces;
 
 		NumNewDrawFaces = 0;
 

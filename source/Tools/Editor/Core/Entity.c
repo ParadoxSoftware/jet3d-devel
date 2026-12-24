@@ -47,7 +47,7 @@ typedef struct tagEntity
 	int				nSignature ;
 #endif
 	jeSymbol_Table * pSymbolTable ;
-	int32			Flags;
+	int32_t			Flags;
 	jeExtBox		WorldBounds ;
 	jeVec3d			Origin	;
 	jeSymbol	*	pSymbol ;
@@ -87,7 +87,7 @@ static void Entity_SetOrigin( Entity * pEntity )
 		sizeof( pEntity->Origin ), JE_SYMBOL_TYPE_VEC3D );
 }
 
-static void Entity_SizeEdge( Entity * pEntity, const jeVec3d * pStillEdge, const jeFloat fScale, ORTHO_AXIS Axis )
+static void Entity_SizeEdge( Entity * pEntity, const jeVec3d * pStillEdge, const float fScale, ORTHO_AXIS Axis )
 {
 	float	fTemp;
 
@@ -113,7 +113,7 @@ static char * Entity_AllocateNameWithNumber( const Entity * pEntity )
 }// Entity_AllocateNameWithNumber
 
 
-Entity * Entity_Create( jeSymbol_Table * pSymbols, Group * pGroup, const char * pszType, const char * pszName, const int32 nNumber )
+Entity * Entity_Create( jeSymbol_Table * pSymbols, Group * pGroup, const char * pszType, const char * pszName, const int32_t nNumber )
 {
 	Entity	*	pEntity ;
 	char	*	pszNameAndNumber ;
@@ -167,7 +167,7 @@ EC_FAILURE :
 
 }// Entity_Create
 
-Entity * Entity_Copy(  Entity *	pEntity, int32 nNumber )
+Entity * Entity_Copy(  Entity *	pEntity, int32_t nNumber )
 {
 	Entity * pNewEntity;
 	char	*	pszNameAndNumber ;
@@ -258,7 +258,7 @@ EC_FAILURE :
 	return NULL ;
 }// Entity_CreateTemplate
 
-Entity * Entity_FromTemplate( const char * pszName, Group * pGroup, const Entity *	pEntity, int32 nNumber )
+Entity * Entity_FromTemplate( const char * pszName, Group * pGroup, const Entity *	pEntity, int32_t nNumber )
 {
 	Entity * pNewEntity;
 
@@ -286,7 +286,7 @@ void Entity_Move( Entity * pEntity, const jeVec3d * pWorldDistance )
 
 }// Entity_Move
 
-void Entity_Size( Entity * pEntity, const jeExtBox * pSelectedBounds, const jeFloat hScale, const jeFloat vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
+void Entity_Size( Entity * pEntity, const jeExtBox * pSelectedBounds, const float hScale, const float vScale, SELECT_HANDLE eSizeType, ORTHO_AXIS HAxis, ORTHO_AXIS VAxis )
 {
 	assert( pEntity != NULL ) ;
 	assert( SIGNATURE == pEntity->nSignature ) ;
@@ -354,7 +354,7 @@ void Entity_Size( Entity * pEntity, const jeExtBox * pSelectedBounds, const jeFl
 
 }// Entity_Size
 
-void Enity_SetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32 DataSize )
+void Enity_SetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32_t DataSize )
 {
 	jeSymbol_Type Type;
 	
@@ -480,7 +480,7 @@ jeBoolean	Entity_IsInRect( const Entity * pEntity, jeExtBox *pSelRect, jeBoolean
 	return( JE_FALSE );
 }//Entity_IsInRect
 
-jeBoolean	Entity_GetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32 DataSize, jeBoolean *pDataInited )
+jeBoolean	Entity_GetField( const Entity * pEntity , jeSymbol *FieldSymbol, void *pData, int32_t DataSize, jeBoolean *pDataInited )
 {
 	jeSymbol_Type Type;
 	
@@ -505,8 +505,8 @@ jeBoolean	Entity_GetField( const Entity * pEntity , jeSymbol *FieldSymbol, void 
 	{
 		int		Integer;
 		int		*OldInteger;
-		jeFloat	Float;
-		jeFloat	*OldFloat;
+		float	Float;
+		float	*OldFloat;
 		jeVec3d	Vector;
 		jeVec3d	*OldVector;
 		JE_RGBA	Color;
@@ -525,12 +525,12 @@ jeBoolean	Entity_GetField( const Entity * pEntity , jeSymbol *FieldSymbol, void 
 		return( Integer == *OldInteger );
 
 	case JE_SYMBOL_TYPE_FLOAT:
-		assert( DataSize == sizeof(jeFloat) );
-		OldFloat = (jeFloat*)pData;
+		assert( DataSize == sizeof(float) );
+		OldFloat = (float*)pData;
 		jeSymbol_GetProperty(pEntity->pSymbol,
 								  FieldSymbol,
 								  &Float,
-								  sizeof(jeFloat),
+								  sizeof(float),
 								  JE_SYMBOL_TYPE_FLOAT);
 		return( Float == *OldFloat );
 
@@ -580,7 +580,7 @@ jeBoolean Enity_SelectClosest(  Entity * pEntity, FindInfo	*	pFindInfo )
 {
 	Point				pt;
 	jeVec3d				wpt ;
-	jeFloat				DistSq ;
+	float				DistSq ;
 	jeXForm3d			wXForm;
 
 	assert( pEntity != NULL );
@@ -604,7 +604,7 @@ jeBoolean Enity_SelectClosest(  Entity * pEntity, FindInfo	*	pFindInfo )
 
 // FILE HANDLING
 
-Entity * Entity_CreateFromFile( jeVFile * pF, const int32 nVersion, jeSymbol_Table * pEntities )
+Entity * Entity_CreateFromFile( jeVFile * pF, const int32_t nVersion, jeSymbol_Table * pEntities )
 {
 	Entity	*	pEntity = NULL ;
 	char		szType[ ENTITY_MAXNAMELENGTH ] ;

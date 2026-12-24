@@ -84,7 +84,7 @@ void TerrainList_Delete( TerrainList * pTerrainList, Terrain * pTerrain )
 
 // ENUMERATION
 
-int32 TerrainList_Enum( TerrainList * pTerrainList, void * pVoid, TerrainListCB Callback )
+int32_t TerrainList_Enum( TerrainList * pTerrainList, void * pVoid, TerrainListCB Callback )
 {
 	assert( pTerrainList != NULL ) ;
 

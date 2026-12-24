@@ -52,7 +52,7 @@ typedef struct tagBrushDrawData
 static jeBoolean Draw_Object( Object *pObject, void *lParam )
 {
 	BrushDrawData	*	pData = (BrushDrawData*)lParam ;
-	uint32 flags;
+	uint32_t flags;
 	HPEN				hOldPen = NULL;
 	HPEN				hPen ;
 
@@ -69,19 +69,19 @@ static jeBoolean Draw_Object( Object *pObject, void *lParam )
 	switch( Object_GetKind( pObject ) )
 	{
 		case KIND_BRUSH:
-			Brush_RenderOrthoFaces( (Brush *)pObject, pData->pOrtho,  (int32)pData->hDC, pData->bDrawVertex,pData->bDrawFaces, pData->bColorOverRide );
+			Brush_RenderOrthoFaces( (Brush *)pObject, pData->pOrtho,  (int32_t)pData->hDC, pData->bDrawVertex,pData->bDrawFaces, pData->bColorOverRide );
 			break;
 
 		case KIND_LIGHT:
-			Light_RenderOrtho( pData->pOrtho, (Light *)pObject, (int32)pData->hDC, pData->bColorOverRide);
+			Light_RenderOrtho( pData->pOrtho, (Light *)pObject, (int32_t)pData->hDC, pData->bColorOverRide);
 			break;
 
 		case KIND_CAMERA:
-			Camera_RenderOrtho( pData->pOrtho, (Camera *)pObject, (int32)pData->hDC, pData->bColorOverRide );
+			Camera_RenderOrtho( pData->pOrtho, (Camera *)pObject, (int32_t)pData->hDC, pData->bColorOverRide );
 			break;
 
 		case KIND_USEROBJ:
-			UserObj_RenderOrtho( pData->pOrtho, (UserObj *)pObject, (int32)pData->hDC, pData->bColorOverRide );
+			UserObj_RenderOrtho( pData->pOrtho, (UserObj *)pObject, (int32_t)pData->hDC, pData->bColorOverRide );
 			break;
 
 
@@ -104,7 +104,7 @@ static jeBoolean Draw_Object( Object *pObject, void *lParam )
 
 }// Draw_Object
 
-static void Draw_Handle( HDC hDCDst, HDC hDCSrc, int32 Left, int32 Top )
+static void Draw_Handle( HDC hDCDst, HDC hDCSrc, int32_t Left, int32_t Top )
 {
 	BitBlt( hDCDst, Left, Top, Left+6, Top+6, hDCSrc, 0, 0, SRCCOPY );
 }// Draw_Handle
@@ -336,7 +336,7 @@ void Draw_EdgeHandles( Rect * pSelBounds, HDC hDC, MODE eMode )
 {
 	HDC					hMemDC ;
 	HBITMAP				hOldBitmap ;
-	int32				nMiddle ;
+	int32_t				nMiddle ;
 
 	hMemDC = CreateCompatibleDC( hDC ) ;
 	hOldBitmap = Draw_SelectHandleBitmap( hMemDC, Select_TopLeft, eMode ) ;
@@ -422,7 +422,7 @@ void Draw_Selected( Level * pLevel, Ortho * pOrtho, HDC hDC, MODE eMode )
 
 void Draw_SelectHandles( Level * pLevel, HDC hDC, MODE eMode, Rect*pSelBounds )
 {
-	int32				ModFlags;
+	int32_t				ModFlags;
 
 	ModFlags = Level_SelXFormModFlags( pLevel );
 	if( (eMode == MODE_POINTER_BB && ModFlags & JE_OBJECT_XFORM_SCALE) ||
@@ -456,8 +456,8 @@ void Draw_OrthoName( Ortho * pOrtho, HDC hDC )
 
 void Draw_Grid( const Level * pLevel, const Ortho * pOrtho, HDC hDC ) 
 {
-	jeFloat	fGridSize ;
-	jeFloat	fSnapSize ;
+	float	fGridSize ;
+	float	fSnapSize ;
 	HPEN	hPen ;
 	HPEN	hOldPen ;
 
@@ -465,7 +465,7 @@ void Draw_Grid( const Level * pLevel, const Ortho * pOrtho, HDC hDC )
 	assert( pOrtho != NULL ) ;
 
 	fGridSize = Ortho_GetGridDistance( pOrtho ) ;
-	fSnapSize = (jeFloat)Level_GetGridSnapSize( pLevel ) ;
+	fSnapSize = (float)Level_GetGridSnapSize( pLevel ) ;
 
 	//  If the grid size and the snap size are the same, then just render
 	//  the snap grid.
@@ -606,14 +606,14 @@ void Draw_ConstructorLine( const Level * pLevel, const Ortho * pOrtho, HDC hDC )
 	DeletePen( hPen ) ;
 }
 
-void Draw_GridAtSize( const Ortho * pOrtho, jeFloat fInterval, HDC hDC )
+void Draw_GridAtSize( const Ortho * pOrtho, float fInterval, HDC hDC )
 {
 	jeVec3d		xstep ;
 	jeVec3d		ystep ;
 	jeVec3d		Delta, End ;
 	int			i ;
 	int			cnt ;
-	jeFloat		gsinv ;
+	float		gsinv ;
 	jeExtBox	ViewBox ;
 	Point		sp ;
 	ORTHO_AXIS	HAxis ;
@@ -633,15 +633,15 @@ void Draw_GridAtSize( const Ortho * pOrtho, jeFloat fInterval, HDC hDC )
 	Ortho_ViewToWorld
 	( 
 		pOrtho, 
-		(int32)Util_Round(-fInterval), 
-		(int32)Util_Round(-fInterval), 
+		(int32_t)Util_Round(-fInterval), 
+		(int32_t)Util_Round(-fInterval), 
 		&Delta
 	) ;
 	Ortho_ViewToWorld
 	( 
 		pOrtho, 
-		(int32)Util_Round(Ortho_GetWidth(pOrtho) + fInterval), 
-		(int32)Util_Round(Ortho_GetHeight(pOrtho)+ fInterval), 
+		(int32_t)Util_Round(Ortho_GetWidth(pOrtho) + fInterval), 
+		(int32_t)Util_Round(Ortho_GetHeight(pOrtho)+ fInterval), 
 		&End
 	) ;
 
@@ -656,7 +656,7 @@ void Draw_GridAtSize( const Ortho * pOrtho, jeFloat fInterval, HDC hDC )
 	jeVec3d_SetElement( &ViewBox.Max, OAxis, FLT_MAX ) ;
 
 	//snap ViewBox to the grid
-	gsinv = 1.0f/(jeFloat)fInterval;
+	gsinv = 1.0f/(float)fInterval;
 	jeVec3d_SetElement
 	( 
 		&ViewBox.Min, 
@@ -684,16 +684,16 @@ void Draw_GridAtSize( const Ortho * pOrtho, jeFloat fInterval, HDC hDC )
 // ???? WHY does this change OAxis to Zero?
 //	for(i=0;i<3;i++)
 //	{
-//		VectorToSUB(ViewBox.Min, i)	=(jeFloat) ((int)(VectorToSUB(ViewBox.Min, i)*gsinv))*Interval;
-//		VectorToSUB(ViewBox.Max, i)	=(jeFloat) ((int)(VectorToSUB(ViewBox.Max, i)*gsinv))*Interval;
+//		VectorToSUB(ViewBox.Min, i)	=(float) ((int)(VectorToSUB(ViewBox.Min, i)*gsinv))*Interval;
+//		VectorToSUB(ViewBox.Max, i)	=(float) ((int)(VectorToSUB(ViewBox.Max, i)*gsinv))*Interval;
 //	}
 
 	jeVec3d_Clear( &xstep ) ;
 	jeVec3d_Clear( &ystep ) ;
 	jeVec3d_SetElement( &xstep, HAxis, fInterval ) ;
 	jeVec3d_SetElement( &ystep, VAxis, fInterval ) ;
-//	VectorToSUB(ystep, yaxis)	=(jeFloat)Interval;
-//	VectorToSUB(xstep, xaxis)	=(jeFloat)Interval;
+//	VectorToSUB(ystep, yaxis)	=(float)Interval;
+//	VectorToSUB(xstep, xaxis)	=(float)Interval;
 
 	// horizontal lines
 	jeVec3d_Copy( &ViewBox.Min, &Delta );

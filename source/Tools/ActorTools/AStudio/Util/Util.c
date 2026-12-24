@@ -225,8 +225,8 @@ void Util_QuoteString (const char *s, char *d)
 jeBoolean Util_GetEndStringValue
     ( 
       const char *psz, 
-      int32 *pVal, 
-      int32 *pLastChar 
+      int32_t *pVal, 
+      int32_t *pLastChar 
     )
 {
     int i;

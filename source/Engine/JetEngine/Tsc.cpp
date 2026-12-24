@@ -93,10 +93,10 @@ double time,hz,per;
 //	jeCPU_ResumeMMX();
 }
 
-void readTSC(uint32 *tsc)
+void readTSC(uint32_t *tsc)
 {
 #ifdef JET64
-	*tsc = (uint32)__rdtsc();
+	*tsc = (uint32_t)__rdtsc();
 #else
 	__asm 
 	{
@@ -112,12 +112,12 @@ void readTSC(uint32 *tsc)
 
 double timeTSC(void)
 {
-uint32 tsc[2];
+uint32_t tsc[2];
 	readTSC(tsc);
 return (tsc[0]*4294967296.0 + (double)tsc[1])*jeCPU_SecondsPerClock;
 }
 
-double diffTSC(const uint32 *tsc1,const uint32 *tsc2)
+double diffTSC(const uint32_t *tsc1,const uint32_t *tsc2)
 {
 double time1,time2;
 	time1 = ((double)tsc2[0] - (double)tsc1[0])*4294967296.0;
@@ -127,7 +127,7 @@ double time1,time2;
 return time1 + time2;
 }
 
-double diffTSChz(const uint32 *tsc1,const uint32 *tsc2)
+double diffTSChz(const uint32_t *tsc1,const uint32_t *tsc2)
 {
 double hz;
 	hz = ((double)tsc2[0] - (double)tsc1[0])*4294967296.0 + ((double)tsc2[1] - (double)tsc1[1]);

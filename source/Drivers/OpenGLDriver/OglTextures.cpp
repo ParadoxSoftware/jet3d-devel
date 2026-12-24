@@ -85,10 +85,10 @@ GLint SnapToPower2(GLint Width)
 	return Width;
 }
 
-static uint32 Log2(uint32 P2)
+static uint32_t Log2(uint32_t P2)
 {
-	uint32		p = 0;
-	int32		i = 0;
+	uint32_t		p = 0;
+	int32_t		i = 0;
 
 	for (i = P2; i > 0; i>>=1)
 		p++;
@@ -96,9 +96,9 @@ static uint32 Log2(uint32 P2)
 	return (p-1);
 }
 
-static int32 GetLog(int32 Width, int32 Height)
+static int32_t GetLog(int32_t Width, int32_t Height)
 {
-	int32	LWidth = SnapToPower2(max(Width, Height));
+	int32_t	LWidth = SnapToPower2(max(Width, Height));
 	return Log2(LWidth);
 } 
 
@@ -174,9 +174,9 @@ jeBoolean DRIVERCC OGLDrv_THandle_Destroy(jeTexture *THandle)
 	return JE_TRUE;
 }
 
-jeTexture *DRIVERCC OGLDrv_THandle_Create(int32 Width, int32 Height, int32 NumMipLevels, const jeRDriver_PixelFormat *Format)
+jeTexture *DRIVERCC OGLDrv_THandle_Create(int32_t Width, int32_t Height, int32_t NumMipLevels, const jeRDriver_PixelFormat *Format)
 {
-	int32						SWidth, SHeight;
+	int32_t						SWidth, SHeight;
 	jeTexture					*Texture = NULL;
 	GLubyte						Log;
 
@@ -238,7 +238,7 @@ jeTexture *DRIVERCC OGLDrv_THandle_Create(int32 Width, int32 Height, int32 NumMi
 	return Texture;
 }
 
-jeBoolean DRIVERCC OGLDrv_THandle_GetInfo(jeTexture *THandle, int32 MipLevel, jeTexture_Info *Info)
+jeBoolean DRIVERCC OGLDrv_THandle_GetInfo(jeTexture *THandle, int32_t MipLevel, jeTexture_Info *Info)
 {
 	ogllog->logMessage(jet3d::jeLogger::LogDebug, "THandle_GetInfo()");
 
@@ -264,7 +264,7 @@ jeBoolean DRIVERCC OGLDrv_THandle_GetInfo(jeTexture *THandle, int32 MipLevel, je
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_THandle_Lock(jeTexture *THandle, int32 MipLevel, void **Data)
+jeBoolean DRIVERCC OGLDrv_THandle_Lock(jeTexture *THandle, int32_t MipLevel, void **Data)
 {
 	ogllog->logMessage(jet3d::jeLogger::LogDebug, "THandle_Lock()");
 
@@ -316,7 +316,7 @@ jeBoolean DRIVERCC OGLDrv_THandle_Lock(jeTexture *THandle, int32 MipLevel, void 
 	return JE_TRUE;
 }
 
-jeBoolean DRIVERCC OGLDrv_THandle_Unlock(jeTexture *THandle, int32 MipLevel)
+jeBoolean DRIVERCC OGLDrv_THandle_Unlock(jeTexture *THandle, int32_t MipLevel)
 {
 	ogllog->logMessage(jet3d::jeLogger::LogDebug, "THandle_Unlock()");
 	if (!(THandle->Flags & (THANDLE_LOCKED << MipLevel)))

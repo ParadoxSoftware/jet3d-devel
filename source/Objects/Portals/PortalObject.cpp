@@ -74,14 +74,14 @@ jeBrush *	Brush;
 
 typedef struct PortalObj {
 
-	jeFloat				FOV;
+	float				FOV;
 
 	jePortal		*Portal;
 
 	jeBoolean		SkyBox;
-	jeFloat			RotateSpeed;
-	jeFloat			Rotation;
-	int32			RAxis;
+	float			RotateSpeed;
+	float			Rotation;
+	int32_t			RAxis;
 
 	int					RefCnt;
 
@@ -138,7 +138,7 @@ static jeBoolean BrushExtBox( jeBrush * pBrush, jeExtBox * pExtBox )
 	return( JE_TRUE );
 }// BrushExtBox
 
-static jeBoolean Portal_CreateFace( jeBrush * Brush, jeVec3d *Verts, int32 nVerts, jeFaceInfo * pFaceInfo)
+static jeBoolean Portal_CreateFace( jeBrush * Brush, jeVec3d *Verts, int32_t nVerts, jeFaceInfo * pFaceInfo)
 {
 	jeBrush_Face *Face;
 	int i;
@@ -567,7 +567,7 @@ void *	JETCC CreateFromFile(jeVFile * File, jePtrMgr *PtrMgr)
 	PortalObj * pPortalObj;
 	jePortal *Portal;
 	BYTE Version;
-	uint32 Tag;
+	uint32_t Tag;
 
 	Portal = jePortal_Create();
 
@@ -649,7 +649,7 @@ jeBoolean	JETCC WriteToFile(const void * Instance,jeVFile * File, jePtrMgr *PtrM
 {
 	PortalObj *pPortalObj = (PortalObj*)Instance;
 	BYTE Version = PORTALOBJECT_VERSION;
-	uint32 Tag = FILE_UNIQUE_ID;
+	uint32_t Tag = FILE_UNIQUE_ID;
 
 	assert( Instance );
 
@@ -716,7 +716,7 @@ jeBoolean	JETCC GetPropertyList(void * Instance, jeProperty_List **List)
 	return( JE_TRUE );
 }
 
-jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC SetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	PortalObj *pPortalObj = (PortalObj*)Instance;
 
@@ -769,7 +769,7 @@ jeBoolean	JETCC SetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE
 	return( JE_TRUE );
 }
 
-jeBoolean	JETCC GetProperty( void * Instance, int32 FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
+jeBoolean	JETCC GetProperty( void * Instance, int32_t FieldID, PROPERTY_FIELD_TYPE DataType, jeProperty_Data * pData )
 {
 	PortalObj *pPortalObj = (PortalObj*)Instance;
 
@@ -832,8 +832,8 @@ static jeBoolean RenderPortalObjectInstance2(PortalObj *pPortalObj, jePortal *Po
 {
 	jeXForm3d		XForm, InvXForm, NewXForm;
 	jeBoolean		Ret;
-	jeFloat			ZScale;
-	jeFloat         FOV;    // Jeff: used to save and restore current camera's FOV
+	float			ZScale;
+	float         FOV;    // Jeff: used to save and restore current camera's FOV
 	jeRect          Rect;   // Jeff: used to store current camera's rect       
 	
 
@@ -933,7 +933,7 @@ static jeBoolean RenderPortalObjectInstance2(PortalObj *pPortalObj, jePortal *Po
 	return Ret;
 }
 
-jeBoolean JETCC SendMsg(void * Instance, int32 Msg, void * Data)
+jeBoolean JETCC SendMsg(void * Instance, int32_t Msg, void * Data)
 {
 	PortalObj *pPortalObj = (PortalObj*)Instance;
 
@@ -979,7 +979,7 @@ jeBoolean JETCC SendMsg(void * Instance, int32 Msg, void * Data)
 	return( JE_FALSE );
 }
 
-jeBoolean JETCC PortalFrame( void *Instance, jeFloat Time)
+jeBoolean JETCC PortalFrame( void *Instance, float Time)
 {
 	PortalObj *pPortalObj = (PortalObj *)Instance;
 

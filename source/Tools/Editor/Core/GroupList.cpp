@@ -43,7 +43,7 @@ void GroupList_Destroy( GroupList **ppList, GroupList_DestroyCallback DestroyFcn
 
 // ACCESSORS
 
-int32 GroupList_GetNumItems( const GroupList * pList )
+int32_t GroupList_GetNumItems( const GroupList * pList )
 {
 	assert( pList != NULL ) ;
 
@@ -126,7 +126,7 @@ jeBoolean	GroupList_ReattachObject( GroupList * pList, Object * pObject )
 
 // ENUMERATION
 
-int32 GroupList_EnumGroups( GroupList * pGroupList, void * pVoid, GroupListCB Callback )
+int32_t GroupList_EnumGroups( GroupList * pGroupList, void * pVoid, GroupListCB Callback )
 {
 	assert( pGroupList != NULL ) ;
 
@@ -139,9 +139,9 @@ int32 GroupList_EnumGroups( GroupList * pGroupList, void * pVoid, GroupListCB Ca
 GroupList *			GroupList_CreateFromFile( jeVFile * pF  )
 {
 	GroupList	*	pGroupList = NULL ;
-	int32			i ;
-	int32			nItems ;
-	int32			nVersion ;
+	int32_t			i ;
+	int32_t			nItems ;
+	int32_t			nVersion ;
 	Group		*	pGroup;
 	assert( jeVFile_IsValid( pF ) ) ;
 
@@ -190,8 +190,8 @@ static jeBoolean GroupList_WriteCB( Group *pGroup, void* lParam )
 
 jeBoolean	GroupList_WriteToFile( GroupList * pList, jeVFile * pF )
 {
-	int32	nVersion ;
-	int32	nItems ;
+	int32_t	nVersion ;
+	int32_t	nItems ;
 	assert( pList != NULL ) ;
 	assert( jeVFile_IsValid( pF ) ) ;
 

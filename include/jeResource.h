@@ -113,7 +113,7 @@
 	@param ResourceMgr Manager whose ref count will be incremented
 	@return The new reference counter value
 */
-//JETAPI int32 JETCC jeResource_MgrIncRefcount(jeResourceMgr* ResourceMgr );
+//JETAPI int32_t JETCC jeResource_MgrIncRefcount(jeResourceMgr* ResourceMgr );
 
 /*! @fn void JETCC jeResource_MgrDestroy(jeResourceMgr** DeadResourceMgr)
 	@brief Destroy a resource manager.
@@ -144,7 +144,7 @@
 /*JETAPI jeBoolean JETCC jeResource_Add(
 	jeResourceMgr	*ResourceMgr,	// resource manager to add it to
 	char			*Name,			// name
-    uint32          Type,           // type
+    uint32_t          Type,           // type
 	void			*Data );		// data
 	*/
 /*! @brief Get an existing resource.
@@ -219,7 +219,7 @@
 */
 //JETAPI jeResourceMgr* JETCC jeResource_MgrCreateDefault(jeEngine* pEngine);
 
-/*! @fn void* jeResource_GetResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name);
+/*! @fn void* jeResource_GetResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name);
 	@brief Create a resource from memory or disk
 	
 	Read resource from disk and create them from the founded file
@@ -231,9 +231,9 @@
 	@param[in] Name The resource name
 	@return The resource pointer to be casted following the flag of @a Type or NULL if failed
 */
-//JETAPI void* JETCC jeResource_GetResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name);
+//JETAPI void* JETCC jeResource_GetResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name);
 
-/*! @fn void jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name);
+/*! @fn void jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name);
 	@brief Save a resource to its format on the disk
 
 	@remark Use when older level are load in the engine.
@@ -244,9 +244,9 @@
 
 	@note Only bitmaps export is currently implemented and bmp generated file aren't BMP format files.
 */
-//JETAPI void JETCC jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name, void* Data);
+//JETAPI void JETCC jeResource_ExportResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name, void* Data);
 
-/*! @fn void* jeResource_Release(jeResourceMgr *ResourceMgr, int32 Type, char *Name);
+/*! @fn void* jeResource_Release(jeResourceMgr *ResourceMgr, int32_t Type, char *Name);
 	@brief Release the identified resource
 	
 	Decrement the resource usage and if reach zero, remove the resource from the managed pool.
@@ -260,7 +260,7 @@
 	@param[in] Name The resource name identifier
 	@return JE_TRUE when succeed
 */
-//JETAPI jeBoolean JETCC jeResource_ReleaseResource(jeResourceMgr *ResourceMgr, int32 Type, char *Name);
+//JETAPI jeBoolean JETCC jeResource_ReleaseResource(jeResourceMgr *ResourceMgr, int32_t Type, char *Name);
 
 #include <map>
 #include <string>
@@ -273,23 +273,23 @@ namespace jet3d {
 class jeResource_Impl : public jeResource
 {
 public:
-	jeResource_Impl(const std::string &strName, uint32 iType, void *pvData, jeBoolean bOpenDir);
+	jeResource_Impl(const std::string &strName, uint32_t iType, void *pvData, jeBoolean bOpenDir);
 	virtual ~jeResource_Impl();
 
 protected:
 	std::string m_strName;
-	uint32 m_iType;
+	uint32_t m_iType;
 	void *m_pvData;
 	jeBoolean m_bOpenDir;
-	uint32 m_iRefCount;
+	uint32_t m_iRefCount;
 	jeEngine *m_pEngine;
 
 public:
-	uint32 AddRef() noexcept override;
-	uint32 Release() noexcept override;
+	uint32_t AddRef() noexcept override;
+	uint32_t Release() noexcept override;
 
 	const std::string &getName() noexcept override		{ return m_strName; }
-	const uint32 getType() noexcept override				{ return m_iType;   }
+	const uint32_t getType() noexcept override				{ return m_iType;   }
 	void *getData()	noexcept override					{ return m_pvData;  }
 	jeBoolean isOpenDirectory()	noexcept override		{ return m_bOpenDir; }
 	void setOpenDirectory()	noexcept			{ m_bOpenDir = JE_TRUE; }
@@ -307,13 +307,13 @@ public:
 	virtual ~jeResourceMgr_Impl();
 
 protected:
-	uint32 m_iRefCount;
+	uint32_t m_iRefCount;
 	ResourceMap m_Resources;
 	::jeEngine *m_pEngine;
 
 public:
-	uint32 AddRef();
-	uint32 Release();
+	uint32_t AddRef();
+	uint32_t Release();
 
 	bool initialize(::jeEngine *pEngine);
 	bool initializeWithDefaults() override;
@@ -321,7 +321,7 @@ public:
 
 	jeEngine *getEngine() noexcept override			{ return m_pEngine; }
 
-	bool add(const std::string &strName, uint32 iType, void *pvData);
+	bool add(const std::string &strName, uint32_t iType, void *pvData);
 	void *get(const std::string &strName);
 	bool remove(const std::string &strName);
 
@@ -329,7 +329,7 @@ public:
 	jeVFile *getVFile(const std::string &strName);
 	bool removeVFile(const std::string &strName);
 
-	void *createResource(const std::string &strName, uint32 iType);
+	void *createResource(const std::string &strName, uint32_t iType);
 	bool openDirectory(const std::string &strDirName, const std::string &strResourceName);
 };
 

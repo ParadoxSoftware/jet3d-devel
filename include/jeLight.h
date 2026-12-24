@@ -62,20 +62,20 @@ JETAPI jeBoolean	JETCC jeLight_CalculateLighting(const jeLight * Light,const jeV
 JETAPI jeBoolean	JETCC jeLight_SetAttributes(	jeLight *Light, 
 									const jeVec3d *Pos, 
 									const jeVec3d *Color, 
-									jeFloat Radius, 
-									jeFloat Brightness, 
-									uint32 Flags);
+									float Radius, 
+									float Brightness, 
+									uint32_t Flags);
 
 JETAPI jeBoolean	JETCC jeLight_GetAttributes(const jeLight *Light, 
 									jeVec3d *Pos, 
 									jeVec3d *Color, 
-									jeFloat *Radius, 
-									jeFloat *Brightness, 
-									uint32 *Flags);
+									float *Radius, 
+									float *Brightness, 
+									uint32_t *Flags);
 
-JETAPI uint32		JETCC jeLight_GetFlags(const jeLight *Light);
+JETAPI uint32_t		JETCC jeLight_GetFlags(const jeLight *Light);
 
-JETAPI jeFloat    JETCC jeLight_GetRadius(const jeLight *Light); 
+JETAPI float    JETCC jeLight_GetRadius(const jeLight *Light); 
 									// calculates the radius for non LINEAR lights
 									// returns a large value for sun lights
 
@@ -84,17 +84,17 @@ JETAPI jeFloat    JETCC jeLight_GetRadius(const jeLight *Light);
 JETAPI jeBoolean	JETCC jeLight_SetSunLight(jeLight *Light, 
 								const jeVec3d *DirectionToSun, 
 								const jeVec3d *Color, 
-								jeFloat Brightness);
+								float Brightness);
 
 JETAPI jeBoolean	JETCC jeLight_SetInverseLight(jeLight *Light, 
 								const jeVec3d *Pos, 
 								const jeVec3d *Color, 
-								jeFloat Brightness);
+								float Brightness);
 
 JETAPI jeBoolean	JETCC jeLight_SetInverseSquaredLight(jeLight *Light, 
 								const jeVec3d *Pos, 
 								const jeVec3d *Color, 
-								jeFloat Brightness);
+								float Brightness);
 
 //========================================================================================
 
